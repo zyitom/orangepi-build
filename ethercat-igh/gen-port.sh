@@ -21,17 +21,53 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SRC_TARBALL="$ROOT/igh-stable-1.6.tar.gz"
 KERNEL_STMMAC="$ROOT/../kernel/orange-pi-6.1-rk35xx/drivers/net/ethernet/stmicro/stmmac"
-REF6199=/tmp/v6199
+# mainline v6.1.99 的 stmmac 基准文件。默认缓存在仓库内（.gitignore 已忽略），
+# 首次运行自动从 kernel.org 下载并按官方 sha256 校验；也可用 REF6199=... 覆盖。
+REF6199="${REF6199:-$ROOT/.cache/v6199}"
+LINUX6199_URL="https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.99.tar.xz"
+LINUX6199_SHA256="c086ee9ce2b1eeba6e085d569bc97ae764a5d15f6322847f0ebc9f787ae34dd3"
 DEV="$ROOT/src/devices/stmmac"
 
 if [ ! -f "$SRC_TARBALL" ]; then
     echo "ERROR: $SRC_TARBALL 不存在（先从 gitlab stable-1.6 archive 下载）" >&2
     exit 1
 fi
-if [ ! -d "$REF6199" ]; then
-    echo "ERROR: $REF6199 不存在（mainline v6.1.99 基准文件）" >&2
-    exit 1
-fi
+
+prepare_ref6199() {
+    if [ -f "$REF6199/stmmac_main.c" ] && [ -f "$REF6199/hwif.c" ]; then
+        return
+    fi
+
+    echo "== 准备 mainline v6.1.99 stmmac 基准（$REF6199）=="
+    mkdir -p "$ROOT/.cache" "$REF6199"
+    local tarball="$ROOT/.cache/linux-6.1.99.tar.xz"
+    if [ ! -f "$tarball" ]; then
+        echo "   下载 $LINUX6199_URL"
+        curl -fL --retry 3 --connect-timeout 20 -o "$tarball.part" "$LINUX6199_URL"
+        mv "$tarball.part" "$tarball"
+    fi
+
+    local actual
+    actual="$(sha256sum "$tarball" | awk '{print $1}')"
+    if [ "$actual" != "$LINUX6199_SHA256" ]; then
+        echo "ERROR: $tarball sha256 不匹配" >&2
+        echo "  expected $LINUX6199_SHA256" >&2
+        echo "  actual   $actual" >&2
+        rm -f "$tarball"
+        exit 1
+    fi
+
+    # 只解出 drivers/net/ethernet/stmicro/stmmac/ 下的文件，铺平到 REF6199。
+    tar -xJf "$tarball" -C "$REF6199" --strip-components=6 \
+        linux-6.1.99/drivers/net/ethernet/stmicro/stmmac
+    [ -f "$REF6199/stmmac_main.c" ] || {
+        echo "ERROR: 解包后缺少 $REF6199/stmmac_main.c" >&2
+        exit 1
+    }
+    echo "   基准文件就绪（$(find "$REF6199" -maxdepth 1 -type f | wc -l) 个文件）"
+}
+
+prepare_ref6199
 
 echo "== 0) 恢复 pristine IgH stable-1.6 =="
 rm -rf "$ROOT/src"
@@ -63,7 +99,10 @@ echo "== 3) backport BSP 厂商增量到官方 ethercat core 副本 =="
 apply_delta() {  # apply_delta <v6.1.99 file> <target file>
     local src="$1" dst="$2" base
     base="$(basename "$src")"
-    diff -u "$REF6199/$src" "$KERNEL_STMMAC/$src" > "$ROOT/patches/backport-$base.patch" || true
+    # 稳定 label：不让 /tmp vs .cache、时间戳、工作目录路径污染 patch 文本，
+    # 这样任何机器重跑 gen-port.sh 生成的 patches/ 都逐字节一致。
+    diff -u --label "a/$base" --label "b/$base" \
+        "$REF6199/$src" "$KERNEL_STMMAC/$src" > "$ROOT/patches/backport-$base.patch" || true
     if ! patch --quiet "$dst" < "$ROOT/patches/backport-$base.patch"; then
         echo "ERROR: vendor delta 应用失败: $dst（见 .rej）" >&2
         exit 1

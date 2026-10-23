@@ -290,6 +290,9 @@ trace-cmd record -e osnoise 2>/dev/null   # OSNOISE/TIMERLAT tracer 已编入
 
 ## ★ 原生 IgH EtherCAT(2026-10-18 完成并上板验证)
 
+> **→ 最新交接：`HANDOFF-OPI5-STMMAC-M.md`（STMMAC=m 内核上板收尾，95% 完成，
+> 剩从站确认/回归/文档三步，先读它）**
+
 - **唯一网口(fe1c0000.ethernet, RK3588S 内置 GMAC1+YT8531)已可跑原生 IgH
   主站(非 generic)**:IgH stable-1.6(1.6.13) 的 ethercat 化 stmmac core +
   BSP dwmac-rk 胶水移植,单模块 `ec_dwmac_rockchip.ko`(零 EXPORT,内核同名

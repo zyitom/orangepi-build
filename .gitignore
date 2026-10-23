@@ -89,6 +89,7 @@ __pycache__/
 # rt-check/ evidence logs (hunt*.log) stay tracked — HANDOFF cites them.
 /*.log
 /ethercat-igh/src/
+/ethercat-igh/.cache/
 /ethercat-igh/*.tar.gz
 # IgH vendor backport patches (gen-port.sh regenerates them; *.patch above
 # would otherwise hide them)

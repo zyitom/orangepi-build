@@ -272,9 +272,10 @@ wkc=0 约 1.5-3s（之后零丢帧）。
 板上增量（内核没变时）：源码在板上 `~/ecat-build/src`，
 `make -j6 modules && sudo make modules_install && sudo depmod -a`。
 
-全量重生成（gen-port.sh 改过或内核换版）：主机跑 `./gen-port.sh`（依赖
-/tmp/v6199 的 mainline v6.1.99 基准文件，脚本里有 URL）→ `./bootstrap` →
-打包传板 → 板上 `./configure --with-linux-dir=/lib/modules/$(uname -r)/build
+全量重生成（gen-port.sh 改过或内核换版）：主机跑 `./gen-port.sh`。脚本首次
+运行会自动从 kernel.org 下载 `linux-6.1.99.tar.xz` 到 `ethercat-igh/.cache/`
+（按官方 sha256 校验），只解出 stmmac 基准文件；不再依赖会消失的 `/tmp/v6199`。
+之后 `./bootstrap` → 打包传板 → 板上 `./configure --with-linux-dir=/lib/modules/$(uname -r)/build
 --enable-dwmac-rk --with-stmmac-kernel=6.1 --disable-8139too --disable-generic
 --prefix=/usr/local && make -j6 modules && sudo make modules_install && sudo depmod -a`。
 
