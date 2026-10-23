@@ -426,3 +426,35 @@ mean 147µs/max 1.0ms 的假警报）；② 主站 governor 不锁 performance �
 否则 CPU 低频下唤醒/工作/漂移三组数字全部失真（实测唤醒 mean 130ns→5µs、
 工作 6.5µs→22µs，首次实验因此被误导了一天）。nohz_full 当时的"恶化"结论
 不受影响（那是同 governor 对照组内比较）。
+
+## ★ 周期相位分解（2026-10-24，探针实测，优化挖掘收官）
+
+工具：`ecat_phase_probe.c`（板上 `/usr/local/bin/ecat_phase_probe`，仓库
+ethercat-igh/ 副本；自带 performance governor 设置/还原，裸跑安全）。复刻
+ecat_full_test 的配置/DC/周期序列（含 sync monitor），每相位直方图 +
+/proc/stat cpu4 差分 + 尖刺周期序号记录。
+
+**稳态账单（30s×60000 周期，OP 运行中）**：周期总工作 mean 6971ns（500µs
+预算的 1.4%）。receive ioctl 3617ns（52%，RX 轮询+主站 FSM+域结果处理）/
+send 1658ns / dc_times 645ns（2 ioctl）/ 其余 4 相位各 184-265ns。各相位
+直方图 99.9% 单桶，**稳态无长尾**。
+
+**尖刺**：6 万周期仅 3 个 >10µs——2 个在启动期（cycle 1/240，FSM 初始化），
+稳态唯一一个 10.2µs（30s 一次）。**此前"单周期工作 max 17µs"是启动期伪影**；
+实际应用建议闭环前丢弃前 ~0.5s 周期（标准做法，现已有数据）。
+
+**cpu4 纯净度终审**：30s OP 运行 /proc/stat 差分 system=0 irq=0
+softirq=0 steal=0——隔离核零中断零软中断，底噪为零。
+
+**7 次 ioctl/周期**（RECEIVE/SEND/SYNC_MON_PROCESS/SYNC_MON_QUEUE/
+DOMAIN_QUEUE/SYNC_REF_TO/SYNC_SLAVES，domain_process 是用户态 mmap 访问）
+合计 ~1.5µs，单个 184-3617ns——合并周期 ioctl 的收益上限 ~1µs，确认不动
+主站核心。
+
+**探针用法坑**：app_time/DC 喂食必须无条件（从 cycle 0），若等 op_seen 再喂
+会死锁（从站要先收到 DC 参考时间才能进 OP，首版因此 30s 进不了 OP）。
+
+**收官结论**：唤醒 132ns、周期占用 1.4%、DC 锁相 156ns、cpu4 零噪声、稳态
+无长尾——栈的每一层都已量化，无剩余低风险高收益优化点。若未来要把 7µs 再
+往下压，路径是合并周期 ioctl（动主站核心）+ 描述符缓存映射（动驱动），
+两者都是大手术，等有真实需求再议。
