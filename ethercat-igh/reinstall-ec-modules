@@ -1,0 +1,15 @@
+#!/bin/bash
+# reinstall-ec-modules — restore IgH EtherCAT modules after kernel deb (re)install.
+# dpkg -i linux-image-* overwrites /lib/modules/<kver>/ wholesale, wiping the
+# hand-built ec modules (ec_master.ko / ec_dwmac_rockchip.ko). Idempotent.
+# Must run as root:  sudo reinstall-ec-modules
+set -e
+SRC=/home/orangepi/ecat-build/src
+KVER="$(uname -r)"
+[ -d "$SRC" ] || { echo "FATAL: $SRC missing" >&2; exit 1; }
+echo "[ec-reinstall] rebuilding ec modules for $KVER ..."
+cd "$SRC"
+make -j6 modules
+make modules_install
+depmod -a "$KVER"
+test -d "/lib/modules/$KVER/ethercat/master" && echo "[ec-reinstall] EC-MODULES-OK"

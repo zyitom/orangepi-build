@@ -351,3 +351,45 @@ trace-cmd record -e osnoise 2>/dev/null   # OSNOISE/TIMERLAT tracer 已编入
   `userpatches/kernel/rockchip-rk3588-current/`(整个目录)和
   `userpatches/linux-rockchip-rk3588-current.config` 再重编即可恢复原内核。
 - 上板刷写时 deb 版本同为 1.2.4,直接 `dpkg -i` 覆盖或重刷整机镜像均可;刷前备份能启动的 SD。
+
+## ★ RT 核隔离落地（2026-10-24 完成并实测）
+
+**终态（板上当前生效）**：`/boot/orangepiEnv.txt` extraargs =
+`isolcpus=domain,managed_irq,4-7 rcu_nocbs=4-7 rcu_nocb_poll irqaffinity=0-3`
+（原文件备份 `/boot/orangepiEnv.txt.bak-20261024`）。cpu4-7（A76 全簇）脱离
+调度域与托管中断，RCU 回调迁往 housekeeping 核（0-3），默认 IRQ 亲和 0-3；
+PID1/taskset 验证 affinity=0-3、`/sys/devices/system/cpu/isolated`=4-7。
+
+**内核**：userpatches config 增 `CONFIG_NO_HZ_FULL=y` +
+`CONFIG_VIRT_CPU_ACCOUNTING_GEN=y`（dmesg 可查 "NO_HZ: Full dynticks CPUs"），
+**但 cmdline 不带 nohz_full=4-7**——实测是净负担（见下）。能力保留 dormant，
+将来要开把 `nohz_full=4-7` 加回 extraargs 重启即可；同版本 deb 备份
+`output/debs-backup-20261024-m/`（nohzfull 编译前）与 `debs-backup-20261018/`。
+
+**实测（regression.sh 20，四种形态均 12/12 PASS）**：
+
+| 配置 | T1 唤醒 max/mean | T2 满载 max/mean |
+| --- | --- | --- |
+| 基线（无隔离，10-24 早） | 5880/133 ns | 5088/131 ns |
+| isolcpus+rcu_nocbs（旧内核） | 418/130 ns | 259/130 ns |
+| + nohz_full=4-7（复测确认） | 34~70µs/1030ns | 43~66µs/1273ns |
+| **终态（新内核，无 nohz_full 参数）** | **260/130 ns** | **260/130 ns** |
+
+**nohz_full 结论**：vtime/context-tracking 对 500µs 周期应用 = 每次唤醒 ~900ns
+固定税 + 几十 µs 偶发尖刺；它省掉的 1kHz tick 在本负载下本就不可见。此板此负载
+不要开。（原始日志：regression-rtisol.log / regression-nohzfull.log /
+regression-no-isohzfull.log）
+
+**附带加固（同日）**：
+- 回归资产持久化：`/usr/local/sbin/regression.sh` +
+  `/usr/local/bin/ecat_full_test`（**/tmp 重启即清**，坑过两次）；两个 finisher
+  在资产缺失时自动推板/板上编译。
+- `reinstall-ec-modules`（板上 /usr/local/sbin + 仓库 `ethercat-igh/` 副本）：
+  dpkg 重装内核 deb 抹掉 ec 模块后一条命令恢复（make modules +
+  modules_install + depmod），finisher 在 dpkg 后自动调用，也兜底"已装内核
+  但 ec 模块缺失"场景——原先要手动敲三条命令的坑已闭环。
+- ec 模式下 GMAC **无中断**（/proc/interrupts 无 fe1c 行，原生主站轮询收包），
+  ecat-native 的中断亲和步骤是遗留冗余，保留无害。
+- 延后项裁决：PTP 硬时钟 DC——原生主站独占网卡且 DC 基准在从站 ESC 端，主机侧
+  PTP 硬件时钟在此形态用不上（多主站/跨设备授时需求出现再议）；TSN/802.1Qbv
+  同理不适用 EtherCAT 专链；ec_dwmac 上游 MR 属社区贡献非性能项，待用户决定。

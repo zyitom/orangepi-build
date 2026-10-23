@@ -208,9 +208,12 @@ debugger 置为 armed**；armed 后收到 **UART BREAK 线路条件**（不是�
 `0x1c32/0x1c33:01 = 2`（DC 模式必需，见 DC 四坑）。xbot 构建需 gcc14/cmake3.28
 （板上 gcc11.4 不满足，走其原有 docker/交叉构建流）。
 
-## 全功能回归矩阵（2026-10-18，回归脚本 12/12 PASS）
+## 全功能回归矩阵（2026-10-18，回归脚本 12/12 PASS；2026-10-24 资产持久化）
 
-`regression.sh`（板上 /tmp，推板方式同前）：调优(=xbot tune_rt 思路: performance
+`regression.sh`（板上 **/usr/local/sbin/regression.sh**，重启免疫；测试程序
+**/usr/local/bin/ecat_full_test**，源码 ethercat-igh/ecat_full_test.c 由
+finisher 缺失时自动推板+板上编译。**旧 /tmp 路径已废弃——/tmp 重启即清**）：
+调优(=xbot tune_rt 思路: performance
 调频 + cpu4 大核 + SCHED_FIFO 80)后跑，全部通过：
 
 | 项 | 结果 |
@@ -220,6 +223,9 @@ debugger 置为 armed**；armed 后收到 **UART BREAK 线路条件**（不是�
 | T3 故障注入 | OP 中 kill -9：内核主站干净关闭（从站 PREOP、无锁存），重跑 0.45s 回 OP |
 | T4 邮箱 | SDO 字符串/固件版本读回；FoE 握手正常（对不存在文件回 0x8002 abort） |
 | T5 环境 | governor 测试后自动还原 ondemand |
+
+**2026-10-24 复测（RT 核隔离后，数据见 HANDOFF-OPI5-RT.md）**：12/12 PASS，
+唤醒抖动 T1/T2 max 260ns / mean 130ns——比隔离前基线（max ~5.9µs）好 20 倍。
 
 **DC 集成的四个坑（xbot/xbot_io_ecat 必读）**——全部踩过并验证：
 

@@ -28,6 +28,9 @@ BOARD_TMP = {'linux-image': '/tmp/linux-image.deb',
              'linux-headers': '/tmp/linux-headers.deb'}
 KVER = '6.1.99-rt36-rockchip-rk3588'
 STMMAC_KO = '/lib/modules/%s/kernel/drivers/net/ethernet/stmicro/stmmac/stmmac.ko' % KVER
+EC_HELPER_LOCAL = '/home/zyi/Desktop/orangepi5-build/ethercat-igh/reinstall-ec-modules'
+REG_LOCAL = '/home/zyi/Desktop/orangepi5-build/ethercat-igh/regression.sh'
+TESTC_LOCAL = '/home/zyi/Desktop/orangepi5-build/ethercat-igh/ecat_full_test.c'
 
 def log(msg):
     line = '[%s] %s' % (time.strftime('%H:%M:%S'), msg)
@@ -267,6 +270,31 @@ def main():
                 log('FATAL: rx2 push failed'); return 2
             log('rx2.py ok')
 
+        # stage 0b: ec module reinstall helper (dpkg kernel install wipes ec modules)
+        want_h = hashlib.md5(open(EC_HELPER_LOCAL, 'rb').read()).hexdigest()
+        if b.md5('/usr/local/sbin/reinstall-ec-modules') != want_h:
+            log('pushing reinstall-ec-modules helper...')
+            if not b.push_small(EC_HELPER_LOCAL, '/tmp/reinstall-ec-modules'):
+                log('FATAL: helper push failed'); return 2
+            b.run('echo orangepi | sudo -S install -m 755 /tmp/reinstall-ec-modules /usr/local/sbin/reinstall-ec-modules', 20)
+            log('helper installed')
+
+        # stage 0c: persistent regression assets (survive reboots, unlike /tmp)
+        want_r = hashlib.md5(open(REG_LOCAL, 'rb').read()).hexdigest()
+        if b.md5('/usr/local/sbin/regression.sh') != want_r:
+            log('pushing regression.sh to /usr/local/sbin...')
+            if not b.push_small(REG_LOCAL, '/tmp/regression.sh'):
+                log('FATAL: regression.sh push failed'); return 2
+            b.run('echo orangepi | sudo -S install -m 755 /tmp/regression.sh /usr/local/sbin/regression.sh', 20)
+            log('regression.sh installed')
+        if not b.flag('test -x /usr/local/bin/ecat_full_test && echo 1 || echo 0'):
+            log('ecat_full_test missing; push source + compile on board...')
+            if not b.push_small(TESTC_LOCAL, '/tmp/ecat_full_test.c'):
+                log('FATAL: test source push failed'); return 2
+            b.run_checked('gcc -O2 -o /tmp/ecat_full_test /tmp/ecat_full_test.c -I/usr/local/include -L/usr/local/lib -lethercat -lm -lrt -lpthread 2>/dev/null; echo RC=$?', 180)
+            b.run('echo orangepi | sudo -S install -m 755 /tmp/ecat_full_test /usr/local/bin/ecat_full_test', 20)
+            log('ecat_full_test installed')
+
         # stage 1: are we ALREADY running the =m kernel? (previous run installed+rebooted)
         installed = b.flag('test -e %s && echo 1 || echo 0' % STMMAC_KO)
 
@@ -302,8 +330,15 @@ def main():
             if not up:
                 log('FATAL: board did not come back within 8 min'); return 5
             log('board back up')
+            # dpkg wiped the hand-built ec modules — rebuild via board helper
+            log('reinstalling ec modules (board helper, ~2-5 min)...')
+            b.run_checked('echo orangepi | sudo -S /usr/local/sbin/reinstall-ec-modules 2>&1 | tail -2', 900)
+            log('ec modules back')
         else:
             log('kernel already =m (stmmac.ko present); skipping install/reboot')
+            if not b.flag('test -d /lib/modules/$(uname -r)/ethercat/master && echo 1 || echo 0'):
+                log('ec modules missing (wiped earlier); reinstalling...')
+                b.run_checked('echo orangepi | sudo -S /usr/local/sbin/reinstall-ec-modules 2>&1 | tail -2', 900)
 
         # stage 4: verify
         report = []
@@ -332,11 +367,11 @@ def main():
             time.sleep(5)
             rc, out = b.run('/usr/local/bin/ethercat slaves 2>&1 | head -2', 30)
             report.append('slaves: %s' % out.strip().replace('\n', ' / '))
-            rc, out = b.run('test -x /tmp/regression.sh && echo 1 || echo 0', 10)
+            rc, out = b.run('test -x /usr/local/sbin/regression.sh && echo 1 || echo 0', 10)
             has_reg = any(l.strip() == '1' for l in out.strip().splitlines())
             if has_reg:
                 log('running regression.sh 20 (~3 min)...')
-                rc, out = b.run('echo orangepi | sudo -S sh -c "cd /tmp && ./regression.sh 20" 2>&1 | tail -6', 900)
+                rc, out = b.run('echo orangepi | sudo -S /usr/local/sbin/regression.sh 20 2>&1 | tail -6', 900)
                 report.append('regression tail: ' + out.strip()[-500:].replace('\n', ' | '))
             b.run('echo orangepi | sudo -S /usr/local/sbin/ecat-native stop', 90)
             time.sleep(3)

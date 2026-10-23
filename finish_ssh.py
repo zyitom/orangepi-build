@@ -81,6 +81,23 @@ def main():
     log('board back up')
     time.sleep(5)
 
+    # dpkg wiped the hand-built ec modules — ensure helper exists, then rebuild
+    if not installed:
+        rc, out = sh('ssh -o BatchMode=yes %s "test -x /usr/local/sbin/reinstall-ec-modules && echo 1 || echo 0"' % HOST, 20)
+        if not out.strip().endswith('1'):
+            log('pushing reinstall-ec-modules helper...')
+            sh('scp -o BatchMode=yes /home/zyi/Desktop/orangepi5-build/ethercat-igh/reinstall-ec-modules %s:/tmp/' % HOST, 30)
+            sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S install -m 755 /tmp/reinstall-ec-modules /usr/local/sbin/reinstall-ec-modules"' % HOST, 20)
+        log('reinstalling ec modules (board helper, ~2-5 min)...')
+        rc, out = sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S /usr/local/sbin/reinstall-ec-modules 2>&1 | tail -2"' % HOST, 900)
+        log('ec module reinstall: %s' % out.strip()[-150:])
+    else:
+        rc, out = sh('ssh -o BatchMode=yes %s "test -e \\"/lib/modules/\\$(uname -r)/ethercat/master\\" && echo 1 || echo 0"' % HOST, 20)
+        if not out.strip().endswith('1'):
+            log('ec modules missing (wiped earlier); reinstalling...')
+            rc, out = sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S /usr/local/sbin/reinstall-ec-modules 2>&1 | tail -2"' % HOST, 900)
+            log('ec module reinstall: %s' % out.strip()[-150:])
+
     report = []
     rc, out = sh('ssh -o BatchMode=yes %s "uname -r"' % HOST, 20)
     report.append('uname: %s' % out.strip())
@@ -93,11 +110,20 @@ def main():
         time.sleep(5)
         rc, out = sh('ssh -o BatchMode=yes %s "/usr/local/bin/ethercat slaves 2>&1 | head -2"' % HOST, 30)
         report.append('slaves: %s' % out.strip().replace('\n', ' / '))
-        rc, out = sh('ssh -o BatchMode=yes %s "test -x /tmp/regression.sh && echo 1 || echo 0"' % HOST, 20)
-        if out.strip().endswith('1'):
-            log('running regression.sh 20 (~3 min)...')
-            rc, out = sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S sh -c \\"cd /tmp && ./regression.sh 20\\" 2>&1 | tail -6"' % HOST, 900)
-            report.append('regression tail: ' + out.strip()[-500:].replace('\n', ' | '))
+        # ensure persistent regression assets (survive reboots, unlike /tmp)
+        rc, out = sh('ssh -o BatchMode=yes %s "test -x /usr/local/sbin/regression.sh && echo 1 || echo 0"' % HOST, 20)
+        if not out.strip().endswith('1'):
+            log('installing regression.sh to /usr/local/sbin...')
+            sh('scp -o BatchMode=yes /home/zyi/Desktop/orangepi5-build/ethercat-igh/regression.sh %s:/tmp/' % HOST, 30)
+            sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S install -m 755 /tmp/regression.sh /usr/local/sbin/regression.sh"' % HOST, 20)
+        rc, out = sh('ssh -o BatchMode=yes %s "test -x /usr/local/bin/ecat_full_test && echo 1 || echo 0"' % HOST, 20)
+        if not out.strip().endswith('1'):
+            log('compiling ecat_full_test on board...')
+            sh('scp -o BatchMode=yes /home/zyi/Desktop/orangepi5-build/ethercat-igh/ecat_full_test.c %s:/tmp/' % HOST, 30)
+            sh('ssh -o BatchMode=yes %s "gcc -O2 -o /tmp/ecat_full_test /tmp/ecat_full_test.c -I/usr/local/include -L/usr/local/lib -lethercat -lm -lrt -lpthread && echo orangepi | sudo -S install -m 755 /tmp/ecat_full_test /usr/local/bin/ecat_full_test"' % HOST, 180)
+        log('running regression.sh 20 (~3 min)...')
+        rc, out = sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S /usr/local/sbin/regression.sh 20 2>&1 | tail -6"' % HOST, 900)
+        report.append('regression tail: ' + out.strip()[-500:].replace('\n', ' | '))
         sh('ssh -o BatchMode=yes %s "echo orangepi | sudo -S /usr/local/sbin/ecat-native stop"' % HOST, 90)
         time.sleep(3)
         rc, out = sh('ssh -o BatchMode=yes %s "ip -br addr show eth0"' % HOST, 20)

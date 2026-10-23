@@ -1,12 +1,12 @@
 #!/bin/bash
 # regression.sh —— OPI5 原生 EtherCAT 全功能回归测试（板上跑，需接意优从站）
-# 用法: sudo ./regression.sh [秒数/项，默认 30]
+# 用法: sudo regression.sh [秒数/项，默认 30]（装于 /usr/local/sbin，重启不丢）
 # 前置: 主站已启动（sudo ecat-native start），从站在总线上（ethercat slaves 可见）
 # 环境调优与 xbot tune_rt 一致：performance 调频 + 大核 + FIFO；结束自动还原。
 set -u
 SECS="${1:-30}"
 E=/usr/local/bin/ethercat
-TEST=/tmp/ecat_full_test
+TEST=/usr/local/bin/ecat_full_test
 PASS=0; FAIL=0
 ck(){ if [ "$2" = "1" ]; then echo "  [PASS] $1"; PASS=$((PASS+1)); else echo "  [FAIL] $1"; FAIL=$((FAIL+1)); fi; }
 
