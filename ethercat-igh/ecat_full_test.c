@@ -100,6 +100,12 @@ int main(int argc, char **argv)
     int last_wkc = -1, wkc_changes = 0;
     long jmax = 0, jsum = 0, jn = 0, misses = 0;
     uint32_t drift_max = 0; uint64_t drift_sum = 0; long drift_n = 0;
+    /* 漂移分窗统计：OP 进入后 DC 伺服有秒级收敛瞬态（初始偏移可达 ms 级），
+     * 全程聚合的均值会被瞬态 dominate，不可判读。收敛窗 = OP 后前 3s。 */
+    long drift_settle_end = -1;
+    uint32_t dsl_max = 0; uint64_t dsl_sum = 0; long dsl_n = 0;   /* 收敛窗 */
+    uint32_t dst_max = 0; uint64_t dst_sum = 0; long dst_n = 0;   /* 稳态 */
+    long dst_spikes = 0;
     uint16_t sw_first = 0xffff, sw_last = 0;
     int32_t pos_last = 0;
     ec_domain_state_t ds;
@@ -138,6 +144,15 @@ int main(int argc, char **argv)
         if (last_wkc_live == 3 && drift > 0 && drift != 0xFFFFFFFFu) {  /* 只统计 OP 运行期 */
             if (drift > drift_max) drift_max = drift;
             drift_sum += drift; drift_n++;
+            if (drift_settle_end < 0) drift_settle_end = total + 6000; /* OP 后 3s 收敛窗 */
+            if (drift_settle_end >= 0 && total <= drift_settle_end) {
+                if (drift > dsl_max) dsl_max = drift;
+                dsl_sum += drift; dsl_n++;
+            } else {
+                if (drift > dst_max) dst_max = drift;
+                dst_sum += drift; dst_n++;
+                if (drift >= 10000) dst_spikes++;
+            }
         }
         /* 消费完上一帧的结果后立刻重挂，使数据报随本帧发出；
          * 若在 send 之后 queue，会把 SENT 态数据报再次入队（主站判定
@@ -186,6 +201,11 @@ int main(int argc, char **argv)
             printf("[%6ld] wkc=%u sw=0x%04x pos=%" PRId32 " al=0x%02x drift=%u ns\n",
                    total, ds.working_counter, sw_last, pos_last, ms.al_states, drift);
         }
+        /* DC 收敛轨迹：OP 后每 2s 打一个点，共 5 个 */
+        if (op_seen && drift_settle_end >= 0 && total <= drift_settle_end &&
+            ((total - op_cycle) % 4000) == 2000) {
+            printf("[conv] OP+%4ldms drift=%u ns\n", (total - op_cycle) * CYCLE_NS / 1000000, drift);
+        }
 
         EC_WRITE_U16(pd + off_cw, 0x0000);    /* 永不上电 */
         app_time += CYCLE_NS;
@@ -206,8 +226,10 @@ int main(int argc, char **argv)
     printf("唤醒超期 ns: max=%ld mean=%ld n=%ld, 半周期以上错失: %ld\n",
            jmax, jn ? jsum / jn : 0, jn, misses);
     printf("单周期工作 ns: max=%ld mean=%ld n=%ld\n", wmax, wn ? wsum / wn : 0, wn);
-    printf("主从时钟漂移 ns: max=%u mean=%u n=%ld\n",
-           drift_max, drift_n ? (uint32_t)(drift_sum / drift_n) : 0, drift_n);
+    printf("主从时钟漂移 ns: max=%u mean=%u n=%ld（稳态，OP 3s 后）\n",
+           dst_max, dst_n ? (uint32_t)(dst_sum / dst_n) : 0, dst_n);
+    printf("漂移稳态尖刺: >=10us 次数=%ld/%ld, 收敛窗(前3s) max=%u mean=%u n=%ld\n",
+           dst_spikes, dst_n, dsl_max, dsl_n ? (uint32_t)(dsl_sum / dsl_n) : 0, dsl_n);
     printf("statusword last=0x%04x pos last=%" PRId32 "\n", sw_last, pos_last);
 
     /* 干净退出：回 SAFEOP/PREOP，让主站回 idle */

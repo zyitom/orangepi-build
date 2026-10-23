@@ -393,3 +393,36 @@ regression-no-isohzfull.log）
 - 延后项裁决：PTP 硬时钟 DC——原生主站独占网卡且 DC 基准在从站 ESC 端，主机侧
   PTP 硬件时钟在此形态用不上（多主站/跨设备授时需求出现再议）；TSN/802.1Qbv
   同理不适用 EtherCAT 专链；ec_dwmac 上游 MR 属社区贡献非性能项，待用户决定。
+
+## ★ IgH 驱动与底层优化深挖（2026-10-24，同日第二轮）
+
+**驱动热路径审计结论（ec_dwmac_rockchip = ethercat 化 stmmac core，逐行读）**：
+该移植已经把周期路径做得很精炼，**没有低风险高收益的驱动改动**——
+- RX：ec 模式下**页复用**（每帧零内存分配），仅 2 次 dma_sync（~3 条 cache
+  line）+ ecdev_receive 拷贝（stmmac_main-6.1-ethercat.c:5407-5416）；
+- watchdog kicker（ec_poll 每 2s 判一次）仅在 RX 沉默 ≥2s 才触发（每帧刷新
+  ec_watchdog_jiffies），正常周期内**永不触发**，不构成扰动源；
+- TX：主站复用 tx_skb，每周期 dma_map_single 只清 2-3 条 cache line；
+- 描述符在 coherent 区（非缓存，每周期 ~6-10 次未缓存访问 ≈ 1-2µs）是最大
+  单项开销，改缓存映射+显式同步属于大手术，**对 6.5µs/500µs（1.3%）的占用
+  不值得冒险**。评估过不采纳：描述符预取、TX 常驻映射、RX 缓冲池。
+- 单周期工作 mean 6.0-6.5µs 构成：2 次 ioctl 进出内核 + 主站核逻辑 +
+  上述 DMA/描述符操作，量级合理。
+
+**DC 漂移指标修复（ecat_full_test.c 分窗统计）**：旧指标全程聚合，被两样
+东西污染：① DC 握手期（wkc 0→3 过渡）混入自由跑 epoch 的垃圾样本（曾报出
+mean 147µs/max 1.0ms 的假警报）；② 主站 governor 不锁 performance 时，发送
+时刻抖动传导进从站 DC wander。新测试分三段输出：收敛窗（OP 后 3s）/稳态/
+≥10µs 尖刺计数，并打 [conv] 收敛轨迹。**真值（performance governor）：
+稳态 mean 156ns / max 839ns，零尖刺——DC 锁相质量亚微秒级，无需任何调优。**
+
+**mitigations=off A/B（A76，各跑一轮 12/12 回归）**：唤醒抖动完全无差别
+（259ns/130ns）；单周期工作 mean 6509→6002ns（−8%，内核入口省出来的）。
+0.5µs/500µs（0.1% 周期预算）不值得放弃安全缓解——**保持默认开启**，参数未
+上板（实验记录 regression-mitig-off.log / regression-mitig-on.log）。
+
+**实验方法论教训（板上专项测试必读）**：绕过 regression.sh 裸跑 ecat_full_test
+时**必须先设 performance governor**（regression.sh 开头做、结束还原 ondemand），
+否则 CPU 低频下唤醒/工作/漂移三组数字全部失真（实测唤醒 mean 130ns→5µs、
+工作 6.5µs→22µs，首次实验因此被误导了一天）。nohz_full 当时的"恶化"结论
+不受影响（那是同 governor 对照组内比较）。

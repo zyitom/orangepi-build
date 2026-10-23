@@ -225,7 +225,11 @@ finisher 缺失时自动推板+板上编译。**旧 /tmp 路径已废弃——/t
 | T5 环境 | governor 测试后自动还原 ondemand |
 
 **2026-10-24 复测（RT 核隔离后，数据见 HANDOFF-OPI5-RT.md）**：12/12 PASS，
-唤醒抖动 T1/T2 max 260ns / mean 130ns——比隔离前基线（max ~5.9µs）好 20 倍。
+唤醒抖动 T1/T2 max 260ns / mean 130ns——比隔离前基线（max ~5.9µs）好 20 倍；
+**DC 稳态漂移 mean 156ns / max 839ns**（新版 ecat_full_test 分窗统计，零 ≥10µs
+尖刺）。⚠️ 两个硬结论：① governor 必须锁 performance——主站发送时刻抖动会
+传导进从站 DC wander（ondemand 下漂移恶化 20 倍到 ~3.8µs）；② 绕过
+regression.sh 裸跑测试会忘记设 governor，数字全废（踩过）。
 
 **DC 集成的四个坑（xbot/xbot_io_ecat 必读）**——全部踩过并验证：
 
