@@ -296,6 +296,28 @@ HANDOFF；若 6.12 的 vtime 路径有变可重做 A/B，门禁数据见 §一�
   EXT4/MMC_DW_ROCKCHIP/MOTORCOMM_PHY 全 =y）——事后看方向正确：挂死
   不是缺驱动，是上述 1+2+3。
 
+**P1.5 内核体检 ✅（2026-10-25，全面测试通过）**：
+- 启动日志：7 err 全为已知噪音（gpio 静态基址弃用警告 ×5、headless 无 vop、
+  optee uid 不匹配——与 6.1 噪音清单同类）；**整个测试期间 dmesg 零新增**
+  （617 行不变：满载/网络/IO/内存全无抱怨）。
+- 内存：4GB 全识别（`Memory: 3851848K/4192256K available`，含 128M CMA）。
+  本板即 **4GB 版**（2026-10-17 记录有载），非回归。
+- **RT 抖动**（cyclictest -m -S FIFO95，隔离核）：
+  空空闲（ondemand）avg 10-11µs / max 26-29µs；
+  空空闲（performance）avg 7µs / max **17-21µs**；
+  满载（hackbench+stress-ng 打满 0-3）cpu4 max 31-48µs——隔离扛住、无尖峰。
+  → 6.1 的 governor 耦合结论在 6.12 同样成立，**P3 生产调优应切
+  performance governor**。
+- 网络：iperf3 双向 **939/942 Mbit/s（千兆线速）**，ethtool 错误/丢包计数
+  全零，`/dev/ptp0` 在（PTP 硬件时钟，DC 备用）。
+- SD：256MB 直读 68.3 MB/s（SDR104 正常水平）。
+- memtester 64M×1 通过；满载后全温区 36°C；**3 次热重启全部干净复现**
+  （每次都验 LED 心跳/隔离核/千兆链路/ssh）。
+- 遗留小项（非内核缺陷）：dwc3 启动期一条 ep0out 警告（一次性，hub 枚举
+  正常，观察项）；RTC hym8563 之前无有效时间 → hctosys 失败（2026-10-25
+  已从主机对时 + hwclock -w 写入；板上无 NTP——直连网段，后续可让主机
+  起 chrony NTP 服务器）；dnsmasq+lightdm 失败为无头板已知项。
+
 **P2 构建侧 ✅（板上部署未开始）**：`ethercat-igh/src612/` 单模块
 `ec_dwmac_rockchip.ko` 已编出并复核（touch 全量重编 30/30 对象：
 **0 error / 0 warning**，日志 `ethercat-igh/src612-build-verify.log`）。
