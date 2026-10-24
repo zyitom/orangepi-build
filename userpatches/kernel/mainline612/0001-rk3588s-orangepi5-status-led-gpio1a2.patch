@@ -1,0 +1,37 @@
+# Orange Pi 5 status LED pinctrl bank fix (mainline 6.12.114 build tree,
+# output/mainline612/linux-6.12.114; dts provenance: kernel.org tarball dts
+# with leds node present — upstream torvalds master has NO leds node for
+# this board, so no upstream fix exists to borrow; vendor 6.1 BSP is the
+# reference, it uses bank 1 here).
+#
+# Bug: the leds_gpio pinctrl group claims <0 RK_PA2> (GPIO0_A2), but led-1's
+# gpios is <&gpio1 RK_PA2> (GPIO1_A2) and vendor 6.1 defines the group as
+# <1 RK_PA2>.  With bank 0 the leds-gpio probe grabs GPIO0_A2, colliding with
+# pmic_sleep1 in the rk806 pmic-pins group:
+#   rockchip-pinctrl pinctrl: pin gpio0-2 already requested by leds; cannot claim for spi2.0
+#   rockchip-pinctrl pinctrl: error -EINVAL: could not request pin 2 (gpio0-2) from group pmic-pins
+# → rk806 probe fails (-22) → regulators/SD power dead → fe2c0000.mmc never
+# probes → root=UUID never resolves (initramfs waits forever).  A second
+# symptom of the same bug: with fw_devlink=on the pmic subtree cycles also
+# park the supplier graph.
+#
+# Fix: bank 0 → 1 so the pinctrl group matches the GPIO the LED actually
+# uses.  LED heartbeat and RK806 PMIC then coexist exactly as on the 6.1 BSP.
+#
+# Applied+verified on board 2026-10-24 (dtb edited in place on SD + this
+# patch for source): status_led heartbeat back (trigger [heartbeat], brightness
+# toggling), spi2.0 bound to rk8xx-spi, 29 regulators, SD rootfs clean boot
+# ~7s to systemd, no pin-conflict lines in dmesg.  Board dtb backups:
+# /boot/dtb-6.12.114/rockchip/rk3588s-orangepi-5.dtb.bak-ledrestore (pre-fix).
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+@@ -303,7 +303,8 @@
+ &pinctrl {
+ 	gpio-func {
+ 		leds_gpio: leds-gpio {
+-			rockchip,pins = <0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
++			/* vendor dts uses bank 1 (GPIO1_A2) matching led-1 gpios; bank 0 collides with pmic_sleep1 (GPIO0_A2) and breaks the rk806 probe */
++			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
+ 		};
+ 	};
+

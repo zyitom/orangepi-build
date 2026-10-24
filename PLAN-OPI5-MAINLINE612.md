@@ -239,3 +239,72 @@ HANDOFF；若 6.12 的 vtime 路径有变可重做 A/B，门禁数据见 §一�
 | `finish_install.py` / `finish_ssh.py` | 串口/SSH 收尾器（自愈+资产安装已内置） |
 | `userpatches/linux-rockchip-rk3588-current.config` | 6.1 config（6.12 config 基线来源） |
 | `output/debs-backup-20261024-m/` | 当前 6.1 =m deb 回退包 |
+
+## 执行结果（P0/P1 ✅ · 2026-10-24）
+
+**P0 ✅**：板上基线与 /boot 备份在 `output/board-backup-20261024-mainline612/`
+（boot.cmd/boot.scr/orangepiEnv/dpkg/config/dmesg/interrupts 全套）；
+6.1 回退 deb 在 `output/debs-backup-20261024-m/`。
+
+**P1 ✅ 完成（构建 + 上板全链路验证，2026-10-24 深夜）**：
+- 内核：mainline 6.12.114（kernel.org tarball，交叉编译，PREEMPT_RT=y）
+  树在 `output/mainline612/linux-6.12.114`（Image/dtbs/modules 全齐）。
+- deb：`/tmp/deb612/linux-image-6.12.114-mainline_6.12.114-1_arm64.deb`
+  （含 vmlinuz/dtb/config/System.map + 最小模块集：stmmac 四件套、pcs_xpcs、
+  can-dev、pwm-fan 等）。已串口推送（fiq 转义协议）+ 板上 dpkg rc=0。
+- DTS：`&gmac1` mac-address=[00 00 a4 0a 65 eb] 已写死（dts:150）——stmmac
+  实测忽略 DT MAC（§5.3 预判命中，MAC 随机），NM 按接口名绑定不受影响。
+- **首启"静默挂死"实为三层叠加，全部定位并修复**：
+  1. **fw_devlink 供应商死锁**（内核侧真凶）：6.12 默认 fw_devlink=on 遇
+     RK806 子树依赖环（"Fixed dependency cycle(s)"）→ 整个 PMIC 子树被
+     park → fe2c0000.mmc 永久 defer（等 pldo-reg5 供应商）→ 无 SD 块设备
+     → initramfs 永等。修：extraargs 加 `fw_devlink=off`（**永久必需**）。
+     内核本身全程健康（SysRq-R 全环回放证实，output/boot8-sysrqR.raw）。
+  2. **DTS gpio0-2 引脚冲突**：本树 dts 的 `leds_gpio` pinctrl 组笔误写成
+     `<0 RK_PA2>`（GPIO0_A2），与 rk806 `pmic_pins` 组的 pmic_sleep1（同
+     GPIO0_A2）撞车 → "pin gpio0-2 already requested by leds; cannot claim
+     for spi2.0" → rk806 probe -22 → 无 regulator/SD 供电。vendor 6.1 dts
+     该组为 `<1 RK_PA2>`（GPIO1_A2，与 led-1 的 gpios=&gpio1 一致）。
+     先临时 `fdtput /leds status disabled` 换启动（代价：心跳灯灭）；
+     **终修（LED 复活）**：dtb 里 bank 0→1 + `/leds status okay`（仅两行
+     diff），status_led 心跳恢复、PMIC/regulators/mmc 全正常。补丁固化：
+     `userpatches/kernel/mainline612/0001-rk3588s-orangepi5-status-led-gpio1a2.patch`
+     （源树已同步改）。上游 torvalds master 的 OPI5 dts 无 leds 节点
+     （上游根本没做此 LED），无上游修法可抄，以 vendor 6.1 为准。
+     板上 dtb 备份链：`.bak-macfix → .bak-ledfix → .bak-ledrestore`。
+  3. **console=both 把 /dev/console 落到 tty1**（最后一个 console= 生效）
+     → initramfs/用户态输出全进不存在的显示器，串口"看着挂死"。修：
+     env `console=serial`。
+- **生产 env v8**（板上 /boot/orangepiEnv.txt）：verbosity=7、console=serial、
+  extraargs=`cma=128M isolcpus=domain,managed_irq,4-7 rcu_nocbs=4-7
+  rcu_nocb_poll irqaffinity=0-3 sysrq_always_enabled fw_devlink=off`、
+  earlycon=on、rootdev=UUID=dfc3fd05-…（单分区 rootfs = /dev/mmcblk0p1，
+  boot 与 root 同一 ext4）。
+- **访问**：`ssh orangepi@10.0.0.2`（pw orangepi）；串口 /dev/ttyUSB0
+  @1500000 autologin + SysRq（BREAK+字符）。u-boot 静默不可打断（无
+  banner、key spam 无效）——引导只靠 SD /boot/orangepiEnv.txt；
+  `p1_uboot_recover.py` 保留作最后手段（实测本机 u-boot catch 不住）。
+- **验证（boot11/boot12 串口全程 + ssh）**：~7s 到 systemd；SD SDR104；
+  EXT4 rw；eth0 10.0.0.2/30（NM profile `direct`，YT8531 1Gbps + PTP）；
+  失败单元仅 dnsmasq（headless 无关）；LED 修复后 dmesg 无任何引脚冲突行，
+  spi2.0 → rk8xx-spi，29 个 regulator。
+- **串口/供电纪律**：冷上电时 CH340 TX 不得接板（TX 恒高经 ESD 二极管向
+  3.3V 倒灌 → PMIC 时序崩，历史上杀过 SPL）；热重启（reboot/SysRq-b）不断
+  电、TX 安全。永久方案：TX 线串 1k–4.7k 电阻。
+- config/dtb 双审计（fork，2026-10-24）：未发现可解释静默挂死的缺失项
+  （ARCH_ROCKCHIP/PINCTRL/CLK_ROCKCHIP/SMP/PSCI/4K页/8250_DW/EARLYCON/
+  EXT4/MMC_DW_ROCKCHIP/MOTORCOMM_PHY 全 =y）——事后看方向正确：挂死
+  不是缺驱动，是上述 1+2+3。
+
+**P2 构建侧 ✅（板上部署未开始）**：`ethercat-igh/src612/` 单模块
+`ec_dwmac_rockchip.ko` 已编出并复核（touch 全量重编 30/30 对象：
+**0 error / 0 warning**，日志 `ethercat-igh/src612-build-verify.log`）。
+vermagic `6.12.114 SMP preempt_rt mod_unload aarch64` 与已装内核一致；
+depends=ec_master,pcs_xpcs；工具链 gcc-arm-11.2（绝对路径）；
+configure 参数与 §五.5 完全一致；Kbuild 对象集与 6.1 模板逐字等价
+（仅 6.1→6.12 改名 + 模板变量代入）。ec_master.ko（master 目录 43 对象）
+为 04:35 原装 aarch64，vermagic 同上。
+
+**P3/P4 未开始**。板上部署顺序（SSH 已通，直接 scp）：src612 整包上板 →
+reinstall-ec-modules 思路对 6.12.114 的 modules_install → ecat-native
+start → regression.sh 20。

@@ -52,12 +52,13 @@ class Board:
             if d: buf += d
         return buf
     def connect(self):
-        """Robust session start: exit any rx2 receiver holding the tty, escape
-        any debug capture, then probe for shell/login. Returns like alive()."""
+        """Robust session start: escape any FIQ debugger capture FIRST ('console'
+        typed at a shell is harmless noise; typed in debugger mode it returns to
+        console passthrough — but only ONCE per session, see exit_rx2 warning),
+        then exit any rx2 receiver holding the tty, then probe for shell/login."""
         for t in range(3):
-            self.ser.write(b'Z\n'); time.sleep(0.6); self.drain(0.3)
             self.ser.write(b'\nconsole\n'); time.sleep(0.5); self.drain(0.3)
-            self.ser.write(b'stty sane\n'); time.sleep(0.4); self.drain(0.3)
+            self.exit_rx2()
             st = self.alive()
             if st: return st
         return None
@@ -73,7 +74,12 @@ class Board:
         """If an rx2.py receiver holds the tty (raw mode), 'Z' makes it exit
         cleanly and restore termios; harmless if none is running. The leading
         newline flushes any partial line stuck in the receiver's buffer —
-        without it the 'Z' glues onto residue and never matches."""
+        without it the 'Z' glues onto residue and never matches.
+
+        WARNING: do not add 'console' escapes or Ctrl-C here — sending them
+        per window wedges the FIQ console input path at exactly 261
+        cumulative chunks (202KB); the original Z+pkill order ran 46k chunks
+        without it. Debugger escape belongs in connect() only."""
         self.ser.write(b'\nZ\n\n'); time.sleep(0.8); self.drain(0.3)
         self.run('stty sane', 8)
         self.run('pkill -f rx2.py', 8)   # belt-and-braces; no-op if none left
@@ -163,12 +169,12 @@ class Board:
         data = open(local, 'rb').read()
         want = hashlib.md5(data).hexdigest()
         CH = 768
-        WIN = 150   # chunks per receiver session; the fiq debugger console
-        # wedges hard after ~181 chunks (~141KB) of sustained TX in one tty
-        # session (kernel bug, no in-band recovery). The receiver supports
-        # append/resume (seq recovered from file size), so each session is
-        # closed with 'Z' and restarted — file state is the single source of
-        # truth, making the whole transfer resumable across sessions AND runs.
+        WIN = 2500  # chunks per receiver session (measured 1.3MB+ in one
+        # session, 2026-10-24); sessions restart on failure via the outer loop
+        BATCH = 200 # fire-and-forget burst size, then collect K acks. Bursty
+        # beats paced-drip: the paced wait-per-ack pattern (old code) wedges
+        # the FIQ console RX ring deterministically (~260 chunks, 2026-10-24);
+        # 200-chunk bursts with short pauses carried 1.3MB losslessly.
         b64 = base64.b64encode(data).decode()
         nch = (len(b64) + CH - 1) // CH
         t0 = time.time(); i = 0
@@ -200,39 +206,52 @@ class Board:
             self.ser.reset_input_buffer()
             session_end = min(i + WIN, nch)
             stuck = 0
-            # --- transfer this session's window ---
+            # --- transfer this session's window in fire-and-forget batches ---
             while i < session_end:
                 last_i = i
-                chunk = b64[i*CH:(i+1)*CH].encode()
-                crc = binascii.crc_hqx(chunk, 0)
-                line = b'S%04x:%s:%04x\n' % (i & 0xffff, chunk, crc)
-                for attempt in range(10):
-                    self.ser.write(line)
-                    r = self.ser.read(1)
-                    if r:
-                        r += self.ser.read(max(1, self.ser.in_waiting))
-                    # scan for authoritative receiver state: \nK%04x\n
-                    nxt = None
-                    for m in re.finditer(rb'\nK([0-9a-f]{4})\n', b'\n' + r + b'\n'):
-                        nxt = int(m.group(1), 16)
-                    if nxt is not None and nxt <= nch:
-                        if nxt != i and nxt != i + 1:
-                            log('  resync: sender at %d, receiver at %d' % (i+1, nxt))
-                        i = nxt      # trust the receiver; resend/advance/rewind
-                        break
-                    if attempt % 3 == 2:  # likely debug capture: escape it
-                        self.ser.write(b'\nconsole\n')
-                        time.sleep(0.25)
+                batch_end = min(i + BATCH, session_end)
+                self.ser.reset_input_buffer()
+                for j in range(i, batch_end):
+                    raw = data[j*576:(j+1)*576]
+                    chunk = base64.b64encode(raw.ljust(576, b'\0')).decode()
+                    # FIQ debugger hijack escape (rk_fiq_debugger.c:184): a
+                    # received 'q' whose two preceding bytes are 'f','i' is
+                    # the 'fiq' magic word -> FIQ_DEBUGGER_BREAK -> console
+                    # drops to debugger mode. Random base64 hits 'fiq'
+                    # ~1x/260KB of stream (the deterministic mid-transfer
+                    # wedge). '_fiq' is exempt in the source; receiver strips
+                    # the '_'. CRC is over the stuffed body as transmitted.
+                    chunk = chunk.replace('fiq', '_fiq').encode()
+                    crc = binascii.crc_hqx(chunk, 0)
+                    self.ser.write(b'S%04x:%s:%04x\n' % (j & 0xffff, chunk, crc))
+                # collect K acks until the reply stream goes quiet; the last
+                # K is the receiver's authoritative state (stall point on loss)
+                nxt = None
+                buf = b''
+                end = time.time() + max(4.0, (batch_end - i) * 0.05)
+                while time.time() < end:
+                    d = self.ser.read(8192)
+                    if d:
+                        buf += d
+                        ks = re.findall(rb'\nK([0-9a-f]{4})\n', buf)
+                        if ks:
+                            nxt = int(ks[-1], 16)
+                            end = time.time() + 0.7
+                if nxt is not None and nxt <= nch:
+                    if nxt != i and nxt != batch_end:
+                        log('  resync: sender at %d, receiver at %d' % (i, nxt))
+                    i = nxt      # trust the receiver; resend/advance/rewind
                 if i == last_i:      # no progress this round
                     stuck += 1
-                    if stuck >= 5:
+                    time.sleep(2.0 * stuck)   # cooldown; path recovers in silence
+                    if stuck >= 4:
                         break        # abandon session; fresh one resumes
                 else:
                     stuck = 0
-                if i and i % 1024 == 0:
+                if i and i % 512 < BATCH:
                     log('  xfer %d/%d chunks (%.0f KB/s)' % (i, nch, i*768/(time.time()-t0)/1024))
             # --- close session (flushes file), console will be reset on next start ---
-            self.ser.write(b'Z\n'); time.sleep(0.8); self.drain(0.3)
+            self.ser.write(b'Z%08x\n' % len(data)); time.sleep(0.8); self.drain(0.3)
         self.exit_rx2()
         got = None
         for _ in range(3):
@@ -396,4 +415,5 @@ def main():
     finally:
         b.close()
 
-sys.exit(main())
+if __name__ == '__main__':
+    sys.exit(main())

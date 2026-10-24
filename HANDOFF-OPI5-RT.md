@@ -1,7 +1,60 @@
 # 交接简报:Orange Pi 5(RK3588)current 分支 —— PREEMPT_RT 实时内核 + u-boot 修复
 
-生成时间:2026-10-17 · 主机:`ssh zyi@<本机>` · 项目根:`/home/zyi/Desktop/orangepi5-build`
+生成时间:2026-10-17/18 · 主机:`ssh zyi@<本机>` · 项目根:`/home/zyi/Desktop/orangepi5-build`
 分支:`orangepi5` · 构建入口:`sudo ./build.sh opi5-noble [BUILD_OPT=kernel]`
+
+---
+
+## ★ 底层 3588 问题清单(2026-10-17/18 上板实测全量记录)
+
+### A. 需要修的真问题
+
+**A1. rkvdec2 完成中断丢失(最严重,RT+满载,~1-2/150 次解码)**
+gst mppvideodec 挂起/段错误的根因。hardirq 处理完成时写 `INT_EN=0`,kworker 完成链在
+RT 满载下断掉 → INT_EN 永久 0 → 后续解码收不到完成中断。实证:挂起瞬间 rkvdec 中断计数
+冻结、4 个 mpp_worker 停在 `kthread_worker_fn` 空闲点、dmesg 零 BUG、驱动 500ms 看门狗
+未生效。待办:gdb backtrace(`/tmp/hunt2.sh` 已备)→ 厂商反馈或内核补丁(worker 完成后
+重扫 RAW 位)。工作路径 mpv/ffmpeg 不受影响。
+
+**A2. rkvenc2 双核无 DVFS regulator**
+`mpp_rkvenc2 fdbd0000/fdbe0000: no regulator (venc) found → failed to add venc devfreq`。
+DT 缺 venc-supply 映射 → 编码核固定时钟。修复需改 DTS(查原理图确认供电脚)。
+
+**A3. eth0 MAC 未烧录**
+`rk_vendor_read eth mac address failed (-1)` → 每次启动随机 MAC,DHCP 租约漂移。
+修复:DT 里 ethernet 节点加 fixed MAC,或 udev 规则。
+
+**A4. 满载温度 74-83°C**(bigcore 83°C,RK3588 95°C 降频线内)——长时间满载建议加散热。
+
+### B. 噪音/平台特性(官方镜像同款,无需修)
+
+- **B1** `vop2: no regulator (vop) found` —— 显示无 DVFS,固定频率,功能正常
+- **B2** `display-subsystem: failed to parse loader memory` —— 安全显示未用
+- **B3** `rockchip-dmc: failed to get vop bandwidth to dmc rate` —— DMC 不随显示负载调频
+- **B4** `Goodix-TS: Error reading -6` —— 触屏硬件不存在,DT 可关
+- **B5** `SCMI protocol 17 not active` —— 本 BSP 无 SCMI 固件
+- **B6** `optee: probe failed -22` —— FIT 无 optee,与官方镜像一致
+- **B7** `rk-pcie fe190000: failed to initialize host (LTSSM 0000)` —— 空的 PCIe2x1 控制器
+- **B8** `mali: RESET_TIMEOUT 40000ms→4500ms 压缩` —— kbase 自身 RT 适配
+- **B9** `ttyFIQ0: tty->count=1 port count=2` —— 串口反复开关(调试工具所致)
+- **B10** `RKNPU debugfs Directory already present` —— 初始化顺序噪音
+- **B11** GLX=llvmpipe —— mali blob 无 GLX(EGL 已修),官方镜像同款
+
+### C. 镜像/构建遗留(非硬件)
+
+- **C1** jammy 桌面镜像预埋两个 **noble PPA 源**(jjriek-panfork-mesa、jjriek-rockchip-multimedia)
+  → 每次 apt update 两个 Err(不可达);确认无用可从板上和构建逻辑删
+- **C2** rtla 的 libtraceevent 已升 1.8.4 替换系统 1.3.3(trace-cmd 理论向后兼容,未实测)
+- **C3** C1 的上游原因在 fork 的 desktop 构建逻辑(PPA 列表未按 RELEASE 过滤)
+
+### D. 硬件事实(本次探明,供后续决策)
+
+- **存储:SD(mmcblk1, 59.5G)+ SPI NOR 16MB(mtd0 "loader",厂商 Nov 2023 loader)。无 eMMC。**
+  引导链 = SPI NOR loader → SD。**因此 FIT 必须钉 vendor 期 v1.42 布局**(loader 世代匹配)。
+- `/dev/dma_heap` 可用(reserved/system/system-uncached);ramoops 已配(0xe0000@0x110000,崩溃可取证)
+- GPU: mali kbase + CSF 固件正常;NPU: rknpu 0.9.8(DRM 节点 card1/renderD129);
+  编解码: MPP 全套(rkvdec2/rkvenc2/vdpu/vepu);摄像头 ISP 栈在(rkaiq 已装)
+- 注意:jammy 镜像的 apt 源里混有 noble PPA(C1),离线环境必报 Err
 
 ---
 
@@ -458,3 +511,38 @@ DOMAIN_QUEUE/SYNC_REF_TO/SYNC_SLAVES，domain_process 是用户态 mmap 访问�
 无长尾——栈的每一层都已量化，无剩余低风险高收益优化点。若未来要把 7µs 再
 往下压，路径是合并周期 ioctl（动主站核心）+ 描述符缓存映射（动驱动），
 两者都是大手术，等有真实需求再议。
+
+---
+
+## ★ 主线 6.12 迁移（P0/P1 ✅ · 2026-10-24）
+
+规格书：`PLAN-OPI5-MAINLINE612.md`（门禁/坑位/回滚全在里面，先读它）。
+本节是执行快照，终局细节全在 PLAN 文末"执行结果（P0/P1 ✅）"。
+
+- **已完成（host 侧）**：6.12.114-rt 内核全量构建（`output/mainline612/`）
+  → deb（`/tmp/deb612/…mainline_…deb`，含 stmmac 四件套/pcs_xpcs 等最小
+  模块集）→ 串口 fiq 转义协议推送 → 板上 dpkg rc=0。DTS mac-address 写死
+  （00:00:a4:0a:65:eb）、sdmmc/serial2 别名/console 路径逐项核对无缺。
+  IgH 6.12 移植 **已编出**：`ethercat-igh/src612/` 的 `ec_dwmac_rockchip.ko`
+  （0 err/0 warn 全量重编复核，vermagic=6.12.114 与板上内核一致）。
+- **P1 ✅ 已通（2026-10-24 深夜）**：首启"静默挂死"实为三层叠加，全修——
+  ① **fw_devlink=off**（6.12 供应商图把 RK806 子树 park → SD mmc 永久
+  defer → initramfs 永等；参数永久必需）；② **dts `leds_gpio` pinctrl 组
+  bank 笔误（0 应为 1）** → leds 抢了 GPIO0_A2，与 rk806 pmic_sleep1 撞车
+  → rk806 probe -22 → 无 regulator/SD。终修 bank 0→1 + `/leds okay`：
+  **status_led 心跳灯复活**，PMIC/mmc 全正常（补丁
+  `userpatches/kernel/mainline612/0001-rk3588s-orangepi5-status-led-gpio1a2.patch`，
+  板上 dtb 备份 `.bak-ledrestore`）；③ **console=serial**（console=both 让
+  /dev/console=tty1，用户态输出全藏进不存在的显示器）。现 ~7s 到 systemd，
+  `ssh orangepi@10.0.0.2`（pw orangepi）+ 串口 ttyUSB0@1500000 autologin
+  均活；失败单元仅 dnsmasq。板上 env v8：fw_devlink=off 已入 extraargs。
+  教训固化：u-boot 静默不可 catch（别再走 u-boot 恢复路）；冷上电 CH340 TX
+  禁止接板（ESD 倒灌杀 PMIC 时序），热重启安全。
+- **串口推文件必读两条**（历史事故固化）：① b64 体里 `fiq` 三连字会触发
+  FIQ debugger 抢控制台 → 发送侧 stuffing `_fiq`（`finish_install.py`
+  xfer 已实现）；② 接收端 `Z<hex>` 截断只能收缩（truncate 扩长会补零毁
+  文件）。6.12 主线上 FIQ 驱动消失，此坑预计自愈，但 6.1 恢复路径仍在。
+- config/dtb 审计结论：未发现可解释静默挂死的缺失项（fork 复核，清单在
+  PLAN）。earlycon 日志一到即可定位层级：全静默=内核入口前死（PSCI/SMP/
+  TF-A 嫌疑）；有输出看停在哪；若全程跑到 userspace 则是 getty/网卡模块
+  的用户态问题（vendor 镜像只配了 ttyFIQ0 的 getty）。
