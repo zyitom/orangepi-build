@@ -72,7 +72,8 @@ docker run -d --name zero3w-native-$(date +%s) ...   # 同上文完整命令
 
 ## 冻结输入与源重建
 
-从本仓库重建 Orin 同步树的精确输入与校验见：
+从本仓库重建 Orin 同步树的精确输入与校验见（注意：`lanes/…` 在托管状态根
+`/home/zyi/.local/state/zcode-build-host/orangepi-build/` 下，不在仓库根）：
 `lanes/zero3w-image/handoff-orin-native-build.md`（preset sha、白名单 patch、
 10 个 deb md5、img-bxm sha、scp.fex 工作副本 sha256、pvrsrvkm 备份位置）
 与 `lanes/zero3w-image/handoff-orin-whitelist.patch`（4 文件工作树 diff，
@@ -82,11 +83,12 @@ docker run -d --name zero3w-native-$(date +%s) ...   # 同上文完整命令
 
 | 镜像 | 字节 | SHA256 | 状态 |
 |---|---|---|---|
-| `Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img` | 7,696,547,840 | `a62d6d9b…9c8c` | run3 出图；legacy `/etc/default/locale` 已验 `LANG=en_US.UTF-8`，modern `/etc/locale.conf` 当时仍空——双文件修正后的最终候选 SHA 以最新交付记录为准 |
+| `Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img` | 7,696,547,840 | `a62d6d9b…9c8c` | run3 出图；Orin 批量只读验收（sha-c OK、canonical 16/16、R23 5/5）实测：legacy `/etc/default/locale` `LANG=` **为空**（PAM gdm-password/login `envfile=` 消费者受害），modern `/etc/locale.conf` 正确——双文件修正后的最终候选 SHA 以最新交付记录为准 |
 
-语言（locale）配置以最新交付记录为准：坏缓存曾在 `/etc/default/locale` 与
-`/etc/locale.conf` 留空 `LANG`；修复后两者都由官方 `update-locale
---locale-file=…` 显式写 `en_US.UTF-8` 并在构建末尾硬断言。
+语言（locale）事实以对真实候选镜像的两路径实读为准（2026-10-25 批量验收）：
+Zero 候选 a62d 为 legacy 空/modern 正确；A7Z 候选 38d 为 legacy 正确/modern
+空。修复后两者都由官方 `update-locale --locale-file=…` 显式写 `en_US.UTF-8`
+并在构建末尾对两文件硬断言。
 
 ## 续接
 
