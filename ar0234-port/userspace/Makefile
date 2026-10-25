@@ -31,7 +31,7 @@ $(BUILD)/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
-$(BUILD)/ar0234-3ad: $(BUILD)/apps/ar0234-3ad.o $(BUILD)/src/v4l2.o $(BUILD)/src/isp3a.o $(BUILD)/src/ar0234conf.o
+$(BUILD)/ar0234-3ad: $(BUILD)/apps/ar0234-3ad.o $(BUILD)/src/v4l2.o $(BUILD)/src/isp3a.o $(BUILD)/src/ar0234conf.o $(BUILD)/src/pinned_param_guard.o
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(ISP_LIBS)
 
 $(BUILD)/ar0234-rec: $(BUILD)/apps/ar0234-rec.o $(BUILD)/src/v4l2.o $(BUILD)/src/encoder.o
@@ -62,13 +62,23 @@ install: $(BINS)
 clean:
 	rm -rf $(BUILD)
 
-# hosttest: parser unit test that runs on the build host (no board headers
+# hosttest: unit tests that run on the build host (no board headers
 # involved); the board binaries still build natively on the Zero3W.
-hosttest: tests/conf_host_test.cpp src/ar0234conf.cpp include/ar0234/ar0234conf.hpp
-	@mkdir -p $(BUILD)
-	$(CXX) -std=c++20 -Wall -Wextra -Iinclude -o $(BUILD)/conf_host_test \
-		tests/conf_host_test.cpp src/ar0234conf.cpp
+# - conf_host_test: the /etc/ar0234.conf parser, incl. the wb_bake opt-in
+# - pinned_guard_host_test: PinnedParamGuard restore + injected failures
+hosttest: $(BUILD)/conf_host_test $(BUILD)/pinned_guard_host_test
 	./$(BUILD)/conf_host_test
+	./$(BUILD)/pinned_guard_host_test
+
+$(BUILD)/conf_host_test: tests/conf_host_test.cpp src/ar0234conf.cpp \
+		include/ar0234/ar0234conf.hpp
+	@mkdir -p $(BUILD)
+	$(CXX) -std=c++20 -Wall -Wextra -Iinclude -o $@ $< src/ar0234conf.cpp
+
+$(BUILD)/pinned_guard_host_test: tests/pinned_guard_host_test.cpp \
+		src/pinned_param_guard.cpp include/ar0234/pinned_param_guard.hpp
+	@mkdir -p $(BUILD)
+	$(CXX) -std=c++20 -Wall -Wextra -Iinclude -o $@ $< src/pinned_param_guard.cpp
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 

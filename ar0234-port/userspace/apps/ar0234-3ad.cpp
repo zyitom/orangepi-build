@@ -33,6 +33,7 @@
 
 #include "ar0234/ar0234conf.hpp"
 #include "ar0234/isp3a.hpp"
+#include "ar0234/pinned_param_guard.hpp"
 #include "ar0234/v4l2.hpp"
 
 namespace {
@@ -55,7 +56,11 @@ struct Options {
 
 void print_log(const char *fmt, auto... args)
 {
-	std::fprintf(stderr, fmt, args...);
+	/* no-arg calls would trip -Wformat-security through fprintf */
+	if constexpr (sizeof...(args) == 0)
+		std::fputs(fmt, stderr);
+	else
+		std::fprintf(stderr, fmt, args...);
 	std::fputc('\n', stderr);
 }
 
@@ -93,26 +98,30 @@ void usage()
 /// file so its derived WB gains land in the saved ctx; a byte patch alone
 /// would not be consumed because this mode starts no libisp session.
 ///
-/// N8 bake: patch the active parameter file with the C14-verified set
-/// (manual_en=1/ae_en=0/awb_en=0/isp_color_temp), run one short libisp
-/// session so the pinned WB gains are applied and land in the ISP ctx the
-/// kernel restores for passthrough streams, then restore the parameter
-/// file's original bytes so later auto sessions are not surprised.
-/// Needs board validation: the ctx-save on early session exit is the same
-/// mechanism that already carries "last auto session's gains" (observed),
-/// but the 2 s bake window and the restore-after-bake have not been
-/// measured on hardware. Any failure falls back to plain passthrough
-/// (WB = whatever the last session left).
+/// N8 bake (EXPERIMENTAL, opt-in via /etc/ar0234.conf wb_bake=1): patch the
+/// active parameter file with the C14-verified pinned set (manual_en=1 /
+/// ae_en=0 / awb_en=0 / isp_color_temp), run one short libisp session so the
+/// pinned WB gains land in the ISP context the kernel restores for
+/// passthrough streams, then put the parameter file's original bytes back.
+///
+/// The restore is exception-safe: PinnedParamGuard snapshots the file up
+/// front and restores it from the destructor if anything throws in between,
+/// re-reading and comparing before claiming success. If the restore itself
+/// fails the guard keeps the original bytes next to the file and says so on
+/// stderr.
+///
+/// Needs board validation before it stops being experimental: the ctx-save
+/// on early session exit is the same mechanism that already carries "last
+/// auto session's gains" (observed), but the 2 s warmup window and the
+/// restore-after-bake have not been measured on hardware. Acceptance recipe
+/// in docs (N8): bake at 6500 K, capture a raw frame, compare R/B channel
+/// means against a make_isp_bin.py --pin-awb 6500 reference file -- they
+/// should match within a few percent; then bake at 3000 K and confirm the
+/// means move the same way the reference file's do. Any failure here falls
+/// back to plain passthrough (WB = whatever the last session left).
 static void bake_pinned_wb(const Options &opt, int fps)
 {
-	std::vector<char> original;
-	{
-		std::ifstream in{opt.params.active, std::ios::binary};
-		original.assign(std::istreambuf_iterator<char>{in},
-				std::istreambuf_iterator<char>{});
-	}
-	if (original.empty())
-		throw std::runtime_error{"cannot read " + opt.params.active.string()};
+	ar0234::PinnedParamGuard guard{opt.params.active};
 
 	ar0234::FixedParams fp;
 	fp.color_temp = *opt.conf.wb_temperature();
@@ -120,20 +129,17 @@ static void bake_pinned_wb(const Options &opt, int fps)
 		print_log("ar0234-3ad: wb bake: parameter file already pinned");
 	{
 		ar0234::Isp3A session{opt.video_id, fps > 120 ? 120 : fps};
-		print_log("ar0234-3ad: wb bake: %uK session running",
+		print_log("ar0234-3ad: wb bake: experimental %uK warmup session "
+			  "(2 s) running",
 			  *opt.conf.wb_temperature());
 		std::this_thread::sleep_for(std::chrono::seconds(2));
 	}
-	auto tmp = opt.params.active;
-	tmp += ".bak";
-	{
-		std::ofstream out{tmp, std::ios::binary | std::ios::trunc};
-		out.write(original.data(), static_cast<std::streamsize>(original.size()));
-		if (!out.flush())
-			throw std::runtime_error{"write " + tmp.string()};
-	}
-	std::filesystem::rename(tmp, opt.params.active);
-	print_log("ar0234-3ad: pinned WB %uK baked into ISP ctx (param file restored)",
+	if (!guard.restore())
+		throw std::runtime_error{"parameter file restore failed; the "
+					 "original bytes are kept at " +
+					 guard.keeper().string()};
+	print_log("ar0234-3ad: pinned WB %uK baked into the ISP context "
+		  "(parameter file restored byte-for-byte)",
 		  *opt.conf.wb_temperature());
 }
 
@@ -146,7 +152,7 @@ static void bake_pinned_wb(const Options &opt, int fps)
 	sigprocmask(SIG_BLOCK, &set, nullptr);
 
 	if (opt.conf.fixed()) {
-		if (opt.conf.wb_temperature()) {
+		if (opt.conf.wb_bake()) {
 			try {
 				bake_pinned_wb(opt, fps);
 			} catch (const std::exception &e) {

@@ -72,6 +72,12 @@ public:
 	/// Colour temperature for fixed AWB; nullopt when awb = auto.
 	[[nodiscard]] std::optional<std::uint32_t> wb_temperature() const;
 
+	/// Opt-in for the experimental WB warmup bake (N8): true only when the
+	/// config says wb_bake=1 *and* awb=fixed *and* wb_temperature is set.
+	/// Default false -- the board-validated fixed-mode start-up must not
+	/// change just because a colour temperature is configured.
+	[[nodiscard]] bool wb_bake() const noexcept { return wb_bake_; }
+
 	/// Parse problems (unknown keys, bad values) found by load(); empty for a
 	/// missing file. ar0234-3ad logs them once at start-up.
 	[[nodiscard]] const std::vector<std::string> &warnings() const noexcept
@@ -92,6 +98,7 @@ private:
 	std::optional<std::uint32_t> exp_val_16_;
 	std::optional<std::uint32_t> gain_16_;
 	std::optional<std::uint32_t> wb_temperature_;
+	bool wb_bake_ = false;
 	std::vector<std::string> warnings_;
 };
 

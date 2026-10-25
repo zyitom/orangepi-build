@@ -43,14 +43,53 @@ static bool warns_about(const ar0234::Ar0234Conf &c, const char *needle)
 
 int main()
 {
-	{ // the N8 happy path: fixed mode + pinned colour temperature
-		auto p = write_conf("mode=fixed\nawb=fixed\nwb_temperature=5000\n");
+	{ // the N8 bake opt-in happy path: fixed mode + temperature + wb_bake
+		auto p = write_conf("mode=fixed\nawb=fixed\nwb_temperature=5000\n"
+				    "wb_bake=1\n");
 		auto c = ar0234::Ar0234Conf::load(p);
 		check(c.present(), "present");
 		check(c.fixed(), "mode=fixed");
 		check(c.wb_temperature() && *c.wb_temperature() == 5000,
 		      "wb_temperature=5000");
+		check(c.wb_bake(), "wb_bake=1 gates the bake on");
 		check(c.warnings().empty(), "no warnings");
+		fs::remove(p);
+	}
+	{ // temperature without wb_bake (the old N8 default): NO bake, and the
+	  // config says so -- the board-validated fixed-mode start-up must not
+	  // change just because a temperature is configured (review C5)
+		auto p = write_conf("mode=fixed\nawb=fixed\nwb_temperature=5000\n");
+		auto c = ar0234::Ar0234Conf::load(p);
+		check(c.wb_temperature() && *c.wb_temperature() == 5000,
+		      "wb_temperature still parsed");
+		check(!c.wb_bake(), "bake stays off without wb_bake");
+		check(warns_about(c, "wb_temperature without wb_bake"),
+		      "warning explains the opt-in");
+		fs::remove(p);
+	}
+	{ // explicit opt-out keeps the same silence as never setting the key
+		auto p = write_conf("mode=fixed\nawb=fixed\nwb_temperature=5000\n"
+				    "wb_bake=0\n");
+		auto c = ar0234::Ar0234Conf::load(p);
+		check(!c.wb_bake(), "wb_bake=0 keeps the bake off");
+		check(!warns_about(c, "wb_bake"), "explicit opt-out is silent");
+		fs::remove(p);
+	}
+	{ // wb_bake without a pinned temperature does nothing
+		auto p = write_conf("mode=fixed\nawb=fixed\nwb_bake=1\n");
+		auto c = ar0234::Ar0234Conf::load(p);
+		check(!c.wb_bake(), "wb_bake alone is not enough");
+		check(warns_about(c, "wb_bake=1 needs awb=fixed"),
+		      "warning for incomplete bake setup");
+		fs::remove(p);
+	}
+	{ // junk wb_bake values are a warning, never an opt-in
+		auto p = write_conf("mode=fixed\nawb=fixed\nwb_temperature=5000\n"
+				    "wb_bake=maybe\n");
+		auto c = ar0234::Ar0234Conf::load(p);
+		check(!c.wb_bake(), "wb_bake=maybe rejected");
+		check(warns_about(c, "wb_bake must be 1|0"),
+		      "warning for junk wb_bake");
 		fs::remove(p);
 	}
 	{ // auto mode + awb=fixed: parsed, but 3ad refuses to apply it (N8)

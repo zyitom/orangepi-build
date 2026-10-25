@@ -14,18 +14,32 @@
   所以与 `--awb-table kurokesu`（默认）组合即得一致增益。
 - 范围校验 1500–15000 K，越界 exit 1。
 
-**2. `apps/ar0234-3ad.cpp` 固定模式 bake（N8 主路径）**
-- `mode=fixed` + `awb=fixed` + `wb_temperature=K` 时：读原参数文件字节 →
-  `apply_fixed_mode(color_temp=K)` → 起 2 s `Isp3A` 会话（libisp 载入钉扎参数，
-  推导的 WB 增益落入内核保存的 ISP ctx）→ **恢复参数文件原字节**（避免影响之后
-  的 auto 会话）→ 继续原固定直通（子设备直写曝光/增益）。
+**2. `apps/ar0234-3ad.cpp` 固定模式 bake（N8 主路径，复审后改 Opt-in）**
+- 触发条件（C5 修正）：`mode=fixed` + `awb=fixed` + `wb_temperature=K` +
+  **`wb_bake=1`（显式选择加入，默认关）**。只有 `wb_temperature` 时打告警
+  说明运行时行为不变（WB=上一会话遗留），并指路两条路：已验证的
+  `make_isp_bin.py --pin-awb` 重生成参数文件，或 `wb_bake=1` 选择实验性
+  warmup bake。已上板验证过的 fixed 启动路径不因配置了色温而改变。
+- bake 过程：`PinnedParamGuard`（新 TU，不链 libisp）**构造时**即把原字节+
+  权限写到同目录 `.pinbak.<pid>` 安全副本 → `apply_fixed_mode` 钉文件 →
+  2 s `Isp3A` 会话 → 恢复 = 副本原子 rename 回原文件 + **回读逐字节比对**，
+  比对通过才算恢复成功。中途任何异常由析构函数兜底恢复；恢复本身失败时
+  副本保留在盘上并在 stderr 报路径，原字节绝不静默丢失（C4 修正）。
 - 任何一步失败：打日志、回退到纯直通（WB=上一会话遗留），不退出、不阻塞。
 - `mode=auto` + `awb=fixed`：明确拒绝并提示原因（已验证的字节组合会连 AE 一起
   冻住；auto 下单钉 WB 的字节组合未验证，不臆造），指路 `--pin-awb`。
 
-**3. `userspace/tests/conf_host_test.cpp` + `make hosttest`**
-- conf 解析单测（host 可跑，不需要板）：N8 快乐路径 / auto+pin（触发提示路径）/
-  `awb=fixed` 缺温度告警 / `wb_temperature=0` 拒绝 / 文件缺失默认 auto。
+**3. `userspace/tests/conf_host_test.cpp` + `tests/pinned_guard_host_test.cpp`
+   + `make hosttest`**
+- conf 解析单测（host 可跑，不需要板）：bake 选择加入快乐路径 / 仅温度无
+  wb_bake（告警+不开）/ `wb_bake=0` 显式关闭静默 / `wb_bake=1` 缺温度告警 /
+  `wb_bake=maybe` 拒绝 / auto+pin / 缺温度告警 / `wb_temperature=0` 拒绝 /
+  文件缺失默认 auto。
+- guard 单测（注入失败，无需硬件）：改后恢复（字节+权限+无 .pinbak 残留）/
+  异常穿透后析构恢复 / **目录写权限剥夺 → rename 失败 → 恢复如实报失败且
+  安全副本含原字节** / 空文件构造即拒。开发中该测试抓出两个真 bug：
+  成员初始化 `+=` 把 file_ 改成了副本路径（恢复成 no-op），以及"恢复时才写
+  副本"会让注入点之前的失败丢备份——都已在实现里修正（副本改为构造时写）。
 
 ## 验证（全部可复现，命令+结果）
 
@@ -42,9 +56,11 @@
 - **bake 的 2 s 会话→ctx 保存→恢复参数文件 这一环未上板**。"会话结束后内核恢复
   last-session ctx"是既有观察（直通模式注释所据），但"短 bake + 文件恢复"组合的
   实际效果（WB 增益是否如预期钉住、AE 是否在 bake 窗口内抖动后被子设备写覆盖）
-  需要板子：装 deb → `mode=fixed` + `awb=fixed` + `wb_temperature=5000` → 出流 →
-  C14 的判据（AE/AWB 日志里 WB Gain 恒定 + 开关灯画面色偏不变）。失败形态已被
-  回退路径覆盖（继续纯直通，行为=第十一轮）。
+  需要板子。**板上验收配方**：`wb_bake=1` + `wb_temperature=6500` 出流抓 raw 帧，
+  与 `make_isp_bin.py --pin-awb 6500` 参考参数文件的帧比 R/B 通道均值（应差几个
+  百分点内）；再 3000 K 重复一次确认均值随色温同向移动。验收通过前 bake 保持
+  实验/默认关，不宣称 N8 硬件闭环。失败形态已被回退路径覆盖（继续纯直通，
+  行为=第十一轮）。
 - `--pin-awb` 生成的参数文件本身走 C14 已验证的 libisp 路径（auto 会话即生效），
   但"新参数文件 + 三处装机位置 + 删 ctx"的装机流程没变（fix-round P0-3）。
 - 板子当前不可达（ssh No route to host，2026-10-25），本轮全部离线。

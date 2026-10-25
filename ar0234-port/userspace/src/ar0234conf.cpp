@@ -55,6 +55,7 @@ Ar0234Conf Ar0234Conf::load(const std::filesystem::path &path)
 
 	bool fixed_awb = false;
 	std::optional<double> wb_temp, exp_lines, exp_us, gain;
+	bool wb_bake_set = false, wb_bake_on = false;
 	bool have_lines = false, have_us = false;
 
 	std::string line;
@@ -131,6 +132,17 @@ Ar0234Conf Ar0234Conf::load(const std::filesystem::path &path)
 					"wb_temperature wants a positive number (kelvin)");
 			else
 				wb_temp = num;
+		} else if (key == "wb_bake") {
+			wb_bake_set = true;
+			if (value == "1" || value == "true")
+				wb_bake_on = true;
+			else if (value == "0" || value == "false")
+				wb_bake_on = false;
+			else
+				conf.warnings_.push_back(
+					where(path, lineno) +
+					"wb_bake must be 1|0 (opt-in for the "
+					"experimental warmup bake), got " + value);
 		} else if (key == "ae_log") {
 			conf.ae_log_ = value == "1" || value == "true";
 		} else if (key == "gamma") {
@@ -171,6 +183,29 @@ Ar0234Conf Ar0234Conf::load(const std::filesystem::path &path)
 	else if (wb_temp)
 		conf.warnings_.push_back(path.string() +
 					 ": wb_temperature without awb=fixed has no effect");
+
+	/* The warmup bake (N8) is opt-in: its 2 s libisp session and the
+	 * restore-after-bake are not board-validated yet, so a configured
+	 * colour temperature alone must not change the tested fixed-mode
+	 * start-up. Board-validated pinning = regenerate the parameter
+	 * file with make_isp_bin.py --pin-awb. */
+	if (wb_bake_set && !wb_bake_on) {
+		; // explicit opt-out: nothing to say
+	} else if (wb_bake_on && !(fixed_awb && wb_temp)) {
+		conf.warnings_.push_back(
+			path.string() +
+			": wb_bake=1 needs awb=fixed and wb_temperature: ignored");
+	} else if (fixed_awb && wb_temp && !wb_bake_on) {
+		conf.warnings_.push_back(
+			path.string() +
+			": wb_temperature without wb_bake: fixed mode keeps "
+			"whatever WB gains the last session left; regenerate the "
+			"parameter file with make_isp_bin.py --pin-awb (validated) "
+			"or set wb_bake=1 for the experimental warmup bake "
+			"(not yet validated on board)");
+	}
+	if (wb_bake_on && fixed_awb && wb_temp)
+		conf.wb_bake_ = true;
 
 	return conf;
 }
