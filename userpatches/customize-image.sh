@@ -117,10 +117,135 @@ Main() {
 			# Ubuntu noble 移除了 pam_lastlog.so，但 /etc/pam.d/login 还在引用，
 			# 每次控制台登录报 "PAM unable to dlopen"。
 			sed -i '/pam_lastlog/d' /etc/pam.d/login 2>/dev/null || true
+			UbuntuDesktopBrand
 			if [ "$BOARD" = orangepizero3w ]; then Zero3wTweaks; fi
 			;;
 	esac
 } # Main
+
+# Ubuntu 官方桌面品牌（审计见交接根 ubuntu-desktop-audit.md）。
+# 窄门控：仅 noble + BUILD_DESKTOP=yes + 本交付两板（orangepizero3w/cubiea7z）
+# 生效，其它发行版/板卡/CLI 镜像直接返回。品牌目标的关键命令必须真实失败
+# 传播（exit 1），不允许成功退出但缺包。板级工具与硬件链（bsp-cli、
+# orangepi-hardware-optimization、wiringpi）全部保留。
+UbuntuDesktopBrand() {
+	[ "$RELEASE" = "noble" ] || return 0
+	[ "$BUILD_DESKTOP" = "yes" ] || return 0
+	case "$BOARD" in orangepizero3w|cubiea7z) ;; *) return 0 ;; esac
+	_ub_fail() { echo "customize-image: UbuntuDesktopBrand FAILED: $*"; exit 1; }
+
+	# 官方 apt 元数据：失败必须中止
+	apt-get update -qq || _ub_fail "apt-get update"
+
+	# 官方桌面品牌包（noble 官方源）：ubuntu-session 46.0-1ubuntu4 /
+	# ubuntu-settings 24.04.6 / Yaru 四件套 gtk/icon/gnome-shell/sound
+	# 24.04.2-0ubuntu1 / plymouth-theme-spinner（官方开机画面）/
+	# epiphany-browser 46.5-0ubuntu1（GNOME Web 官方 deb；chromium-browser
+	# 是 snap 过渡 stub，不可用）。四包齐装保证 ubuntu session 真实默认生效。
+	local pkgs="ubuntu-session ubuntu-settings yaru-theme-gtk yaru-theme-icon yaru-theme-gnome-shell yaru-theme-sound plymouth-theme-spinner epiphany-browser"
+	DEBIAN_FRONTEND=noninteractive apt-get -y -qq install $pkgs || _ub_fail "apt-get install $pkgs"
+	local p
+	for p in $pkgs; do
+		dpkg -s "$p" 2>/dev/null | grep -qx "Status: install ok installed" || _ub_fail "package not installed: $p"
+	done
+
+	# 官方壁纸文件恢复：厂商构建曾用 orangepi-default.png 覆盖
+	# /usr/share/backgrounds/warty-final-ubuntu.png；按 dpkg 包 md5 表正常
+	# 重装官方 ubuntu-wallpapers，并实际校验文件 md5（不篡改校验记录）。
+	DEBIAN_FRONTEND=noninteractive apt-get -y -qq --reinstall install ubuntu-wallpapers || _ub_fail "reinstall ubuntu-wallpapers"
+	local want got
+	want=$(awk '$2=="usr/share/backgrounds/warty-final-ubuntu.png"{print $1}' /var/lib/dpkg/info/ubuntu-wallpapers*.md5sums 2>/dev/null)
+	got=$(md5sum /usr/share/backgrounds/warty-final-ubuntu.png 2>/dev/null | awk '{print $1}')
+	[ -n "$want" ] || _ub_fail "warty md5 not found in ubuntu-wallpapers md5sums"
+	[ "$got" = "$want" ] || _ub_fail "warty-final-ubuntu.png md5 mismatch: got=$got want=$want"
+	echo "customize-image: official wallpaper verified md5=$got"
+
+	# 清除 chromium snap 过渡 stub（本 profile 浏览器为 epiphany-browser）
+	if dpkg -s chromium-browser >/dev/null 2>&1; then
+		DEBIAN_FRONTEND=noninteractive apt-get -y -qq purge chromium-browser || _ub_fail "purge chromium-browser"
+	fi
+	dpkg -s chromium-browser >/dev/null 2>&1 && _ub_fail "chromium-browser still installed after purge"
+
+	# 官方 plymouth 主题：显式 --set 官方 spinner 主题（真实官方 alternative，
+	# 非 auto 碰巧选择；bgrt 会显示固件厂商 logo，故选纯官方 spinner），
+	# 随后同步 initrd 使活动主题生效。
+	local theme=/usr/share/plymouth/themes/spinner/spinner.plymouth
+	[ -f "$theme" ] || _ub_fail "official spinner theme missing"
+	# plymouth-theme-spinner 的 postinst 只以 auto 模式注册 bgrt 候选
+	# （link=/usr/share/plymouth/themes/default.plymouth，官方 postinst 实读），
+	# spinner 不一定已在 linkgroup（000558 job 实测 --set 报 not registered）。
+	# 先核真实 linkgroup，缺则用 --install 正常补注册官方 spinner 路径（绝对
+	# link 路径 + 组名 + 官方 theme 路径；priority 100 低于官方 bgrt 的 110，
+	# 不影响 auto 模式官方默认语义；仅 alternatives 配置，不改官方包 payload
+	# 与校验元数据），再显式 --set。
+	if ! update-alternatives --list default.plymouth 2>/dev/null | grep -qx "$theme"; then
+		update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$theme" 100 || _ub_fail "update-alternatives --install default.plymouth spinner"
+	fi
+	update-alternatives --set default.plymouth "$theme" || _ub_fail "update-alternatives --set default.plymouth"
+	local alt
+	alt=$(readlink -f /etc/alternatives/default.plymouth)
+	[ "$alt" = "$(readlink -f "$theme")" ] || _ub_fail "default.plymouth alternative not spinner: $alt"
+	echo "customize-image: plymouth default theme = $alt"
+	update-initramfs -u || _ub_fail "update-initramfs -u"
+
+	# 官方 banner / os-release：厂商构建会覆写 /etc/issue、/etc/issue.net 与
+	# /etc/os-release PRETTY_NAME（bsp postinst 亦会）。源头已门控，这里对
+	# 缓存残留兜底：从官方 base-files 包按真实包内容恢复 banner 文件，
+	# os-release 恢复官方符号链接并核验 PRETTY_NAME（不篡改校验记录）。
+	local bfver bfdir
+	bfver=$(dpkg-query -W -f='${Version}' base-files 2>/dev/null) || _ub_fail "dpkg-query base-files"
+	bfdir=$(mktemp -d) || _ub_fail "mktemp"
+	( cd "$bfdir" && apt-get download base-files="$bfver" >/dev/null 2>&1 ) || _ub_fail "apt-get download base-files=$bfver"
+	dpkg-deb -x "$bfdir"/base-files*.deb "$bfdir/x" || _ub_fail "dpkg-deb -x base-files"
+	if [ -f "$bfdir/x/etc/issue" ]; then
+		cp "$bfdir/x/etc/issue" /etc/issue
+		cp "$bfdir/x/etc/issue.net" /etc/issue.net
+	else
+		_ub_fail "base-files payload missing /etc/issue"
+	fi
+	rm -rf "$bfdir"
+	local want got
+	want=$(awk '$2=="etc/issue"{print $1}' /var/lib/dpkg/info/base-files.md5sums 2>/dev/null)
+	got=$(md5sum /etc/issue 2>/dev/null | awk '{print $1}')
+	if [ -n "$want" ]; then
+		[ "$got" = "$want" ] || _ub_fail "/etc/issue md5 mismatch vs base-files: got=$got want=$want"
+		echo "customize-image: official /etc/issue verified md5=$got"
+	fi
+	if [ -f /usr/lib/os-release ] && [ ! -L /etc/os-release ]; then
+		rm -f /etc/os-release
+		ln -s /usr/lib/os-release /etc/os-release
+	fi
+	grep -q '^PRETTY_NAME="Ubuntu' /usr/lib/os-release || _ub_fail "os-release PRETTY_NAME not Ubuntu"
+	if [ -f /etc/lsb-release ]; then
+		grep -q 'Ubuntu' /etc/lsb-release || _ub_fail "lsb-release not Ubuntu"
+	fi
+
+	# 厂商品牌 MOTD 兜底清理（正常路径已在 bsp-cli 打包源头排除；此处幂等）
+	rm -f /etc/update-motd.d/10-orangepi-header /etc/update-motd.d/35-orangepi-tips /etc/update-motd.d/41-orangepi-config
+
+	# 官方会话/主题真实有效性核验（文件级，非仅包状态）
+	[ -f /usr/share/xsessions/ubuntu.desktop ] || _ub_fail "ubuntu session .desktop missing"
+	[ -f /usr/share/themes/Yaru/index.theme ] || _ub_fail "Yaru gtk theme missing"
+	[ -f /usr/share/icons/Yaru/index.theme ] || _ub_fail "Yaru icon theme missing"
+	# Yaru 四件套逐一验证真实 payload（官方 shell/sound 主题是 session 默认的一部分）
+	dpkg -L yaru-theme-gnome-shell 2>/dev/null | grep -q '^/usr/share/gnome-shell/' || _ub_fail "Yaru gnome-shell theme payload missing"
+	dpkg -L yaru-theme-sound 2>/dev/null | grep -q '^/usr/share/sounds/Yaru/' || _ub_fail "Yaru sound theme payload missing"
+
+	# GDM 默认会话改为官方 Ubuntu 会话：保留账户文件已有字段，仅更新会话行；
+	# 目录缺失必须失败而不是静默跳过。
+	mkdir -p /var/lib/AccountsService/users
+	[ -d /var/lib/AccountsService/users ] || _ub_fail "AccountsService users dir missing"
+	local acct=/var/lib/AccountsService/users/orangepi
+	if [ -f "$acct" ]; then
+		grep -q '^\[User\]' "$acct" || _ub_fail "AccountsService file missing [User] section"
+		sed -i '/^\(X\)\?Session=/d' "$acct"
+		printf 'Session=ubuntu\nXSession=ubuntu\n' >> "$acct"
+	else
+		printf '[User]\nSession=ubuntu\nXSession=ubuntu\nSystemAccount=false\n' > "$acct"
+	fi
+	grep -q '^Session=ubuntu$' "$acct" || _ub_fail "AccountsService session update failed"
+	echo "customize-image: Ubuntu official desktop branding applied"
+}
 
 # Zero 3W 板级修正（文件与 Buildroot 镜像共用：userpatches/overlay/zero3w/README.md）
 Zero3wTweaks() {

@@ -18,8 +18,15 @@
 #cp "${EXTER}"/packages/blobs/desktop/lightdm-wallpapers/*.png "${destination}"/usr/share/backgrounds/orangepi-lightdm
 
 # install logo for login screen
-mkdir -p "${destination}"/usr/share/pixmaps/orangepi
-cp "${EXTER}"/packages/blobs/desktop/icons/orangepi.png "${destination}"/usr/share/pixmaps/orangepi
+# Ubuntu 官方桌面品牌 profile（noble+orangepizero3w/cubiea7z）：登录页用
+# 官方 Yaru/Ubuntu 资产，不打进厂商 logo；其它板卡保持原行为。
+case "${BOARD}" in
+	orangepizero3w|cubiea7z) ;;
+	*)
+		mkdir -p "${destination}"/usr/share/pixmaps/orangepi
+		cp "${EXTER}"/packages/blobs/desktop/icons/orangepi.png "${destination}"/usr/share/pixmaps/orangepi
+		;;
+esac
 
 ##generate wallpaper list for background changer
 #mkdir -p "${destination}"/usr/share/gnome-background-properties

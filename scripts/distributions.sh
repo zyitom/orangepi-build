@@ -170,9 +170,14 @@ install_common()
 	#chroot "${SDCARD}" /bin/bash -c "chage -d 0 root"
 
 	# change console welcome text
+	# Ubuntu 官方桌面品牌 profile（noble+orangepizero3w/cubiea7z）：保留官方
+	# base-files 默认 /etc/issue、/etc/issue.net 与官方 os-release
+	# PRETTY_NAME，不做厂商覆写；其它 release/板卡保持原行为。
+	if [[ ${RELEASE} != noble || ${BUILD_DESKTOP} != yes || ( ${BOARD} != orangepizero3w && ${BOARD} != cubiea7z ) ]]; then
 	echo -e "${VENDOR} ${REVISION} ${RELEASE^} \\l \n" > "${SDCARD}"/etc/issue
 	echo "${VENDOR} ${REVISION} ${RELEASE^}" > "${SDCARD}"/etc/issue.net
 	sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"${VENDOR} $REVISION "${RELEASE^}"\"/" "${SDCARD}"/etc/os-release
+	fi
 
 	# enable few bash aliases enabled in Ubuntu by default to make it even
 	sed "s/#alias ll='ls -l'/alias ll='ls -l'/" -i "${SDCARD}"/etc/skel/.bashrc

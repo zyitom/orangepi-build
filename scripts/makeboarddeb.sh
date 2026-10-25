@@ -28,6 +28,7 @@ create_board_package()
 	# copy general overlay from packages/bsp-cli
 	copy_all_packages_files_for "bsp-cli"
 
+
 	# install copy of boot script & environment file
 	if [[ "${BOOTCONFIG}" != "none" ]]; then
 		# @TODO: add extension method bsp_prepare_bootloader(), refactor into u-boot extension
@@ -244,6 +245,17 @@ create_board_package()
 		mv /usr/lib/chromium-browser/master_preferences.dpkg-dist /usr/lib/chromium-browser/master_preferences
 	fi
 
+	EOF
+	# Build-time decision: Ubuntu 官方桌面品牌 profile（noble + BUILD_DESKTOP=yes
+	# + orangepizero3w/cubiea7z）的 bsp 包不生成厂商 banner/PRETTY_NAME 覆写，
+	# 安装与升级都保持官方 base-files 内容；其它板/CLI/老 release 原行为保留。
+	if [[ ${RELEASE} == noble && ${BUILD_DESKTOP:-no} == yes && ( ${BOARD} == orangepizero3w || ${BOARD} == cubiea7z ) ]]; then
+		cat <<-EOF >> "${destination}"/DEBIAN/postinst
+	# Ubuntu official desktop brand profile: /etc/issue, /etc/issue.net and
+	# os-release PRETTY_NAME stay the official base-files content.
+		EOF
+	else
+		cat <<-EOF >> "${destination}"/DEBIAN/postinst
 	# Read release value
 	if [ -f /etc/lsb-release ]; then
 		RELEASE=\$(cat /etc/lsb-release | grep CODENAME | cut -d"=" -f2 | sed 's/.*/\u&/')
@@ -251,6 +263,9 @@ create_board_package()
 		echo "${VENDOR} ${REVISION} \${RELEASE} \\l \n" > /etc/issue
 		echo "${VENDOR} ${REVISION} \${RELEASE}" > /etc/issue.net
 	fi
+		EOF
+	fi
+	cat <<-EOF >> "${destination}"/DEBIAN/postinst
 
 	# Reload services
 	systemctl --no-reload enable orangepi-hardware-monitor.service orangepi-hardware-optimize.service orangepi-zram-config.service >/dev/null 2>&1
@@ -336,6 +351,28 @@ This should be implemented by the config to tweak the BSP, after the board or fa
 POST_FAMILY_TWEAKS_BSP
 
 	# add some summary to the image
+	# Ubuntu 官方桌面品牌 profile（noble+本交付两板）：所有 common/board/family
+	# overlay 完成后、打包前做有选择排除——10-orangepi-header=ASCII logo，
+	# 35-orangepi-tips/41-orangepi-config=给已跳装的 orangepi-config 打广告；
+	# burn_to_emmc=可选厂商刷机工具，nand-sata-install/opi-bkimg=可选厂商安装/
+	# 备份工具——三者均无启动链调用（唯一引用方 burn_to_emmc/orangepi-config
+	# 同样不在普通像内，orangepimonitor 只读其日志），仅 BURN_IMAGE=yes 专用
+	# 刷机像调用；普通像（BURN_IMAGE!=yes，本函数门控同时要求
+	# BUILD_DESKTOP=yes）从包 payload 排除，专用刷机 profile 保留。
+	# 30-sysinfo/
+	# 40-updates/98-autoreboot-warn 功能性保留；orangepimonitor 被 30-sysinfo
+	# 与 orangepi-hardware-monitor 直接调用（硬件监控链）保留。
+	if [[ ${RELEASE} == noble && ${BUILD_DESKTOP} == yes && ( ${BOARD} == orangepizero3w || ${BOARD} == cubiea7z ) ]]; then
+		for brand_motd in 10-orangepi-header 35-orangepi-tips 41-orangepi-config; do
+			rm -f "${destination}/etc/update-motd.d/${brand_motd}"
+		done
+		if [[ ${BURN_IMAGE:-no} != yes ]]; then
+			rm -f "${destination}/usr/sbin/burn_to_emmc"
+			rm -f "${destination}/usr/sbin/nand-sata-install"
+			rm -f "${destination}/usr/sbin/opi-bkimg"
+		fi
+	fi
+
 	fingerprint_image "${destination}/etc/orangepi.txt"
 
 	# fixing permissions (basic), reference: dh_fixperms

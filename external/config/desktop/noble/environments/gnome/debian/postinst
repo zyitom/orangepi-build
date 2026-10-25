@@ -7,27 +7,29 @@
 ## Disable Pulseaudio timer scheduling which does not work with sndhdmi driver
 #if [ -f /etc/pulse/default.pa ]; then sed "s/load-module module-udev-detect$/& tsched=0/g" -i  /etc/pulse/default.pa; fi
 
-# set wallpapper to armbian
+# set default settings
 keys=/etc/dconf/db/local.d/00-bg
 profile=/etc/dconf/profile/user
 
 install -Dv /dev/null $keys
 install -Dv /dev/null $profile
 
-# set default shortcuts
-echo "
-[org/gnome/shell]
-favorite-apps = ['org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'chromium.desktop', 'org.gnome.Totem.desktop', 'gparted.desktop', 'org.gnome.Settings.desktop']
+# 板卡身份（板级支持包写入 /etc/orangepi-release，shell 可 source）
+board=""
+if [ -r /etc/orangepi-release ]; then
+	board=$(. /etc/orangepi-release 2>/dev/null; echo "${BOARD:-}")
+fi
+# Ubuntu 官方桌面品牌 profile（noble + orangepizero3w/cubiea7z）：默认壁纸/
+# 锁屏交给官方 ubuntu-settings 的 gschema override（warty-final-ubuntu.png，
+# ubuntu-wallpapers 包原文件），不写厂商壁纸路径；收藏夹浏览器为官方
+# epiphany（GNOME Web）。其它板卡保持原有厂商壁纸与收藏夹行为。
+brand_profile=no
+case "${board}" in
+	orangepizero3w|cubiea7z) brand_profile=yes ;;
+esac
 
-[org/gnome/settings-daemon/plugins/power]
-sleep-inactive-ac-timeout='0'
-sleep-inactive-ac-type='nothing'
-sleep-inactive-battery-timeout='0'
-sleep-inactive-battery-type='nothing'
-power-button-action='interactive'
-
-[org/gnome/desktop/session]
-idle-delay=uint32 0
+favorites="'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'chromium.desktop', 'org.gnome.Totem.desktop', 'gparted.desktop', 'org.gnome.Settings.desktop'"
+wallpaper="
 
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/orangepi/orangepi-default.png'
@@ -39,7 +41,30 @@ secondary-color='#FFFFFF'
 picture-uri='file:///usr/share/backgrounds/orangepi/orangepi-default.png'
 picture-options='zoom'
 primary-color='#456789'
-secondary-color='#FFFFFF'" >> $keys
+secondary-color='#FFFFFF'"
+if [ "$brand_profile" = yes ]; then
+	wallpaper=""
+	# epiphany-browser 由镜像定制阶段以硬失败方式安装（postinst 执行于
+	# desktop metapackage 安装时点，早于定制阶段，故不做文件存在性判断，
+	# 避免 purge chromium 后留下死收藏）。
+	favorites="'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Epiphany.desktop', 'org.gnome.Totem.desktop', 'gparted.desktop', 'org.gnome.Settings.desktop'"
+fi
+
+# 电源/会话设置对全部板卡保留：无自动挂起是 SBC 无头场景的功能性需求，
+# 非品牌项。
+echo "
+[org/gnome/shell]
+favorite-apps = [$favorites]
+
+[org/gnome/settings-daemon/plugins/power]
+sleep-inactive-ac-timeout='0'
+sleep-inactive-ac-type='nothing'
+sleep-inactive-battery-timeout='0'
+sleep-inactive-battery-type='nothing'
+power-button-action='interactive'
+
+[org/gnome/desktop/session]
+idle-delay=uint32 0$wallpaper" >> $keys
 
 echo "user-db:user
 system-db:local" >> $profile
