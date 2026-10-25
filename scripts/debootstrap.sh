@@ -76,6 +76,21 @@ PRE_INSTALL_DISTRIBUTION_SPECIFIC
 		display_alert "No longer needed packages" "purge" "info"
 		chroot $SDCARD /bin/bash -c "apt-get autoremove -y"  >/dev/null 2>&1
 
+		# Final locale guard (noble cubiea7z/orangepizero3w only): Ubuntu 24.04
+		# locales 2.39 update-locale defaults to /etc/locale.conf, while PAM
+		# (gdm-password/login: pam_env envfile=/etc/default/locale) consumes the
+		# legacy /etc/default/locale. The bad rootfs cache ships LANG= empty in
+		# BOTH files. Write each explicitly via the official tool and hard-fail
+		# unless the real value sticks in both (R40/R41).
+		if [[ $RELEASE == noble && ( $BOARD == cubiea7z || $BOARD == orangepizero3w ) && -n $DEST_LANG ]]; then
+			for lf in /etc/default/locale /etc/locale.conf; do
+				chroot $SDCARD /bin/bash -c "update-locale --locale-file=$lf LANG=$DEST_LANG" \
+					|| exit_with_error "final update-locale failed for $lf LANG=$DEST_LANG"
+				langv=$(sed -n 's/^LANG="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' $SDCARD$lf | tail -1)
+				[[ -n "$langv" && "$langv" == "$DEST_LANG" ]] || exit_with_error "final locale guard failed: $lf LANG='$langv' want '$DEST_LANG'"
+			done
+		fi
+
 		# create list of installed packages for debug purposes
 		chroot $SDCARD /bin/bash -c "dpkg --get-selections" | grep -v deinstall | awk '{print $1}' | cut -f1 -d':' > $DEST/${LOG_SUBPATH}/installed-packages-${RELEASE}$([[ ${BUILD_MINIMAL} == yes ]] && echo "-minimal")$([[ ${BUILD_DESKTOP} == yes  ]] && echo "-desktop").list 2>&1
 

@@ -103,7 +103,32 @@ check_loop_device()
 	if [[ ! -b $device ]]; then
 		if [[ $CONTAINER_COMPAT == yes && -b /tmp/$device ]]; then
 			display_alert "Creating device node" "$device"
-			mknod -m0660 "${device}" b "0x$(stat -c '%t' "/tmp/$device")" "0x$(stat -c '%T' "/tmp/$device")"
+			mknod -m0660 "${device}" b "0x$(stat -c %t "/tmp/$device")" "0x$(stat -c %T "/tmp/$device")"
+		elif [[ $CONTAINER_COMPAT == yes && $device =~ ^/dev/loop[0-9]+(p[0-9]+)?$ ]]; then
+			# Container /dev can be an isolated tmpfs: nodes that losetup -P
+			# creates on the host devtmpfs never appear in it. Recreate the
+			# exact loop node from the sysfs major:minor (works with the ext
+			# devt used when loop max_part=0). Loop nodes only: never create
+			# host physical-media nodes here.
+			local base mm major minor i
+			base=${device##*/}
+			mm=""
+			for i in 1 2 3 4 5; do # bounded wait for our own fresh partition entry
+				if [[ -r /sys/class/block/$base/dev ]]; then
+					mm=$(<"/sys/class/block/$base/dev")
+					break
+				fi
+				sleep 1
+			done
+			if [[ $mm =~ ^([0-9]+):([0-9]+)$ ]]; then
+				major=${BASH_REMATCH[1]}
+				minor=${BASH_REMATCH[2]}
+				display_alert "Creating device node (sysfs $major:$minor)" "$device"
+				mknod -m0660 "$device" b "$major" "$minor" || exit_with_error "mknod failed for $device ($major:$minor)"
+				[[ -b $device ]] || exit_with_error "Created node $device is not a block device"
+			else
+				exit_with_error "Device node $device does not exist (no sysfs dev entry)"
+			fi
 		else
 			exit_with_error "Device node $device does not exist"
 		fi
