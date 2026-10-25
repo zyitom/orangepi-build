@@ -58,16 +58,30 @@ GPU 内核模块 `pvrsrvkm.ko`（40,238,360 B，vermagic 须与内核一致
 
 ## 容器名预检与安全续建（不要无条件 docker rm -f）
 
-`zero3w-native-build` 这个容器名已被成功 run3 使用过（Exit0 保留中）。
-新开构建前先做预检：
+历史成功容器名保留备查：`zero3w-native-build`（run3）、
+`zero3w-locale-r2`（双文件 locale 修正版）。新开构建前先做预检，
+然后用**新的唯一名字**起容器，完整命令可直接使用（无占位符）：
 
 ```bash
+ssh zyi@192.168.55.1
 # 1) Orin 是 arm64，容器镜像也必须是
 uname -m; docker image inspect orangepi:latest --format '{{.Architecture}}'
-# 2) 已有同名容器的真实状态——active 则不要动它
-docker ps -a --filter name=zero3w-native-build --format '{{.Names}} {{.Status}}'
-# 3) 确认无活跃构建后，用新的唯一名字续建（示例）
-docker run -d --name zero3w-native-$(date +%s) ...   # 同上文完整命令
+# 2) 目标名字未被占用；同名字容器存在时看状态——active 则不要动它
+NAME=zero3w-locale-r3   # 每次换成新的唯一名
+docker ps -a --filter name="$NAME" --format '{{.Names}} {{.Status}}'
+# 3) 独立输出目录（debs 用普通复制 cp -a 预填充，勿硬链接）
+mkdir -p /home/zyi/zero3w-locale-r3/output
+cp -a /home/zyi/zero3w-build/output/debs /home/zyi/zero3w-locale-r3/output/
+# 4) 完整启动命令（独立 output bind 到 /root/orangepi/output，
+#    不触碰旧镜像目录）
+docker run -d --name "$NAME" --privileged \
+  -w /root/orangepi -v /home/zyi/zero3w-build:/root/orangepi \
+  -v /home/zyi/zero3w-locale-r3/output:/root/orangepi/output \
+  --entrypoint /bin/bash orangepi:latest \
+  -c 'git config --global --add safe.directory "*" || true; \
+      exec env IGNORE_UPDATES=yes ./build.sh a733-noble-desktop \
+      CTHREADS=-j4 CLEAN_LEVEL=oldcache PROGRESS_LOG_TO_FILE=yes'
+docker logs -f "$NAME"
 ```
 
 ## 冻结输入与源重建
@@ -83,12 +97,15 @@ docker run -d --name zero3w-native-$(date +%s) ...   # 同上文完整命令
 
 | 镜像 | 字节 | SHA256 | 状态 |
 |---|---|---|---|
-| `Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img` | 7,696,547,840 | `a62d6d9b…9c8c` | run3 出图；Orin 批量只读验收（sha-c OK、canonical 16/16、R23 5/5）实测：legacy `/etc/default/locale` `LANG=` **为空**（PAM gdm-password/login `envfile=` 消费者受害），modern `/etc/locale.conf` 正确——双文件修正后的最终候选 SHA 以最新交付记录为准 |
+| `Orangepizero3w_1.0.2_…img`（locale-r2 终候选，`/home/zyi/zero3w-locale-r2/output/images/`） | 7,696,547,840 | `9c080a66…f15b5` | 双文件修正版构建（容器 `zero3w-locale-r2` Exit0 6min，healer 触发日志在案）；实测 legacy+modern 两文件 `LANG=en_US.UTF-8`、locale.gen 0 坏行、PAM 消费行在位、graphical.target 默认（无 /etc override）、0031 串=1、vermagic `6.6.98-rt58-sun60iw2 SMP preempt_rt`；canonical 16/16、R23 5/5（日志 `/home/zyi/zero3w-locale-r2/acceptance/`） |
+| `Orangepizero3w_1.0.2_…img`（run3 旧候选，原样保留） | 7,696,547,840 | `a62d6d9b…9c8c` | Orin 批量只读验收实测：legacy `/etc/default/locale` `LANG=` 为空（PAM 消费者受害）、modern 正确——已被 r2 取代，不作为最终候选 |
 
-语言（locale）事实以对真实候选镜像的两路径实读为准（2026-10-25 批量验收）：
-Zero 候选 a62d 为 legacy 空/modern 正确；A7Z 候选 38d 为 legacy 正确/modern
-空。修复后两者都由官方 `update-locale --locale-file=…` 显式写 `en_US.UTF-8`
-并在构建末尾对两文件硬断言。
+语言（locale）事实以对真实候选镜像的两路径实读为准（2026-10-25 批量验收 +
+r2 验收）：Zero 旧候选 a62d 为 legacy 空/modern 正确；A7Z 旧候选 38d 为
+legacy 正确/modern 空。双文件版由官方 `update-locale --locale-file=…` 显式
+写两份并在构建末尾硬断言；r2 两像快验均 rc=0。最终严格验收以独立
+final-verification lane 入口为准（其 RESULT.md 见托管状态根
+`lanes/final-verification/`）。
 
 ## 续接
 
