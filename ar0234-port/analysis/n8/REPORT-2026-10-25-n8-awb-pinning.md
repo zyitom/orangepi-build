@@ -48,8 +48,9 @@
 | 1 | 基线复现：`python3 tools/make_isp_bin.py isp/template_gc05a2_a733.blob tuning-ref/kurokesu_libcamera_vc4_ar0234.json /tmp/industrial-repro.bin --gamma-table linear --set defog=0 --set lca=0 --set gca=0 --set sharp=0 --set pltm=0 --set drc=0 --set cem=0 --set cnr=0 --set gtm=0 --note "industrial: ..."`（fix-round REPORT.md 174 行的原命令） | 与 `isp/isp_param_industrial.bin`（md5 f3fe7e50…）**主体逐字节一致**，仅 20 B 时间戳字段内 8 字节不同（0x9..0x13，即生成时刻） | 确认 |
 | 2 | 同命令 + `--pin-awb 5000` → 字节回读 | `manual_en=1 ae_en=0 awb_en=0 isp_color_temp=5000`；与基线的主体 diff **恰好** = {150..153(color_temp u32),162,164,166}，无其他字节变化 | 确认 |
 | 3 | `--pin-awb 99999` | 拒绝，exit 1 | 确认 |
-| 4 | `make -C userspace hosttest`（两次，含增量） | `conf host test: all passed`，exit 0 | 确认 |
+| 4 | `make -C userspace hosttest`（两次，含增量） | `conf host test: all passed` + `pinned guard host test: all passed`，exit 0 | 确认 |
 | 5 | host 上 `g++ -c` 全部 11 个 userspace 源（board-include 提供头） | 10/11 通过；仅 `ar0234-cv-consumer.cpp` 因 host 无 OpenCV 头失败（既有板载依赖，与本轮无关） | 确认 |
+| 6 | **arm64 目标构建（C6）**：`sh userspace/crossbuild-arm64.sh` —— aarch64-linux-gnu-g++-13 编译 v4l2/isp3a/ar0234conf/pinned_param_guard/ar0234-3ad 五个 TU 并链接**真厂商库**（sun60iw2 rootfs 物料 deb `libAWIspApi_602_1.0.0_arm64.deb` 解出的 libAWIspApi/libisp/libisp_ini，ELF aarch64 确认） | 真实 ARM aarch64 PIE 可执行文件（NEEDED 含 libAWIspApi.so，PinnedParamGuard 符号在目 标文件中，BuildID 见脚本输出；复跑 sha256 426906f4…） | 确认（编译+链接证据；运行仍需板） |
 
 ## 边界（如实）
 
