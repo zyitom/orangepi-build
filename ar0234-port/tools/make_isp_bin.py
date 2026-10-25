@@ -55,6 +55,12 @@ ap.add_argument("--ccm", default="kurokesu")
 ap.add_argument("--awb-table", default="kurokesu")
 ap.add_argument("--note", default="ar0234 from kurokesu libcamera tuning")
 ap.add_argument("--set", action="append", default=[], help="module enable override, e.g. cem=0")
+ap.add_argument("--pin-awb", type=int, metavar="CT",
+                help="pin white balance: manual_en=1 ae_en=0 awb_en=0 isp_color_temp=CT "
+                     "(the byte set verified on-board 2026-09-17, NEXT-TASKS C14 path b: "
+                     "WB gains derived from the light table stay constant per frame). "
+                     "WB gains themselves come from the awb light table, so combine with "
+                     "the usual --awb-table choice")
 ap.add_argument("--gamma-table", default="template", choices=("template", "linear"),
                 help="linear = replace the tone curve with a straight 0..4095 line")
 ap.add_argument("--lsc-json", metavar="FILE", help="inject LSC table from calibrate_lsc.py output")
@@ -104,6 +110,19 @@ b[EN["manual"]] = 0
 for kv in a.set:
     name, val = kv.split("=")
     b[EN[name]] = int(val)
+
+# pinned white balance, applied last so it wins over --awb/--set: same byte
+# set ar0234::apply_fixed_mode() writes and C14 verified on-board (struct
+# offsets 88 manual_en / 90 ae_en / 92 awb_en / 76 isp_color_temp)
+if a.pin_awb:
+    if not 1500 <= a.pin_awb <= 15000:
+        raise SystemExit("--pin-awb: colour temperature %d K outside 1500..15000" % a.pin_awb)
+    b[EN["manual"]] = 1
+    b[EN["ae"]] = 0
+    b[EN["awb"]] = 0
+    struct.pack_into("<I", b, 76, a.pin_awb)
+    print("pin-awb: manual_en=1 ae_en=0 awb_en=0 isp_color_temp=%dK" % a.pin_awb)
+
 print("enables:", " ".join("%s=%d" % (n, b[o]) for n, o in EN.items()))
 
 # white balance light sources: [R/G*256, 256, B/G*256, 256, 256, 256, weight, CT, ...]

@@ -23,7 +23,9 @@
 #include <fstream>
 #include <optional>
 #include <string>
+#include <thread>
 #include <utility>
+#include <vector>
 
 #include <getopt.h>
 #include <sys/wait.h>
@@ -86,9 +88,55 @@ void usage()
 /// The ISP itself runs on the configuration the kernel restores from the
 /// ctx saved by the last auto session (/mnt/isp0_*.ctx_saved.bin) or on its
 /// power-on default, so run one normal auto stream after installing before
-/// relying on fixed mode. AWB stays at the last auto session's gains in this
-/// mode; pinning white balance needs a fully regenerated parameter file
-/// (tools/make_isp_bin.py), not a byte patch.
+/// relying on fixed mode. Pinning white balance is done by bake_pinned_wb()
+/// below (N8): a short libisp session loads the C14-verified pinned parameter
+/// file so its derived WB gains land in the saved ctx; a byte patch alone
+/// would not be consumed because this mode starts no libisp session.
+///
+/// N8 bake: patch the active parameter file with the C14-verified set
+/// (manual_en=1/ae_en=0/awb_en=0/isp_color_temp), run one short libisp
+/// session so the pinned WB gains are applied and land in the ISP ctx the
+/// kernel restores for passthrough streams, then restore the parameter
+/// file's original bytes so later auto sessions are not surprised.
+/// Needs board validation: the ctx-save on early session exit is the same
+/// mechanism that already carries "last auto session's gains" (observed),
+/// but the 2 s bake window and the restore-after-bake have not been
+/// measured on hardware. Any failure falls back to plain passthrough
+/// (WB = whatever the last session left).
+static void bake_pinned_wb(const Options &opt, int fps)
+{
+	std::vector<char> original;
+	{
+		std::ifstream in{opt.params.active, std::ios::binary};
+		original.assign(std::istreambuf_iterator<char>{in},
+				std::istreambuf_iterator<char>{});
+	}
+	if (original.empty())
+		throw std::runtime_error{"cannot read " + opt.params.active.string()};
+
+	ar0234::FixedParams fp;
+	fp.color_temp = *opt.conf.wb_temperature();
+	if (!ar0234::apply_fixed_mode(fp, opt.params.active))
+		print_log("ar0234-3ad: wb bake: parameter file already pinned");
+	{
+		ar0234::Isp3A session{opt.video_id, fps > 120 ? 120 : fps};
+		print_log("ar0234-3ad: wb bake: %uK session running",
+			  *opt.conf.wb_temperature());
+		std::this_thread::sleep_for(std::chrono::seconds(2));
+	}
+	auto tmp = opt.params.active;
+	tmp += ".bak";
+	{
+		std::ofstream out{tmp, std::ios::binary | std::ios::trunc};
+		out.write(original.data(), static_cast<std::streamsize>(original.size()));
+		if (!out.flush())
+			throw std::runtime_error{"write " + tmp.string()};
+	}
+	std::filesystem::rename(tmp, opt.params.active);
+	print_log("ar0234-3ad: pinned WB %uK baked into ISP ctx (param file restored)",
+		  *opt.conf.wb_temperature());
+}
+
 [[noreturn]] void run_session(const Options &opt, ar0234::Resolution sensor, int fps)
 {
 	sigset_t set;
@@ -98,6 +146,15 @@ void usage()
 	sigprocmask(SIG_BLOCK, &set, nullptr);
 
 	if (opt.conf.fixed()) {
+		if (opt.conf.wb_temperature()) {
+			try {
+				bake_pinned_wb(opt, fps);
+			} catch (const std::exception &e) {
+				print_log("ar0234-3ad: wb bake failed (%s); "
+					  "continuing with last session's gains",
+					  e.what());
+			}
+		}
 		try {
 			auto node = ar0234::find_v4l2_node("ar0234_mipi");
 			if (!node)
@@ -130,6 +187,11 @@ void usage()
 	}
 
 	try {
+		if (!opt.conf.fixed() && opt.conf.wb_temperature())
+			print_log("ar0234-3ad: awb=fixed ignored in auto mode: the "
+				  "verified byte set also freezes AE; use mode=fixed "
+				  "or regenerate params with "
+				  "make_isp_bin.py --pin-awb (N8)");
 		if (auto installed = opt.params.select(sensor, fps, opt.conf.params()))
 			print_log("ar0234-3ad: parameters %s", installed->c_str());
 		else if (opt.conf.ae_log()) {

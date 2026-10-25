@@ -62,6 +62,14 @@ install: $(BINS)
 clean:
 	rm -rf $(BUILD)
 
+# hosttest: parser unit test that runs on the build host (no board headers
+# involved); the board binaries still build natively on the Zero3W.
+hosttest: tests/conf_host_test.cpp src/ar0234conf.cpp include/ar0234/ar0234conf.hpp
+	@mkdir -p $(BUILD)
+	$(CXX) -std=c++20 -Wall -Wextra -Iinclude -o $(BUILD)/conf_host_test \
+		tests/conf_host_test.cpp src/ar0234conf.cpp
+	./$(BUILD)/conf_host_test
+
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all install clean
+.PHONY: all install clean hosttest
