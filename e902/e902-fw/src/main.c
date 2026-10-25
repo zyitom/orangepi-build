@@ -378,20 +378,28 @@ static void handle_key(int c)
 		run_bench();
 		break;
 	case 'G':
-		/* GINTC routing sweep: input 70 (GPADC). Needs
-		 * 'modprobe sunxi_gpadc' on the host for a live storm. */
+		/* GINTC: forward GIC 70 (GPADC). Needs 'modprobe sunxi_gpadc'
+		 * on the host for a live ~4 kHz storm. */
 		gintc_sweep();
+		break;
+	case 'H':
+		/* GINTC: forward GIC 121 (timer@3009000, ~70/s, always on) */
+		gintc_sweep_timer();
+		break;
+	case 'L':
+		/* GINTC: forward GIC 69 (LRADC) */
+		gintc_sweep_lradc();
+		break;
+	case 'M':
+		/* GINTC: read-only SYS_INT_STATE monitor, no writes */
+		gintc_monitor();
+		break;
+	case 'C':
+		/* GINTC: listen on CLIC 54-77 only, no GINTC writes */
+		gintc_listen_only();
 		break;
 	case 'g':
 		gintc_off();
-		break;
-	case 'U':
-		/* UART0 RX (input 34) routing test, edge-triggered */
-		gintc_uart_toggle();
-		break;
-	case 'L':
-		/* LRADC (input 69) routing test, edge-triggered */
-		gintc_lradc_toggle();
 		break;
 	case 'I':
 		gintc_report();

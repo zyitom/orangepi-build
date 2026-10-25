@@ -69,13 +69,15 @@ u32  timer_tick_sources(void);
 u32  timer_irq_latency(void);
 u32  timer_irq_latency_min(void);
 
-/* gintc.c */
-unsigned int gintc_count(void);
-void gintc_sweep(void);
-void gintc_off(void);
-void gintc_uart_toggle(void);
-void gintc_lradc_toggle(void);
-void gintc_report(void);
+/* gintc.c (RV_INTERRUPT_CTRL 0x02056000, manual 12.1.4; see gintc.c
+ * header comment for the 2026-10-25 offline reverse-engineering result) */
+void gintc_monitor(void);	/* 'M': read-only SYS_INT_STATE */
+void gintc_sweep(void);		/* 'G': forward GIC 70 (GPADC) */
+void gintc_sweep_timer(void);	/* 'H': forward GIC 121 (TIMER0) */
+void gintc_sweep_lradc(void);	/* 'L': forward GIC 69 (LRADC) */
+void gintc_listen_only(void);	/* 'C': CLIC 54-77, no GINTC writes */
+void gintc_off(void);		/* 'g': disarm + restore */
+void gintc_report(void);	/* 'I': counters */
 u32 timer_raw_count(void);
 
 /* ts_test.c */
