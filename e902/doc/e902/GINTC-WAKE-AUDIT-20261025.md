@@ -54,10 +54,20 @@ T38 追记 9 的备选路线"反汇编 uboot/bl31 找 GINTC 写序列"**正式�
 - 安全：全部写操作=单位 RMW+原值保存恢复；编译期基址防呆断言；挂起轮询窗口
   保持 mailbox 服务（T29 不变量）。
 - 构建验证：`make scpfw` 通过，`build/fw-scp-padded.bin` sha256
-  `8276c86141dc1e4bcbf46a953d167354a7f2754e7afbb69a07637ebeffdab7a3`，
-  槽位尺寸不变（105912 B）；`make hosttest` all passed；
+  `f96aa87acf20d657d28c76212aef7c0bd2acbfa9a47a609dc2a3636f4f1aae90`
+  （2026-10-25 复审修正 C1–C3 后重链；修正前的 8276c861… 版本作废），
+  槽位尺寸不变（105912 B）；`make hosttest` all passed
+  （mailbox 协议测试 + 新增 mock 控制器测试 `tests/host/gintc_test.c`，
+  UBSan+ASan 下跑真 gintc.c：全部 24 线武装/字节级恢复×3 轮、已使能线
+  跳过、54+77 双端永久电平风暴下窗口完成且命中按 tick 限界、ISR 送达即
+  掩蔽在投递时刻被观测、GINTC 配置单位 RMW+恢复、'M' 严格只读。
+  该测试顺带抓出并修复一个真实 bug：唤醒位快照把掩码字截断进 u8 字段，
+  57 号以上线的恢复值全变 0）；
   反汇编核验 gintc 代码仅访问 0x02056010..0x0205611C（保存/恢复序列完整），
-  零 RTC(0x0709xxxx) 写。
+  零 RTC(0x0709xxxx) 写；ISR 只在 54..77 界内掩蔽本线。
+  复审修正内容：C1 移位下界化（bookkeeping 按 line-54 编 0..23）、
+  C2 全量控制器恢复（INTIE/ATTR/CTL/IP + WAKEUP_MASK1 位 + 向量表项，
+  新增 `clic_get_handler`）、C3 ISR 掩蔽 + 每 tick 限率重臂。
 - **边界**：这是实验框架，不是"中断路由已解决"；闭环需要按
   `tests/board/GINTC-TEST.md` 上板（约 10 分钟）。**不要把生产镜像的
   vendor scp.fex 换成这版固件。**
