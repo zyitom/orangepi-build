@@ -43,7 +43,7 @@ OBJS = $(addprefix build/,$(addsuffix .o,$(basename $(notdir $(SRCS)))))
 
 TARGET = build/fw
 
-.PHONY: all clean check-toolchain dis size min min2 min3 scpfw hosttest
+.PHONY: all clean check-toolchain dis size min min2 min3 scpfw hosttest gtest
 
 all: check-toolchain $(TARGET).bin size
 
@@ -141,8 +141,9 @@ build/fw-scp-padded.bin: build/fw-scp.bin
 HOSTCC ?= cc
 HOST_CFLAGS = -O1 -g -Wall -Wno-unused-parameter -Wno-pointer-to-int-cast \
               -Wno-int-to-pointer-cast -include build/host/a733.h -Isrc
-hosttest: build/host/mbox_test
+hosttest: build/host/mbox_test build/gtest/gintc_test
 	./build/host/mbox_test
+	./build/gtest/gintc_test
 
 build/host/a733.h: src/a733.h | build
 	@mkdir -p build/host
@@ -157,6 +158,30 @@ build/host/mbox_test: tests/host/mbox_test.c src/msgbox.c src/main.c src/fw.h sr
 	$(HOSTCC) $(HOST_CFLAGS) -Dmain=fw_main -c src/main.c -o build/host/main.o
 	$(HOSTCC) $(HOST_CFLAGS) -c tests/host/mbox_test.c -o build/host/mbox_test.o
 	$(HOSTCC) build/host/*.o -o $@
+
+# gtest: the GINTC experiment code (src/gintc.c) built for the host against
+# a mock CLIC/GINTC controller (tests/host/gintc_test.c), under UBSan+ASan:
+# the arm/restore paths walk every CLIC line 54..77, so a raw 1u<<line shift
+# aborts at runtime. Separate build dir: build/host/*.o is linked wholesale.
+GTEST_CFLAGS = -O1 -g -Wall -Wno-unused-parameter -Wno-pointer-to-int-cast \
+               -Wno-int-to-pointer-cast -include build/gtest/a733.h -Isrc \
+               -DGINTC_HOST_TEST -fsanitize=undefined,address \
+               -fno-sanitize-recover=all
+gtest: build/gtest/gintc_test
+	./build/gtest/gintc_test
+
+build/gtest/a733.h: src/a733.h | build
+	@mkdir -p build/gtest
+	sed -e 's|^#define readl(a).*|u32 mock_readl(unsigned long a);\n#define readl(a) mock_readl((unsigned long)(a))|' \
+	    -e 's|^#define writel(v, a).*|void mock_writel(u32 v, unsigned long a);\n#define writel(v, a) mock_writel((u32)(v), (unsigned long)(a))|' \
+	    -e 's|^#define readb(a).*|u8 mock_readb(unsigned long a);\n#define readb(a) mock_readb((unsigned long)(a))|' \
+	    -e 's|^#define writeb(v, a).*|void mock_writeb(u8 v, unsigned long a);\n#define writeb(v, a) mock_writeb((u8)(v), (unsigned long)(a))|' \
+	    $< > $@
+
+build/gtest/gintc_test: tests/host/gintc_test.c src/gintc.c src/fw.h build/gtest/a733.h
+	$(HOSTCC) $(GTEST_CFLAGS) -c src/gintc.c -o build/gtest/gintc.o
+	$(HOSTCC) $(GTEST_CFLAGS) -c tests/host/gintc_test.c -o build/gtest/gintc_test.o
+	$(HOSTCC) $(GTEST_CFLAGS) -o $@ build/gtest/gintc.o build/gtest/gintc_test.o
 
 clean:
 	rm -rf build

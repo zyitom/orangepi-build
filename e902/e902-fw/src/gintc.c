@@ -10,20 +10,33 @@
  * bootloader chain settled the "vendor enable sequence" question:
  *   - bl31 (monitor.fex, sun60iw2p1 plat_pm.c) configures a *neighbouring*
  *     interrupt controller at 0x02054000 on every platform setup and again
- *     in the suspend path: 0xFFFFFFFF to 0x02054004 + 0x10*n (n = 0..12),
- *     0xFFFFFFFF to 0x02054104 + 0x10*n (n = 0..7), 0xFFFFFBFF to
- *     0x020540E0, plus CPUS-side 0x07002004/0x07002014/0x07002024 acks.
- *   - boot0, bl31 and u-boot contain *zero* references to 0x02055000
- *     (CPUS_INTERRUPT_CTRL) or 0x02056000 (RV_INTERRUPT_CTRL): no literal
- *     pool words, no movz/movk pairs, no lui. The vendor never routes GIC
- *     interrupts to the E902; there is no enable sequence to copy.
+ *     in the suspend path, but boot0, bl31 and u-boot contain *zero*
+ *     references to 0x02055000 (CPUS_INTERRUPT_CTRL) or 0x02056000
+ *     (RV_INTERRUPT_CTRL): the vendor never routes GIC interrupts to the
+ *     E902, there is no enable sequence to copy.
  * => The manual register geometry below is the only documented basis:
  *    INTC_CONFIG_REG0..7  @ +0x10..0x2C, one bit per GIC id, 1 = forward
  *    SYS_INT_STATE0..6    @ +0x100.., live state of the forwarded inputs
  * and the forwarded IRQs arrive on the E902 CLIC inputs 54..77 (manual
  * Table 12-2 "GINTC 转发的 GIC 中断"), NOT on CLIC input == GIC id.
  *
- * Experiment design (needs the board; this file only builds, never flashes):
+ * Two register blocks are touched and both are fully restored:
+ *   1. GINTC config regs (0x02056010..0x0205602C): single-bit RMW, saved
+ *      value restored when the window ends ('g', or the sweep epilogue).
+ *   2. The E902 CLIC lines 54..77 themselves (INTIE/INTATTR/INTCTL/INTIP,
+ *      the E902 wakeup-mask bit in WAKEUP_MASK1, and the vector table
+ *      entry): snapshot before arm, restore on disarm. Lines that are
+ *      already enabled when an experiment starts are left completely
+ *      alone.
+ *
+ * Forwarded sources are armed LEVEL-triggered and the GINTC cannot be
+ * assumed to deassert them, so the ISR masks its own line before
+ * returning (a plain counter ISR would re-enter forever and starve the
+ * mailbox -- see default_isr in clic.c); the listen window re-arms
+ * masked lines at most once per timer tick (10 Hz), bounding the worst
+ * case to 24 short ISRs per 100 ms while keeping the mailbox polled.
+ *
+ * Experiment keys (need the board; this file only builds, never flashes):
  *   'M'  read-only SYS_INT_STATE monitor -- no GINTC writes at all
  *   'G'  forward GIC id 70 (GPADC; host: modprobe sunxi_gpadc = ~4 kHz
  *        storm), count arrivals on every CLIC input 54..77
@@ -31,9 +44,7 @@
  *   'L'  same for GIC id 69 (LRADC)
  *   'C'  arm CLIC 54..77 only (no GINTC writes): does anything arrive
  *        with the shipped all-zero config?
- *   'I'  per-input counters; 'g' disarm everything and restore regs.
- * Every write is a single-bit read-modify-write whose original value is
- * saved and restored; nothing outside 0x02056000..0x020561FF is touched.
+ *   'I'  per-input counters; 'g' disarm everything and restore both blocks.
  */
 #include "fw.h"
 
@@ -50,69 +61,161 @@ typedef char gintc_base_sanity[(GINTC_BASE_SANITY > 0) ? 1 : -1];
 /* CLIC inputs that carry GINTC-forwarded GIC interrupts (manual 12-2). */
 #define GINTC_CLIC_FIRST	54
 #define GINTC_CLIC_LAST		77
+#define GINTC_CLIC_N		(GINTC_CLIC_LAST - GINTC_CLIC_FIRST + 1u)
+
+/* Bookkeeping is indexed by (line - GINTC_CLIC_FIRST), 0..23: shifting a
+ * 1u by a raw CLIC line number (54..77) would be undefined behaviour. */
+#define GINTC_LINE_BIT(line)	(1u << ((line) - GINTC_CLIC_FIRST))
+
+/* Everything an experiment changes about one CLIC line, so disarm can put
+ * it back byte for byte (INTIE is snapshotted too even though we only arm
+ * lines that were disabled; wakeup-mask bits live in WAKEUP_MASK1 for
+ * lines 48..79 and are restored with a single-bit RMW). */
+struct gintc_line_saved {
+	u8	ie;
+	u8	attr;
+	u8	ctl;
+	u8	ip;
+	u8	wake_bit;	/* WAKEUP_MASK1 bit, 0..29 */
+	void	(*vec)(void);
+};
 
 static volatile unsigned int gintc_hits[80];
-static unsigned int gintc_armed_mask;		/* CLIC inputs armed by us */
+static unsigned int gintc_armed_mask;	/* GINTC_LINE_BIT(line) per line */
+static struct gintc_line_saved gintc_saved[GINTC_CLIC_N];
 static u32 gintc_cfg_saved[8];
-static unsigned int gintc_cfg_touched;		/* bitmask of regs we RMW'd */
+static unsigned int gintc_cfg_touched;	/* bitmask of config regs we RMW'd */
 
-static void __attribute__((interrupt("machine"))) gintc_isr(void)
+/* Host build (tests/host/gintc_test.c): the ISR body is exercised by
+ * driving gintc_test_mcause; on real hardware it reads mcause via csrr. */
+#ifdef GINTC_HOST_TEST
+u32 gintc_test_mcause;
+#define GINTC_ISR_ATTR
+#define read_cause()		(gintc_test_mcause)
+#else
+#define GINTC_ISR_ATTR		__attribute__((interrupt("machine")))
+#define read_cause()		({ u32 v_; __asm__ __volatile__("csrr %0, mcause" : "=r"(v_)); v_; })
+#endif
+
+static void GINTC_ISR_ATTR gintc_isr(void)
 {
-	u32 mcause;
-	unsigned int irq;
+	unsigned int irq = read_cause() & 0xFFFu;
 
-	__asm__ __volatile__("csrr %0, mcause" : "=r"(mcause));
-	irq = mcause & 0xFFFu;
-	if (irq < 80)
+	if (irq >= GINTC_CLIC_FIRST && irq <= GINTC_CLIC_LAST) {
+		writeb(0, CLIC_INTIE(irq));	/* level source: mask before returning */
 		gintc_hits[irq]++;
+	}
 }
 
-/* Listen on every GINTC group line for `tenth_s` tenths of a second,
- * keeping the mailbox and timer serviced (bl31 has no RPC timeout). */
+static u32 gintc_wake1_get(unsigned int line)
+{
+	return readl(E902_WAKEUP_MASK1_REG) & (1u << (line - 48u));
+}
+
+static void gintc_wake1_set(unsigned int line, int on)
+{
+	u32 r = readl(E902_WAKEUP_MASK1_REG);
+	u32 bit = 1u << (line - 48u);
+
+	writel(on ? (r | bit) : (r & ~bit), E902_WAKEUP_MASK1_REG);
+}
+
+/* Arm every experiment line that is currently disabled. Already-enabled
+ * lines are skipped untouched (we must not fight whoever owns them). */
+static unsigned int gintc_arm_lines(void)
+{
+	unsigned int line, skipped = 0;
+
+	for (line = GINTC_CLIC_FIRST; line <= GINTC_CLIC_LAST; line++) {
+		unsigned int n = line - GINTC_CLIC_FIRST;
+
+		if (gintc_armed_mask & GINTC_LINE_BIT(line))
+			continue;
+		if (readb(CLIC_INTIE(line))) {
+			skipped++;
+			continue;
+		}
+		gintc_saved[n].ie = readb(CLIC_INTIE(line));
+		gintc_saved[n].attr = readb(CLIC_INTATTR(line));
+		gintc_saved[n].ctl = readb(CLIC_INTCTL(line));
+		gintc_saved[n].ip = readb(CLIC_INTIP(line));
+		/* store 0/1, not the mask word: a u8 field would truncate
+		 * bits >= 8 (lines 57+) and silently drop their wakeup */
+		gintc_saved[n].wake_bit = gintc_wake1_get(line) != 0;
+		gintc_saved[n].vec = clic_get_handler(line);
+		gintc_hits[line] = 0;
+		clic_set_handler(line, gintc_isr);
+		clic_enable(line, 0);		/* level, like the GINTC source */
+		gintc_armed_mask |= GINTC_LINE_BIT(line);
+	}
+	return skipped;
+}
+
+/* Bounded re-arm: the ISR masks a line on delivery, the window loop calls
+ * this at most once per timer tick so a stuck level source can cost at
+ * most GINTC_CLIC_N short ISRs per tick while the mailbox keeps flowing. */
+static void gintc_rearm_masked(void)
+{
+	unsigned int line;
+
+	for (line = GINTC_CLIC_FIRST; line <= GINTC_CLIC_LAST; line++)
+		if ((gintc_armed_mask & GINTC_LINE_BIT(line)) &&
+		    !readb(CLIC_INTIE(line)))
+			clic_enable(line, 0);
+}
+
+static void gintc_disarm_lines(void)
+{
+	unsigned int line;
+
+	for (line = GINTC_CLIC_FIRST; line <= GINTC_CLIC_LAST; line++) {
+		unsigned int n = line - GINTC_CLIC_FIRST;
+
+		if (!(gintc_armed_mask & GINTC_LINE_BIT(line)))
+			continue;
+		writeb(0, CLIC_INTIE(line));
+		writeb(gintc_saved[n].attr, CLIC_INTATTR(line));
+		writeb(gintc_saved[n].ctl, CLIC_INTCTL(line));
+		writeb(gintc_saved[n].ip, CLIC_INTIP(line));
+		gintc_wake1_set(line, gintc_saved[n].wake_bit != 0);
+		clic_set_handler(line, gintc_saved[n].vec);
+		writeb(gintc_saved[n].ie, CLIC_INTIE(line));
+		gintc_armed_mask &= ~GINTC_LINE_BIT(line);
+	}
+}
+
+/* Listen for `tenth_s` tenths of a second, keeping the mailbox and timer
+ * serviced (bl31 has no RPC timeout) and re-arming masked lines per tick. */
 static void gintc_listen_window(unsigned int tenth_s)
 {
 	u32 t0 = timer_ticks();
+	u32 last_tick = t0;
 
-	while (timer_ticks() - t0 < tenth_s) {
+	for (;;) {
+		u32 now = timer_ticks();
+
+		if (now - t0 >= tenth_s)
+			break;
+		if (now != last_tick) {
+			last_tick = now;
+			gintc_rearm_masked();
+		}
 		msgbox_poll_rx();
 		timer_poll();
 	}
 }
 
-static void gintc_arm_lines(void)
-{
-	unsigned int i;
-
-	for (i = GINTC_CLIC_FIRST; i <= GINTC_CLIC_LAST; i++) {
-		gintc_hits[i] = 0;
-		clic_set_handler(i, gintc_isr);
-		clic_enable(i, 0);
-		gintc_armed_mask |= 1u << i;
-	}
-}
-
-static void gintc_disarm_lines(void)
-{
-	unsigned int i;
-
-	for (i = GINTC_CLIC_FIRST; i <= GINTC_CLIC_LAST; i++)
-		if (gintc_armed_mask & (1u << i)) {
-			writeb(0, CLIC_INTIE(i));
-			gintc_armed_mask &= ~(1u << i);
-		}
-}
-
 static void gintc_report_lines(void)
 {
-	unsigned int i, any = 0;
+	unsigned int line, any = 0;
 
 	uart_puts("[gintc] CLIC54-77 hits:");
-	for (i = GINTC_CLIC_FIRST; i <= GINTC_CLIC_LAST; i++)
-		if (gintc_hits[i]) {
+	for (line = GINTC_CLIC_FIRST; line <= GINTC_CLIC_LAST; line++)
+		if (gintc_hits[line]) {
 			uart_puts(" in");
-			uart_put_dec(i);
+			uart_put_dec(line);
 			uart_putc('=');
-			uart_put_dec(gintc_hits[i]);
+			uart_put_dec(gintc_hits[line]);
 			any = 1;
 		}
 	if (!any)
@@ -181,7 +284,8 @@ static void gintc_try_forward(unsigned int gic_id)
 	gintc_cfg_touched |= 1u << reg;
 	writel(orig | (1u << bit), GINTC_CFG(reg));
 
-	gintc_arm_lines();
+	if (gintc_arm_lines())
+		uart_puts("[gintc] note: some lines pre-enabled, left alone\n");
 	gintc_listen_window(30);
 	gintc_report_lines();
 	gintc_disarm_lines();
@@ -210,7 +314,8 @@ void gintc_sweep_lradc(void)	/* 'L': LRADC 69 */
 void gintc_listen_only(void)
 {
 	uart_puts("[gintc] listening 3 s on CLIC54-77, no GINTC writes\n");
-	gintc_arm_lines();
+	if (gintc_arm_lines())
+		uart_puts("[gintc] note: some lines pre-enabled, left alone\n");
 	gintc_listen_window(30);
 	gintc_report_lines();
 	gintc_disarm_lines();

@@ -85,6 +85,7 @@ void ts_test_run(void);
 
 /* clic.c */
 void clic_set_handler(unsigned int irq, void (*fn)(void));
+void (*clic_get_handler(unsigned int irq))(void);
 void clic_enable(unsigned int irq, int edge_triggered);
 void clic_disable(unsigned int irq);
 void default_isr(void);

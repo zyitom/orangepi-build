@@ -71,6 +71,13 @@ void clic_set_handler(unsigned int irq, void (*fn)(void))
 	vector_table[irq] = (unsigned int)fn;
 }
 
+/* Current vector entry, so an experiment that swaps in its own handler can
+ * put the original back on exit. */
+void (*clic_get_handler(unsigned int irq))(void)
+{
+	return (void (*)(void))(unsigned long)vector_table[irq];
+}
+
 void clic_enable(unsigned int irq, int edge_triggered)
 {
 	u8 attr = CLIC_INTATTR_VECTORED;
