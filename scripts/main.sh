@@ -392,14 +392,16 @@ fi
 source "${SRC}"/scripts/configuration.sh
 
 # optimize build time with 100% CPU usage
+# (respect a CTHREADS passed on the command line, e.g. CTHREADS=-j4;
+#  same mechanism as a7z-build cde99e9)
 CPUS=$(grep -c 'processor' /proc/cpuinfo)
 if [[ $USEALLCORES != no ]]; then
 
-	CTHREADS="-j$((CPUS + CPUS/2))"
+	[[ -z ${CTHREADS} ]] && CTHREADS="-j$((CPUS + CPUS/2))"
 
 else
 
-	CTHREADS="-j1"
+	[[ -z ${CTHREADS} ]] && CTHREADS="-j1"
 
 fi
 
@@ -533,7 +535,7 @@ if [[ ${IGNORE_UPDATES} != yes ]]; then
 
 	fi
 
-	if [[ ${BOARDFAMILY} == "sun60iw2" && $RELEASE =~ bullseye ]]; then
+	if [[ ${BOARDFAMILY} == "sun60iw2" && $RELEASE =~ bullseye|bookworm|noble ]]; then
 		if [[ ${GITEE_SERVER} == yes ]]; then
 		[[ ${BUILD_OPT} == image ]] && fetch_from_repo "https://gitee.com/orangepi-xunlong/sun60iw2_packages.git" "${EXTER}/cache/sources/sun60iw2_packages" "branch:sun60iw2_packages"
 		else

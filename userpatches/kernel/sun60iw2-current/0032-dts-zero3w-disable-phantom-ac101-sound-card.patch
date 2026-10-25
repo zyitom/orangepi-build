@@ -1,0 +1,27 @@
+From: zyi
+Subject: [PATCH] dts: zero3w: disable the phantom AC101 sound card
+
+Every resume (and every deferred-probe retry) prints
+
+  sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+
+i2s0_mach ("allwinner-ac101") is enabled, but its codec &ac101 is disabled
+and its CPU dai &i2s0_plat is disabled too: there is no AC101 on the Zero 3W.
+snd_soc_of_get_dai_link_codecs() returns -EPROBE_DEFER, the card sits on
+the deferred list forever and the probe re-runs and re-fails whenever the
+list is retriggered, e.g. on every resume. HDMI audio is i2s3_mach
+("allwinner-hdmi", the only card in /proc/asound/cards) and is untouched.
+
+---
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-zero3w.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-zero3w.dts
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-zero3w.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-zero3w.dts
+@@ -3058,7 +3058,7 @@
+                   "SPK", "LINEOUTRN_PIN",
+                   "HPOUTL", "HPOUTL_PIN",
+                   "HPOUTR", "HPOUTR_PIN";
+-    status        = "okay";
++    status        = "disabled";	/* no AC101 on this board (ac101@1a is disabled): the card defers forever and re-fails on every resume */
+     i2s0_cpu: soundcard-mach,cpu {
+         sound-dai = <&i2s0_plat>;
+         /* note: pll freq = 24.576M or 22.5792M * pll-fs */

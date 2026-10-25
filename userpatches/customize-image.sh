@@ -17,6 +17,55 @@ LINUXFAMILY=$2
 BOARD=$3
 BUILD_DESKTOP=$4
 
+# Zero3W noble locale 损坏检测与修复（仅 noble+orangepizero3w 调用，Z6/Z7/Z9）。
+# 历史根因：老 preset 未设 DEST_LANG，debootstrap.sh 的
+# sed "s/^# $DEST_LANG/$DEST_LANG/" 退化成 "s/^# //"，把 /etc/locale.gen 的
+# 头注释散文行去掉注释：散文被当 locale 定义、全部 locale 被启用，locales
+# postinst 半配置；且随后的 update-locale LANG= 写入空默认值。
+# 检测以实际损坏特征为准（locale.gen 存在未注释的非 "locale charset" 行、
+# 或 LANG 为空/含空白），不以头注释存在与否判断——合法的无头注释/非英语
+# 最小配置不得误改。修复任一步失败必须非零退出，防止把坏状态打进镜像。
+# Z3W_*_FILE / Z3W_CMD_* 只是离线 fixture 测试的注入点，缺省即真实路径与命令。
+_z3w_heal_locale() {
+	local lg="${Z3W_LOCALE_GEN_FILE:-/etc/locale.gen}"
+	local dl="${Z3W_DEFAULT_LOCALE_FILE:-/etc/default/locale}"
+	local reason="" lang
+	[[ -f "$lg" ]] || return 0
+	if grep -vE '^[[:space:]]*(#|$)' "$lg" 2>/dev/null \
+		| grep -qvE '^[A-Za-z0-9_.@+-]+[[:space:]]+[A-Za-z0-9_.+-]+[[:space:]]*$'; then
+		reason="locale.gen 含未注释的非 <locale> <charset> 行"
+	fi
+	lang="$(sed -n 's/^LANG="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$dl" 2>/dev/null | tail -1)"
+	if [[ -z "$lang" || "$lang" != "${lang// /}" ]]; then
+		reason="${reason:+$reason; }LANG 为空/含空白"
+	fi
+	[[ -n "$reason" ]] || return 0
+	echo "customize-image: healing damaged locale config: $reason"
+	printf 'C.UTF-8 UTF-8\nen_US.UTF-8 UTF-8\nzh_CN.UTF-8 UTF-8\n' > "$lg" || return 1
+	sed -i '/^\(LANGUAGE\|LC_[A-Z_]\{1,\}\)=$/d' "$dl" 2>/dev/null
+	sed -i '/^\(LANGUAGE\|LC_[A-Z_]\{1,\}\)=$/d' /etc/locale.conf 2>/dev/null
+	if ! "${Z3W_CMD_DPKG:-dpkg}" --configure -a; then
+		echo "customize-image: dpkg --configure -a 失败" >&2
+		return 1
+	fi
+	if ! "${Z3W_CMD_LOCALE_GEN:-locale-gen}"; then
+		echo "customize-image: locale-gen 失败" >&2
+		return 1
+	fi
+	# Ubuntu 24.04 的 update-locale 默认写 /etc/locale.conf，而 PAM
+	# （gdm-password/login: pam_env envfile=）读 /etc/default/locale；两份
+	# 在坏缓存里都是空 LANG，用官方工具分别显式写，缺一份不可接受。
+	if ! "${Z3W_CMD_UPDATE_LOCALE:-update-locale}" --locale-file=/etc/default/locale LANG=en_US.UTF-8; then
+		echo "customize-image: update-locale /etc/default/locale 失败" >&2
+		return 1
+	fi
+	if ! "${Z3W_CMD_UPDATE_LOCALE:-update-locale}" --locale-file=/etc/locale.conf LANG=en_US.UTF-8; then
+		echo "customize-image: update-locale /etc/locale.conf 失败" >&2
+		return 1
+	fi
+	return 0
+}
+
 Main() {
 	case $RELEASE in
 		xenial)
@@ -39,6 +88,12 @@ Main() {
 			# your code here
 			;;
 		bookworm|jammy|noble)
+			# noble Zero3W 恢复兜底：空 DEST_LANG 造成的 locale 损坏在此
+			# 检测并修复；检测基于实际损坏特征，健康的 bookworm/jammy 或
+			# 任何健康 locale 配置不会进入修复路径，修复失败则中止构建。
+			if [[ "$RELEASE" == noble && "$BOARD" == orangepizero3w ]]; then
+				_z3w_heal_locale || exit 1
+			fi
 			# 最小镜像默认不带 WiFi supplicant：NetworkManager 会报
 			# "Failed to D-Bus activate wpa_supplicant service"，把 wlan0
 			# 标成 unavailable、扫描被拒。补上，否则镜像没有 WiFi。

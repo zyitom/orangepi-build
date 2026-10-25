@@ -1,0 +1,169 @@
+From: zyi
+Subject: [PATCH] aic8800: refuse firmware commands during system suspend
+
+Deep suspend loop on the Zero 3W (e902/verify-logs/deep-loop-20261010-*):
+cycles pass, then one resume hangs in mmc_bus_resume of mmc2:390b (the
+AIC8800 SDIO card). In every bad cycle the suspend path first stalls ~6 s
+during "Disabling non-boot CPUs" with
+
+  cmd timed-out
+  sunxi_mmc_host-4021000.sdmmc: start tuning ...
+  WARNING ... clk_core_disable  (smhc1 already disabled)
+  WARNING ... clk_core_unprepare (smhc1 already unprepared)
+  Workqueue: events disconnect_work
+   ... aicwf_sdio_writeb <- cmd_mgr_queue <- rwnx_send_msg
+   <- rwnx_send_me_chan_config_req <- rwnx_reg_notifier
+   <- wiphy_update_regulatory <- restore_regulatory_settings
+   <- regulatory_hint_disconnect <- disconnect_work
+
+wiphy_suspend() disconnects and schedules cfg80211's disconnect_work. When
+that work runs after aicwf_sdio_suspend() has set is_bus_suspend, the
+regulatory notifier queues ME_CHAN_CONFIG_REQ, the bus tx thread is parked
+until resume, and the command times out after 6 s (holding rtnl and a
+CPU-bound kworker the whole time). The timeout path then writes the wakeup
+register through the already suspended SDIO host: the core retunes, the
+sunxi-mmc tuning code disables clocks that suspend already turned off, and
+the smhc1 enable/prepare counts underflow. A later resume of the card hangs.
+
+- aicwf_sdio_suspend(): after the existing wake-lock wait (commands sent
+  during it still go through, as before: the disconnect's MM_KEY_DEL_REQs
+  normally land there) and the netdev detach, set cmd_blocked, then wait
+  for ws_tx so a sender that got past the check finishes on a live bus.
+  Only then park the bus. Cleared on the -EBUSY path and in resume.
+- rwnx_send_msg(): refuse new commands with -EBUSY while cmd_blocked. A
+  refused ME_CHAN_CONFIG_REQ is remembered and resent from resume, so the
+  regulatory update is delivered late instead of lost.
+- cmd timeout paths: do not touch the SDIO host while is_bus_suspend.
+
+---
+diff --git a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.c b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.c
+--- a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.c
++++ b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.c
+@@ -29,6 +29,7 @@
+ #endif /* CONFIG_INGENIC_T20 */
+ #include "aic_bsp_export.h"
+ #include "rwnx_wakelock.h"
++#include "rwnx_msg_tx.h"
+ extern uint8_t scanning;
+ 
+ static int aicwf_chipid;
+@@ -445,6 +446,7 @@
+ 	struct aic_sdio_dev *sdiodev = bus_if->bus_priv.sdio;
+ 	mmc_pm_flag_t sdio_flags;
+ 	struct rwnx_vif *rwnx_vif, *tmp;
++	struct wakeup_source *ws_tx;
+ 
+ 	int i;
+ 
+@@ -480,6 +482,32 @@
+ 			netif_device_detach(rwnx_vif->ndev);
+ 	}
+ 
++	/*
++	 * Refuse new firmware commands from here on (rwnx_send_msg). Once
++	 * is_bus_suspend is set the bus tx thread parks until resume, so a
++	 * command queued after that point (cfg80211's disconnect_work ->
++	 * regulatory restore -> rwnx_reg_notifier, scheduled by wiphy_suspend)
++	 * just times out after 6 s; the timeout path then touched the already
++	 * suspended SDIO host, the retune underflowed the smhc1 clock counts and
++	 * a later deep-suspend resume hung in mmc_bus_resume. A sender holds
++	 * ws_tx from before its cmd_blocked check until its command completes,
++	 * so wait for ws_tx: whoever got past the check finishes on a live bus.
++	 */
++	atomic_set(&sdiodev->cmd_blocked, 1);
++	smp_mb__after_atomic();
++	ws_tx = sdiodev->rwnx_hw->ws_tx;
++	for (i = 0; i < 100 && ws_tx && ws_tx->active; i++)
++		msleep(20);
++	if (ws_tx && ws_tx->active) {
++		sdio_err("%s firmware command still running after 2 s, not suspending\n", __func__);
++		atomic_set(&sdiodev->cmd_blocked, 0);
++		list_for_each_entry_safe(rwnx_vif, tmp, &sdiodev->rwnx_hw->vifs, list) {
++			if (rwnx_vif->ndev)
++				netif_device_attach(rwnx_vif->ndev);
++		}
++		return -EBUSY;
++	}
++
+ 	while (sdiodev->state == SDIO_ACTIVE_ST) {
+ 		if (down_interruptible(&sdiodev->tx_priv->txctl_sema))
+ 			continue;
+@@ -509,6 +537,11 @@
+ 	aicwf_sdio_pwr_stctl(sdiodev, SDIO_ACTIVE_ST);
+ #endif
+ 	atomic_set(&sdiodev->is_bus_suspend, 0);
++	atomic_set(&sdiodev->cmd_blocked, 0);
++	if (sdiodev->chan_cfg_pending) {
++		sdiodev->chan_cfg_pending = false;
++		rwnx_send_me_chan_config_req(sdiodev->rwnx_hw);
++	}
+ 	sdio_dbg("%s Exit\n", __func__);
+ 	return 0;
+ }
+diff --git a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.h b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.h
+--- a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.h
++++ b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aicwf_sdio.h
+@@ -110,6 +110,10 @@
+ 	struct aic_sdio_reg sdio_reg;
+ 	bool oob_enable;
+ 	atomic_t is_bus_suspend;
++	/* set from the start of system suspend until resume: rwnx_send_msg() refuses new commands */
++	atomic_t cmd_blocked;
++	/* an ME_CHAN_CONFIG_REQ was refused while suspended; resend it on resume */
++	bool chan_cfg_pending;
+ };
+ int aicwf_sdio_writeb(struct aic_sdio_dev *sdiodev, uint regaddr, u8 val);
+ int aicwf_sdio_readb(struct aic_sdio_dev *sdiodev, uint regaddr, u8 *val);
+diff --git a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_cmds.c b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_cmds.c
+--- a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_cmds.c
++++ b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_cmds.c
+@@ -277,9 +277,14 @@
+ 		if (!wait_for_completion_timeout(&cmd->complete, tout)) {
+ 			printk(KERN_CRIT"cmd timed-out\n");
+ 			#ifdef AICWF_SDIO_SUPPORT
+-			ret = aicwf_sdio_writeb(sdiodev, sdiodev->sdio_reg.wakeup_reg, 2);
+-			if (ret < 0) {
+-				sdio_err("reg:%d write failed!\n", sdiodev->sdio_reg.wakeup_reg);
++			/* never touch a suspended SDIO host: the retune breaks its clock counts */
++			if (atomic_read(&sdiodev->is_bus_suspend)) {
++				sdio_err("bus suspended, wakeup write skipped\n");
++			} else {
++				ret = aicwf_sdio_writeb(sdiodev, sdiodev->sdio_reg.wakeup_reg, 2);
++				if (ret < 0) {
++					sdio_err("reg:%d write failed!\n", sdiodev->sdio_reg.wakeup_reg);
++				}
+ 			}
+ 		#endif
+ 
+@@ -400,7 +405,9 @@
+ 			if (!wait_for_completion_timeout(&next->complete, tout)) {
+ 				printk(KERN_CRIT"cmd timed-out\n");
+ #ifdef AICWF_SDIO_SUPPORT
+-				if (aicwf_sdio_writeb(sdiodev, sdiodev->sdio_reg.wakeup_reg, 2) < 0) {
++				if (atomic_read(&sdiodev->is_bus_suspend)) {
++					sdio_err("bus suspended, wakeup write skipped\n");
++				} else if (aicwf_sdio_writeb(sdiodev, sdiodev->sdio_reg.wakeup_reg, 2) < 0) {
+ 					sdio_err("reg:%d write failed!\n", sdiodev->sdio_reg.wakeup_reg);
+ 				}
+ #endif
+diff --git a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_msg_tx.c b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_msg_tx.c
+--- a/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_msg_tx.c
++++ b/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/rwnx_msg_tx.c
+@@ -244,6 +244,17 @@
+ 		rwnx_wakeup_unlock(rwnx_hw->ws_tx);
+ 		return 0;
+ 	}
++	/* system suspend in progress, see aicwf_sdio_suspend(); pairs with its ws_tx wait */
++	smp_mb();
++	if (atomic_read(&rwnx_hw->sdiodev->cmd_blocked)) {
++		msg = container_of((void *)msg_params, struct lmac_msg, param);
++		if (msg->id == ME_CHAN_CONFIG_REQ)
++			rwnx_hw->sdiodev->chan_cfg_pending = true;
++		sdio_err("cmd 0x%x refused: bus suspending\n", msg->id);
++		rwnx_msg_free(rwnx_hw, msg_params);
++		rwnx_wakeup_unlock(rwnx_hw->ws_tx);
++		return -EBUSY;
++	}
+ #endif
+ 
+ 	msg = container_of((void *)msg_params, struct lmac_msg, param);
