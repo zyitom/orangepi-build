@@ -1,8 +1,16 @@
 # packaging/ — 一键打 deb 包
 
-主机上：`bash packaging/build-deb.sh` → 产出 `packaging/ar0234-camera_0.2.0_arm64.deb`。
-板上安装：`sudo apt install ./ar0234-camera_0.2.0_arm64.deb`，重启生效。
-卸载：`sudo apt remove ar0234-camera`（自动还原 dtb、停止服务），重启。
+主机上：`bash packaging/build-deb.sh` → 产出 `packaging/ar0234-camera_0.3.0_arm64.deb`
+（**脚本本身不编译**：需先把 `userspace/build/` 三个新二进制拷入
+`packaging/payload/usr/local/bin/`，否则打包的是旧 payload——已知陷阱。
+要一条命令从源码交叉编出三目标并按 0.3.0 元数据组装，用
+`bash packaging/rebuild-companion-deb.sh [OUT_DIR]`）。
+板上安装（fresh Zero3W Noble）：`sudo apt install ./ar0234-camera_0.3.0_arm64.deb`
+（用 apt 而非裸 dpkg -i：0.3.0 声明了 device-tree-compiler 依赖，apt 会自动解决）。
+**既有 0.2.0 部署不要 dpkg 升级到 0.3.0**：旧 postrm 无守卫，升级中会删掉新包
+刚解包的 /mnt/extsd ISP 参数——老部署更新请走二进制替换 bundle 路线。
+卸载：`sudo apt remove ar0234-camera`（postrm 仅在 remove/purge 时还原 dtb、
+清运行文件；升级/失败升级保留全部状态），重启。
 
 ## 0.2.0 起不再打包内核模块
 
