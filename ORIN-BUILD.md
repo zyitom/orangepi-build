@@ -132,3 +132,22 @@ final-verification lane 入口为准（其 RESULT.md 见托管状态根
 - 验收脚本：Orin `/home/zyi/zero3w-build/acceptance/`
   （canonical `check-image-gpu.sh --board zero3w` + R23 locale +
   lane `accept-image.sh`）。
+
+## Ubuntu 官方桌面品牌新像（2026-10-26，当前交付，软件验收全 PASS）
+
+在 locale-r2 之上，本轮把桌面用户可见面替换为 Ubuntu 官方组件（会话/设置/Yaru×4/官方壁纸/Plymouth spinner/MOTD/issue/Epiphany 浏览器），保留 BSP 技术链与账户。源码选择提交：本仓 `7224fe2`（8 文件：makeboarddeb/distributions/customize-image/config-a733-noble-desktop/sun60iw2.conf/gnome postinst/gnome+browsers create_desktop_package）。r2 像原样保留为回退基线。镜像仍是项目 BSP 定制构建，非 Canonical 发行/认证。
+
+复现（Orin AGX arm64，最多 1 大构建；已验事实参数）：
+
+```bash
+OUT_BASE=/home/zyi/zero3w-ubfinal-repro-$(date +%Y%m%d-%H%M%S); OUT=$OUT_BASE/output; mkdir -p "$OUT"
+sudo cp -a /home/zyi/zero3w-ubuntu-desktop/output/debs/. "$OUT"/debs/
+docker run --privileged -w /root/orangepi --entrypoint /bin/bash \
+  -v /home/zyi/zero3w-build:/root/orangepi -v "$OUT":/root/orangepi/output orangepi:latest \
+  -c 'exec env IGNORE_UPDATES=yes ./build.sh a733-noble-desktop CTHREADS=-j4 CLEAN_LEVEL=oldcache PROGRESS_LOG_TO_FILE=yes'
+```
+
+- 必须显式 `--privileged --entrypoint /bin/bash`：镜像默认 ENTRYPOINT `["/bin/bash","/root/orangepi/build.sh"]` 会把 `bash -c` 后参数当构建配置吞掉；无 privileged 容器内无 loop 设备。输出 bind 只套一层（实际 base/output → `/root/orangepi/output`）。`IGNORE_UPDATES=yes` 是 env 前缀，`CTHREADS/CLEAN_LEVEL/PROGRESS_LOG_TO_FILE` 是 build.sh 后命令行覆盖（实测位置）。
+- 本轮产物：容器 `zero3w-ubfinal-20261026-005321` Exit 0，`/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`，7,952,400,384 B，SHA256 `30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1`（sidecar `.img.sha` 在位）。rootfs 缓存 `noble-gnome-arm64.ae8892269d247db1947ae6fb937f7eae.tar.lz4`（sha256 `adbe9ff9…dae5a`）同哈希复用；`CLEAN_LEVEL=oldcache` 内核/U-Boot 1.0.2 debs 不清不重编；旧 bsp-cli 在 `output/debs/noble/backup-pre-ubfinal/`。
+- 验收（只读）：`sudo bash /home/zyi/a733-final-acceptance/a733-final-acceptance.sh --board zero3w --expected-sha 30e89ed4… --expected-bytes 7952400384 <img>`（c750 入口 sha `c750c908…`，实测 PASS 27/27 + GPU 16/16 + locale 5/5）+ `sudo bash /home/zyi/a733-final-acceptance/ubuntu-desktop-check.sh …`（品牌入口最终 sha `cee2524f…`，实测 PASS 52/52）。完整记录见托管根 `FINAL-DELIVERY.md`。
+- 硬件 not_tested：未刷卡未上电；无唯一介质身份与覆盖授权不写盘。
