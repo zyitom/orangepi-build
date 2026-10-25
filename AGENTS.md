@@ -2,8 +2,11 @@
 
 ## 默认重型构建机：Jetson Orin AGX（不在本机 x86 开 Docker/QEMU）
 
-- SSH `zyi@192.168.55.1`（arm64）。内核/rootfs/镜像组装等重型构建与 arm64
-  软件安装一律在 Orin 的容器中执行；本机只做权威 Git、源码编辑与协调。
+- SSH `zyi@192.168.55.1`（arm64）。默认重型构建主机固定 Jetson Orin AGX；
+  **当前已验证的执行环境是 Orin 上的 arm64 容器**（`orangepi:latest`），内核/rootfs/
+  镜像组装等重型构建在其中执行。不要自动退回本机 x86 Docker/QEMU；固定的是
+  主机而非永久强制容器（本轮不做裸机迁移）。本机只做权威 Git、源码编辑与协调。
+  模型执行走用户授权的 GLM-5.3-Flash 单次 CLI 覆盖；账号池/全局模型配置不动。
 - 实测：Zero3W / A7Z 的 Noble+GNOME 镜像在 Orin 原生缓存组装约 6 分钟
   （x86 Docker/QEMU 同流程数小时且曾反复中断）。
 - Orin 不可达时：保留现场并报告，等待人工决定，不自动换回本机 x86。

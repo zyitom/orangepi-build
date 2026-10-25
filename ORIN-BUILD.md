@@ -1,7 +1,21 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
 本机（x86）上的 Docker/QEMU 构建流程已过时，仅作历史保留，**默认不再使用**。
-重型构建一律在 Orin 原生 arm64 容器执行。规则总览见仓库根 `AGENTS.md`。
+默认重型构建主机固定 Jetson Orin AGX；当前已验证的执行环境是 Orin 上的 arm64
+容器。规则总览见仓库根 `AGENTS.md`。
+
+## 当前最终交付（2026-10-25 locale-r2，软件验收完成）
+
+- **最终候选镜像**：Orin
+  `/home/zyi/zero3w-locale-r2/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+  7,696,547,840 B，SHA256
+  `9c080a66c3284a763764179a34c7014919ca5b73db700f0aec88563c0a4f15b5`
+  （sidecar `.img.sha` `sha256sum -c` OK）。
+- 独立 final-verification lane 严格验收 PASS=27 FAIL=0，VERDICT: ACCEPT
+  （`/home/zyi/.local/state/zcode-build-host/orangepi-build/lanes/final-verification/RESULT.md`）。
+- 源码：本仓 `zero3w` 分支 `bce9e7e`（构建工具）+ `396eefe`（冻结源）；实际输入
+  导出与 hash 见交接根 `FINAL-DELIVERY.md` 与 `build-inputs-locale-r2/`。
+- 下方 `zero3w-build/output/images/` 与 a62d 候选均为**历史记录**，不是当前入口。
 
 ## 远端与树
 
@@ -9,11 +23,12 @@
 - 隔离 Zero3W 源树：`/home/zyi/zero3w-build`（由本仓库 `zero3w` 分支
   `51f3c61` + 冻结白名单工作树快照 rsync 而来；两者分开核对，不假定
   字节一致）。
-- 产物：`/home/zyi/zero3w-build/output/images/`。
+- 产物（历史）：`/home/zyi/zero3w-build/output/images/`（a62d 等旧候选；
+  当前终候选在顶部"当前最终交付"）。
 - Orin 容器镜像：`orangepi:latest`（arm64 jammy）；历史 x86 容器
   `5e03b6989ea7` 只是保留现场，不是构建入口。
 
-## 已验证的完整命令（缓存命中、不重编内核）
+## 已验证的完整命令（历史实际命令，仅证据；新复现用下文"容器名预检与安全续建"）
 
 ```bash
 ssh zyi@192.168.55.1
@@ -59,24 +74,27 @@ GPU 内核模块 `pvrsrvkm.ko`（40,238,360 B，vermagic 须与内核一致
 ## 容器名预检与安全续建（不要无条件 docker rm -f）
 
 历史成功容器名保留备查：`zero3w-native-build`（run3）、
-`zero3w-locale-r2`（双文件 locale 修正版）。新开构建前先做预检，
-然后用**新的唯一名字**起容器，完整命令可直接使用（无占位符）：
+`zero3w-locale-r2`（双文件 locale 修正版，产出上表终候选）。新开构建：
+容器名与独立输出目录由**同一个 TAG 派生**（时间戳+PID），二者任一已存在
+即拒绝执行，绝不覆写旧像。完整命令可直接使用（无占位符）：
 
 ```bash
 ssh zyi@192.168.55.1
 # 1) Orin 是 arm64，容器镜像也必须是
 uname -m; docker image inspect orangepi:latest --format '{{.Architecture}}'
-# 2) 目标名字未被占用；同名字容器存在时看状态——active 则不要动它
-NAME=zero3w-locale-r3   # 每次换成新的唯一名
-docker ps -a --filter name="$NAME" --format '{{.Names}} {{.Status}}'
-# 3) 独立输出目录（debs 用普通复制 cp -a 预填充，勿硬链接）
-mkdir -p /home/zyi/zero3w-locale-r3/output
-cp -a /home/zyi/zero3w-build/output/debs /home/zyi/zero3w-locale-r3/output/
+# 2) 新任务 TAG：NAME 与 OUT 由同一 TAG 派生，且拒绝已存在的目标
+TAG="zero3w-$(date +%Y%m%d-%H%M%S)-$$"
+NAME="$TAG"; OUT="/home/zyi/$TAG-output"
+docker ps -a --filter name="$NAME" --format '{{.Names}} {{.Status}}' | grep -q . && { echo "REFUSE: container $NAME exists"; exit 1; }
+[[ -e "$OUT" ]] && { echo "REFUSE: output dir $OUT exists"; exit 1; }
+# 3) 独立输出目录（debs 用普通复制 cp -a 预填充，勿硬链接；保留缓存与
+#    源树 .tmp/gpu_modules_sun60iw2/pvrsrvkm.ko）
+mkdir -p "$OUT"; cp -a /home/zyi/zero3w-build/output/debs "$OUT/"
 # 4) 完整启动命令（独立 output bind 到 /root/orangepi/output，
-#    不触碰旧镜像目录）
+#    不触碰旧镜像目录；最多 4 jobs）
 docker run -d --name "$NAME" --privileged \
   -w /root/orangepi -v /home/zyi/zero3w-build:/root/orangepi \
-  -v /home/zyi/zero3w-locale-r3/output:/root/orangepi/output \
+  -v "$OUT":/root/orangepi/output \
   --entrypoint /bin/bash orangepi:latest \
   -c 'git config --global --add safe.directory "*" || true; \
       exec env IGNORE_UPDATES=yes ./build.sh a733-noble-desktop \
