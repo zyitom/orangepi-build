@@ -1,5 +1,12 @@
 # 交接简报：A733 / Orange Pi Zero 3W —— RT Debian 整机镜像
 
+> **当前默认构建入口（2026-10-25 起）：Jetson Orin AGX 原生容器**，见仓库根
+> `ORIN-BUILD.md` 与 `AGENTS.md`。本文件其余内容为本机 x86 时代的**历史流程**，
+> 仅作追溯保留，不再作为默认入口。
+
+> **历史记录（2026-09-22），已过时**：PREEMPT_RT 早已生效（镜像 `6.6.98-rt58 #1 SMP PREEMPT_RT`），
+> GPADC/LRADC/TRNG 由补丁 0015 修好并启用，E902 SCP 也换成了源码构建版。现状看 `ZERO3W.md`。
+
 生成时间：2026-09-22 01:48 · 主机 `ssh helios@TL101`· 板子经 `~/Desktop/orangepi-build/ar0234-port/tools/ssh_board.sh`
 项目根：`/home/helios/Desktop/orangepi-build`
 
