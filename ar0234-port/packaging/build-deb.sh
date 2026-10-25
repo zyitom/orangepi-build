@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VER=0.2.0
+VER=$(sed -n 's/^Version: //p' control)
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -14,6 +14,10 @@ trap 'rm -rf "$STAGE"' EXIT
 # packages built with userpatches/kernel/sun60iw2-current -- not shipped here.
 # The binaries below are built on the board: make -C userspace, then copy
 # build/ar0234-{3ad,rec,npu-zerocopy} to packaging/payload/usr/local/bin/.
+# NOTE: this script does NOT build anything. The payload binaries are only
+# refreshed when you copy them in as above; stale payload binaries are the
+# known trap. For a reviewed cross-build of all three binaries plus this
+# staging + the 0.3.0 metadata, use rebuild-companion-deb.sh instead.
 for b in ar0234-3ad ar0234-rec ar0234-npu-zerocopy; do
 	[ -x packaging/payload/usr/local/bin/$b ] || { echo "missing packaging/payload/usr/local/bin/$b (see above)"; exit 1; }
 done
