@@ -101,6 +101,32 @@ scp.fex 就是 b51ac23b（见仓库根 `ORIN-BUILD.md` 与交接根 `FINAL-DELIV
 已完成；板上 172.16.0.193 那份手工替换的模块刷新镜像后自然被取代。剩余工作只有上板验收
 （deep 挂起循环已验过 50/50；按键/USB/GPIO 唤醒尚未测过）。
 
+### 2026-10-26/27：Ubuntu GNOME 最终镜像上板验收，deep 50/50 通过（附带发现 display 驱动 bug 链）
+
+在 2026-10-26 Orin 构建的 Ubuntu noble+GNOME 最终镜像（`30e89ed4…`，scp.fex b51ac23b + 内核 deb
+含 0031）上完整验收（`verify-logs/deep-loop-20261027-014541/`）：
+
+- **deep 挂起循环 50/50 通过**：rc 全 0，WiFi 每次恢复（网关 1–2 s 后可达，min1/median1/max2），
+  0 新 WARNING；s2idle 回归 rc=0。正式版 SCP + 0031 全部从镜像构建产物来（无手工替换）。
+- **但有一个前置条件**：直接开机就跑会失败。这张 GNOME 镜像上，deep 挂起的 freeze 阶段会被
+  **systemd-journald 拒冻**（`last_failed_step=freeze`，errno -16 EBUSY）——根因链是：
+  DE0 显示引擎在无屏配置下疯狂产生 IOMMU 访问错误（`L1 PageTable Invalid`，地址 `0xfe000000`，
+  开机几分钟几千条 WARNING），journald 被 journal 风暴打满（72% CPU、D 态），freeze 必败。
+  plymouthd 也开机即卡死在同一显示驱动的 GEM 互斥锁上（D 态 `drm_gem_release`，kill 不掉）。
+- **验收时的工作组合**（板上已固化，重启后仍需执行或做成服务）：
+  1. 摘 plymouth（`plymouthd` 二进制改名 + `plymouth-{start,quit,quit-wait,read-write,log}.service`
+     mask + initramfs hooks 删除后 `update-initramfs -u`）；
+  2. `systemctl stop gdm3`（桌面会话占着 DRM 设备，是 freeze 失败的另一来源）；
+  3. 显式 `echo deep > /sys/power/mem_sleep`（该镜像默认 s2idle，与 Tina 不同）；
+  4. RTC 闹钟：`echo 0 > wakealarm; echo $(( $(date +%s) + 15 )) > wakealarm`，然后 `echo mem`。
+- **发现但未修的内核 bug（挂账，需要内核补丁轮）**：
+  1. DE0 无屏 IOMMU 风暴（源头，`sunxi-iommu-v2.c:405` + de0_iommu `Runtime PM usage count underflow`）；
+  2. DE unbind（`echo 5000000.de > .../sunxi-display-engine/unbind`）后再 suspend 会在
+     `fw_pm_notify → devres_for_each_res → rt_spin_lock` Oops panic（所以不要用 unbind 当止血手段）；
+  3. plymouthd 开机 D 态卡死（等 GEM 互斥锁，疑似与 1 同根源）。
+  非桌面镜像（Tina）没有 1/3 的受害面，所以 10-10 能直接 50/50。
+- 验收后板上状态：plymouth 摘除、gdm3 已停（板子现在用串口/ssh，不开桌面）。
+
 ### 还可以做的
 
 - 只测了 RTC 闹钟唤醒；按键、USB、GPIO 唤醒没测。

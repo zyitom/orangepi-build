@@ -1,0 +1,55 @@
+# /dev/ttyE902 @115200, host start 2026-10-26 22:46:18
+[+   0.201] ô
+[+   8.613] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+   8.613] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+   8.613] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+   8.613] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+   8.613] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+  19.228] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+  19.228] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+  49.074] [?2004l[?2004horangepi@orangepizero3w:~$ uname -a
+[+  49.074] [?2004lLinux orangepizero3w 6.6.98-rt58-sun60iw2 #1.0.2 SMP PREEMPT_RT Sun Oct 25 09:42:00 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+[+  49.074] [?2004horangepi@orangepizero3w:~$ 
+[+  52.079] [?2004l[?2004horangepi@orangepizero3w:~$ cat /etc/orangepi-release | grep -E 'VERSION|BOARD|IMAGE'
+[+  52.079] [?2004l[01;31m[KBOARD[m[K=orangepizero3w
+[+  52.079] [01;31m[KBOARD[m[K_NAME="Orange Pi Zero 3W"
+[+  52.079] [01;31m[KBOARD[m[KFAMILY=sun60iw2
+[+  52.079] [01;31m[KVERSION[m[K=1.0.2
+[+  52.079] [01;31m[KIMAGE[m[K_TYPE=user-built
+[+  52.079] [01;31m[KBOARD[m[K_TYPE=conf
+[+  52.079] KERNEL_[01;31m[KIMAGE[m[K_TYPE=Image
+[+  52.079] [?2004horangepi@orangepizero3w:~$ 
+[+  55.083] [?2004l[?2004horangepi@orangepizero3w:~$ lsb_release -ds 2>/dev/null; echo session=$XDG_CURRENT_DESKTOP
+[+  55.083] [?2004lUbuntu 24.04.5 LTS
+[+  55.083] session=
+[+  55.083] [?2004horangepi@orangepizero3w:~$ 
+[+  58.088] [?2004l[?2004horangepi@orangepizero3w:~$ ip -br addr show | grep -v '^lo'
+[+  58.088] [?2004lip_vti0@NONE     DOWN           
+[+  58.088] ip6_vti0@NONE    DOWN           
+[+  58.088] sit0@NONE        DOWN           
+[+  58.088] ip6tnl0@NONE     DOWN           
+[+  58.088] wlan0            DORMANT        
+[+  58.088] [?2004horangepi@orangepizero3w:~$ 
+[+  62.094] [?2004l[?2004horangepi@orangepizero3w:~$ iw dev wlan0 link 2>/dev/null | head -6; ping -c1 -W2 $(ip route | awk '/default/{print $3}' | head -1) 2>&1 | tail -2
+[+  62.094] [?2004lNot connected.
+[+  62.094] ping: usage error: Destination address required
+[+  62.094] [?2004horangepi@orangepizero3w:~$ 
+[+  70.908] [?2004l[?2004horangepi@orangepizero3w:~$ zcat /proc/config.gz 2>/dev/null | grep -E 'CONFIG_PREEMPT_RT|USB_F_FS' | head -3
+[+  71.108] [?2004lCONFIG_PREEMPT_RT=y
+[+  71.108] CONFIG_USB_F_FS=y
+[+  71.108] [?2004horangepi@orangepizero3w:~$ 
+[+  73.915] [?2004l[?2004horangepi@orangepizero3w:~$ strings /lib/modules/$(uname -r)/kernel/bsp/drivers/net/wireless/aic8800/aic8800_fdrv/aic8800_fdrv.ko 2>/dev/null | grep -m1 'refused: bus suspending' || echo 0031-string-NOT-found
+[+  74.116] [?2004l3sdio_err:<%s,%d>: cmd 0x%x [01;31m[Krefused: bus suspending[m[K
+[+  74.116] [?2004horangepi@orangepizero3w:~$ 
+[+  77.922] [?2004l[?2004horangepi@orangepizero3w:~$ cat /proc/asound/cards 2>/dev/null | head -3; echo ---; dmesg | grep -ci warning
+[+  78.123] [?2004l 0 [allwinnerhdmi  ]: allwinner-hdmi - allwinner-hdmi
+[+  78.123]                       allwinner-hdmi
+[+  78.123] ---
+[+  78.123] dmesg: read kernel buffer failed: Operation not permitted
+[+  78.123] 0
+[+  78.123] [?2004horangepi@orangepizero3w:~$ 
+[+  88.939] [?2004l[?2004horangepi@orangepizero3w:~$ 
+[+  88.939] [?2004l[?2004horangepi@orangepizero3w:~$ echo MARK-123
+[+  91.944] [?2004lMARK-123
+[+  91.944] [?2004horangepi@orangepizero3w:~$ 
+[+  91.944] [?2004l[?2004horangepi@orangepizero3w:~$ 

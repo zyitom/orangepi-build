@@ -163,6 +163,14 @@ sudo bash /home/zyi/a733-final-acceptance/ubuntu-desktop-check.sh --board "$BOAR
 
 ## 上板验收清单（2026-10-26，等唯一介质与上电）
 
+**2026-10-27 更新：已刷卡上板，验收完成。** 卡 = Orin 读卡器 /dev/sdb 29.1G，烧录读回校验一致
+（烧录日志经 sshpass+flash-image.sh，卡头备份 `/home/zyi/tina5/sd-backup/sd-head-sdb-20261026-223301.img`）。
+验收结果：基础项全过（RT 内核/扩容/3.7G 内存/WiFi/0031 串）；**deep 挂起循环 50/50 通过**
+（rc 全 0、WiFi 1–2 s 恢复、0 WARNING；日志 `e902/verify-logs/deep-loop-20261027-014541/`）；
+s2idle 回归 rc=0。**注意**：GNOME 镜像上 deep 挂起需先摘 plymouth + 停 gdm3（DE0 显示驱动
+IOMMU 风暴打满 journald 导致 freeze 失败；细节与内核 bug 挂账见
+`e902/doc/deep-suspend-HANDOFF.md` 2026-10-26/27 节）。未测：按键/USB/GPIO 唤醒。
+
 最终像 `30e89ed4…` 已含 deep 休眠两个修复（内核 deb `6037bd20` 带 0031，启动包 scp.fex =
 b51ac23b，源码已提交：2e516bf/11836c8/29377d4），刷卡后按序验收：
 
