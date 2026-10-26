@@ -1,4 +1,4 @@
-# 让 E902 真正跑起来的唯一路径：bl31 / u-boot 启动链（运行手册）
+# 让 E902 真正跑起来的唯一路径：bl31 / u-boot 启动链（运行手册）（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41）
 
 日期：2026-09-22 · 依据：`FINDINGS-LEDGER.md`（F1–F9、T1–T9）、u-boot 源码逐处引用
 
@@ -7,11 +7,11 @@
 | 证据 | 结论 |
 |---|---|
 | `FINDINGS-LEDGER.md` T4/T5/T6/T9：连"第一条指令"的标记都写不进 SRAM | E902 **从未从我们设置的向量取指**，不是固件 bug |
-| 手册 5.2.3（`E902_CFG` 仅 8 个寄存器）、4.2.5.24（`RISCV_BGR` 只有 `RISCV_CFG_RST` + 两个门控）、`ccu-sun60iw2-r.c:221-234` | **软件侧不存在 E902 内核复位位** |
-| 手册 5.2.4.8 原文："It is the running PC address when E902 reset **is released**" | 释放复位这件事只发生在启动流程里 |
+| 手册 5.2.3（`E902_CFG` 仅 8 个寄存器）、4.2.5.24（`RISCV_BGR` 只有 `RISCV_CFG_RST` + 两个门控）、`ccu-sun60iw2-r.c:221-234` | **软件侧不存在 E902 内核复位位**（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41） |
+| 手册 5.2.4.8 原文："It is the running PC address when E902 reset **is released**" | 释放复位这件事只发生在启动流程里（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41） |
 
 `RISCV_BGR` bit0 只是**时钟门控**：写 0 停时钟、写 1 恢复时钟，内核**从原地继续跑**，PC 不会被重定位。
-所以"停核 → 换固件 → 设向量 → 放复位"这个链条缺了关键一环，且该环节软件不可达。
+所以"停核 → 换固件 → 设向量 → 放复位"这个链条缺了关键一环，且该环节软件不可达。（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41）
 
 ## 2. 官方启动链（源码实证）
 

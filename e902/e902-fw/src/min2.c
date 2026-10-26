@@ -22,6 +22,19 @@ void soc_early_init(void)
 	/* intentionally empty */
 }
 
+/* start.S references these; min2 never enables interrupts, so just park */
+void trap_handler(void)
+{
+	for (;;)
+		;
+}
+
+void default_isr(void)
+{
+	for (;;)
+		;
+}
+
 void main(void)
 {
 	volatile unsigned int *p = (volatile unsigned int *)SCRATCH;

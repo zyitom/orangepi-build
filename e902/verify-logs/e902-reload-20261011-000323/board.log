@@ -1,0 +1,24 @@
+--- 1: status ---
+CPUCFG8   0x07050008 = 0x00000001  (bit0=1, E902 running)
+RST_START 0x07032204 = 0x40004000
+RISCV_BGR 0x0701021c = 0x00010003  (print only)
+scratch   E902 0x4001E000 (ARM 0x0005E000): word0=0x0a92216a word1=0x0a924172
+WARNING: the next step stops the vendor SCP.  Suspend/poweroff/reboot may
+hang afterwards; recovery is a POWER CYCLE.  SD card untouched.
+--- 3: hold E902 in reset, wait 50 ms ---
+hold: CPUCFG8 readback = 0x00000000 (bit0=0)
+--- 2: clear scratch (core held) ---
+scratch = 0x00000000 0x00000000
+--- 4: load + verify ---
+load: 768 bytes -> E902 0x40020000 (ARM 0x00060000), 192 words: verify ok
+--- 5: RST_START := 0x40020000 ---
+RST_START readback = 0x40020000
+--- 6: release E902 ---
+release: CPUCFG8 readback = 0x00000001 (bit0=1)
+--- 7: sample scratch x5, 100 ms apart ---
+sample 0: word0=0xe902c0de word1=0x0032e665
+sample 1: word0=0xe902c0de word1=0x0065cd46
+sample 2: word0=0xe902c0de word1=0x0098b41b
+sample 3: word0=0xe902c0de word1=0x00cb9a7c
+sample 4: word0=0xe902c0de word1=0x00fe80f6
+RESULT: E902 restarted from 0x40020000

@@ -2,7 +2,7 @@
 
 日期：2026-09-22 · 前置阅读：`FINDINGS-LEDGER.md`（T1–T12）、`BL31-PATH-RUNBOOK.md`、`RISCV-IMPACT`（见 `RECOVERY-AND-HANDOFF.md` §7.2）
 
-**已确认的事实（不再重复论证）**：软件侧没有 E902 内核复位位；`RISCV_BGR` bit0 只是时钟门控；
+**已确认的事实（不再重复论证）**：非安全世界没有 E902 内核复位位（复位由 bl31 的 SMC `0x8000ff10` 释放；10-10 补充：从 Linux 内核模块直接调这个 SMC 是本文没考虑的选项 4，未测试）；`RISCV_BGR` bit0 只是时钟门控；
 这版 u-boot **没有** `smc` 命令；CPUS 电源域控制寄存器未公开。所以要让内核执行我们的代码，
 **必须动启动介质**，或者改 u-boot 后刷写。
 

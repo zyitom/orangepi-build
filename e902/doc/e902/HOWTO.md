@@ -1,6 +1,6 @@
 > ⚠️ **2026-09-22 更正**：本文档中"可以从 Linux 停核/换固件/启动 E902"的说法已被上板实测推翻，
 > 详见 `doc/e902/CORRECTION-2026-09-22.md` 与 `doc/e902/FINDINGS-LEDGER.md`。
-> 小核复位只能由 bl31 释放。
+> 小核复位只能由 bl31 释放。（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41）
 
 # E902 开发操作手册
 

@@ -6,7 +6,7 @@ Orange Pi Zero 3W（全志 A733）CPUS 域里有一颗玄铁 E902 RISC-V 小核�
 
 ## 现状（2026-09-24）
 
-- **板上已换成厂商源码构建的固件**（`vendor-scp/`，sha256 `302deda8…`）。2026-09-24 刷入后已连续重启 3 次，每次 bl31 都报
+- **板上已换成厂商源码构建的固件**（`vendor-scp/`，当前 sha256 `b51ac23b…`，含 2026-10-10 的 deep 休眠修复，见 `doc/deep-suspend-HANDOFF.md`；下面是 09-24 首次换固件时的记录，当时是 `302deda8…`）。2026-09-24 刷入后已连续重启 3 次，每次 bl31 都报
   `arisc version: [0170020e…-dirty]` 并完成握手；R-CCU 定时器时钟寄存器读到 `0x41`（mux 4），说明 26 MHz 修正已生效（台账 T37）。
   固件本身基于全志公开的 Tina 5.0 `arisc` + `dramlib`，打了 3 个补丁，
   其中最关键的一个把 S_TIMER 的时钟源从 26 MHz 的 DCXO 改到 24 MHz 的 SYS_CLK24M。
@@ -53,7 +53,15 @@ e902/
    SYS_CLK24M / pll-ref（R-CCU mux 4）。
 2. **改 `scp` 条目后必须重算启动包的 `add_sum`**，否则 boot0 拒绝启动包，板子进 FEL。`tools/bootpkg.py` 会处理。
 3. **bl31 的 mailbox RPC 没有超时**。自研固件必须轮询 ch3、同步请求原样回显，不能发未经请求的包（台账 T29/T30）。
-4. 软件侧**没有** E902 内核复位位，唯一的启动路径是 boot0 载入 + bl31 放复位（台账 T9–T12）。
+4. **E902 内核复位位 = R_CPUCFG+0x8（`0x07050008`）bit0，Linux 可读可写，已实测**（2026-10-11，台账 T41）：
+   写 0 停核 → 往 SRAM 写固件 → `RST_START`（`0x07032204`）设入口 → 写 1，小核从新入口启动。
+   工具 `tests/board/e902-reload.c`（`run <bin> <e902地址>`）。停掉厂商 SCP 后休眠/关机/重启可能卡住，要断电恢复。
+   下面是 10-10 的推断过程：
+   bl31 在 SIP SMC `0x8000ff10`（`ARM_SVC_ARISC_STARTUP`，启动时 u-boot 调一次）里，在打印
+   "set arisc reset to de-assert state" 和 "release arisc reset finish" 之间写了它（|= 1）；Linux 能读到它
+   （小核运行时读出 1）。T5/T6 的 9 种序列只动了 `RISCV_BGR`/`RST_START`，从没碰过它。
+   **Linux 写它能否停住/重启小核：未测试**。运行中调 `0x8000ff10` 本身会让 bl31 无限等小核的启动消息，
+   整机卡死，不能当重启手段（`linux/arisc_smc/README.md`）。以前"软件侧没有复位位、只能走启动流程"的说法作废。
 5. S_TIMER 寄存器布局是 `0x07091000 + 0x20*(n+1)`（不是手册写的 0x10 步长），每个定时器还要单独打开
    `R-CCU 0x100+4n` 的时钟。
 

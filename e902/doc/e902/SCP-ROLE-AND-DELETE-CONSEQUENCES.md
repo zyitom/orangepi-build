@@ -105,7 +105,7 @@ config ARISC_DEASSERT_BEFORE_KERNEL  bool "sunxi arisc deassert before kernel" #
 
 **后果**：
 - ✅ 板子**理论上能正常启动**（不需要任何握手）
-- ❌ **但 E902 会永远停在复位态、也没法被我们用**（软件侧没有复位源 —— 见 T9/T12）
+- ❌ **但 E902 会永远停在复位态、也没法被我们用**（软件侧没有复位源 —— 见 T9/T12）（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41）
 - ⚠️ 关机/重启路径可能报 `SCP error`（但那是软失败，不影响启动）
 
 **⇒ 这条路适合拿来做"SCP 到底对启动有多必需"的对照实验，但不解决你的目标。**
@@ -118,7 +118,7 @@ config ARISC_DEASSERT_BEFORE_KERNEL  bool "sunxi arisc deassert before kernel" #
 |---|---|
 | **直接删 `scp.fex`** | ❌ 构建失败（`dragon pack error`） |
 | **把 scp 内容清空/写错** | ❌ bl31 卡在 `wait arisc ready` → **板子起不来**（已实测） |
-| **`CONFIG_SUNXI_ARISC_EXIST=n` 重编 u-boot** | ⚠️ 板子能启动，但 **E902 永久不可用**（无软件复位） |
+| **`CONFIG_SUNXI_ARISC_EXIST=n` 重编 u-boot** | ⚠️ 板子能启动，但 **E902 永久不可用**（无软件复位）（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41） |
 | **替换成"会正确握手"的固件** ✅ | 板子启动 + E902 归我们 |
 
 **所以不是"删"，而是"替换"——而且现在知道握手至少是两阶段（startup notify + hard syn）。**

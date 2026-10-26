@@ -34,7 +34,7 @@
 | 时钟 | R-CCU 偏移 | 位 | 供谁 | 归属 | 证据 |
 |---|---|---|---|---|---|
 | `RISCV_24M_CLK` | `0x0210` | mux[25:24]，gate bit31 | E902 子系统 TIMESTAMP 时基 | 小核可配；boot0/厂商固件也配 | 手册 4.2.5.23（文本 13583）；`ccu-sun60iw2-r.c:174` `riscv_24m_clk` |
-| `RISCV_BGR` | `0x021C` | bit16 `RISCV_CFG_RST`、bit1 `RISCV_CFG_GATING`、bit0 `RISCV_GATING` | RISCV_CFG 寄存器块 + E902 内核总线时钟 | 共享（无内核复位位，见 §3） | 手册 4.2.5.24（文本 13613）；`ccu-sun60iw2-r.c:179,183` |
+| `RISCV_BGR` | `0x021C` | bit16 `RISCV_CFG_RST`、bit1 `RISCV_CFG_GATING`、bit0 `RISCV_GATING` | RISCV_CFG 寄存器块 + E902 内核总线时钟 | 共享（无内核复位位，见 §3）（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41） | 手册 4.2.5.24（文本 13613）；`ccu-sun60iw2-r.c:179,183` |
 | `S_SPI_CLK` | `0x0150` | M[4:0]、N[12:8]、mux[26:24]、gate bit31 | CPUS 域 S_SPI | 小核独占（大核 DTS 里 `disabled`） | 手册 4.2.5.12（文本 13303）；`ccu-sun60iw2-r.c:109`；DT `r_spi` `status="disabled"` |
 | `S_SPI_BGR` | `0x015C` | bit16 `S_SPI_RST`、bit0 `S_SPI_GATING` | 同上 | 小核独占 | 手册 4.2.5.13（文本 13344）；`ccu-sun60iw2-r.c:116,224` |
 | `S_MBOX_BGR`（CPUS 读侧） | `0x017C` | bit16 rst、bit0 gate | `S_MBOX 0x07094000` | 小核独占 | 手册 4.2.5.14（文本 13363）；`ccu-sun60iw2-r.c:128` |
@@ -58,11 +58,11 @@ CPU 变频不走小核：`ccu-sun60iw2-cpupll.c` 无任何 SMC 调用（大核�
 | `RST_BUS_R_MBOX` | R-CCU `0x017C` | bit16 | S_MBOX | `ccu-sun60iw2-r.c:225` |
 | `RST_BUS_R_UART0/1` | R-CCU `0x018C` | bit16/17 | S_UART0/1 | `ccu-sun60iw2-r.c:226,227` |
 | `RST_BUS_SPI0..4` | 主 CCU `0x0F04..0x0F2C` | bit16 | CPUX 域 5 个 SPI | `ccu-sun60iw2.c:2136-2140` |
-| **E902 内核复位** | **不存在于任何软件可见寄存器** | — | 只能由 bl31 在启动流程中释放 | 手册 5.2.3 `E902_CFG` 寄存器清单（仅 8 个，无复位寄存器，文本 18371-18385）；R-CCU 复位表全表（`ccu-sun60iw2-r.c:221-234`）无 `RST_BUS_RISCV` |
+| **E902 内核复位** | **R_CPUCFG+0x8（`0x07050008`），手册未公开** | bit0（1 = 运行，0 = 复位保持） | Linux 可读可写，已实测停核/换固件/从 `RST_START` 重启（台账 T41，`tests/board/e902-reload.c`） | 手册 5.2.3 `E902_CFG` 寄存器清单（仅 8 个，无复位寄存器，文本 18371-18385）；R-CCU 复位表全表（`ccu-sun60iw2-r.c:221-234`）无 `RST_BUS_RISCV` |
 
 `E902_RST_START_ADDR`（`E902_CFG + 0x0204`）：手册原文 —— *"It is the running PC address when E902 reset
 is released. Before this, configure the register as dynamic configuration is not supported."*（文本 18550-18560）。
-即：**该寄存器是"复位释放时的 PC"，复位本身由启动流程释放，软件无法自己再释放一次**。
+即：**该寄存器是"复位释放时的 PC"，复位本身由启动流程释放，软件无法自己再释放一次**。（2026-10-11 作废：复位位是手册未公开的 R_CPUCFG+0x8 bit0，Linux 可直接停核/换固件/重启，见 FINDINGS-LEDGER.md T41）
 这一点是本次任务的核心结论，2026-09-22 已实测复现，见 `FINDINGS-LEDGER.md`。
 
 ---

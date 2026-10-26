@@ -19,7 +19,7 @@
 | F2 | `SRAM_A2` 双地址换算正确，写入可读回校验 | **observed** | T3 `verify ok (5896 bytes read back identical)` |
 | F3 | 往 `0x40020000` 写固件不会破坏厂商镜像 | **observed** | T3 加载前后 `0x40004000` 前 16 字节一致 |
 | F4 | 只改 `RISCV_BGR` 时钟门控**无法**让 E902 从新向量开始执行 | **reproduced** | T4/T5/T6：探针固件 scratch 恒为 0 |
-| F5 | R-CCU / E902_CFG 里**不存在**软件可见的 E902 内核复位位 | **observed**（手册+代码） | 手册 5.2.3、4.2.5.24；`ccu-sun60iw2-r.c:221-234` |
+| F5 | R-CCU / E902_CFG 里**不存在**软件可见的 E902 内核复位位 | **observed**（手册+代码） | 手册 5.2.3、4.2.5.24；`ccu-sun60iw2-r.c:221-234`。**10-10 限定**：指非安全世界可见、手册公开的寄存器；bl31 在 SMC 0x8000ff10 里一定写了某个寄存器放复位（未公开或仅安全世界可写），运行时从内核调该 SMC 未测试 |
 | F6 | 因此 Linux 侧"借用核"（stop→load→set vector→release）路线不成立 | **confirmed**（F4 复现 + F5 反证：没有复位源就不可能重定位 PC） | F4 + F5 |
 | F7 | MSGBOX 收中断号 48 是手册正确值（旧笔记怀疑的 39 是错的） | **observed**（手册文本） | 手册表 12-2 文本 33904 |
 | F8 | 固件能在硬件上收发 MSGBOX | **not reproduced**（因 F6，固件根本没跑） | T7 无任何消息 |
@@ -1761,3 +1761,43 @@ T33 的公开 arisc 源码缺 3 个 OEM 私有 DRAM 函数（`dram_power_save_pr
 - 影响：Linux 自补丁 0029 起启用 SoC RTC。**gintc.c v5 那版实验固件不要再刷**（会改写 RTC/时钟控制
   寄存器）；继续做 E902 侧 GIC 中断转发时，以 0x02056000 为基址重新设计实验（先只读
   SYS_INT_STATE，确认有活动源的位会动，再置 INTC_CONFIG_REG 对应位）。
+
+
+## T40（2026-10-10）：bl31 的 ARISC_STARTUP 反汇编 —— E902 复位位很可能是 R_CPUCFG+0x8
+
+`monitor.fex`（基址 0x48000000）SIP 分发 0x480021e4，`0x8000ff10` → 处理函数 0x4800ae88（静态分析由 GLM
+子代理做、关键指令人工逐条核对；它把下面两个地址读错成 0x07058000 / 0x05005120，已更正）：
+
+1. `0x0709010c = arg1`（RTC_RECORD，SCP 启动时读）；2. 从固定 DRAM 0x48100000 拷 0x28000 字节到 CPUS SRAM
+（ARM 侧 0x00040000）；3. 打印 "set arisc reset to de-assert state"；4. 五次写：`0x0701021c = 0x00010003`、
+`0x07032204 = 0x40004000`、**`0x07050008 |= 1`**、`0x07010210 |= 1<<31`、`0x50005120 &= ~1`；
+5. 打印 "release arisc reset finish"；6. **无超时**轮询 ARM msgbox 等小核发类型 0x90（STARTUP_NOTIFY）。
+没有"已启动"保护。
+
+板上只读核对（Linux，devmem）：`0x07050008 = 0x1`、`0x0701021c = 0x00010003`、`0x07032204 = 0x40004000`、
+`0x07010210 = 0x80000000`；`/proc/iomem` 里 `0x50005120` 属于 System RAM（非 reserved）→ 不是寄存器。
+结论：**F5 只对"手册公开的寄存器"成立**；复位位最可能是 R_CPUCFG+0x8 bit0（手册与厂商头文件都没定义 +0x8），
+Linux 可读，可写性未测。运行中调 `0x8000ff10` 会让调用核卡死在 EL3（等不到 0x90），不能用。
+实验模块：`e902/linux/arisc_smc/`（mode 0 只读；mode 1 = `0x8000ff42` 只读探针；mode 2 = ff10，预期卡死）。
+
+## T41（2026-10-11）：实测 —— Linux 写 R_CPUCFG+0x8 bit0 就能停核、换固件、重启 E902
+
+工具 `e902/tests/board/e902-reload.c`（代码由 GLM 子代理写、人工审过：把"清 scratch"挪到停核之后，
+那块地址在厂商 SCP 自己的 RAM 里），板上 `gcc` 编译，root 运行 `run fw_min2.bin 0x40020000`，
+之前关掉 cpuidle state1/2。日志 `verify-logs/e902-reload-20261011-000323/`：
+
+```
+CPUCFG8 0x07050008 = 0x00000001, RST_START = 0x40004000, RISCV_BGR = 0x00010003
+hold:    CPUCFG8 readback = 0x00000000
+load:    768 bytes -> E902 0x40020000 (ARM 0x00060000): verify ok
+RST_START readback = 0x40020000
+release: CPUCFG8 readback = 0x00000001
+sample 0..4: word0=0xe902c0de word1=0x0032e665 -> 0x00fe80f6（每 100 ms +约 330 万）
+RESULT: E902 restarted from 0x40020000
+```
+
+结论：**F5 与 T4/T5/T6 的"软件侧无复位位"结论作废**——复位位就是手册未公开的 R_CPUCFG+0x8 bit0，
+非安全世界可读可写。T4 当年探针不跑，是因为只动了 `RISCV_BGR`/`RST_START`、没碰这一位。
+副作用：厂商 SCP 被停，A55 侧 Linux 继续正常运行（实验后 ssh/控制台无异常），但休眠/关机/重启
+依赖 SCP，需断电恢复。下一步可试：同样方式把厂商 SCP 镜像重新装回去（需要确认它在 SRAM 里的布局，
+bl31 是把 DRAM 0x48100000 处 0x28000 字节拷到 E902 0x40000000、入口 0x40004000）。
