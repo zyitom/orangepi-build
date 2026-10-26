@@ -89,6 +89,9 @@ make "$DEFCONFIG"
 make -j"$(nproc)" LICHEE_DRAMLIB_PATH="$REF/dramlib" MARCH_FLAGS="$MARCH"
 
 cp scp.bin "$OUT/$NAME.bin"
+# libdram must program boot0's LPDDR5 address map, or DRAM comes back from
+# deep standby with every 64-byte block moved (see the tool's header)
+python3 "$E/tools/scp-addrmap-boot0.py" scp.elf "$OUT/$NAME.bin"
 cp scp.elf "$OUT/$NAME.elf"
 cd "$OUT"
 { grep -v " $NAME.bin\$" SHA256SUMS 2>/dev/null || true; sha256sum $NAME.bin; } > SHA256SUMS.tmp
@@ -100,3 +103,11 @@ echo "built $OUT/$NAME.bin: $sz bytes, sha256 $(sha256sum $NAME.bin | cut -d' ' 
 # SRAM A2 budget: image is loaded at 0x40004000, stack sits at 0x4002EC00
 end=$(riscv64-unknown-elf-nm $NAME.elf | awk '$3=="_end"||$3=="__bss_end"||$3=="_ebss"{print $1; exit}')
 [ -n "$end" ] && echo "bss end 0x$end (must stay below the stack at 0x4002ec00)"
+# The stack grows down from 0x4002ec00 into whatever .bss leaves free. A debug
+# build with 1636 bytes left overflowed on the standby path (10-09: the SCP
+# went silent right after the last "cpu op req"); 1988 bytes still worked.
+if [ -n "$end" ]; then
+	room=$((0x4002ec00 - 0x$end))
+	echo "stack room $room bytes"
+	[ $room -ge 2048 ] || { echo "ERROR: less than 2 KiB of stack left -- drop debug code"; exit 1; }
+fi

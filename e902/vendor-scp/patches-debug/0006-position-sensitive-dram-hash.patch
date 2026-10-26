@@ -1,0 +1,62 @@
+From: zyi
+Subject: [PATCH] standby: position-sensitive DRAM hash across standby (debug)
+
+The BL31 dump (0007) is the file with its 64-byte blocks permuted inside
+each 64 KiB window, e.g. SCP offset 0x100 holds file offset 0x200 and
+0x8040 holds 0x140. A word sum is blind to such a permutation, so the
+"dram sum ok" lines never showed whether the restored controller maps
+addresses the way boot0 did. Hash every word together with its index
+before the save and after the restore, and print a few words at fixed
+offsets both times: if the layout changes across standby, the hash does.
+
+--- a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
++++ b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+@@ -351,6 +351,21 @@
+ #define DBG_KERN_BASE	0x41000000
+ #define DBG_SUM_LEN	0x10000
+ static u32 dbg_sum_bl31, dbg_sum_kern;
++static u32 dbg_hash_bl31, dbg_hash_kern;
++
++/* the plain sum cannot see blocks that changed places: the 10-09 BL31 dump
++ * showed the SCP's view of DRAM is the ARM view with 64-byte blocks
++ * permuted inside each 64 KiB, which a sum is blind to. This hash depends
++ * on where each word sits, so it tells "same layout" from "same words". */
++static u32 dbg_dram_hash(u32 base, u32 len)
++{
++	volatile u32 *p = (volatile u32 *)base;
++	u32 h = 0x811c9dc5, i = 0;
++
++	while (p < (volatile u32 *)(base + len))
++		h = (h ^ (*p++ + i++)) * 16777619;
++	return h;
++}
+ 
+ static u32 dbg_dram_sum(u32 base, u32 len)
+ {
+@@ -843,6 +858,11 @@
+ 
+ 	dbg_sum_bl31 = dbg_dram_sum(DBG_BL31_BASE, DBG_SUM_LEN);
+ 	dbg_sum_kern = dbg_dram_sum(DBG_KERN_BASE, DBG_SUM_LEN);
++	dbg_hash_bl31 = dbg_dram_hash(DBG_BL31_BASE, DBG_SUM_LEN);
++	dbg_hash_kern = dbg_dram_hash(DBG_KERN_BASE, DBG_SUM_LEN);
++	LOG("pre  %x: %x %x %x %x\n", DBG_BL31_BASE + 0x100,
++	    readl(DBG_BL31_BASE + 0x100), readl(DBG_BL31_BASE + 0x140),
++	    readl(DBG_BL31_BASE + 0x180), readl(DBG_BL31_BASE + 0x8040));
+ 
+ 	dram_power_save_process((void *)(&dts_dram_para[0]));
+ 	LOG("dram save done\n");
+@@ -860,6 +880,14 @@
+ 		LOG("dram sum bl31 %x -> %x %s, kernel %x -> %x %s\n",
+ 		    dbg_sum_bl31, b, b == dbg_sum_bl31 ? "ok" : "CHANGED",
+ 		    dbg_sum_kern, k, k == dbg_sum_kern ? "ok" : "CHANGED");
++		b = dbg_dram_hash(DBG_BL31_BASE, DBG_SUM_LEN);
++		k = dbg_dram_hash(DBG_KERN_BASE, DBG_SUM_LEN);
++		LOG("dram hash bl31 %x -> %x %s, kernel %x -> %x %s\n",
++		    dbg_hash_bl31, b, b == dbg_hash_bl31 ? "ok" : "CHANGED",
++		    dbg_hash_kern, k, k == dbg_hash_kern ? "ok" : "CHANGED");
++		LOG("post %x: %x %x %x %x\n", DBG_BL31_BASE + 0x100,
++		    readl(DBG_BL31_BASE + 0x100), readl(DBG_BL31_BASE + 0x140),
++		    readl(DBG_BL31_BASE + 0x180), readl(DBG_BL31_BASE + 0x8040));
+ 	}
+ 
+ 	/* calc dram checksum */

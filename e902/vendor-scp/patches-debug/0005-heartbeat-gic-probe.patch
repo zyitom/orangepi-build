@@ -1,0 +1,59 @@
+From: zyi
+Subject: [PATCH] standby: heartbeat probes the GIC (debug)
+
+10-09 retest: DRAM survives, CPU0 is powered and stays in INSTRRUN
+(C0_CPU0_STATUS0 0x1000, never WFI/WFE) for minutes, yet BL31 sends no
+restore notify and prints nothing. Disassembly of monitor.fex: the plat
+pwr_domain_suspend_finish (0x48008790) runs the GIC init (distributor,
+then GIC-600 redistributor power-on and wake) before it sends the
+SSTANDBY_RESTORE_NOTIFY over the msgbox, and all of those GIC loops spin
+without a timeout; the msgbox is still empty, the spinlocks would show
+WFE. So the heartbeat now also prints the GIC clock (CCU 0x560) with
+NSI/MBUS, and -- only when that gate is open -- GICD_CTLR and CPU0's
+GICR_CTLR/WAKER/PWRR.
+
+--- a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
++++ b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+@@ -410,6 +410,34 @@
+ 	}
+ }
+ 
++/* where BL31's warm boot spins: psci_warmboot_entrypoint -> plat
++ * suspend_finish -> GIC init comes before the restore-notify message, and
++ * every GIC-600 step polls without a timeout (GICD_CTLR.RWP, GICR_PWRR
++ * group-in-transit, GICR_WAKER.ChildrenAsleep, GICR_CTLR.RWP). Running
++ * values for reference (10-09): GIC_CFG 83000000, GICD_CTLR 12, GICR0
++ * CTLR/WAKER/PWRR all 0. The GIC registers are read only when its clock
++ * gate is open, so an unclocked GIC cannot hang the SCP bus. */
++#define DBG_CCU_GIC_CFG		0x02002560
++#define DBG_CCU_NSI_CFG		0x02002580
++#define DBG_CCU_MBUS_CFG	0x02002588
++#define DBG_GICD_CTLR		0x03400000
++#define DBG_GICR0_CTLR		0x03460000
++#define DBG_GICR0_WAKER		0x03460014
++#define DBG_GICR0_PWRR		0x03460024
++
++static void dbg_gic_probe(void)
++{
++	u32 gic = readl(DBG_CCU_GIC_CFG);
++
++	LOG("hb: clk gic %x nsi %x mbus %x\n", gic,
++	    readl(DBG_CCU_NSI_CFG), readl(DBG_CCU_MBUS_CFG));
++	if (!(gic & (1U << 31)))
++		return;
++	LOG("hb: gicd ctlr %x\n", readl(DBG_GICD_CTLR));
++	LOG("hb: gicr0 ctlr %x waker %x pwrr %x\n", readl(DBG_GICR0_CTLR),
++	    readl(DBG_GICR0_WAKER), readl(DBG_GICR0_PWRR));
++}
++
+ static void dbg_resume_heartbeat(void)
+ {
+ 	static u32 last_hms, beats;
+@@ -434,6 +462,7 @@
+ 	LOG("hb: c0 ctrl %x st %x clrst %x sysrst %x\n",
+ 	    readl(DBG_C0_CPU0_CTRL), readl(DBG_C0_CPU0_STATUS0),
+ 	    readl(DBG_C0_RST_CTRL), readl(DBG_CPU_SYS_RST));
++	dbg_gic_probe();
+ }
+ 
+ static void wait_wakeup(void)

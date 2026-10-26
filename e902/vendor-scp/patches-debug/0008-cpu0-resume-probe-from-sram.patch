@@ -1,0 +1,64 @@
+From: zyi
+Subject: [PATCH] standby: start CPU0 through an SRAM probe that prints its DRAM view (debug)
+
+The SCP sees BL31 with its 64-byte blocks permuted after the restore
+(position-sensitive hash 4cb8819c -> 5a3e8c38 on every run, whatever the
+mr1/mr2/tpr10 values or the SMC interleave), but that hash is taken
+inside dram_resume, before nsi_resume and device_resume, and only shows
+the SCP's own path to DRAM. Point CPU0's reset vector at a 256-byte
+AArch64 probe in SRAM A2 that prints the BL31 warm entry word and a few
+BL31/kernel words on UART0 and then branches to the real entry, so the
+A55 console shows whether CPU0 runs and what it reads.
+
+--- a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
++++ b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+@@ -453,6 +453,40 @@
+ 	    readl(DBG_GICR0_WAKER), readl(DBG_GICR0_PWRR));
+ }
+ 
++/* A55-side view of DRAM after the restore: CPU0 first runs this probe
++ * from SRAM A2 (E902 0x4002f800 = ARM 0x0006f800, the unused tail of the
++ * SCP region after its stack), which prints the BL31 warm entry word and
++ * a few BL31/kernel words on UART0 and then branches to the real entry.
++ * SRAM does not depend on the DRAM controller, so this shows whether CPU0
++ * runs at all and whether it sees BL31 the way the SCP does. Source:
++ * e902/tests/board/cpu0-resume-probe.S. */
++#define DBG_ARMPROBE_SCP	0x4002f800
++#define DBG_ARMPROBE_ARM	0x0006f800
++static const u32 dbg_armprobe[] = {
++	0xd2800014, 0xf2a04a14, 0x10000756, 0x94000018, 0x10000557, 0xf84086f8,
++	0xb4000158, 0xaa1803e0, 0x94000019, 0x528007a0, 0x9400000d, 0xb9400300,
++	0x94000015, 0x52800400, 0x94000009, 0x17fffff6, 0x528001a0, 0x94000006,
++	0x52800140, 0x94000004, 0xd2804500, 0xf2a90000, 0xd61f0000, 0xb9401681,
++	0x362fffe1, 0x39000280, 0xd65f03c0, 0xaa1e03fd, 0x384016c0, 0x34000060,
++	0x97fffff9, 0x17fffffd, 0xd65f03a0, 0xaa1e03fc, 0x2a0003e2, 0x52800383,
++	0x1ac32444, 0x12000c84, 0x7100289f, 0x1100c080, 0x11015c85, 0x1a80a0a0,
++	0x97ffffed, 0x71001063, 0x54ffff0a, 0xd65f0380, 0x48000228, 0x00000000,
++	0x48000100, 0x00000000, 0x48000140, 0x00000000, 0x48000180, 0x00000000,
++	0x48008040, 0x00000000, 0x41000000, 0x00000000, 0x00000000, 0x00000000,
++	0x635b0a0d, 0x20307570, 0x626f7270, 0x00205d65
++};
++
++static u32 dbg_armprobe_install(u32 entry)
++{
++	u32 i;
++
++	for (i = 0; i < sizeof(dbg_armprobe) / sizeof(dbg_armprobe[0]); i++)
++		writel(dbg_armprobe[i], DBG_ARMPROBE_SCP + 4 * i);
++	LOG("armprobe: %d words at %x, then %x\n",
++	    (u32)(sizeof(dbg_armprobe) / sizeof(dbg_armprobe[0])), DBG_ARMPROBE_ARM, entry);
++	return DBG_ARMPROBE_ARM;
++}
++
+ static void dbg_resume_heartbeat(void)
+ {
+ 	static u32 last_hms, beats;
+@@ -1625,7 +1659,7 @@
+ 
+ 	dbg_uart0_open();
+ 	LOG("cpu0 start at %x\n", resume_entry);
+-	cpucfg_cpu_resume(resume_entry);
++	cpucfg_cpu_resume(dbg_armprobe_install(resume_entry));
+ 	save_state_flag(REC_ESTANDBY | REC_ENTER_EXIT | 0xC);
+ 
+ 	wait_cpu0_resume();

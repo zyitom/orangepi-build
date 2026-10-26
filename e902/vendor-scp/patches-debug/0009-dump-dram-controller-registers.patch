@@ -1,0 +1,51 @@
+From: zyi
+Subject: [PATCH] standby: dump DRAM controller registers before save and after restore (debug)
+
+The CPU0 SRAM probe (0008) settled it: the A55 reads the same permuted
+BL31 the SCP does after the restore (warm entry word 17fffff5 instead of
+d2810600), so the DRAM address mapping really differs from the one boot0
+set up. Print the address-map block (0x0a130000), both channel blocks
+and the sys block before the save and right before CPU0 is started.
+
+--- a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
++++ b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+@@ -487,6 +487,23 @@
+ 	return DBG_ARMPROBE_ARM;
+ }
+ 
++/* DRAM controller registers after the restore, to diff against the values
++ * boot0 left (read with devmem on the running board, 10-10): the address
++ * map block 0x0a130000 (written by mctl_com_set_controller_address_map),
++ * the two channel blocks and the sys block. */
++static void dbg_mctl_dump(const char *when)
++{
++	static const u32 base[] = { 0x0a130000, 0x0a110000, 0x0a510000, 0x0a020000 };
++	u32 i, j;
++
++	for (i = 0; i < sizeof(base) / sizeof(base[0]); i++) {
++		LOG("mctl %s %x:", when, base[i]);
++		for (j = 0; j < 16; j++)
++			LOG(" %x", readl(base[i] + 4 * j));
++		LOG("\n");
++	}
++}
++
+ static void dbg_resume_heartbeat(void)
+ {
+ 	static u32 last_hms, beats;
+@@ -639,6 +656,7 @@
+ 	    readl(DBG_BL31_BASE + 0x100), readl(DBG_BL31_BASE + 0x140),
+ 	    readl(DBG_BL31_BASE + 0x180), readl(DBG_BL31_BASE + 0x8040));
+ 
++	dbg_mctl_dump("pre");
+ 	dram_power_save_process((void *)(&dts_dram_para[0]));
+ 	LOG("dram save done\n");
+ }
+@@ -1657,6 +1675,7 @@
+ 	device_resume();
+ 	save_state_flag(REC_ESTANDBY | REC_ENTER_EXIT | 0xB);
+ 
++	dbg_mctl_dump("post");
+ 	dbg_uart0_open();
+ 	LOG("cpu0 start at %x\n", resume_entry);
+ 	cpucfg_cpu_resume(dbg_armprobe_install(resume_entry));
