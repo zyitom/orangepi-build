@@ -29,15 +29,37 @@ def on_term(*_):
 signal.signal(signal.SIGTERM, on_term)
 signal.signal(signal.SIGINT, on_term)
 
+
+def open_port():
+    # the adapter can drop off the bus and re-enumerate mid-capture (FT232H,
+    # 10-09 deep retest): keep retrying the same path instead of dying
+    while not stop:
+        try:
+            return serial.Serial(tty, baud, timeout=0.2)
+        except (serial.SerialException, OSError):
+            time.sleep(0.5)
+    return None
+
+
 t0 = time.monotonic()
-port = serial.Serial(tty, baud, timeout=0.2)
+port = open_port()
 port.reset_input_buffer()
 at_line_start = True
 with open(out, "wb", buffering=0) as f:
     f.write(b"# %s @%d, host start %s\n" % (tty.encode(), baud,
             time.strftime("%Y-%m-%d %H:%M:%S").encode()))
     while not stop and (limit is None or time.monotonic() - t0 < limit):
-        data = port.read(4096)
+        try:
+            data = port.read(4096)
+        except (serial.SerialException, OSError):
+            port and port.close()
+            f.write(b"\n[+%8.3f] # %s disconnected, reopening\n"
+                    % (time.monotonic() - t0, tty.encode()))
+            at_line_start = True
+            port = open_port()
+            if port is None:
+                break
+            continue
         if not data:
             continue
         stamp = b"[+%8.3f] " % (time.monotonic() - t0)
@@ -50,4 +72,4 @@ with open(out, "wb", buffering=0) as f:
             if b == 0x0A:
                 at_line_start = True
         f.write(bytes(buf))
-port.close()
+port and port.close()

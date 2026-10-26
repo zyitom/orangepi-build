@@ -52,6 +52,7 @@ for t in $FTDI_TTY $ARM_TTY; do
 	pkill -f "^cat $t\$" 2>/dev/null
 	pkill -f "serial-cap.py $t " 2>/dev/null
 done
+pkill -f "serial-cap.py /dev/serial/by-id/" 2>/dev/null
 CAP_PIDS=""
 cleanup() { [ -n "$CAP_PIDS" ] && kill $CAP_PIDS 2>/dev/null; wait 2>/dev/null; }
 trap cleanup EXIT
@@ -68,7 +69,9 @@ if [ $NOFLASH = 0 ]; then
 fi
 
 echo "=== 2. capture SCP + ARM consoles across the test ==="
-python3 "$E/tools/serial-cap.py" "$FTDI_TTY" 57600 "$OUT/e902.log" &
+# capture via the by-id link: if the adapter re-enumerates mid-run it may come
+# back under another ttyUSB number, and serial-cap.py reopens the same path
+python3 "$E/tools/serial-cap.py" "$(ls /dev/serial/by-id/usb-FTDI_*-if00-port0 | head -1)" 57600 "$OUT/e902.log" &
 CAP_PIDS="$!"
 if [ -n "$ARM_TTY" ] && [ -c "$ARM_TTY" ]; then
 	python3 "$E/tools/serial-cap.py" "$ARM_TTY" 115200 "$OUT/arm.log" &
@@ -134,6 +137,10 @@ else
 	# patches-debug/0004): use it so the next run needs no power cycle
 	if [ "${RESCUE:-1}" = 1 ] && tr -d '\r' < $OUT/e902.log | grep -qa "type RST on this console"; then
 		echo "board parked in wait_cpu0_resume: sending RST on the SCP console"
+		# the FT232H may have re-enumerated during the wait (it did on 10-09):
+		# the reopened tty is back at 9600, so set the baud again before writing
+		FTDI_TTY=$(readlink -f /dev/serial/by-id/usb-FTDI_*-if00-port0 2>/dev/null | head -1)
+		stty -F $FTDI_TTY 57600 raw -echo
 		printf 'RST' > $FTDI_TTY
 		for i in $(seq 36); do sleep 5; B true 2>/dev/null && { echo "board back after $((i * 5)) s"; break; }; done
 	fi
