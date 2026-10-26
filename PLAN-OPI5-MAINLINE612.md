@@ -330,3 +330,59 @@ configure 参数与 §五.5 完全一致；Kbuild 对象集与 6.1 模板逐字�
 **P3/P4 未开始**。板上部署顺序（SSH 已通，直接 scp）：src612 整包上板 →
 reinstall-ec-modules 思路对 6.12.114 的 modules_install → ecat-native
 start → regression.sh 20。
+
+## 执行结果补录（P2 板上部署 ✅ · 2026-10-25）
+
+- **IgH 模块已上板**：`/lib/modules/6.12.114/ethercat/{master,devices/stmmac}/`
+  完整（ec_master.ko + ec_dwmac_rockchip.ko，vermagic 匹配），depmod rc=0。
+  `ecat-native start` → master **Idle attached**（Main: e2:9d:be:f1:8d:ab）→
+  stop → eth0 恢复 → SSH 不断，往返 rc=0（2026-10-26 复测同结果）。
+- **P2 验收状态**：构建侧+部署侧全绿；§一回归门禁（regression.sh 20 /
+  phase probe / cpu4 审计）**因从站设备不在手挂起**，设备到手即可跑
+  （栈已就绪，无遗留前置项）。
+- 板卫生（2026-10-26）：dnsmasq/lightdm 已 disable，`systemctl --failed`=0；
+  RTC hym8563 读取报错为已知噪音（时间走 chrony 同步）。
+
+## 执行结果（2026-10-25/26 · 周边硬件审计）
+
+从站设备不在手期间完成的镜像能力盘点与外围驱动工作：
+
+**CAN-FD DT 修复 ✅（板上环回实证）**：主线 rk3588-base.dtsi 的 CAN0/1/2
+节点缺 `resets`/`reset-names`、compatible 缺 v2 fallback、clock-names 用
+vendor 命名——rockchip_canfd probe -ENOENT。已按 schema 修齐（补丁
+`userpatches/kernel/mainline612/0002-rk3588-base-add-canfd-nodes-schema-contract.patch`
++ `0003-…-enable-can1-can2-m1-200m.patch`），板上 CAN0/CAN1 **环回收发
+PASS**（1Mbit 经典 CAN，字节校验正确）。硅限制：RK3568v3 quirk 表带
+RKCANFD_QUIRK_CANFD_BROKEN → **只按经典 CAN 验证，不声称 FD 数据相**
+（证据：`output/hw-audit-20261025/CAN-DTFIX-REVIEW.md`）。
+
+**GPU-hw1 试启动 PASS（用户批准的一次性实验）**：隔离套件 6.12.114-hw1
+（PANTHOR=y 内置）起板 1h49m 无异常；panthor 初始化 Mali-G610（CSF fw
+1.1.0）成功；**隔离 Mesa 25.0.7 + 系统 GLVND 包装真实无头渲染 PASS**
+（GLES 三角形 + FBO + glReadPixels 像素校验：中心红/角落蓝、1352 红像素；
+首次 rc3 失败系探针用错 EGL_PLATFORM_GBM_MESA 常量 0x31D6→0x31D7，修正后
+过）。系统 panfork Mesa 23.0（2022 UAPI 快照）不兼容 panthor，失败属预期，
+未改系统（证据：`output/hw-audit-20261025/gpu-hw1-trial-prep-20261025-230500/
+gpu-run-20261025-20261025-233923/coordinator-gpu-render-acceptance.json`）。
+**RGA PASS**：rockchip-rga（HW0x03.02，/dev/video0 V4L2 M2M，主线自带
+VIDEO_ROCKCHIP_RGA=y）copy + 90° 旋转逐字节比对 PASS。**NPU/MPP 不可用**：
+主线树无 rknpu / mpp_service 节点，属 vendor 树专属（差距清单：
+`output/hw-audit-20261025/DISPLAY-NPU-ISP-CODEC-GAP.md`）。
+
+**hw1 尾声 rmmod hantro_vpu 崩溃（树外实验模块，非默认内核问题）**：
+hw1 上加载树外编译的 hantro_vpu 做 JPEG 编码失败（fdba0800.iommu 页故障
+IOVA 0xc0/0x1c0，DTE valid=0），随后 rmmod 触发 synchronous external
+abort（hantro_remove 运行时挂起路径 regmap 读已断电寄存器；串口
+boot-vendor-test3.log:16889 起）。根因分析与修复建议另行归档。
+**默认主线 6.12.114 与本崩溃无关**（hw1 为一次性试启动套件）。
+
+**e2 恢复事件（2026-10-25）**：vendor 6.12.69-vendor+ 部署脚本一次误将
+顶层 lib/ 解到 / ——usr-merge 板上 /lib→usr/lib 是符号链接，真目录覆盖
+符号链接杀掉全部 exec 路径。恢复：两次备份回滚
+（`output/board-backup-20261025-e{1,2}-recovery-*`）。教训固化进
+`scripts/deploy-vendor612.sh` 注释（模块显式 /usr/lib/modules、setsid 防
+SSH 掉线、SHA 校验）。
+
+**周边硬件状态总表**：`output/HW-AUDIT-20261025-SUMMARY.md`。
+后续工作：GPU 合入默认内核方案（`output/mainline612/gpu-merge/`）、
+NPU 驱动修复（`output/npu-mpp-hw1mod/rknpu-fix3/`）——由子任务产出。

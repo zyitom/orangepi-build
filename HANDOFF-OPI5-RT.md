@@ -546,3 +546,23 @@ DOMAIN_QUEUE/SYNC_REF_TO/SYNC_SLAVES，domain_process 是用户态 mmap 访问�
   PLAN）。earlycon 日志一到即可定位层级：全静默=内核入口前死（PSCI/SMP/
   TF-A 嫌疑）；有输出看停在哪；若全程跑到 userspace 则是 getty/网卡模块
   的用户态问题（vendor 镜像只配了 ttyFIQ0 的 getty）。
+
+## ★ 主线 6.12 周边（2026-10-25/26 · 全量硬件审计与 EC 部署）
+
+P2 板上部署、CAN/GPU/RGA 结果、e2 事故、板卫生——明细全在 PLAN 文末
+"执行结果补录/执行结果（2026-10-25/26）"两节，此处只列交接要点：
+
+- **EC 栈就绪**：`/lib/modules/6.12.114/ethercat/` 双模块在位，start→
+  Idle attached→stop 往返干净；从站 P3 门禁等设备（PHU20+HI15 上电接
+  eth0 即可开跑，无其他前置）。
+- **ecat-native.sh 主线化改动**（本文件配套脚本）：主线 mdio core 在
+  unbind 后保持 PHY 硬复位——start 序列里 modprobe 前必须先解除（脚本
+  内置）；MAC 解析重构：主线读 netdev 现值（DT/u-boot 注入），6.1 仍走
+  serial 派生基址，EC_MAC 环境变量两内核通用。
+- **CAN0/1 环回 PASS**（补丁 0002/0003 上板）；**GPU 渲染 PASS**（hw1
+  隔离套件 + 隔离 Mesa 25.0.7）；**RGA PASS**（主线自带）；NPU/MPP 缺
+  主线节点（vendor 6.12.69-vendor+ 树里有，作候选路线保留）。
+- **usr-merge 血泪**：顶层 lib/ 别往 / 解——/lib→usr/lib 符号链接被真
+  目录覆盖 = 全系统 exec 死。deploy-vendor612.sh 已固化对策。
+- 硬件能力总表：`output/HW-AUDIT-20261025-SUMMARY.md`；GPU 合入与 NPU
+  修复方案在 `output/mainline612/gpu-merge/`、`output/npu-mpp-hw1mod/rknpu-fix3/`。
