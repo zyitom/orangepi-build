@@ -1,0 +1,15 @@
+
+[0293.97] query asyn msg
+[0293.97] MESSAGE FROM AC327
+[0293.97] state:2
+[0293.97] type:24
+[0293.97] attr:0
+[0293.98] count: 0x1
+[0293.98] sys op req
+[0293.99] state:1
+[0293.99] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[0294.00] reset
+[0294.00] restore bus status to 0x3a
+[0294.01] init twi succeeded
+[0294.01] stop send
+[0294.02]à

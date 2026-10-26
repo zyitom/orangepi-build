@@ -1,0 +1,66 @@
+# /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBB8C3B-if00-port0 @57600, host start 2026-10-09 23:53:08
+[+   1.002] [0020.00] ------------------------------
+[+   1.002] [0020.00] system tick:500
+[+   1.002] [0020.00] debug_mask:3
+[+   1.002] [0020.00] uart_buadrate:57600
+[+   1.002] [0020.01] stack free:612byte
+[+   5.808] [0024.78] query asyn msg
+[+   5.808] [0024.78] MESSAGE FROM AC327
+[+   5.808] [0024.78] state:2
+[+   5.808] [0024.79] type:26
+[+   5.808] [0024.79] attr:2
+[+   5.808] [0024.79] count: 0x1
+[+   5.808] [0024.80] set wakeup src req
+[+   5.808] [0024.80] wakeup_root_irq: 200
+[+   5.808] [0024.81] WRN:ignore wake source 200 (r_pio level IRQ)
+[+   5.808] [0024.82] send feedback message
+[+   5.808] [0024.82] feedback hard syn message : 26
+[+   5.808] [0024.83] query asyn msg
+[+   5.808] [0024.83] MESSAGE FROM AC327
+[+   5.808] [0024.84] state:2
+[+   5.808] [0024.84] type:26
+[+   5.808] [0024.85] attr:2
+[+   5.808] [0024.85] count: 0x1
+[+   5.808] [0024.85] set wakeup src req
+[+   5.808] [0024.86] wakeup_root_irq: 160
+[+   5.808] [0024.86] install isr 10
+[+   5.808] [0024.87] intno:16 interrupt enable
+[+   5.808] [0024.87] send feedback message
+[+   5.808] [0024.88] feedback hard syn message : 26
+[+   5.808] [0024.89] query asyn msg
+[+   5.808] [0024.89] MESSAGE FROM AC327
+[+   5.808] [0024.90] state:2
+[+   5.808] [0024.90] type:26
+[+   5.808] [0024.90] attr:2
+[+   5.808] [0024.91] count: 0x1
+[+   5.808] [0024.91] set wakeup src req
+[+   5.808] [0024.92] wakeup_root_irq: 159
+[+   5.808] [0024.92] install isr 10
+[+   5.808] [0024.93] intno:16 interrupt enable
+[+   5.808] [0024.93] send feedback message
+[+   6.009] [0024.94] feedback hard syn message : 26
+[+   6.009] [0024.94] query asyn msg
+[+   6.009] [0024.95] MESSAGE FROM AC327
+[+   6.009] [0024.95] state:2
+[+   6.009] [0024.96] type:26
+[+   6.009] [0024.96] attr:2
+[+   6.009] [0024.96] count: 0x1
+[+   6.009] [0024.97] set wakeup src req
+[+   6.009] [0024.97] wakeup_root_irq: 196
+[+   6.009] [0024.98] install isr 18
+[+   6.009] [0024.98] intno:24 interrupt enable
+[+   6.009] [0024.99] send feedback message
+[+   6.009] [0025.00] feedback hard syn message : 26
+[+   6.009] [0025.00] ------------------------------
+[+   6.009] [0025.01] system tick:500
+[+   6.009] [0025.01] debug_mask:3
+[+   6.009] [0025.02] uart_buadrate:57600
+[+   6.009] [0025.02] stack free:612byte
+[+   6.209] [0025.28] query asyn msg
+[+   6.209] [0025.28] MESSAGE FROM AC327
+[+   6.209] [0025.28] state:2
+[+   6.209] [0025.28] type:22
+[+   6.209] [0025.29] attr:0
+[+   6.209] [0025.29] count: 0x5
+[+   6.209] [0025.29] cpu op req
+[+   6.209] [0025.30] mpidr:81000000, entrypoint:48000228; cpu_state:3, cluster_state:3, system_state:3

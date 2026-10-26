@@ -1,0 +1,44 @@
+mem_sleep current: s2idle
+wake-enabled 61 fsc_interrupt_int_n
+alarm armed for 1791566989, now 1791566969
+resume rc=0  now 1791567003 uptime=58.77
+[   27.334645] vin_mipi 5810100.mipi: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334653] vin_mipi 5810100.mipi: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334662] vin_mipi 5810200.mipi: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334669] vin_mipi 5810200.mipi: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334679] vin_mipi 5810300.mipi: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334686] vin_mipi 5810300.mipi: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334695] vin_tdm 5908000.tdm: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334703] vin_tdm 5908000.tdm: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334711] vin_isp 5900000.isp: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334719] vin_isp 5900000.isp: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334728] vin_scaler 5910000.scaler: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334736] vin_scaler 5910000.scaler: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334745] vin_scaler 5910800.scaler: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334752] vin_scaler 5910800.scaler: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334761] vin_scaler 5800800.vind:scaler@16: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334769] vin_scaler 5800800.vind:scaler@16: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334778] vin_sensor_helper 5812000.sensor: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334786] vin_sensor_helper 5812000.sensor: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334795] sunxi-vin-core 5830000.vinc: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334804] sunxi-vin-core 5830000.vinc: PM: platform_pm_resume+0x0/0x78 returned 0 after 1 usecs
+[   27.334813] sunxi-vin-core 5832000.vinc: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: 5800800.vind
+[   27.334820] sunxi-vin-core 5832000.vinc: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334831] pwm-fan soc@3000000:pwm-fan: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: soc@3000000
+[   27.334841] pwm-fan soc@3000000:pwm-fan: PM: platform_pm_resume+0x0/0x78 returned 0 after 1 usecs
+[   27.334850] platform 2527015.pwm0: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: soc@3000000
+[   27.334857] platform 2527015.pwm0: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.334872] vipcore 3600000.npu: PM: calling vipdrv_system_resume+0x0/0x50 [vipcore] @ 454, parent: soc@3000000
+[   27.334904] vipcore 3600000.npu: PM: vipdrv_system_resume+0x0/0x50 [vipcore] returned 0 after 1 usecs
+[   27.334947] pvrsrvkm 1800000.gpu: PM: calling pvr_pm_resume+0x0/0x58 [pvrsrvkm] @ 454, parent: soc@3000000
+[   27.335072] pvrsrvkm 1800000.gpu: PM: pvr_pm_resume+0x0/0x58 [pvrsrvkm] returned 0 after 5 usecs
+[   27.335191] rfkill rfkill3: PM: calling rfkill_resume+0x0/0xb0 @ 454, parent: hci0
+[   27.335202] rfkill rfkill3: PM: rfkill_resume+0x0/0xb0 returned 0 after 1 usecs
+[   27.335216] platform a020000.dmcfreq: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: platform
+[   27.335224] platform a020000.dmcfreq: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.335233] platform soc@3000000:i2s0_mach: PM: calling platform_pm_resume+0x0/0x78 @ 454, parent: soc@3000000
+[   27.335241] platform soc@3000000:i2s0_mach: PM: platform_pm_resume+0x0/0x78 returned 0 after 0 usecs
+[   27.346045] usb usb4: PM: usb_dev_resume+0x0/0x30 returned 0 after 79846 usecs
+[   27.346230] PM: resume of devices complete after 2170.261 msecs
+[   27.347321] Restarting tasks ... 
+[   38.597506] PM: suspend exit

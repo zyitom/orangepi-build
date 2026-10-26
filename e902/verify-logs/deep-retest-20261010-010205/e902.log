@@ -1,0 +1,634 @@
+# /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBB8C3B-if00-port0 @57600, host start 2026-10-10 01:02:56
+[+   0.601] [0020.00] ------------------------------
+[+   0.601] [0020.00] system tick:500
+[+   0.601] [0020.00] debug_mask:3
+[+   0.601] [0020.00] uart_buadrate:57600
+[+   0.601] [0020.01] stack free:608byte
+[+   5.608] [0025.00] ------------------------------
+[+   5.608] [0025.00] system tick:500
+[+   5.608] [0025.00] debug_mask:3
+[+   5.608] [0025.00] uart_buadrate:57600
+[+   5.608] [0025.01] stack free:608byte
+[+   5.808] [0025.17] query syn msg
+[+   5.808] [0025.17] MESSAGE FROM AC327
+[+   5.808] [0025.17] state:2
+[+   5.808] [0025.17] type:26
+[+   5.808] [0025.17] attr:2
+[+   5.808] [0025.17] count: 0x1
+[+   5.808] [0025.18] set wakeup src req
+[+   5.808] [0025.18] wakeup_root_irq: 200
+[+   5.808] [0025.19] WRN:ignore wake source 200 (r_pio level IRQ)
+[+   5.808] [0025.20] send feedback message
+[+   5.808] [0025.20] feedback hard syn message : 26
+[+   5.808] [0025.21] query asyn msg
+[+   5.808] [0025.22] MESSAGE FROM AC327
+[+   5.808] [0025.22] state:2
+[+   5.808] [0025.22] type:26
+[+   5.808] [0025.23] attr:2
+[+   5.808] [0025.23] count: 0x1
+[+   5.808] [0025.23] set wakeup src req
+[+   5.808] [0025.24] wakeup_root_irq: 160
+[+   6.009] [0025.24] install isr 10
+[+   6.009] [0025.25] intno:16 interrupt enable
+[+   6.009] [0025.26] send feedback message
+[+   6.009] [0025.26] feedback hard syn message : 26
+[+   6.009] [0025.27] query asyn msg
+[+   6.009] [0025.27] MESSAGE FROM AC327
+[+   6.009] [0025.28] state:2
+[+   6.009] [0025.28] type:26
+[+   6.009] [0025.28] attr:2
+[+   6.009] [0025.29] count: 0x1
+[+   6.009] [0025.29] set wakeup src req
+[+   6.009] [0025.30] wakeup_root_irq: 159
+[+   6.009] [0025.30] install isr 10
+[+   6.009] [0025.31] intno:16 interrupt enable
+[+   6.009] [0025.31] send feedback message
+[+   6.009] [0025.32] feedback hard syn message : 26
+[+   6.009] [0025.33] query asyn msg
+[+   6.009] [0025.33] MESSAGE FROM AC327
+[+   6.009] [0025.34] state:2
+[+   6.009] [0025.34] type:26
+[+   6.009] [0025.34] attr:2
+[+   6.009] [0025.35] count: 0x1
+[+   6.009] [0025.35] set wakeup src req
+[+   6.009] [0025.35] wakeup_root_irq: 196
+[+   6.009] [0025.36] install isr 18
+[+   6.009] [0025.36] intno:24 interrupt enable
+[+   6.009] [0025.37] send feedback message
+[+   6.009] [0025.38] feedback hard syn message : 26
+[+  10.615] [0030.00] ------------------------------
+[+  10.615] [0030.00] system tick:500
+[+  10.615] [0030.00] debug_mask:3
+[+  10.615] [0030.00] uart_buadrate:57600
+[+  10.615] [0030.01] stack free:608byte
+[+  12.618] [0031.86] query asyn msg
+[+  12.618] [0031.86] MESSAGE FROM AC327
+[+  12.618] [0031.86] state:2
+[+  12.618] [0031.86] type:22
+[+  12.618] [0031.86] attr:0
+[+  12.618] [0031.86] count: 0x5
+[+  12.618] [0031.87] cpu op req
+[+  12.618] [0031.87] mpidr:81000000, entrypoint:48000228; cpu_state:3, cluster_state:3, system_state:3
+[+  12.618] [0031.88] std: enter
+[+  12.618] [0031.88] guard: R_WDOG armed (11 s)
+[+  12.618] [0031.89] std: fdt 44000000 magic EDFE0DD0
+[+  12.618] [0031.93] WRN:no standby_param: FFFFFFFB fdt:44000000
+[+  12.618] [0031.93] std: dts parsed
+[+  13.219] [0032.58] iosc_freq: 13398000
+[+  13.219] [0032.58] std: iosc done
+[+  13.219] [0032.58] [usb_standby_port_support] 0x4101800:0x0 [0]
+[+  13.219] [0032.59] [usb_standby_port_support] 0x4200800:0x80008B0D [80000000]
+[+  13.219] [0032.60] SMC: interleave 0 0
+[+  13.219] [0032.61] SMC: Save region 0
+[+  13.219] [0032.61] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+  13.219] [0032.62] reset
+[+  13.219] [0032.63] restore bus status to 0x3a
+[+  13.419] [0032.63] init twi succeeded
+[+  13.419] [0032.64] cpu off 
+[+  13.419] [0032.67] pre  48000100: 0 AA010000 F100041F 9BB30813
+[+  13.419] [0032.68] the first time ddr standby
+[+  13.419] [0032.80] dram save done
+[+  13.419] [0032.80] clk_suspend
+[+  13.419] [0032.80] twi clk change request
+[+  13.419] [0032.80] uart source clock change requestlð[003²®¸“½µ±º¸°ºXY®,WR+ËkkIûãW×¤´‚šÒ²âÊrµuAmQAÙA{Ab, ²¥±¯»³´µOH&&&&&	I•…±ýÍÑÍAuAeimioj
+[+  13.419] [0°³²Ž˜“­¸»µ,k)‹ë{SEõåUÕ¤´‚š’òÂêjmÕÍÉ½ÕåÝ½çêspå®¤­»¸±·²±^EåÁ•iañaaaa[0°³²®˜•­½»²˜œ˜–].¬&'$&	©Í‰éEqAùÑÁyAaYAáÞrtº °¸’Š«˜˜™˜—œMWH+¦‚ÂÉÁAMmaqqAañ†0°°°˜…†­˜˜&&	ªêmÅõAAáiaaeg`8º °¸”˜˜˜˜˜˜˜C¡+&æ††	ªjmÁõAañaaagf0Ãº ¸™™˜˜˜LC¡+&æ¦†	ªêmÅõAáiaaeg`†: °¸‘‘˜˜˜‡…­˜˜&¦	ªjmÁõAáiaaeeiat@0x¸°°˜˜…„­˜˜&&	ªêíEµAañeaaf3´°º€¸˜‡„­˜˜&&	ªjmÁõAá}aeaekat °¸°Š«˜˜™™—œMWÈ«¦‚ÂÝÁÅAIUayAañq¶0°³²®˜•­¯˜¯˜¼™˜˜¦&&§'«Hh‚š’òÂêjmÅõAAáiaaeeaqt@0ø°Š«˜˜›˜–œMWÈ+¦‚ÂÉÁÁMMAyAañac``0°Š»›š–œš®«&‚ÂÉAAmma…uA`ð0Š»›š–œMWˆVW—V}]½AÁÕåÁåÛÊÈ
+[+  13.619] Û°°“’ž˜™­»°Z]ÈWÖ««Á5)ÿ[°°“’–œ›®WV«+ÁiAeui¶00³’ž˜›®«×Ö•Í½½éÍåëmå½»¸°·²±^EåÁ•Ayañe`00Š»˜›˜—œMWˆ­.,¦	©Í‰EiAeYAêsbº ‘”º²²˜–¸KÑiAaña¶°°“š–œ›WÈ+&‚ÂIAaeeaCº€¸˜†…+&æ†–	²jíEµAað2°“›˜('$WRSH¨‚š’²âÚvmAµAañd0°³“˜œœ˜¼˜C¡+&æ––	ºjíEµAañe`°³“˜ž˜¼š˜˜˜˜˜˜C¡+Ö–’	ÂjíAµAañn0±’˜œ˜¼œC¡+Ö–’	ÂêmEµAañn°±’˜œ˜¼˜C¡+&æ†–	ÊjíAµAañd0°““œ˜œ˜¼œ˜˜˜XXHC¡+Ö–’)‚jíEµAañd00³³”ž˜¼œ˜˜˜˜˜˜C¡+&Æ––)‚êíaµAañd0°³“£ž˜¼LL,,¤#¡+&Æ––)ŠjíEµAañd0°³“£œ˜¼LLL¬¬¤#¡+&æ†–)ŠjmAµAañe0°““˜œ˜¼š˜˜˜XHHC¡+Ö’’)’jíEµAañd0°³“˜œœ˜¼(&&SH¨‚ÚÒ²âÎtÁÁõAÝÝ[°“š–™WHWiË«5…¹•AéÅåéËætŠ»˜›˜—N¦ª…ÉÑAíÝéäcå ³´·±µ,-¬ë+)•ÅÕÕíéÉ[0032.96] uart buadrate change done
+[+  26.037] [0032.96] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+  26.037] [0032.97] twi clk change done
+[+  26.037] [0032.98] wake src 196 after 13 s real (rtc 61390 -> 61403), 0 ticks
+[+  26.037] [0032.99] dram up enter
+[+  26.037] [0032.99] DRAM BOOT DRIVE INFO: V0.6035
+[+  26.037] [0033.00] DRAM CLK =2400 MHZ
+[+  26.037] [0033.00] DRAM Type =9 (8:LPDDR4,9:LPDDR5)
+[+  26.037] [0033.08] the first time ddr standby
+[+  26.237] [0033.27] not the first time ddr standby
+[+  26.237] [0033.27] DRAM DFS VERSION INFO: V0.603
+[+  26.237] [0033.27] the counter for dfi_freq is = 22 
+[+  26.237] [0033.28] the dat_idx2 for dfi_freq is = 1 
+[+  26.237] [0033.29] the counter for ccu is = 38 
+[+  26.237] [0033.29] Actual DRAM SIZE =4096 M
+[+  26.237] [0033.30] DRAM SIZE =4096 MBytes, para1 = A0FA, para2 = 10001001, dram_tpr13 = 65
+[+  26.237] [0033.31] dram up done
+[+  26.237] [0033.33] dram sum bl31 899B65D3 -> 899B65D3 ok, kernel 4FBDBA83 -> 4FBDBA83 ok
+[+  26.438] [0033.35] dram hash bl31 4CB8819C -> 5A3E8C38 CHANGED, kernel C6D4D5BC -> C6D4D5BC ok
+[+  26.438] [0033.35] post 48000100: 910C4421 D51EF820 D2800000 AA010000
+[+  26.438] [0033.36] cpu on 
+[+  26.438] [0033.41] SMC: non-secure chip, interleave after reset 0 0
+[+  26.438] [0033.41] SMC: non-secure chip, interleave restored 0 0
+[+  26.438] [0033.42] cpu0 start at 48000228
+[+  26.438] [0033.42] armprobe: 64 words at 6F800, then 48000228
+[+  26.438] [0033.43] wait ac327 resume...
+[+  26.438] [0033.44] (type RST on this console to reboot the board)
+[+  26.438] [0033.45] hb 0: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  26.438] [0033.46] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  26.438] [0033.47] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  26.438] [0033.48] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  26.438] [0033.49] hb: gicd ctlr 30
+[+  26.438] [0033.50] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  30.844] [0037.85] hb 5: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  30.844] [0037.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  30.844] [0037.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  30.844] [0037.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  30.844] [0037.88] hb: gicd ctlr 30
+[+  30.844] [0037.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  35.851] [0042.85] hb 10: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  35.851] [0042.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  35.851] [0042.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  35.851] [0042.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  35.851] [0042.88] hb: gicd ctlr 30
+[+  35.851] [0042.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  40.858] [0047.85] hb 15: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  40.858] [0047.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  40.858] [0047.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  40.858] [0047.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  40.858] [0047.88] hb: gicd ctlr 30
+[+  40.858] [0047.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  45.866] [0052.85] hb 20: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  45.866] [0052.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  45.866] [0052.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  45.866] [0052.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  45.866] [0052.88] hb: gicd ctlr 30
+[+  45.866] [0052.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  50.873] [0057.85] hb 25: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  50.873] [0057.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  50.873] [0057.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  50.873] [0057.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  50.873] [0057.88] hb: gicd ctlr 30
+[+  50.873] [0057.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  55.879] [0062.85] hb 30: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  55.879] [0062.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  55.879] [0062.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  55.879] [0062.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  55.879] [0062.88] hb: gicd ctlr 30
+[+  55.879] [0062.89] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  60.886] [0067.85] hb 35: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  60.886] [0067.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  60.886] [0067.86] hb: c0 ctrl 1 st 1100 clrst 3F1 sysrst 7F
+[+  60.886] [0067.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  60.886] [0067.88] hb: gicd ctlr 30
+[+  60.886] [0067.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  65.894] [0072.85] hb 40: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  65.894] [0072.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  65.894] [0072.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  65.894] [0072.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  65.894] [0072.88] hb: gicd ctlr 30
+[+  65.894] [0072.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  70.901] [0077.84] hb 45: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  70.901] [0077.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  70.901] [0077.86] hb: c0 ctrl 1 st 1100 clrst 3F1 sysrst 7F
+[+  70.901] [0077.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  70.901] [0077.88] hb: gicd ctlr 30
+[+  70.901] [0077.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  75.907] [0082.84] hb 50: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  75.907] [0082.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  75.907] [0082.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  75.907] [0082.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  75.907] [0082.88] hb: gicd ctlr 30
+[+  75.907] [0082.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  80.914] [0087.84] hb 55: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  80.914] [0087.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  80.914] [0087.86] hb: c0 ctrl 1 st 1100 clrst 3F1 sysrst 7F
+[+  80.914] [0087.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  80.914] [0087.88] hb: gicd ctlr 30
+[+  80.914] [0087.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  85.923] [0092.84] hb 60: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  85.923] [0092.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  85.923] [0092.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  85.923] [0092.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  85.923] [0092.88] hb: gicd ctlr 30
+[+  85.923] [0092.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  90.930] [0097.84] hb 65: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  90.930] [0097.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  90.930] [0097.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  90.930] [0097.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  90.930] [0097.88] hb: gicd ctlr 30
+[+  90.930] [0097.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+  95.736] [0102.84] hb 70: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  95.937] [0102.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  95.937] [0102.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  95.937] [0102.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  95.937] [0102.88] hb: gicd ctlr 30
+[+  95.937] [0102.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 100.743] [0107.84] hb 75: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 100.944] [0107.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 100.944] [0107.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 100.944] [0107.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 100.944] [0107.88] hb: gicd ctlr 30
+[+ 100.944] [0107.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 105.750] [0112.84] hb 80: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 105.750] [0112.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 105.951] [0112.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 105.951] [0112.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 105.951] [0112.88] hb: gicd ctlr 30
+[+ 105.951] [0112.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 110.757] [0117.84] hb 85: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 110.757] [0117.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 110.958] [0117.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 110.958] [0117.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 110.958] [0117.88] hb: gicd ctlr 30
+[+ 110.958] [0117.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 115.764] [0122.84] hb 90: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 115.764] [0122.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 115.964] [0122.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 115.964] [0122.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 115.964] [0122.88] hb: gicd ctlr 30
+[+ 115.964] [0122.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 120.771] [0127.84] hb 95: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 120.771] [0127.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 120.771] [0127.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 120.771] [0127.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 120.972] [0127.88] hb: gicd ctlr 30
+[+ 120.972] [0127.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 125.778] [0132.84] hb 100: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 125.778] [0132.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 125.778] [0132.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 125.778] [0132.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 125.978] [0132.88] hb: gicd ctlr 30
+[+ 125.978] [0132.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 130.785] [0137.84] hb 105: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 130.785] [0137.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 130.785] [0137.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 130.785] [0137.87] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 130.785] [0137.88] hb: gicd ctlr 30
+[+ 130.785] [0137.88] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 135.792] [0142.84] hb 110: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 135.792] [0142.85] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 135.792] [0142.86] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 135.792] [0142.86] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 135.792] [0142.87] hb: gicd ctlr 30
+[+ 135.792] [0142.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 140.799] [0147.83] hb 115: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 140.799] [0147.84] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 140.799] [0147.85] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 140.799] [0147.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 140.799] [0147.86] hb: gicd ctlr 30
+[+ 140.799] [0147.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 145.806] [0152.83] hb 120: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 145.806] [0152.84] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 145.806] [0152.85] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 145.806] [0152.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 145.806] [0152.86] hb: gicd ctlr 30
+[+ 145.806] [0152.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 150.813] [0157.83] hb 125: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 150.813] [0157.84] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 150.813] [0157.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 150.813] [0157.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 150.813] [0157.86] hb: gicd ctlr 30
+[+ 150.813] [0157.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 155.820] [0162.83] hb 130: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 155.820] [0162.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 155.820] [0162.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 155.820] [0162.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 155.820] [0162.86] hb: gicd ctlr 30
+[+ 155.820] [0162.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 160.827] [0167.83] hb 135: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 160.827] [0167.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 160.827] [0167.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 160.827] [0167.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 160.827] [0167.86] hb: gicd ctlr 30
+[+ 160.827] [0167.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 165.835] [0172.83] hb 140: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 165.835] [0172.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 165.835] [0172.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 165.835] [0172.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 165.835] [0172.86] hb: gicd ctlr 30
+[+ 165.835] [0172.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 170.842] [0177.83] hb 145: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 170.842] [0177.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 170.842] [0177.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 170.842] [0177.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 170.842] [0177.86] hb: gicd ctlr 30
+[+ 170.842] [0177.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 175.850] [0182.83] hb 150: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 175.850] [0182.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 175.850] [0182.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 175.850] [0182.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 175.850] [0182.86] hb: gicd ctlr 30
+[+ 175.850] [0182.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 180.858] [0187.83] hb 155: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 180.858] [0187.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 180.858] [0187.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 180.858] [0187.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 180.858] [0187.86] hb: gicd ctlr 30
+[+ 180.858] [0187.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 185.865] [0192.83] hb 160: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 185.865] [0192.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 185.865] [0192.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 185.865] [0192.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 185.865] [0192.86] hb: gicd ctlr 30
+[+ 185.865] [0192.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 190.872] [0197.83] hb 165: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 190.872] [0197.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 190.872] [0197.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 190.872] [0197.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 190.872] [0197.86] hb: gicd ctlr 30
+[+ 190.872] [0197.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 195.879] [0202.83] hb 170: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 195.879] [0202.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 195.879] [0202.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 195.879] [0202.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 195.879] [0202.86] hb: gicd ctlr 30
+[+ 195.879] [0202.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 200.886] [0207.83] hb 175: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 200.886] [0207.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 200.886] [0207.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 200.886] [0207.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 200.886] [0207.86] hb: gicd ctlr 30
+[+ 200.886] [0207.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 205.893] [0212.83] hb 180: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 205.893] [0212.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 205.893] [0212.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 205.893] [0212.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 205.893] [0212.86] hb: gicd ctlr 30
+[+ 205.893] [0212.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 210.900] [0217.83] hb 185: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 210.900] [0217.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 210.900] [0217.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 210.900] [0217.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 210.900] [0217.86] hb: gicd ctlr 30
+[+ 210.900] [0217.87] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 215.907] [0222.83] hb 190: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 215.907] [0222.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 215.907] [0222.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 215.907] [0222.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 215.907] [0222.86] hb: gicd ctlr 30
+[+ 215.907] [0222.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 220.914] [0227.82] hb 195: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 220.914] [0227.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 220.914] [0227.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 220.914] [0227.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 220.914] [0227.86] hb: gicd ctlr 30
+[+ 220.914] [0227.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 225.923] [0232.82] hb 200: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 225.923] [0232.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 225.923] [0232.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 225.923] [0232.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 225.923] [0232.86] hb: gicd ctlr 30
+[+ 225.923] [0232.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 230.930] [0237.82] hb 205: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 230.930] [0237.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 230.930] [0237.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 230.930] [0237.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 230.930] [0237.86] hb: gicd ctlr 30
+[+ 230.930] [0237.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 235.737] [0242.82] hb 210: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 235.937] [0242.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 235.937] [0242.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 235.937] [0242.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 235.937] [0242.86] hb: gicd ctlr 30
+[+ 235.937] [0242.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 240.744] [0247.82] hb 215: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 240.944] [0247.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 240.944] [0247.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 240.944] [0247.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 240.944] [0247.86] hb: gicd ctlr 30
+[+ 240.944] [0247.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 245.751] [0252.82] hb 220: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 245.751] [0252.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 245.751] [0252.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 245.951] [0252.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 245.951] [0252.86] hb: gicd ctlr 30
+[+ 245.951] [0252.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 250.759] [0257.82] hb 225: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 250.759] [0257.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 250.759] [0257.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 250.959] [0257.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 250.959] [0257.86] hb: gicd ctlr 30
+[+ 250.959] [0257.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 255.766] [0262.82] hb 230: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 255.766] [0262.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 255.766] [0262.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 255.766] [0262.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 255.766] [0262.86] hb: gicd ctlr 30
+[+ 255.966] [0262.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 260.773] [0267.82] hb 235: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 260.773] [0267.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 260.773] [0267.84] hb: c0 ctrl 1 st 1100 clrst 3F1 sysrst 7F
+[+ 260.773] [0267.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 260.773] [0267.86] hb: gicd ctlr 30
+[+ 260.974] [0267.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 265.781] [0272.82] hb 240: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+ 265.781] [0272.83] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+ 265.781] [0272.84] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+ 265.781] [0272.85] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+ 265.781] [0272.86] hb: gicd ctlr 30
+[+ 265.981] [0272.86] hb: gicr0 ctlr 0 waker 6 pwrr D
+[+ 268.985] [0276.03] RST from console: pmu reset
+[+ 268.985] [0276.03] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+ 268.985] [0276.04] reset
+[+ 268.985] [0276.04] init twi succeeded
+[+ 268.985] [0276.04] stop send
+[+ 268.985] [0276.05ý[0000.00] debugger system ok
+[+ 284.607] [0000.00] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+ 284.607] [0000.00] reset
+[+ 284.607] [0000.00] init twi succeeded
+[+ 284.607] [0000.00] twi driver ok
+[+ 284.807] [0000.00] ERR:e5:20
+[+ 284.807] [0000.00] stop send
+[+ 284.807] [0000.00] 1,52,3,0,-1
+[+ 284.807] [0000.00] ERR:e5:20
+[+ 284.807] [0000.00] stop send
+[+ 284.807] [0000.00] 1,52,3,0,-1
+[+ 284.807] [0000.00] bmu is not exist
+[+ 284.807] [0000.00] pmu & bmu driver ok
+[+ 284.807] [0000.00] hwmsgbox driver ok
+[+ 284.807] [0000.00] cpucfg driver ok
+[+ 284.807] [0000.00] message manager ok
+[+ 284.807] [0000.00] timer driver ok
+[+ 284.807] [0000.00] standby service ok
+[+ 284.807] [0000.00] install isr 15
+[+ 284.807] [0000.00] intno:21 interrupt enable
+[+ 284.807] [0000.00] setup timer server succeeded
+[+ 284.807] [0000.00] time ticks ok
+[+ 284.807] [0000.01] watchdog ok
+[+ 284.807] [0000.01] feedback startup result [0]
+[+ 284.807] [0000.02] send syn message
+[+ 284.807] [0000.04] send notify succeed
+[+ 285.007] [0000.09] dram para[0] 0x0
+[+ 285.007] [0000.09] dram para[1] 0x0
+[+ 285.007] [0000.09] dram para[2] 0x0
+[+ 285.007] [0000.10] dram para[3] 0x0
+[+ 285.007] [0000.10] dram para[4] 0x0
+[+ 285.007] [0000.11] dram para[5] 0x0
+[+ 285.007] [0000.11] dram para[6] 0x0
+[+ 285.007] [0000.12] dram para[7] 0x0
+[+ 285.007] [0000.12] dram para[8] 0x0
+[+ 285.007] [0000.13] dram para[9] 0x0
+[+ 285.007] [0000.13] dram para[10] 0x0
+[+ 285.007] [0000.14] dram para[11] 0x0
+[+ 285.007] [0000.14] dram para[12] 0x0
+[+ 285.007] [0000.15] dram para[13] 0x0
+[+ 285.007] [0000.15] dram para[14] 0x0
+[+ 285.007] [0000.16] dram para[15] 0x0
+[+ 285.007] [0000.16] dram para[16] 0x0
+[+ 285.007] [0000.17] dram para[17] 0x0
+[+ 285.007] [0000.17] dram para[18] 0x0
+[+ 285.007] [0000.18] dram para[19] 0x0
+[+ 285.007] [0000.18] dram para[20] 0x0
+[+ 285.007] [0000.19] dram para[21] 0x0
+[+ 285.007] [0000.19] dram para[22] 0x0
+[+ 285.007] [0000.20] dram para[23] 0x0
+[+ 285.007] [0000.20] dram para[24] 0x0
+[+ 285.007] [0000.21] dram para[25] 0x0
+[+ 285.007] [0000.21] dram para[26] 0x0
+[+ 285.007] [0000.22] dram para[27] 0x0
+[+ 285.007] [0000.22] dram para[28] 0x0
+[+ 285.007] [0000.23] dram para[29] 0x0
+[+ 285.207] [0000.23] dram para[30] 0x0
+[+ 285.207] [0000.24] dram para[31] 0x0
+[+ 285.207] [0000.24] dram para[32] 0x0
+[+ 285.207] [0000.25] dram para[33] 0x0
+[+ 285.207] [0000.25] dram para[34] 0x0
+[+ 285.207] [0000.26] dram para[35] 0x0
+[+ 285.207] [0000.26] dram para[36] 0x0
+[+ 285.207] [0000.27] dram para[37] 0x0
+[+ 285.207] [0000.27] dram para[38] 0x0
+[+ 285.207] [0000.28] dram para[39] 0x0
+[+ 285.207] [0000.28] dram para[40] 0x0
+[+ 285.207] [0000.29] dram para[41] 0x0
+[+ 285.207] [0000.29] dram para[42] 0x0
+[+ 285.207] [0000.30] dram para[43] 0x0
+[+ 285.207] [0000.30] dram para[44] 0x0
+[+ 285.207] [0000.31] dram para[45] 0x0
+[+ 285.207] [0000.31] dram para[46] 0x0
+[+ 285.207] [0000.32] dram para[47] 0x0
+[+ 285.207] [0000.32] dram para[48] 0x0
+[+ 285.207] [0000.33] dram para[49] 0x0
+[+ 285.207] [0000.33] dram para[50] 0x0
+[+ 285.207] [0000.34] dram para[51] 0x0
+[+ 285.207] [0000.34] dram para[52] 0x0
+[+ 285.207] [0000.35] dram para[53] 0x0
+[+ 285.207] [0000.35] dram para[54] 0x0
+[+ 285.207] [0000.36] dram para[55] 0x0
+[+ 285.207] [0000.36] dram para[56] 0x0
+[+ 285.207] [0000.37] dram para[57] 0x0
+[+ 285.207] [0000.37] dram para[58] 0x0
+[+ 285.207] [0000.38] dram para[59] 0x0
+[+ 285.207] [0000.38] dram para[60] 0x0
+[+ 285.207] [0000.39] dram para[61] 0x0
+[+ 285.207] [0000.39] dram para[62] 0x0
+[+ 285.207] [0000.40] dram para[63] 0x0
+[+ 285.207] [0000.40] dram para[64] 0x0
+[+ 285.207] [0000.41] dram para[65] 0x0
+[+ 285.207] [0000.41] dram para[66] 0x0
+[+ 285.207] [0000.42] dram para[67] 0x0
+[+ 285.207] [0000.42] dram para[68] 0x0
+[+ 285.207] [0000.43] dram para[69] 0x0
+[+ 285.207] [0000.43] dram para[70] 0x0
+[+ 285.408] [0000.44] dram para[71] 0x0
+[+ 285.408] [0000.44] dram para[72] 0x0
+[+ 285.408] [0000.45] dram para[73] 0x0
+[+ 285.408] [0000.45] dram para[74] 0x0
+[+ 285.408] [0000.46] dram para[75] 0x0
+[+ 285.408] [0000.46] dram para[76] 0x0
+[+ 285.408] [0000.47] dram para[77] 0x0
+[+ 285.408] [0000.47] dram para[78] 0x0
+[+ 285.408] [0000.48] dram para[79] 0x0
+[+ 285.408] [0000.48] dram para[80] 0x0
+[+ 285.408] [0000.49] dram para[81] 0x0
+[+ 285.408] [0000.49] dram para[82] 0x0
+[+ 285.408] [0000.50] dram para[83] 0x0
+[+ 285.408] [0000.50] dram para[84] 0x0
+[+ 285.408] [0000.51] dram para[85] 0x0
+[+ 285.408] [0000.51] dram para[86] 0x0
+[+ 285.408] [0000.52] dram para[87] 0x0
+[+ 285.408] [0000.52] dram para[88] 0x0
+[+ 285.408] [0000.53] dram para[89] 0x0
+[+ 285.408] [0000.53] dram para[90] 0x0
+[+ 285.408] [0000.54] dram para[91] 0x0
+[+ 285.408] [0000.54] dram para[92] 0x0
+[+ 285.408] [0000.55] dram para[93] 0x0
+[+ 285.408] [0000.55] dram para[94] 0x0
+[+ 285.408] [0000.56] dram para[95] 0x0
+[+ 285.408] [0000.56] dram para[96] 0x0
+[+ 285.408] [0000.57] dram para[97] 0x0
+[+ 285.408] [0000.57] dram para[98] 0x0
+[+ 285.408] [0000.58] dram para[99] 0x0
+[+ 285.408] [0000.58] dram para[100] 0x0
+[+ 285.408] [0000.59] dram para[101] 0x0
+[+ 285.408] [0000.59] dram para[102] 0x0
+[+ 285.408] [0000.60] dram para[103] 0x0
+[+ 285.408] [0000.60] dram para[104] 0x0
+[+ 285.408] [0000.61] dram para[105] 0x0
+[+ 285.408] [0000.61] dram para[106] 0x0
+[+ 285.408] [0000.62] dram para[107] 0x0
+[+ 285.408] [0000.63] dram para[108] 0x0
+[+ 285.608] [0000.63] dram para[109] 0x0
+[+ 285.608] [0000.64] dram para[110] 0x0
+[+ 285.608] [0000.64] dram para[111] 0x0
+[+ 285.608] [0000.65] dram para[112] 0x0
+[+ 285.608] [0000.65] dram para[113] 0x0
+[+ 285.608] [0000.66] dram para[114] 0x0
+[+ 285.608] [0000.66] dram para[115] 0x0
+[+ 285.608] [0000.67] dram para[116] 0x0
+[+ 285.608] [0000.67] dram para[117] 0x0
+[+ 285.608] [0000.68] dram para[118] 0x0
+[+ 285.608] [0000.68] dram para[119] 0x0
+[+ 285.608] [0000.69] dram para[120] 0x0
+[+ 285.608] [0000.69] dram para[121] 0x0
+[+ 285.608] [0000.70] dram para[122] 0x0
+[+ 285.608] [0000.70] dram para[123] 0x0
+[+ 285.608] [0000.71] dram para[124] 0x0
+[+ 285.608] [0000.71] dram para[125] 0x0
+[+ 285.608] [0000.72] dram para[126] 0x0
+[+ 285.608] [0000.72] dram para[127] 0x0
+[+ 285.608] [0000.73] dram para[128] 0x0
+[+ 285.608] [0000.73] dram para[129] 0x0
+[+ 285.608] [0000.74] dram para[130] 0x0
+[+ 285.608] [0000.74] dram para[131] 0x0
+[+ 285.608] [0000.75] dram para[132] 0x0
+[+ 285.608] [0000.76] dram para[133] 0x0
+[+ 285.608] [0000.76] dram para[134] 0x0
+[+ 285.608] [0000.77] dram para[135] 0x0
+[+ 285.608] [0000.77] dram para[136] 0x0
+[+ 285.608] [0000.78] dram para[137] 0x0
+[+ 285.608] [0000.78] dram para[138] 0x0
+[+ 285.608] [0000.79] dram para[139] 0x0
+[+ 285.608] [0000.79] dram para[140] 0x0
+[+ 285.608] [0000.80] dram para[141] 0x0
+[+ 285.608] [0000.80] dram para[142] 0x0
+[+ 285.608] [0000.81] dram para[143] 0x0
+[+ 285.608] [0000.81] dram para[144] 0x0
+[+ 285.608] [0000.82] dram para[145] 0x0
+[+ 285.608] [0000.82] dram para[146] 0x0
+[+ 285.608] [0000.83] dram para[147] 0x0
+[+ 285.608] [0000.83] dram para[148] 0x0
+[+ 285.809] [0000.84] dram para[149] 0x0
+[+ 285.809] [0000.84] dram para[150] 0x0
+[+ 285.809] [0000.85] dram para[151] 0x0
+[+ 285.809] [0000.85] dram para[152] 0x0
+[+ 285.809] [0000.86] dram para[153] 0x0
+[+ 285.809] [0000.86] dram para[154] 0x0
+[+ 285.809] [0000.87] dram para[155] 0x0
+[+ 285.809] [0000.87] dram para[156] 0x0
+[+ 285.809] [0000.88] dram para[157] 0x0
+[+ 285.809] [0000.89] dram para[158] 0x0
+[+ 285.809] [0000.89] dram para[159] 0x0
+[+ 285.809] [0000.90] WRN:dram para all zero -- using built-in zero3w values
+[+ 285.809] [0000.91] startup feedback ok
+[+ 285.809] [0000.91] ar100 hdmi init done
+[+ 285.809] [0000.92] dma driver ok
+[+ 285.809] [0000.92] ar100 firmware version : 0170020e421772d892d569dad5ef8b0faffc120a-dirty
+[+ 285.809] [0000.93] daemon service setup...
+[+ 286.610] [0001.70] query asyn msg
+[+ 286.610] [0001.70] MESSAGE FROM AC327
+[+ 286.610] [0001.70] state:2
+[+ 286.610] [0001.70] type:26
+[+ 286.610] [0001.70] attr:2
+[+ 286.610] [0001.71] count: 0x1
+[+ 286.610] [0001.71] set wakeup src req
+[+ 286.610] [0001.71] wakeup_root_irq: 198
+[+ 286.610] [0001.72] install isr 1A
+[+ 286.610] [0001.72] intno:26 interrupt enable
+[+ 286.610] [0001.73] send feedback message
+[+ 286.610] [0001.74] feedback hard syn message : 26
+[+ 289.814] [0005.00] ------------------------------
+[+ 289.814] [0005.00] system tick:500
+[+ 289.814] [0005.00] debug_mask:3
+[+ 289.814] [0005.00] uart_buadrate:57600
+[+ 289.814] [0005.01] stack free:608byte
+[+ 294.822] [0010.00] ------------------------------
+[+ 294.822] [0010.00] system tick:500
+[+ 294.822] [0010.00] debug_mask:3
+[+ 294.822] [0010.00] uart_buadrate:57600
+[+ 294.822] [0010.01] stack free:608byte

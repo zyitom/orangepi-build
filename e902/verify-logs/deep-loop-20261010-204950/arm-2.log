@@ -1,0 +1,144 @@
+# /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 @115200, host start 2026-10-10 21:06:44
+[+  10.416] [  498.348842] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  10.416] [  498.348862] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  12.420] [  500.443316] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+  12.420] [  500.463753] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  12.420] [  500.477548] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  12.420] [  500.518227] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+  26.240] [  514.179687] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  26.240] [  514.179709] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  42.263] [  514.505279] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  42.263] [  514.505289] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  44.466] [  516.598875] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+  44.466] [  516.618109] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  44.466] [  516.631828] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  44.466] [  516.665032] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  44.466] [  516.674469] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+  44.466] [  516.752261] sunxi:sunxi_mmc_host-4020000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  53.278] [  525.420971] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+  53.278] [  525.451569] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  53.278] [  525.451591] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  69.300] [  525.771046] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  69.300] [  525.771066] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  71.504] [  527.861850] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+  71.504] [  527.881423] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  71.504] [  527.916065] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  71.504] [  527.938164] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+  81.117] [  537.565481] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+  81.117] [  537.597777] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  81.117] [  537.597787] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  97.341] [  537.906959] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  97.341] [  537.906979] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  99.345] [  539.993536] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+  99.345] [  540.012787] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  99.545] [  540.045446] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  99.545] [  540.059190] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+  99.545] [  540.081518] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 108.157] [  548.720998] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 108.157] [  548.743557] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 108.157] [  548.743579] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 124.380] [  549.051643] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 124.380] [  549.051663] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 126.382] [  551.141579] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 126.382] [  551.161446] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 126.382] [  551.175225] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 126.382] [  551.211071] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 126.583] [  551.224864] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 126.583] [  551.229209] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 140.203] [  564.861357] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 140.203] [  564.895582] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 140.203] [  564.895603] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 156.225] [  565.210759] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 156.225] [  565.210780] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 158.429] [  567.297812] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 158.429] [  567.317728] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 158.429] [  567.331459] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 158.429] [  567.366742] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 158.429] [  567.380565] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 158.429] [  567.383472] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 168.243] [  577.069343] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 168.243] [  577.095573] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 168.243] [  577.095594] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 184.265] [  577.407521] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 184.265] [  577.407542] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 186.468] [  579.495722] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 186.468] [  579.515380] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 186.468] [  579.551639] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 186.468] [  579.569925] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 195.282] [  588.295546] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 195.282] [  588.295567] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 211.305] [  588.624537] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 211.305] [  588.624557] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 213.307] [  590.717187] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 213.508] [  590.737245] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 213.508] [  590.776978] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 213.508] [  590.793896] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 222.120] [  599.519336] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 222.120] [  599.519357] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 238.343] [  599.842019] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 238.343] [  599.842039] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 240.345] [  601.931369] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 240.345] [  601.951033] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 240.345] [  601.964747] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 240.546] [  601.999681] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 240.546] [  602.013505] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 240.546] [  602.017523] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 252.964] [  614.417277] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 252.964] [  614.451229] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 252.964] [  614.451251] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 268.385] [  614.774709] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 268.385] [  614.774729] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 270.387] [  616.865481] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 270.387] [  616.884679] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 270.387] [  616.898372] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 270.387] [  616.931973] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 270.387] [  616.945890] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 270.387] [  616.948721] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 279.200] [  625.736642] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 279.200] [  625.755291] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 279.200] [  625.755314] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 295.223] [  626.070585] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 295.223] [  626.070605] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 297.426] [  628.157172] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 297.426] [  628.176507] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 297.426] [  628.210655] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 297.426] [  628.233725] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 310.246] [  640.960987] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 310.246] [  640.995392] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 310.246] [  640.995414] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 326.268] [  641.292410] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 326.268] [  641.292431] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 328.472] [  643.381287] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 328.472] [  643.402715] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 328.472] [  643.416465] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 328.472] [  643.455928] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 328.472] [  643.470115] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 328.472] [  643.474414] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 337.284] [  652.279206] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 337.284] [  652.279228] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 353.306] [  652.576834] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 353.306] [  652.576843] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 355.309] [  654.667030] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 355.309] [  654.686868] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 355.509] [  654.721377] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 355.509] [  654.741089] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 364.121] [  663.484899] sdio_err:<rwnx_send_msg,253>: cmd 0x1402 refused: bus suspending
+[+ 364.322] [  663.523340] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 364.322] [  663.523361] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 380.344] [  663.832312] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 380.344] [  663.832333] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 382.346] [  665.921324] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 382.346] [  665.940825] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 382.346] [  665.975080] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 382.346] [  665.988798] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 382.547] [  665.997737] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[+ 391.160] [  674.783294] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 391.160] [  674.783316] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 407.183] [  675.111209] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+ 407.384] [  675.111229] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+ 409.387] [  677.201154] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[+ 409.387] [  677.221120] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 409.387] [  677.234900] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 409.387] [  677.269568] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 409.387] [  677.283660] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[+ 409.387] [  677.287649] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed

@@ -1,0 +1,877 @@
+# /dev/ttyUSB0 @115200, host start 2026-10-10 00:23:31
+[+   5.809] [   24.473640] PM: suspend entry (deep)
+[+   5.809] [   24.473736] Filesystems sync: 0.000 seconds
+[+   5.809] [   24.474952] Freezing user space processes
+[+   5.809] [   24.483425] Freezing user space processes completed (elapsed 0.008 seconds)
+[+   5.809] [   24.483438] OOM killer disabled.
+[+   5.809] [   24.483441] Freezing remaining freezable tasks
+[+   5.809] [   24.484884] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[+   5.809] [   24.510499] platform soc@3000000:i2s0_mach: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   5.809] [   24.510520] platform soc@3000000:i2s0_mach: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.510532] platform a020000.dmcfreq: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   5.809] [   24.510540] platform a020000.dmcfreq: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.510561] rfkill rfkill3: PM: calling rfkill_suspend+0x0/0x40 @ 452, parent: hci0
+[+   5.809] [   24.510572] rfkill rfkill3: PM: rfkill_suspend+0x0/0x40 returned 0 after 2 usecs
+[+   5.809] [   24.510594] pvrsrvkm 1800000.gpu: PM: calling pvr_pm_suspend+0x0/0x58 [pvrsrvkm] @ 452, parent: soc@3000000
+[+   5.809] [   24.510732] pvrsrvkm 1800000.gpu: PM: pvr_pm_suspend+0x0/0x58 [pvrsrvkm] returned 0 after 15 usecs
+[+   5.809] [   24.510879] vipcore 3600000.npu: PM: calling vipdrv_system_suspend+0x0/0x30 [vipcore] @ 452, parent: soc@3000000
+[+   5.809] [   24.510913] vipcore 3600000.npu: PM: vipdrv_system_suspend+0x0/0x30 [vipcore] returned 0 after 1 usecs
+[+   5.809] [   24.510952] platform 2527015.pwm0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.009] [   24.510961] platform 2527015.pwm0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.510974] pwm-fan soc@3000000:pwm-fan: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.009] [   24.510983] pwm-fan soc@3000000:pwm-fan: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.510999] sunxi-vin-core 5832000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511008] sunxi-vin-core 5832000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   6.009] [   24.511019] sunxi-vin-core 5830000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511027] sunxi-vin-core 5830000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511037] vin_sensor_helper 5812000.sensor: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511045] vin_sensor_helper 5812000.sensor: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511056] vin_scaler 5800800.vind:scaler@16: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511064] vin_scaler 5800800.vind:scaler@16: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511074] vin_scaler 5910800.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511082] vin_scaler 5910800.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511092] vin_scaler 5910000.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511100] vin_scaler 5910000.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511110] vin_isp 5900000.isp: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511117] vin_isp 5900000.isp: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.511128] vin_tdm 5908000.tdm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.009] [   24.511135] vin_tdm 5908000.tdm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511145] vin_mipi 5810300.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511153] vin_mipi 5810300.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511164] vin_mipi 5810200.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511171] vin_mipi 5810200.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511182] vin_mipi 5810100.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511190] vin_mipi 5810100.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511200] vin_csi 5822000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511208] vin_csi 5822000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511218] vin_csi 5821000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511226] vin_csi 5821000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511235] vin_csi 5820000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5800800.vind
+[+   6.210] [   24.511243] vin_csi 5820000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.210] [   24.511261] sunxi-vin-media 5800800.vind: PM: calling vin_suspend+0x0/0x18 [vin_v4l2] @ 452, parent: soc@3000000
+[+   6.210] [   24.511303] sunxi-vin-media 5800800.vind: PM: vin_suspend+0x0/0x18 [vin_v4l2] returned 0 after 0 usecs
+[+   6.210] [   24.511349] input input9: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.210] [   24.511361] input input9: PM: input_dev_suspend+0x0/0x90 returned 0 after 1 usecs
+[+   6.210] [   24.511374] input input8: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.210] [   24.511382] input input8: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.511394] input input7: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.210] [   24.511402] input input7: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.511417] input input6: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.410] [   24.511425] input input6: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511438] input input5: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.410] [   24.511446] input input5: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511458] input input4: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.410] [   24.511466] input input4: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511478] input input3: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.410] [   24.511485] input input3: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511502] input input2: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2524000.lradc
+[+   6.410] [   24.511511] input input2: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511523] input input1: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: 2521000.gpadc
+[+   6.410] [   24.511531] input input1: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.410] [   24.511543] rfkill rfkill2: PM: calling rfkill_suspend+0x0/0x40 @ 452, parent: phy0
+[+   6.410] [   24.511552] rfkill rfkill2: PM: rfkill_suspend+0x0/0x40 returned 0 after 1 usecs
+[+   6.410] [   24.511583] sunxi_usb_udc 4100000.udc-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.410] [   24.511616] ieee80211 phy0: PM: calling wiphy_suspend+0x0/0x388 @ 157, parent: mmc2:390b:1
+[+   6.410] [   24.511628] sunxi_usb_udc 4100000.udc-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 34 usecs
+[+   6.410] [   24.511638] >>> rwnx_cfg80211_disconnect()
+[+   6.410] [   24.511641] rwnx_cfg80211_disconnect drv_vif_index:0 disconnect reason:3 
+[+   6.410] [   24.511645] rwnx_set_conn_state drv_conn_state:0000000040d0205d RWNX_DRV_STATUS_CONNECTED --> RWNX_DRV_STATUS_DISCONNECTING 
+[+   6.410] [   24.511651] >>> rwnx_send_sm_disconnect_req()
+[+   6.410] [   24.511652] aicbsp_sdio mmc2:390b:2: PM: calling pm_generic_suspend+0x0/0x58 @ 163, parent: mmc2:390b
+[+   6.410] [   24.511664] aicbsp: aicbsp_sdio_suspend, func->num = 2
+[+   6.410] [   24.511666] aicbsp_sdio mmc2:390b:2: PM: pm_generic_suspend+0x0/0x58 returned 0 after 3 usecs
+[+   6.611] [   24.512111] >>> rwnx_rx_me_tx_credits_update_ind()
+[+   6.611] [   24.512118] >>> rwnx_rx_me_tx_credits_update_ind()
+[+   6.611] [   24.512487] rwnx_rx_sm_disconnect_ind reason code:0 
+[+   6.611] [   24.512491] >>> rwnx_cfg80211_unlink_bss()
+[+   6.611] [   24.512499] rwnx_cfg80211_unlink_bss(): cfg80211_unlink OpenWrt!!
+[+   6.611] [   24.512500] ieee80211 phy0: PM: wiphy_suspend+0x0/0x388 returned 0 after 867 usecs
+[+   6.611] [   24.512526] aicwf_sdio mmc2:390b:1: PM: calling pm_generic_suspend+0x0/0x58 @ 452, parent: mmc2:390b
+[+   6.611] [   24.512533] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.512536] >>> rwnx_send_key_del()
+[+   6.611] [   24.512535] deinit:macaddr:24,f8,e3,17,ff,b6
+[+   6.611] [   24.512541] reord_mac:24,f8,e3,17,ff,b6
+[+   6.611] [   24.512544] reord_deinit_sta
+[+   6.611] [   24.512564] rwnx_set_conn_state drv_conn_state:0000000040d0205d RWNX_DRV_STATUS_DISCONNECTING --> RWNX_DRV_STATUS_DISCONNECTED 
+[+   6.611] [   24.512664] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.512665] >>> rwnx_send_key_del()
+[+   6.611] [   24.512778] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.512779] >>> rwnx_send_key_del()
+[+   6.611] [   24.512892] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.512893] >>> rwnx_send_key_del()
+[+   6.611] [   24.513005] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.513006] >>> rwnx_send_key_del()
+[+   6.611] [   24.513116] >>> rwnx_cfg80211_del_key()
+[+   6.611] [   24.513116] >>> rwnx_send_key_del()
+[+   6.611] [   24.538465] aicwf_sdio mmc2:390b:1: PM: pm_generic_suspend+0x0/0x58 returned 0 after 25924 usecs
+[+   6.611] [   24.538482] rfkill rfkill1: PM: calling rfkill_suspend+0x0/0x40 @ 452, parent: aic-bsp
+[+   6.611] [   24.538487] rfkill rfkill1: PM: rfkill_suspend+0x0/0x40 returned 0 after 0 usecs
+[+   6.611] [   24.538487] mmc mmc2:390b: PM: calling mmc_bus_suspend+0x0/0x88 @ 163, parent: mmc2
+[+   6.611] [   24.538493] aic-bsp aic-bsp: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   6.611] [   24.538498] aic-bsp aic-bsp: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.611] [   24.538499] mmc mmc2:390b: PM: mmc_bus_suspend+0x0/0x88 returned 0 after 2 usecs
+[+   6.611] [   24.538532] sound pcmC0D0c: PM: calling do_pcm_suspend+0x0/0x48 @ 452, parent: card0
+[+   6.811] [   24.538539] sound pcmC0D0c: PM: do_pcm_suspend+0x0/0x48 returned 0 after 0 usecs
+[+   6.811] [   24.538537] usb usb4: PM: calling usb_dev_suspend+0x0/0x30 @ 163, parent: 4200400.ohci1-controller
+[+   6.811] [   24.538543] sound pcmC0D0p: PM: calling do_pcm_suspend+0x0/0x48 @ 452, parent: card0
+[+   6.811] [   24.538548] sound pcmC0D0p: PM: do_pcm_suspend+0x0/0x48 returned 0 after 0 usecs
+[+   6.811] [   24.538556] sunxi-snd-mach soc@3000000:i2s3_mach: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.811] [   24.538559] usb usb3: PM: calling usb_dev_suspend+0x0/0x30 @ 162, parent: 4200000.ehci1-controller
+[+   6.811] [   24.538592] sunxi-snd-mach soc@3000000:i2s3_mach: PM: platform_pm_suspend+0x0/0x80 returned 0 after 31 usecs
+[+   6.811] [   24.538610] pci 0000:00:00.0: PM: calling pci_pm_suspend+0x0/0x248 @ 161, parent: pci0000:00
+[+   6.811] [   24.538618] pci 0000:00:00.0: PM: pci_pm_suspend+0x0/0x248 returned 0 after 0 usecs
+[+   6.811] [   24.538637] sunxi-pcie 6000000.pcie: PM: calling sunxi_pcie_plat_suspend+0x0/0xa8 @ 452, parent: soc@3000000
+[+   6.811] [   24.539022] sunxi-pcie 6000000.pcie: PM: sunxi_pcie_plat_suspend+0x0/0xa8 returned 0 after 375 usecs
+[+   6.811] [   24.539054] platform sunxi-snd-codec-av.42.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 5740000.edp0
+[+   6.811] [   24.539064] platform sunxi-snd-codec-av.42.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.811] [   24.539081] sunxi-drm soc@3000000:sunxi-drm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.811] [   24.539169] [drm] sunxi_de_atomic_flush de 0 not enable, skip
+[+   6.811] [   24.539173] [drm] sunxi_de_atomic_flush de 1 not enable, skip
+[+   6.811] [   24.539185] sunxi-drm soc@3000000:sunxi-drm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 95 usecs
+[+   6.811] [   24.539203] drm_edp 5740000.edp0: PM: calling sunxi_drm_edp_suspend+0x0/0x48 @ 452, parent: soc@3000000
+[+   6.811] [   24.539241] drm_edp 5740000.edp0: PM: sunxi_drm_edp_suspend+0x0/0x48 returned 0 after 28 usecs
+[+   6.811] [   24.539269] sunxi-snd-codec-hdmi soc@3000000:hdmi_codec: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   6.811] [   24.539279] sunxi-snd-codec-hdmi soc@3000000:hdmi_codec: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.012] [   24.539292] allwinner,sunxi-hdmi 5520000.hdmi0: PM: calling _sunxi_drv_hdmi_suspend+0x0/0x120 @ 452, parent: soc@3000000
+[+   7.012] [   24.539308] [drm] sunxi-hdmi: [warn] hdmi drv hpd thread is stop!!!
+[+   7.012] [   24.539322] [drm] sunxi-hdmi: hdmi drv has been disable!
+[+   7.012] [   24.539352] [drm] sunxi-hdmi: hdmi drv disable resource done
+[+   7.012] [   24.539355] [drm] sunxi-hdmi: hdmi drv pm suspend done
+[+   7.012] [   24.539358] allwinner,sunxi-hdmi 5520000.hdmi0: PM: _sunxi_drv_hdmi_suspend+0x0/0x120 returned 0 after 55 usecs
+[+   7.012] [   24.539414] typec_fusb302 14-0022: PM: calling fusb302_pm_suspend+0x0/0x60 @ 158, parent: i2c-14
+[+   7.012] [   24.539429] sunxi-twi 251c000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.012] [   24.539431] typec_fusb302 14-0022: PM: fusb302_pm_suspend+0x0/0x60 returned 0 after 1 usecs
+[+   7.012] [   24.539440] sunxi-twi 251c000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.012] [   24.539475] sunxi-twi 251b000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.012] [   24.539484] sunxi-twi 251b000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.012] [   24.539516] sunxi-twi 2519000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.012] [   24.539525] sunxi-twi 2519000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.012] [   24.539543] rfkill rfkill0: PM: calling rfkill_suspend+0x0/0x40 @ 452, parent: soc@3000000:rfkill
+[+   7.012] [   24.539551] rfkill rfkill0: PM: rfkill_suspend+0x0/0x40 returned 0 after 0 usecs
+[+   7.012] [   24.539561] sunxi-rfkill soc@3000000:rfkill: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.012] [   24.539569] sunxi-rfkill soc@3000000:rfkill: suspend entry
+[+   7.012] [   24.539572] sunxi-rfkill soc@3000000:rfkill: PM: platform_pm_suspend+0x0/0x80 returned 0 after 3 usecs
+[+   7.012] [   24.539596] cpufreq-dt cpufreq-dt: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.012] [   24.539604] cpufreq-dt cpufreq-dt: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.212] [   24.539614] sun50i-cpufreq-nvmem sun50i-cpufreq-nvmem: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.212] [   24.539623] sun50i-cpufreq-nvmem sun50i-cpufreq-nvmem: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.212] [   24.539636] input input0: PM: calling input_dev_suspend+0x0/0x90 @ 452, parent: axp2101-pek.0
+[+   7.212] [   24.539646] input input0: PM: input_dev_suspend+0x0/0x90 returned 0 after 1 usecs
+[+   7.212] [   24.539696] usb usb2: PM: calling usb_dev_suspend+0x0/0x30 @ 158, parent: xhci-hcd.41.auto
+[+   7.212] [   24.539713] usb usb1: PM: calling usb_dev_suspend+0x0/0x30 @ 161, parent: xhci-hcd.41.auto
+[+   7.212] [   24.539727] switcher 10.phy_switcher: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.212] [   24.539737] switcher 10.phy_switcher: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.212] [   24.539765] usb usb1: PM: usb_dev_suspend+0x0/0x30 returned 0 after 47 usecs
+[+   7.212] [   24.539768] mmcblk mmc1:59b4: PM: calling mmc_bus_suspend+0x0/0x88 @ 159, parent: mmc1
+[+   7.212] [   24.547424] >>> rwnx_send_me_chan_config_req()
+[+   7.212] [   24.554583] usb usb3: PM: usb_dev_suspend+0x0/0x30 returned 0 after 16010 usecs
+[+   7.212] [   24.554604] sunxi-ehci 4200000.ehci1-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 156, parent: soc@3000000
+[+   7.212] [   24.554620] sunxi:ehci_sunxi:[INFO]: [ehci1-controller] usb suspend
+[+   7.212] [   24.554631] sunxi-ehci 4200000.ehci1-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 10 usecs
+[+   7.212] [   24.562456] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[+   7.212] [   24.563956] mmcblk mmc1:59b4: PM: mmc_bus_suspend+0x0/0x88 returned 0 after 24181 usecs
+[+   7.212] [   24.566594] usb usb2: PM: usb_dev_suspend+0x0/0x30 returned 0 after 26885 usecs
+[+   7.212] [   24.566624] xhci-hcd xhci-hcd.41.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 154, parent: 6a00000.xhci2-controller
+[+   7.212] [   24.566653] xhci-hcd xhci-hcd.41.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 13 usecs
+[+   7.212] [   24.566708] dwc3 6a00000.xhci2-controller: PM: calling dwc3_suspend+0x0/0x58 @ 452, parent: 12.usbc2
+[+   7.412] [   24.568172] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power OFF
+[+   7.412] [   24.568196] dwc3 6a00000.xhci2-controller: PM: dwc3_suspend+0x0/0x58 returned 0 after 1473 usecs
+[+   7.412] [   24.568233] sunxi-cadence-combophy 6c00000.serdes: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.412] [   24.568243] sunxi-cadence-combophy 6c00000.serdes: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.412] [   24.568288] scsi host0: PM: calling scsi_bus_suspend+0x0/0xd8 @ 158, parent: 4520000.ufs
+[+   7.412] [   24.568299] scsi host0: PM: scsi_bus_suspend+0x0/0xd8 returned 0 after 0 usecs
+[+   7.412] [   24.568300] sunxi-mmc 4020000.sdmmc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.412] [   24.568316] sunxi-ufs-pltfm 4520000.ufs: PM: calling platform_pm_suspend+0x0/0x80 @ 154, parent: soc@3000000
+[+   7.412] [   24.568320] sunxi-mmc 4020000.sdmmc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 9 usecs
+[+   7.412] [   24.568328] sunxi-ufs-pltfm 4520000.ufs: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   7.412] [   24.568379] alarmtimer alarmtimer.40.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: rtc0
+[+   7.412] [   24.568391] alarmtimer alarmtimer.40.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 2 usecs
+[+   7.412] [   24.568404] rtc rtc0: PM: calling rtc_suspend+0x0/0x150 @ 452, parent: 7090000.rtc
+[+   7.412] [   24.568442] rtc rtc0: PM: rtc_suspend+0x0/0x150 returned 0 after 29 usecs
+[+   7.412] [   24.568457] port uart-ng1:0.0: PM: calling pm_runtime_force_suspend+0x0/0x160 @ 452, parent: uart-ng1:0
+[+   7.412] [   24.568467] port uart-ng1:0.0: PM: pm_runtime_force_suspend+0x0/0x160 returned 0 after 1 usecs
+[+   7.412] [   24.568481] uart-ng uart-ng1: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.412] [   24.568489] sunxi:uart-ng-uart-ng1:[INFO]: uart1 suspend
+[+   7.412] [   24.568554] uart-ng uart-ng1: PM: platform_pm_suspend+0x0/0x80 returned 0 after 64 usecs
+[+   7.412] [   24.568571] port uart-ng0:0.0: PM: calling pm_runtime_force_suspend+0x0/0x160 @ 452, parent: uart-ng0:0
+[+   7.412] [   24.568580] port uart-ng0:0.0: PM: pm_runtime_force_suspend+0x0/0x160 returned 0 after 0 usecs
+[+   7.613] [   24.568594] uart-ng uart-ng0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   7.613] [   24.568602] sunxi:uart-ng-uart-ng0:[INFO]: uart0 suspend
+[+   7.613] [   24.568606] uart-ng uart-ng0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 4 usecs
+[+   7.613] [   24.568626] snd-soc-dummy snd-soc-dummy: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.613] [   24.568634] snd-soc-dummy snd-soc-dummy: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568651] leds status_led: PM: calling led_suspend+0x0/0x70 @ 452, parent: leds
+[+   7.613] [   24.568664] leds status_led: PM: led_suspend+0x0/0x70 returned 0 after 5 usecs
+[+   7.613] [   24.568685] psci-cpuidle psci-cpuidle: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.613] [   24.568693] psci-cpuidle psci-cpuidle: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568712] platform Fixed MDIO bus.0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   7.613] [   24.568720] platform Fixed MDIO bus.0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568768] reg-virt-consumer reg-virt-consumer.39.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.613] [   24.568777] reg-virt-consumer reg-virt-consumer.39.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568789] reg-virt-consumer reg-virt-consumer.36.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.613] [   24.568797] reg-virt-consumer reg-virt-consumer.36.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568809] reg-virt-consumer reg-virt-consumer.33.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.613] [   24.568817] reg-virt-consumer reg-virt-consumer.33.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.613] [   24.568830] reg-virt-consumer reg-virt-consumer.32.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.613] [   24.568838] reg-virt-consumer reg-virt-consumer.32.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568851] reg-virt-consumer reg-virt-consumer.38.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568859] reg-virt-consumer reg-virt-consumer.38.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568871] reg-virt-consumer reg-virt-consumer.37.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568879] reg-virt-consumer reg-virt-consumer.37.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568891] reg-virt-consumer reg-virt-consumer.34.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568900] reg-virt-consumer reg-virt-consumer.34.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568913] reg-virt-consumer reg-virt-consumer.35.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568922] reg-virt-consumer reg-virt-consumer.35.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568934] reg-virt-consumer reg-virt-consumer.29.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568942] reg-virt-consumer reg-virt-consumer.29.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568954] reg-virt-consumer reg-virt-consumer.31.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568963] reg-virt-consumer reg-virt-consumer.31.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568974] reg-virt-consumer reg-virt-consumer.28.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.568983] reg-virt-consumer reg-virt-consumer.28.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.568996] reg-virt-consumer reg-virt-consumer.30.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   7.813] [   24.569004] reg-virt-consumer reg-virt-consumer.30.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   7.813] [   24.569016] reg-virt-consumer reg-virt-consumer.27.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569024] reg-virt-consumer reg-virt-consumer.27.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569037] reg-virt-consumer reg-virt-consumer.25.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569045] reg-virt-consumer reg-virt-consumer.25.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569056] reg-virt-consumer reg-virt-consumer.26.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569065] reg-virt-consumer reg-virt-consumer.26.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569077] reg-virt-consumer reg-virt-consumer.23.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569085] reg-virt-consumer reg-virt-consumer.23.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569097] reg-virt-consumer reg-virt-consumer.24.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569105] reg-virt-consumer reg-virt-consumer.24.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569118] reg-virt-consumer reg-virt-consumer.22.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569126] reg-virt-consumer reg-virt-consumer.22.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569138] reg-virt-consumer reg-virt-consumer.21.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569147] reg-virt-consumer reg-virt-consumer.21.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569158] reg-virt-consumer reg-virt-consumer.20.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569166] reg-virt-consumer reg-virt-consumer.20.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.014] [   24.569180] reg-virt-consumer reg-virt-consumer.14.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.014] [   24.569188] reg-virt-consumer reg-virt-consumer.14.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569200] reg-virt-consumer reg-virt-consumer.17.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569208] reg-virt-consumer reg-virt-consumer.17.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569220] reg-virt-consumer reg-virt-consumer.18.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569228] reg-virt-consumer reg-virt-consumer.18.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569240] reg-virt-consumer reg-virt-consumer.19.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569248] reg-virt-consumer reg-virt-consumer.19.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569260] reg-virt-consumer reg-virt-consumer.13.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569268] reg-virt-consumer reg-virt-consumer.13.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569280] reg-virt-consumer reg-virt-consumer.16.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569288] reg-virt-consumer reg-virt-consumer.16.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569301] reg-virt-consumer reg-virt-consumer.15.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569309] reg-virt-consumer reg-virt-consumer.15.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569321] reg-virt-consumer reg-virt-consumer.12.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569329] reg-virt-consumer reg-virt-consumer.12.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569342] reg-virt-consumer reg-virt-consumer.11.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.214] [   24.569350] reg-virt-consumer reg-virt-consumer.11.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.214] [   24.569361] reg-virt-consumer reg-virt-consumer.10.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569369] reg-virt-consumer reg-virt-consumer.10.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569381] reg-virt-consumer reg-virt-consumer.9.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569390] reg-virt-consumer reg-virt-consumer.9.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569402] reg-virt-consumer reg-virt-consumer.8.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569410] reg-virt-consumer reg-virt-consumer.8.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569422] reg-virt-consumer reg-virt-consumer.7.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569430] reg-virt-consumer reg-virt-consumer.7.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569442] reg-virt-consumer reg-virt-consumer.6.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569450] reg-virt-consumer reg-virt-consumer.6.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569462] reg-virt-consumer reg-virt-consumer.5.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569471] reg-virt-consumer reg-virt-consumer.5.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569482] reg-virt-consumer reg-virt-consumer.4.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569490] reg-virt-consumer reg-virt-consumer.4.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569502] reg-virt-consumer reg-virt-consumer.2.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569511] reg-virt-consumer reg-virt-consumer.2.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.415] [   24.569523] reg-virt-consumer reg-virt-consumer.3.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.415] [   24.569531] reg-virt-consumer reg-virt-consumer.3.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.616] [   24.569544] reg-virt-consumer reg-virt-consumer.1.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.616] [   24.569553] reg-virt-consumer reg-virt-consumer.1.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.616] [   24.569565] reg-virt-consumer reg-virt-consumer.0.auto: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   8.616] [   24.569573] reg-virt-consumer reg-virt-consumer.0.auto: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.616] [   24.569622] platform regulatory.0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   8.616] [   24.569630] platform regulatory.0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   8.616] [   24.569774] pwm pwmchip20: PM: calling pwm_class_suspend+0x0/0x140 @ 452, parent: 7023000.pwm
+[+   8.616] [   24.569786] pwm pwmchip20: PM: pwm_class_suspend+0x0/0x140 returned 0 after 2 usecs
+[+   8.616] [   24.569798] pwm pwmchip10: PM: calling pwm_class_suspend+0x0/0x140 @ 452, parent: 2528000.pwm
+[+   8.616] [   24.569808] pwm pwmchip10: PM: pwm_class_suspend+0x0/0x140 returned 0 after 1 usecs
+[+   8.616] [   24.569820] pwm pwmchip0: PM: calling pwm_class_suspend+0x0/0x140 @ 452, parent: 2527000.pwm
+[+   8.616] [   24.569830] pwm pwmchip0: PM: pwm_class_suspend+0x0/0x140 returned 0 after 1 usecs
+[+   8.616] [   24.569844] regulator regulator.42: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.616] [   24.569855] regulator regulator.42: PM: regulator_suspend+0x0/0x128 returned 0 after 1 usecs
+[+   8.616] [   24.569866] regulator regulator.41: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.616] [   24.569874] regulator regulator.41: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.616] [   24.569885] regulator regulator.40: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.616] [   24.569894] regulator regulator.40: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.616] [   24.569904] regulator regulator.39: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.616] [   24.569912] regulator regulator.39: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.569923] regulator regulator.38: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.569931] regulator regulator.38: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.569940] regulator regulator.37: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.569949] regulator regulator.37: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.569959] regulator regulator.36: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.569967] regulator regulator.36: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.569978] regulator regulator.35: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.569987] regulator regulator.35: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.569997] regulator regulator.34: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570005] regulator regulator.34: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.570015] regulator regulator.33: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570023] regulator regulator.33: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.570034] regulator regulator.32: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570042] regulator regulator.32: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.570052] regulator regulator.31: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570060] regulator regulator.31: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.570071] regulator regulator.30: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570078] regulator regulator.30: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   8.817] [   24.570089] regulator regulator.29: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   8.817] [   24.570097] regulator regulator.29: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570107] regulator regulator.28: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570115] regulator regulator.28: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570125] regulator regulator.27: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570134] regulator regulator.27: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570144] regulator regulator.26: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570152] regulator regulator.26: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570163] regulator regulator.25: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570171] regulator regulator.25: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570182] regulator regulator.24: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570190] regulator regulator.24: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570200] regulator regulator.23: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570209] regulator regulator.23: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570219] regulator regulator.22: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570227] regulator regulator.22: PM: regulator_suspend+0x0/0x128 returned 0 after 1 usecs
+[+   9.017] [   24.570238] regulator regulator.21: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570246] regulator regulator.21: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570257] regulator regulator.20: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570265] regulator regulator.20: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570276] regulator regulator.19: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.017] [   24.570284] regulator regulator.19: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.017] [   24.570294] regulator regulator.18: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570302] regulator regulator.18: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570313] regulator regulator.17: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570321] regulator regulator.17: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570331] regulator regulator.16: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570340] regulator regulator.16: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570350] regulator regulator.15: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570358] regulator regulator.15: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570369] regulator regulator.14: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570377] regulator regulator.14: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570388] regulator regulator.13: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570396] regulator regulator.13: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570406] regulator regulator.12: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570450] regulator regulator.12: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570464] regulator regulator.11: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570473] regulator regulator.11: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570485] regulator regulator.10: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570493] regulator regulator.10: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570504] regulator regulator.9: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.218] [   24.570512] regulator regulator.9: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.218] [   24.570522] regulator regulator.8: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570532] regulator regulator.8: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570543] regulator regulator.7: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570551] regulator regulator.7: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570562] regulator regulator.6: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570571] regulator regulator.6: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570581] regulator regulator.5: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570590] regulator regulator.5: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570601] regulator regulator.4: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570610] regulator regulator.4: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570621] regulator regulator.3: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: 13-0036
+[+   9.418] [   24.570629] regulator regulator.3: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.418] [   24.570639] platform 8860000.dsufreq: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   9.418] [   24.570648] platform 8860000.dsufreq: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.418] [   24.570661] otg manager 10.usbc0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.418] [   24.570670] otg manager 10.usbc0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.418] [   24.570681] platform 3006000.sid: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.418] [   24.570689] platform 3006000.sid: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.418] [   24.570703] platform axp8191-temp-ctrl.0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   9.418] [   24.570711] platform axp8191-temp-ctrl.0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.418] [   24.570722] axp2101-pek axp2101-pek.0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   9.418] [   24.572880] axp2101-pek axp2101-pek.0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 2148 usecs
+[+   9.619] [   24.572895] axp2101-regulator axp2101-regulator.0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 13-0036
+[+   9.619] [   24.572904] axp2101-regulator axp2101-regulator.0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.572996] regulator regulator.2: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: usb0-vbus
+[+   9.619] [   24.573006] regulator regulator.2: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.619] [   24.573017] regulator regulator.1: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: vdd-sys
+[+   9.619] [   24.573025] regulator regulator.1: PM: regulator_suspend+0x0/0x128 returned 0 after 0 usecs
+[+   9.619] [   24.573058] leds-gpio leds: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   9.619] [   24.573067] leds-gpio leds: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.573078] reg-fixed-voltage usb0-vbus: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+   9.619] [   24.573086] reg-fixed-voltage usb0-vbus: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.573098] sunxi-snd-plat-i2s 2535000.i2s3_plat: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.619] [   24.573107] sunxi-snd-plat-i2s 2535000.i2s3_plat: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.573118] platform soc@3000000:gpu-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.619] [   24.573126] platform soc@3000000:gpu-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.573138] sunxi-mmc 4021000.sdmmc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.619] [   24.573185] sunxi-mmc 4021000.sdmmc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 39 usecs
+[+   9.619] [   24.573199] sunxi-mmc 4022000.sdmmc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.619] [   24.573207] sunxi-mmc 4022000.sdmmc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.619] [   24.573219] tcon 5731000.tcon4: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573227] tcon 5731000.tcon4: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573238] tcon 5730000.tcon3: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573247] tcon 5730000.tcon3: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573269] sunxi-btlpm soc@3000000:btlpm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573278] sunxi-btlpm soc@3000000:btlpm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573289] sunxi-addr-mgt soc@3000000:addr_mgt: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573297] sunxi-addr-mgt soc@3000000:addr_mgt: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573309] platform soc@3000000:pd_vo1_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573317] platform soc@3000000:pd_vo1_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573328] platform soc@3000000:pd_vo_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573337] platform soc@3000000:pd_vo_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573348] platform soc@3000000:pd_de_sys_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573356] platform soc@3000000:pd_de_sys_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573367] platform soc@3000000:pd_usb2_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573375] platform soc@3000000:pd_usb2_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573387] platform soc@3000000:pd_pcie_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573395] platform soc@3000000:pd_pcie_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   9.820] [   24.573406] platform soc@3000000:pd_gpu_top_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+   9.820] [   24.573415] platform soc@3000000:pd_gpu_top_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573426] platform soc@3000000:pd_npu_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573434] platform soc@3000000:pd_npu_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573445] platform soc@3000000:pd_ve_enc_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573453] platform soc@3000000:pd_ve_enc_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573465] platform soc@3000000:pd_ve_dec_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573473] platform soc@3000000:pd_ve_dec_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573484] platform soc@3000000:pd_vi_test@0: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573492] platform soc@3000000:pd_vi_test@0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573505] g2d 5440000.g2d: PM: calling g2d_suspend+0x0/0x80 [g2d_sunxi] @ 452, parent: soc@3000000
+[+  10.020] [   24.573530] sunxi:g2d_sunxi:[INFO]: [G2D]: g2d_suspend succesfully
+[+  10.020] [   24.573533] g2d 5440000.g2d: PM: g2d_suspend+0x0/0x80 [g2d_sunxi] returned 0 after 2 usecs
+[+  10.020] [   24.573554] deinterlace 5400000.deinterlace: PM: calling di_suspend+0x0/0xf8 [deinterlace] @ 452, parent: soc@3000000
+[+  10.020] [   24.573578] deinterlace 5400000.deinterlace: PM: di_suspend+0x0/0xf8 [deinterlace] returned 0 after 0 usecs
+[+  10.020] [   24.573601] sunxi-plat-phy 6b00000.phy: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573611] sunxi-plat-phy 6b00000.phy: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.020] [   24.573623] sunxi-plat-dwc3 12.usbc2: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.020] [   24.573633] sunxi-plat-dwc3 12.usbc2: PM: platform_pm_suspend+0x0/0x80 returned 0 after 2 usecs
+[+  10.020] [   24.573644] sunxi-ohci 4101400.ohci0-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573653] sunxi:ohci_sunxi:[ERR]: ERR: hcd is null
+[+  10.221] [   24.573656] sunxi-ohci 4101400.ohci0-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 3 usecs
+[+  10.221] [   24.573667] sunxi-ehci 4101000.ehci0-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573676] sunxi:ehci_sunxi:[ERR]: ERR: hcd is null
+[+  10.221] [   24.573678] sunxi-ehci 4101000.ehci0-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 2 usecs
+[+  10.221] [   24.573689] ce 4603000.ce: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573707] ce 4603000.ce: PM: platform_pm_suspend+0x0/0x80 returned 0 after 9 usecs
+[+  10.221] [   24.573718] sunxi-msgbox 3004000.msgbox: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573728] sunxi-msgbox 3004000.msgbox: PM: platform_pm_suspend+0x0/0x80 returned 0 after 2 usecs
+[+  10.221] [   24.573739] sunxi-hwspinlock 3005000.hwspinlock: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573747] sunxi-hwspinlock 3005000.hwspinlock: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.221] [   24.573766] sunxi-gpadc 2521000.gpadc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573782] sunxi:gpadc-2521000.gpadc:[INFO]: sunxi gpadc suspend
+[+  10.221] [   24.573785] sunxi-gpadc 2521000.gpadc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 11 usecs
+[+  10.221] [   24.573798] sunxi-lradc 2524000.lradc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573812] sunxi-lradc 2524000.lradc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 6 usecs
+[+  10.221] [   24.573823] sunxi_pwm 7023000.pwm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573832] sunxi_pwm 7023000.pwm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.221] [   24.573844] sunxi_pwm 2528000.pwm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.221] [   24.573852] sunxi_pwm 2528000.pwm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.221] [   24.573863] sunxi_pwm 2527000.pwm: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.573871] sunxi_pwm 2527000.pwm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.573940] sunxi-twi 7085000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.573951] sunxi-twi 7085000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.573984] sunxi-twi 7084000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.573993] sunxi-twi 7084000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.574087] sunxi-twi 7083000.twi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574096] sunxi-twi 7083000.twi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.574108] platform 0.pinctrl_test: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574116] platform 0.pinctrl_test: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.574132] NSI_PMU 2020000.nsi-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574141] NSI_PMU 2020000.nsi-controller: suspend okay
+[+  10.422] [   24.574144] NSI_PMU 2020000.nsi-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 3 usecs
+[+  10.422] [   24.574155] sunxi-thermal 2522000.ths: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574169] sunxi-thermal 2522000.ths: PM: platform_pm_suspend+0x0/0x80 returned 0 after 5 usecs
+[+  10.422] [   24.574180] platform 3000000.sram_ctrl: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574188] platform 3000000.sram_ctrl: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.574208] sun6i-dma 4601000.dma-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574216] sun6i-dma 4601000.dma-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.422] [   24.574228] sunxi-wdt 2050000.watchdog: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.422] [   24.574237] sunxi-wdt 2050000.watchdog: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574254] sun60iw2-r-pinctrl 7025000.pinctrl: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574262] sun60iw2-r-pinctrl 7025000.pinctrl: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574274] amp-timestamp 8010000.amp-timestamp: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574282] amp-timestamp 8010000.amp-timestamp: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574301] sun60iw2-pinctrl 2000000.pinctrl: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574310] sun60iw2-pinctrl 2000000.pinctrl: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574322] sunxi-rtc 7090000.rtc: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574330] sunxi-rtc 7090000.rtc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574342] platform 3009000.timer: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574349] platform 3009000.timer: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574360] dump_reg 44000.dump_reg: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574369] dump_reg 44000.dump_reg: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574385] sunxi-pck600-domain 7060000.pck-600:power-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: 7060000.pck-600
+[+  10.622] [   24.574394] sunxi-pck600-domain 7060000.pck-600:power-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574406] sun60iw2-ccu-r 7010000.r_ccu: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574438] sun60iw2-ccu-r 7010000.r_ccu: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.622] [   24.574451] sun60iw2-cpupll 8870000.cpupll_ccu: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.622] [   24.574460] sun60iw2-cpupll 8870000.cpupll_ccu: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.574473] sun60iw2-ccu-rtc 7090000.rtc_ccu: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.823] [   24.574482] sun60iw2-ccu-rtc 7090000.rtc_ccu: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.574493] sunxi-cedar soc@3000000:ve1@1c0e000: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: soc@3000000
+[+  10.823] [   24.574503] sunxi-cedar soc@3000000:ve1@1c0e000: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+  10.823] [   24.614594] usb usb4: PM: usb_dev_suspend+0x0/0x30 returned 0 after 76048 usecs
+[+  10.823] [   24.614620] sunxi-ohci 4200400.ohci1-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 160, parent: soc@3000000
+[+  10.823] [   24.614637] sunxi:ohci_sunxi:[INFO]: [ohci1-controller] usb suspend
+[+  10.823] [   24.614648] sunxi-ohci 4200400.ohci1-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 12 usecs
+[+  10.823] [   24.614723] simple-pm-bus soc@3000000: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614738] simple-pm-bus soc@3000000: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.614751] platform 2002000.clk_ddr: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614759] platform 2002000.clk_ddr: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.614770] platform dram: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614778] platform dram: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.614788] platform 7060000.pck-600: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614796] platform 7060000.pck-600: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  10.823] [   24.614811] sunxi-iommu-v2 3900000.iommu: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614832] sunxi-iommu-v2 3900000.iommu: PM: platform_pm_suspend+0x0/0x80 returned 0 after 13 usecs
+[+  10.823] [   24.614843] sunxi_irq_nmi 7010320.intc-nmi: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  10.823] [   24.614853] sunxi_irq_nmi 7010320.intc-nmi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614863] platform timer_arch: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614871] platform timer_arch: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614882] psci-cpuidle-domain psci: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614890] psci-cpuidle-domain psci: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614901] armv8-pmu arm_pmu: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614909] armv8-pmu arm_pmu: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614921] reg-fixed-voltage vdd-sys: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614929] reg-fixed-voltage vdd-sys: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614940] platform ve-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614948] platform ve-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614959] platform npu-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614967] platform npu-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614978] platform dsu-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.614985] platform dsu-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.614996] platform cluster1-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.615004] platform cluster1-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.615014] platform cluster0-opp-table: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.615022] platform cluster0-opp-table: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.024] [   24.615033] platform firmware:optee: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.024] [   24.615041] platform firmware:optee: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.224] [   24.615051] platform firmware:android: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.224] [   24.615059] platform firmware:android: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.224] [   24.615077] regulator regulator.0: PM: calling regulator_suspend+0x0/0x128 @ 452, parent: reg-dummy
+[+  11.224] [   24.615087] regulator regulator.0: PM: regulator_suspend+0x0/0x128 returned 0 after 1 usecs
+[+  11.224] [   24.615097] reg-dummy reg-dummy: PM: calling platform_pm_suspend+0x0/0x80 @ 452, parent: platform
+[+  11.224] [   24.615106] reg-dummy reg-dummy: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+  11.224] [   24.615134] PM: suspend of devices complete after 129.478 msecs
+[+  11.224] [   24.615140] PM: start suspend of devices complete after 130.245 msecs
+[+  11.224] [   24.615434] pci 0000:00:00.0: PM: calling pci_pm_suspend_late+0x0/0x60 @ 154, parent: pci0000:00
+[+  11.224] [   24.615449] pci 0000:00:00.0: PM: pci_pm_suspend_late+0x0/0x60 returned 0 after 1 usecs
+[+  11.224] [   24.615547] sunxi-twi 251c000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.224] [   24.615567] sunxi:twi-251c000.twi:[INFO]: suspend late
+[+  11.224] [   24.615570] sunxi-twi 251c000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 9 usecs
+[+  11.224] [   24.615602] sunxi-twi 251b000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.224] [   24.615615] sunxi:twi-251b000.twi:[INFO]: suspend late
+[+  11.224] [   24.615618] sunxi-twi 251b000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 7 usecs
+[+  11.224] [   24.615649] sunxi-twi 2519000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.224] [   24.616051] sunxi:twi-2519000.twi:[INFO]: suspend late
+[+  11.224] [   24.616055] sunxi-twi 2519000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 396 usecs
+[+  11.224] [   24.616829] sunxi_pwm 7023000.pwm: PM: calling sunxi_pwm_suspend+0x0/0x210 @ 452, parent: soc@3000000
+[+  11.224] [   24.616864] sunxi_pwm 7023000.pwm: PM: sunxi_pwm_suspend+0x0/0x210 returned 0 after 23 usecs
+[+  11.224] [   24.616875] sunxi_pwm 2528000.pwm: PM: calling sunxi_pwm_suspend+0x0/0x210 @ 452, parent: soc@3000000
+[+  11.425] [   24.616897] sunxi_pwm 2528000.pwm: PM: sunxi_pwm_suspend+0x0/0x210 returned 0 after 15 usecs
+[+  11.425] [   24.616907] sunxi_pwm 2527000.pwm: PM: calling sunxi_pwm_suspend+0x0/0x210 @ 452, parent: soc@3000000
+[+  11.425] [   24.616929] sunxi_pwm 2527000.pwm: PM: sunxi_pwm_suspend+0x0/0x210 returned 0 after 14 usecs
+[+  11.425] [   24.616949] sunxi-twi 7085000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.425] [   24.616959] sunxi:twi-7085000.twi:[INFO]: suspend late no_suspend
+[+  11.425] [   24.616962] sunxi-twi 7085000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 4 usecs
+[+  11.425] [   24.616992] sunxi-twi 7084000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.425] [   24.617001] sunxi:twi-7084000.twi:[INFO]: suspend late no_suspend
+[+  11.425] [   24.617004] sunxi-twi 7084000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 3 usecs
+[+  11.425] [   24.617042] sunxi-twi 7083000.twi: PM: calling sunxi_twi_suspend_late+0x0/0x288 @ 452, parent: soc@3000000
+[+  11.425] [   24.617051] sunxi:twi-7083000.twi:[INFO]: suspend late no_suspend
+[+  11.425] [   24.617054] sunxi-twi 7083000.twi: PM: sunxi_twi_suspend_late+0x0/0x288 returned 0 after 3 usecs
+[+  11.425] [   24.617113] dump_reg 44000.dump_reg: PM: calling standby_dump_dev_suspend_late+0x0/0x90 @ 452, parent: soc@3000000
+[+  11.425] [   24.617122] dump_reg 44000.dump_reg: PM: standby_dump_dev_suspend_late+0x0/0x90 returned 0 after 0 usecs
+[+  11.425] [   24.617223] PM: late suspend of devices complete after 2.077 msecs
+[+  11.425] [   24.829236] pvrsrvkm 1800000.gpu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.425] [   24.829245] pvrsrvkm 1800000.gpu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 1 usecs
+[+  11.425] [   24.829261] vipcore 3600000.npu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.425] [   24.829265] vipcore 3600000.npu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.425] [   24.829290] sunxi-vin-media 5800800.vind: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.425] [   24.829293] sunxi-vin-media 5800800.vind: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829303] sunxi-cedar 1c10000.ve2: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.626] [   24.829306] sunxi-cedar 1c10000.ve2: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829317] sunxi-cedar 1c0e000.ve: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.626] [   24.829319] sunxi-cedar 1c0e000.ve: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829379] pci 0000:00:00.0: PM: calling pci_pm_suspend_noirq+0x0/0x258 @ 163, parent: pci0000:00
+[+  11.626] [   24.829396] pci 0000:00:00.0: PM: pci_pm_suspend_noirq+0x0/0x258 returned 0 after 8 usecs
+[+  11.626] [   24.829424] sunxi-pcie 6000000.pcie: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.626] [   24.829428] sunxi-pcie 6000000.pcie: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829442] drm_edp 5740000.edp0: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.626] [   24.829445] drm_edp 5740000.edp0: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829501] allwinner,sunxi-hdmi 5520000.hdmi0: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  11.626] [   24.829505] allwinner,sunxi-hdmi 5520000.hdmi0: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.626] [   24.829576] sunxi-twi 251c000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  11.626] [   24.829581] sunxi-twi 251c000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  11.626] [   24.829603] sunxi-twi 251b000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  11.626] [   24.829607] sunxi-twi 251b000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  11.626] [   24.829630] sunxi-twi 2519000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  11.626] [   24.829634] sunxi-twi 2519000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  11.626] [   24.829726] dwc3 6a00000.xhci2-controller: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 12.usbc2
+[+  11.826] [   24.829736] dwc3 6a00000.xhci2-controller: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 6 usecs
+[+  11.826] [   24.829749] sunxi-cadence-combophy 6c00000.serdes: PM: calling sunxi_cadence_phy_suspend_noirq+0x0/0xb0 @ 452, parent: soc@3000000
+[+  11.826] [   24.829759] sunxi-cadence-combophy 6c00000.serdes: PM: sunxi_cadence_phy_suspend_noirq+0x0/0xb0 returned 0 after 3 usecs
+[+  11.826] [   24.829804] nsi_master csi: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829807] nsi_master csi: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829811] nsi_master isp: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829813] nsi_master isp: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829816] nsi_master ve2: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829819] nsi_master ve2: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829822] nsi_master ve1: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829825] nsi_master ve1: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829828] nsi_master ve0: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829830] nsi_master ve0: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829833] nsi_master g2d: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829836] nsi_master g2d: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829839] nsi_master di: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829842] nsi_master di: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829845] nsi_master eink: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  11.826] [   24.829847] nsi_master eink: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  11.826] [   24.829851] nsi_master de: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  12.027] [   24.829853] nsi_master de: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.829856] nsi_master gpu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  12.027] [   24.829861] nsi_master gpu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.027] [   24.829864] nsi_master usb_pcie: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  12.027] [   24.829870] nsi_master usb_pcie: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.027] [   24.829874] nsi_master npu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 2020000.nsi-controller
+[+  12.027] [   24.829878] nsi_master npu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.027] [   24.830042] iommu_master eink_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830046] iommu_master eink_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.830049] iommu_master g2d_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830051] iommu_master g2d_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.830054] iommu_master di_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830057] iommu_master di_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.830060] iommu_master de0_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830063] iommu_master de0_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.830066] iommu_master ve_dec1_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830069] iommu_master ve_dec1_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.027] [   24.830072] iommu_master ve_dec0_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.027] [   24.830077] iommu_master ve_dec0_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.027] [   24.830080] iommu_master ve_enc_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.227] [   24.830085] iommu_master ve_enc_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.227] [   24.830088] iommu_master isp_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.227] [   24.830091] iommu_master isp_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.227] [   24.830093] iommu_master csi_iommu: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: 3900000.iommu
+[+  12.227] [   24.830096] iommu_master csi_iommu: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.227] [   24.830131] tcon-top 5510000.vo1: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  12.227] [   24.830136] tcon-top 5510000.vo1: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.227] [   24.830139] tcon-top 5500000.vo0: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  12.227] [   24.830143] tcon-top 5500000.vo0: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 2 usecs
+[+  12.227] [   24.830147] sunxi-display-engine 5000000.de: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  12.227] [   24.830149] sunxi-display-engine 5000000.de: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.227] [   24.830160] g2d 5440000.g2d: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  12.227] [   24.830163] g2d 5440000.g2d: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.227] [   24.830166] deinterlace 5400000.deinterlace: PM: calling genpd_suspend_noirq+0x0/0x40 @ 452, parent: soc@3000000
+[+  12.227] [   24.830169] deinterlace 5400000.deinterlace: PM: genpd_suspend_noirq+0x0/0x40 returned 0 after 0 usecs
+[+  12.227] [   24.830235] sunxi-twi 7085000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  12.227] [   24.830239] sunxi-twi 7085000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  12.227] [   24.830261] sunxi-twi 7084000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  12.227] [   24.830265] sunxi-twi 7084000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  12.428] [   24.830343] sunxi-twi 7083000.twi: PM: calling sunxi_twi_suspend_noirq+0x0/0x18 @ 452, parent: soc@3000000
+[+  12.428] [   24.830347] sunxi-twi 7083000.twi: PM: sunxi_twi_suspend_noirq+0x0/0x18 returned 0 after 0 usecs
+[+  12.428] [   24.830366] sun60iw2-pinctrl 2000000.pinctrl: PM: calling sun60iw2_pinctrl_suspend_noirq+0x0/0x78 @ 452, parent: soc@3000000
+[+  12.428] [   24.830400] sun60iw2-pinctrl 2000000.pinctrl: PM: sun60iw2_pinctrl_suspend_noirq+0x0/0x78 returned 0 after 28 usecs
+[+  12.428] [   24.830406] dump_reg 44000.dump_reg: PM: calling standby_dump_dev_suspend_noirq+0x0/0x90 @ 452, parent: soc@3000000
+[+  12.428] [   24.830431] dump_reg 44000.dump_reg: PM: standby_dump_dev_suspend_noirq+0x0/0x90 returned 0 after 0 usecs
+[+  12.428] [   24.830451] simple-pm-bus soc@3000000: PM: calling pm_runtime_force_suspend+0x0/0x160 @ 452, parent: platform
+[+  12.428] [   24.830456] simple-pm-bus soc@3000000: PM: pm_runtime_force_suspend+0x0/0x160 returned 0 after 0 usecs
+[+  12.428] [   24.830480] PM: noirq suspend of devices complete after 1.261 msecs
+[+  12.428] [   24.854418] Disabling non-boot CPUs ...
+[+  12.428] [   24.912005] psci: CPU1 killed (polled 0 ms)
+[+  12.428] [   24.943963] psci: CPU2 killed (polled 0 ms)
+[+  12.428] [   24.971941] psci: CPU3 killed (polled 0 ms)
+[+  12.428] [   30.694414] cmd timed-out
+[+  12.428] [   30.694424] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: start tuning, tuning clk = 200000000  opcode=19
+[+  12.428] [   30.694427] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: ----speed mode = 6
+[+  12.428] [   30.694431] ------------[ cut here ]------------
+[+  12.428] [   30.694433] smhc1 already disabled
+[+  12.428] [   30.694448] WARNING: CPU: 7 PID: 107 at drivers/clk/clk.c:1181 clk_core_disable+0x1b0/0x1e0
+[+  12.428] [   30.694458] Modules linked in: bnep hci_uart aic8800_btlpm pvrsrvkm(O) ar0234_mipi vipcore g2d_sunxi deinterlace pwm_fan vin_v4l2 videobuf2_dma_contig sunxi_lradc sunxi_gpadc sunxi_ve vin_io sun55iw3_devfreq aic8800_fdrv aic8800_bsp
+[+  12.428] [   30.694479] CPU: 7 PID: 107 Comm: kworker/7:2 Tainted: G           O       6.6.98-rt58 #1
+[+  12.428] [   30.694483] Hardware name: sun60iw2 (DT)
+[+  12.428] [   30.694485] Workqueue: events disconnect_work
+[+  12.428] [   30.694491] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[+  12.629] [   30.694495] pc : clk_core_disable+0x1b0/0x1e0
+[+  12.629] [   30.694498] lr : clk_core_disable+0x1b0/0x1e0
+[+  12.629] [   30.694501] sp : ffffffc08275b630
+[+  12.629] [   30.694502] x29: ffffffc08275b630 x28: ffffffc08275b888 x27: ffffffc08275b848
+[+  12.629] [   30.694506] x26: 0000000000000013 x25: ffffff80c1f4e658 x24: ffffffc08275b848
+[+  12.629] [   30.694510] x23: ffffff8000000000 x22: 0000000000000000 x21: ffffff80c1f4e000
+[+  12.629] [   30.694513] x20: ffffff80c2092660 x19: ffffff80c01e9800 x18: 0000000000000020
+[+  12.629] [   30.694516] x17: 20676e696e757420 x16: 2c676e696e757420 x15: ffffffffffffffff
+[+  12.629] [   30.694519] x14: fffffffffffec07f x13: 0a64656c62617369 x12: 642079646165726c
+[+  12.629] [   30.694523] x11: 656820747563205b x10: 000000000000006c x9 : ffffffc0800bc6dc
+[+  12.629] [   30.694526] x8 : ffffffc081d9bbb8 x7 : 0000000000017fe8 x6 : 00000000fffff000
+[+  12.629] [   30.694529] x5 : ffffff80fb5e39c8 x4 : ffffffc0818dea00 x3 : ffffffc079d05000
+[+  12.629] [   30.694533] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff80c099e3c0
+[+  12.629] [   30.694536] Call trace:
+[+  12.629] [   30.694538]  clk_core_disable+0x1b0/0x1e0
+[+  12.629] [   30.694542]  clk_disable+0x34/0x58
+[+  12.629] [   30.694545]  sunxi_mmc_bus_clk_en+0x1c4/0x3b8
+[+  12.629] [   30.694550]  sunxi_mmc_execute_tuning+0x218/0xb18
+[+  12.629] [   30.694554]  mmc_execute_tuning+0x50/0x128
+[+  12.629] [   30.694557]  mmc_retune+0x5c/0xb0
+[+  12.629] [   30.694560]  __mmc_start_request+0x28/0x1e8
+[+  12.629] [   30.694563]  mmc_start_request+0x8c/0xc0
+[+  12.629] [   30.694565]  mmc_wait_for_req+0x78/0x110
+[+  12.629] [   30.694567]  mmc_wait_for_cmd+0x6c/0xb0
+[+  12.629] [   30.694569]  mmc_io_rw_direct+0x8c/0x128
+[+  12.629] [   30.694572]  sdio_writeb+0x3c/0x78
+[+  12.629] [   30.694575]  aicwf_sdio_writeb+0x54/0x98 [aic8800_fdrv]
+[+  12.629] [   30.694598]  cmd_mgr_queue+0x250/0x550 [aic8800_fdrv]
+[+  12.629] [   30.694613]  rwnx_send_msg+0xac/0x160 [aic8800_fdrv]
+[+  12.629] [   30.694627]  rwnx_send_me_chan_config_req+0x1d4/0x1f8 [aic8800_fdrv]
+[+  12.629] [   30.694640]  rwnx_reg_notifier+0x38/0x58 [aic8800_fdrv]
+[+  12.629] [   30.694654]  wiphy_update_regulatory+0x30c/0x800
+[+  12.629] [   30.694657]  update_all_wiphy_regulatory+0x4c/0xd0
+[+  12.629] [   30.694660]  restore_regulatory_settings+0x2f4/0x5e8
+[+  12.629] [   30.694662]  regulatory_hint_disconnect+0x4c/0x158
+[+  12.829] [   30.694665]  disconnect_work+0xdc/0xf0
+[+  12.829] [   30.694668]  process_one_work+0x158/0x3d0
+[+  12.829] [   30.694673]  worker_thread+0x334/0x450
+[+  12.829] [   30.694677]  kthread+0x120/0x130
+[+  12.829] [   30.694680]  ret_from_fork+0x10/0x20
+[+  12.829] [   30.694683] ---[ end trace 0000000000000000 ]---
+[+  12.829] [   30.694686] ------------[ cut here ]------------
+[+  12.829] [   30.694687] smhc1 already unprepared
+[+  12.829] [   30.694695] WARNING: CPU: 7 PID: 107 at drivers/clk/clk.c:1040 clk_core_unprepare+0x210/0x238
+[+  12.829] [   30.694700] Modules linked in: bnep hci_uart aic8800_btlpm pvrsrvkm(O) ar0234_mipi vipcore g2d_sunxi deinterlace pwm_fan vin_v4l2 videobuf2_dma_contig sunxi_lradc sunxi_gpadc sunxi_ve vin_io sun55iw3_devfreq aic8800_fdrv aic8800_bsp
+[+  12.829] [   30.694713] CPU: 7 PID: 107 Comm: kworker/7:2 Tainted: G        W  O       6.6.98-rt58 #1
+[+  12.829] [   30.694715] Hardware name: sun60iw2 (DT)
+[+  12.829] [   30.694716] Workqueue: events disconnect_work
+[+  12.829] [   30.694719] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[+  12.829] [   30.694722] pc : clk_core_unprepare+0x210/0x238
+[+  12.829] [   30.694725] lr : clk_core_unprepare+0x210/0x238
+[+  12.829] [   30.694728] sp : ffffffc08275b630
+[+  12.829] [   30.694729] x29: ffffffc08275b630 x28: ffffffc08275b888 x27: ffffffc08275b848
+[+  12.829] [   30.694733] x26: 0000000000000013 x25: ffffff80c1f4e658 x24: ffffffc08275b848
+[+  12.829] [   30.694736] x23: ffffff8000000000 x22: 0000000000000000 x21: ffffff80c1f4e000
+[+  12.829] [   30.694739] x20: ffffff80c2092660 x19: ffffff80c01e9800 x18: 0000000000000020
+[+  12.829] [   30.694742] x17: 20676e696e757420 x16: 2c676e696e757420 x15: ffffffffffffffff
+[+  12.829] [   30.694745] x14: fffffffffffecb97 x13: 0a64657261706572 x12: 706e752079646165
+[+  12.829] [   30.694749] x11: 0000000000000001 x10: 0000000000000018 x9 : ffffffc0800bc6dc
+[+  12.829] [   30.694752] x8 : ffffffc081d9bbb8 x7 : 0000000000017fe8 x6 : 00000000fffff000
+[+  12.829] [   30.694755] x5 : ffffff80fb5e39c8 x4 : ffffffc0818dea00 x3 : ffffffc079d05000
+[+  12.829] [   30.694758] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff80c099e3c0
+[+  12.829] [   30.694761] Call trace:
+[+  12.829] [   30.694762]  clk_core_unprepare+0x210/0x238
+[+  12.829] [   30.694765]  clk_unprepare+0x34/0x58
+[+  13.030] [   30.694768]  sunxi_mmc_bus_clk_en+0x1cc/0x3b8
+[+  13.030] [   30.694772]  sunxi_mmc_execute_tuning+0x218/0xb18
+[+  13.030] [   30.694776]  mmc_execute_tuning+0x50/0x128
+[+  13.030] [   30.694778]  mmc_retune+0x5c/0xb0
+[+  13.030] [   30.694781]  __mmc_start_request+0x28/0x1e8
+[+  13.030] [   30.694783]  mmc_start_request+0x8c/0xc0
+[+  13.030] [   30.694786]  mmc_wait_for_req+0x78/0x110
+[+  13.030] [   30.694788]  mmc_wait_for_cmd+0x6c/0xb0
+[+  13.030] [   30.694790]  mmc_io_rw_direct+0x8c/0x128
+[+  13.030] [   30.694792]  sdio_writeb+0x3c/0x78
+[+  13.030] [   30.694794]  aicwf_sdio_writeb+0x54/0x98 [aic8800_fdrv]
+[+  13.030] [   30.694809]  cmd_mgr_queue+0x250/0x550 [aic8800_fdrv]
+[+  13.030] [   30.694823]  rwnx_send_msg+0xac/0x160 [aic8800_fdrv]
+[+  13.030] [   30.694836]  rwnx_send_me_chan_config_req+0x1d4/0x1f8 [aic8800_fdrv]
+[+  13.030] [   30.694849]  rwnx_reg_notifier+0x38/0x58 [aic8800_fdrv]
+[+  13.030] [   30.694862]  wiphy_update_regulatory+0x30c/0x800
+[+  13.030] [   30.694864]  update_all_wiphy_regulatory+0x4c/0xd0
+[+  13.030] [   30.694867]  restore_regulatory_settings+0x2f4/0x5e8
+[+  13.030] [   30.694869]  regulatory_hint_disconnect+0x4c/0x158
+[+  13.030] [   30.694871]  disconnect_work+0xdc/0xf0
+[+  13.030] [   30.694875]  process_one_work+0x158/0x3d0
+[+  13.030] [   30.694878]  worker_thread+0x334/0x450
+[+  13.030] [   30.694881]  kthread+0x120/0x130
+[+  13.030] [   30.694884]  ret_from_fork+0x10/0x20
+[+  13.030] [   30.694886] ---[ end trace 0000000000000000 ]---
+[+  13.030] [   30.694891] ------------[ cut here ]------------
+[+  13.030] [   30.694892] smhc1-gate already disabled
+[+  13.030] [   30.694899] WARNING: CPU: 7 PID: 107 at drivers/clk/clk.c:1181 clk_core_disable+0x1b0/0x1e0
+[+  13.030] [   30.694904] Modules linked in: bnep hci_uart aic8800_btlpm pvrsrvkm(O) ar0234_mipi vipcore g2d_sunxi deinterlace pwm_fan vin_v4l2 videobuf2_dma_contig sunxi_lradc sunxi_gpadc sunxi_ve vin_io sun55iw3_devfreq aic8800_fdrv aic8800_bsp
+[+  13.030] [   30.694916] CPU: 7 PID: 107 Comm: kworker/7:2 Tainted: G        W  O       6.6.98-rt58 #1
+[+  13.030] [   30.694918] Hardware name: sun60iw2 (DT)
+[+  13.030] [   30.694919] Workqueue: events disconnect_work
+[+  13.030] [   30.694923] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[+  13.030] [   30.694925] pc : clk_core_disable+0x1b0/0x1e0
+[+  13.030] [   30.694929] lr : clk_core_disable+0x1b0/0x1e0
+[+  13.030] [   30.694932] sp : ffffffc08275b630
+[+  13.231] [   30.694933] x29: ffffffc08275b630 x28: ffffffc08275b888 x27: ffffffc08275b848
+[+  13.231] [   30.694936] x26: 0000000000000013 x25: ffffff80c1f4e658 x24: ffffffc08275b848
+[+  13.231] [   30.694939] x23: ffffff8000000000 x22: 0000000000000000 x21: ffffff80c1f4e000
+[+  13.231] [   30.694943] x20: ffffff80c20924e0 x19: ffffff80c01e9a00 x18: 0000000000000020
+[+  13.231] [   30.694946] x17: 20676e696e757420 x16: 2c676e696e757420 x15: ffffffffffffffff
+[+  13.231] [   30.694949] x14: fffffffffffed6bf x13: 0a64656c62617369 x12: 642079646165726c
+[+  13.231] [   30.694953] x11: 0000000000000001 x10: 0000000000000018 x9 : ffffffc0800bc6dc
+[+  13.231] [   30.694956] x8 : ffffffc081d9bbb8 x7 : 0000000000017fe8 x6 : 00000000fffff000
+[+  13.231] [   30.694959] x5 : ffffff80fb5e39c8 x4 : ffffffc0818dea00 x3 : ffffffc079d05000
+[+  13.231] [   30.694962] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff80c099e3c0
+[+  13.231] [   30.694965] Call trace:
+[+  13.231] [   30.694966]  clk_core_disable+0x1b0/0x1e0
+[+  13.231] [   30.694970]  clk_disable+0x34/0x58
+[+  13.231] [   30.694973]  sunxi_mmc_bus_clk_en+0x22c/0x3b8
+[+  13.231] [   30.694976]  sunxi_mmc_execute_tuning+0x218/0xb18
+[+  13.231] [   30.694980]  mmc_execute_tuning+0x50/0x128
+[+  13.231] [   30.694983]  mmc_retune+0x5c/0xb0
+[+  13.231] [   30.694986]  __mmc_start_request+0x28/0x1e8
+[+  13.231] [   30.694988]  mmc_start_request+0x8c/0xc0
+[+  13.231] [   30.694990]  mmc_wait_for_req+0x78/0x110
+[+  13.231] [   30.694992]  mmc_wait_for_cmd+0x6c/0xb0
+[+  13.231] [   30.694994]  mmc_io_rw_direct+0x8c/0x128
+[+  13.231] [   30.694996]  sdio_writeb+0x3c/0x78
+[+  13.231] [   30.694998]  aicwf_sdio_writeb+0x54/0x98 [aic8800_fdrv]
+[+  13.231] [   30.695012]  cmd_mgr_queue+0x250/0x550 [aic8800_fdrv]
+[+  13.231] [   30.695026]  rwnx_send_msg+0xac/0x160 [aic8800_fdrv]
+[+  13.231] [   30.695039]  rwnx_send_me_chan_config_req+0x1d4/0x1f8 [aic8800_fdrv]
+[+  13.231] [   30.695052]  rwnx_reg_notifier+0x38/0x58 [aic8800_fdrv]
+[+  13.231] [   30.695065]  wiphy_update_regulatory+0x30c/0x800
+[+  13.231] [   30.695068]  update_all_wiphy_regulatory+0x4c/0xd0
+[+  13.231] [   30.695070]  restore_regulatory_settings+0x2f4/0x5e8
+[+  13.231] [   30.695072]  regulatory_hint_disconnect+0x4c/0x158
+[+  13.231] [   30.695075]  disconnect_work+0xdc/0xf0
+[+  13.231] [   30.695078]  process_one_work+0x158/0x3d0
+[+  13.231] [   30.695081]  worker_thread+0x334/0x450
+[+  13.432] [   30.695084]  kthread+0x120/0x130
+[+  13.432] [   30.695087]  ret_from_fork+0x10/0x20
+[+  13.432] [   30.695089] ---[ end trace 0000000000000000 ]---
+[+  13.432] [   30.695091] ------------[ cut here ]------------
+[+  13.432] [   30.695092] smhc1-gate already unprepared
+[+  13.432] [   30.695099] WARNING: CPU: 7 PID: 107 at drivers/clk/clk.c:1040 clk_core_unprepare+0x210/0x238
+[+  13.432] [   30.695104] Modules linked in: bnep hci_uart aic8800_btlpm pvrsrvkm(O) ar0234_mipi vipcore g2d_sunxi deinterlace pwm_fan vin_v4l2 videobuf2_dma_contig sunxi_lradc sunxi_gpadc sunxi_ve vin_io sun55iw3_devfreq aic8800_fdrv aic8800_bsp
+[+  13.432] [   30.695116] CPU: 7 PID: 107 Comm: kworker/7:2 Tainted: G        W  O       6.6.98-rt58 #1
+[+  13.432] [   30.695118] Hardware name: sun60iw2 (DT)
+[+  13.432] [   30.695119] Workqueue: events disconnect_work
+[+  13.432] [   30.695122] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[+  13.432] [   30.695124] pc : clk_core_unprepare+0x210/0x238
+[+  13.432] [   30.695128] lr : clk_core_unprepare+0x210/0x238
+[+  13.432] [   30.695131] sp : ffffffc08275b630
+[+  13.432] [   30.695132] x29: ffffffc08275b630 x28: ffffffc08275b888 x27: ffffffc08275b848
+[+  13.432] [   30.695135] x26: 0000000000000013 x25: ffffff80c1f4e658 x24: ffffffc08275b848
+[+  13.432] [   30.695138] x23: ffffff8000000000 x22: 0000000000000000 x21: ffffff80c1f4e000
+[+  13.432] [   30.695141] x20: ffffff80c20924e0 x19: ffffff80c01e9a00 x18: 0000000000000020
+[+  13.432] [   30.695145] x17: 20676e696e757420 x16: 2c676e696e757420 x15: ffffffffffffffff
+[+  13.432] [   30.695148] x14: fffffffffffee1d7 x13: 0a64657261706572 x12: 706e752079646165
+[+  13.432] [   30.695151] x11: 0000000000000001 x10: 0000000000000018 x9 : ffffffc0800bc6dc
+[+  13.432] [   30.695154] x8 : ffffffc081d9bbb8 x7 : 0000000000017fe8 x6 : 00000000fffff000
+[+  13.432] [   30.695157] x5 : ffffff80fb5e39c8 x4 : ffffffc0818dea00 x3 : ffffffc079d05000
+[+  13.432] [   30.695160] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff80c099e3c0
+[+  13.432] [   30.695163] Call trace:
+[+  13.432] [   30.695164]  clk_core_unprepare+0x210/0x238
+[+  13.432] [   30.695167]  clk_unprepare+0x34/0x58
+[+  13.432] [   30.695171]  sunxi_mmc_bus_clk_en+0x234/0x3b8
+[+  13.432] [   30.695174]  sunxi_mmc_execute_tuning+0x218/0xb18
+[+  13.432] [   30.695177]  mmc_execute_tuning+0x50/0x128
+[+  13.633] [   30.695180]  mmc_retune+0x5c/0xb0
+[+  13.633] [   30.695182]  __mmc_start_request+0x28/0x1e8
+[+  13.633] [   30.695184]  mmc_start_request+0x8c/0xc0
+[+  13.633] [   30.695186]  mmc_wait_for_req+0x78/0x110
+[+  13.633] [   30.695189]  mmc_wait_for_cmd+0x6c/0xb0
+[+  13.633] [   30.695191]  mmc_io_rw_direct+0x8c/0x128
+[+  13.633] [   30.695193]  sdio_writeb+0x3c/0x78
+[+  13.633] [   30.695195]  aicwf_sdio_writeb+0x54/0x98 [aic8800_fdrv]
+[+  13.633] [   30.695210]  cmd_mgr_queue+0x250/0x550 [aic8800_fdrv]
+[+  13.633] [   30.695223]  rwnx_send_msg+0xac/0x160 [aic8800_fdrv]
+[+  13.633] [   30.695236]  rwnx_send_me_chan_config_req+0x1d4/0x1f8 [aic8800_fdrv]
+[+  13.633] [   30.695249]  rwnx_reg_notifier+0x38/0x58 [aic8800_fdrv]
+[+  13.633] [   30.695262]  wiphy_update_regulatory+0x30c/0x800
+[+  13.633] [   30.695265]  update_all_wiphy_regulatory+0x4c/0xd0
+[+  13.633] [   30.695267]  restore_regulatory_settings+0x2f4/0x5e8
+[+  13.633] [   30.695269]  regulatory_hint_disconnect+0x4c/0x158
+[+  13.633] [   30.695272]  disconnect_work+0xdc/0xf0
+[+  13.633] [   30.695275]  process_one_work+0x158/0x3d0
+[+  13.633] [   30.695278]  worker_thread+0x334/0x450
+[+  13.633] [   30.695281]  kthread+0x120/0x130
+[+  13.633] [   30.695284]  ret_from_fork+0x10/0x20
+[+  13.633] [   30.695286] ---[ end trace 0000000000000000 ]---
+[+  13.633] [   32.352952] psci: CPU4 killed (polled 0 ms)
+[+  13.633] [   32.383826] psci: CPU5 killed (polled 0 ms)
+[+  13.633] [   32.402671] psci: CPU6 killed (polled 0 ms)

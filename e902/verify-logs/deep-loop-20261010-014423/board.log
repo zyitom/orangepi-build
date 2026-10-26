@@ -1,0 +1,4 @@
+loop start: N=2 sleep=15 gw=172.16.0.1 Fri Oct  9 17:44:27 UTC 2026
+cycle 1 rc=0 slept=19s devres=2170.983ms wlan0=up gw=ok after=7s warn=0
+cycle 2 rc=0 slept=19s devres=2175.943ms wlan0=up gw=ok after=3s warn=0
+loop done Fri Oct  9 17:45:25 UTC 2026

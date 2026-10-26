@@ -1,0 +1,198 @@
+# /dev/ttyUSB0 @115200, host start 2026-10-10 00:49:33
+[+   6.209] [   26.889436] PM: suspend entry (deep)
+[+   6.209] [   26.889540] Filesystems sync: 0.000 seconds
+[+   6.209] [   26.899629] Freezing user space processes
+[+   6.209] [   26.901551] Freezing user space processes completed (elapsed 0.001 seconds)
+[+   6.209] [   26.901565] OOM killer disabled.
+[+   6.209] [   26.901567] Freezing remaining freezable tasks
+[+   6.209] [   26.903071] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[+   6.209] [   26.941795] platform soc@3000000:i2s0_mach: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: soc@3000000
+[+   6.209] [   26.941820] platform soc@3000000:i2s0_mach: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   6.209] [   26.941831] platform a020000.dmcfreq: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: platform
+[+   6.209] [   26.941839] platform a020000.dmcfreq: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.209] [   26.941859] rfkill rfkill3: PM: calling rfkill_suspend+0x0/0x40 @ 447, parent: hci0
+[+   6.209] [   26.941868] rfkill rfkill3: PM: rfkill_suspend+0x0/0x40 returned 0 after 1 usecs
+[+   6.209] [   26.941905] sunxi-vin-core 5832000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.209] [   26.941914] sunxi-vin-core 5832000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   6.409] [   26.941924] sunxi-vin-core 5830000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.941933] sunxi-vin-core 5830000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.941943] vin_sensor_helper 5812000.sensor: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.941952] vin_sensor_helper 5812000.sensor: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.941961] vin_scaler 5800800.vind:scaler@16: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.941969] vin_scaler 5800800.vind:scaler@16: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.941979] vin_scaler 5910800.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.941987] vin_scaler 5910800.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.941996] vin_scaler 5910000.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942004] vin_scaler 5910000.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.942014] vin_isp 5900000.isp: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942022] vin_isp 5900000.isp: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.942032] vin_tdm 5908000.tdm: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942040] vin_tdm 5908000.tdm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.942050] vin_mipi 5810300.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942057] vin_mipi 5810300.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.942068] vin_mipi 5810200.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942076] vin_mipi 5810200.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.409] [   26.942086] vin_mipi 5810100.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.409] [   26.942094] vin_mipi 5810100.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.610] [   26.942104] vin_csi 5822000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.610] [   26.942112] vin_csi 5822000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.610] [   26.942121] vin_csi 5821000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.610] [   26.942129] vin_csi 5821000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.610] [   26.942139] vin_csi 5820000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: 5800800.vind
+[+   6.610] [   26.942146] vin_csi 5820000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.610] [   26.942164] sunxi-vin-media 5800800.vind: PM: calling vin_suspend+0x0/0x18 [vin_v4l2] @ 447, parent: soc@3000000
+[+   6.610] [   26.942206] sunxi-vin-media 5800800.vind: PM: vin_suspend+0x0/0x18 [vin_v4l2] returned 0 after 0 usecs
+[+   6.610] [   26.942246] rfkill rfkill2: PM: calling rfkill_suspend+0x0/0x40 @ 447, parent: phy0
+[+   6.610] [   26.942253] rfkill rfkill2: PM: rfkill_suspend+0x0/0x40 returned 0 after 0 usecs
+[+   6.610] [   26.942286] ieee80211 phy0: PM: calling wiphy_suspend+0x0/0x388 @ 165, parent: mmc2:390b:1
+[+   6.610] [   26.942310] >>> rwnx_cfg80211_disconnect()
+[+   6.610] [   26.942313] rwnx_cfg80211_disconnect drv_vif_index:0 disconnect reason:3 
+[+   6.610] [   26.942317] rwnx_set_conn_state drv_conn_state:000000003e9ef90d RWNX_DRV_STATUS_CONNECTED --> RWNX_DRV_STATUS_DISCONNECTING 
+[+   6.610] [   26.942324] >>> rwnx_send_sm_disconnect_req()
+[+   6.610] [   26.942284] pvrsrvkm 1800000.gpu: PM: calling pvr_pm_suspend+0x0/0x58 [pvrsrvkm] @ 447, parent: soc@3000000
+[+   6.610] [   26.942512] pvrsrvkm 1800000.gpu: PM: pvr_pm_suspend+0x0/0x58 [pvrsrvkm] returned 0 after 47 usecs
+[+   6.610] [   26.942667] vipcore 3600000.npu: PM: calling vipdrv_system_suspend+0x0/0x30 [vipcore] @ 447, parent: soc@3000000
+[+   6.610] [   26.942703] vipcore 3600000.npu: PM: vipdrv_system_suspend+0x0/0x30 [vipcore] returned 0 after 1 usecs
+[+   6.610] [   26.942736] platform 2527015.pwm0: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: soc@3000000
+[+   6.610] [   26.942746] platform 2527015.pwm0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.811] [   26.942758] pwm-fan soc@3000000:pwm-fan: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: soc@3000000
+[+   6.811] [   26.942767] pwm-fan soc@3000000:pwm-fan: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   6.811] [   26.942787] sunxi_usb_udc 4100000.udc-controller: PM: calling platform_pm_suspend+0x0/0x80 @ 447, parent: soc@3000000
+[+   6.811] [   26.942827] sunxi_usb_udc 4100000.udc-controller: PM: platform_pm_suspend+0x0/0x80 returned 0 after 31 usecs
+[+   6.811] [   26.942859] input input9: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 2521000.gpadc
+[+   6.811] [   26.942871] input input9: PM: input_dev_suspend+0x0/0x90 returned 0 after 1 usecs
+[+   6.811] [   26.942883] input input8: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 2521000.gpadc
+[+   6.811] [   26.942891] input input8: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.811] [   26.942903] input input7: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 2521000.gpadc
+[+   6.811] [   26.942911] input input7: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.811] [   26.942923] input input6: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 2521000.gpadc
+[+   6.811] [   26.942930] input input6: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.811] [   26.942942] input input5: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 2521000.gpadc
+[+   6.811] [   26.942950] input input5: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.811] [   26.942961] input input4: PM: calling input_dev_suspend+0x0/0x90 @ 447, parent: 25210......
+[+ 269.372] 
+[+ 269.372] 
+[+ 269.372] [66]HELLO! BOOT0 is starting!
+[+ 269.372] [69]BOOT0 commit : {4721ad08}
+[+ 269.372] [72]board gpio withstand voltage auto mode
+[+ 269.372] [86]vaild para:4  select dram para0
+[+ 269.372] [90]rtc[3] value = 0xa301
+[+ 269.372] [92]rtc[7] value = 0x2
+[+ 269.372] [mmc]: mmc driver ver 2025-10-16 17:10
+[+ 269.372] [mmc]: Wrong media type 0x0
+[+ 269.372] [mmc]: ***Try SD card 0***
+[+ 269.372] [mmc]: HSSDR52/SDR25 4 bit
+[+ 269.372] [mmc]: 50000000 Hz
+[+ 269.372] [mmc]: 61120 MB
+[+ 269.372] [mmc]: ***SD/MMC 0 init OK!!!***
+[+ 269.372] [128]boot param - magic error 
+[+ 269.372] [131]DRAM BOOT DRIVE INFO: V0.6034
+[+ 269.573] [136]DRAM_VCC set to 560 mv
+[+ 269.573] [138]DRAM CLK =2400 MHZ
+[+ 269.573] [141]DRAM Type =9 (8:LPDDR4,9:LPDDR5)
+[+ 269.573] [287]Training result is = 7
+[+ 269.573] [290]DRAM Pstate 1 training, frequency is 1200 Mhz
+[+ 269.773] [468]Training result is = 7
+[+ 269.773] [470]DRAM Pstate 2 training, frequency is 800 Mhz
+[+ 270.174] [814]Training result is = 7
+[+ 270.174] [816]DRAM Pstate 3 training, frequency is 400 Mhz
+[+ 273.980] [4566]Training result is = 7
+[+ 273.980] [4569]DRAM Pstate 0 training, frequency is 2400 Mhz
+[+ 273.980] [4578]Actual DRAM SIZE =4096 M
+[+ 273.980] [4581]DRAM SIZE =4096 MBytes, para1 = a0fa, para2 = 10001001, dram_tpr13 = 65
+[+ 273.980] [4595]DRAM simple test OK.
+[+ 273.980] [4660]error: dtb not found for scp
+[+ 273.980] [4663]mmc not para
+[+ 273.980] [4665]Jump to ATF: monitor_base = 0x48000000, uboot_base = 0x4a000000, optee_base = 0x0
+[+ 273.980] NOTICE:  BL31: OP-TEE 32bit detected
+[+ 273.980] NOTICE:  BL31: U-BOOT 32bit detected
+[+ 273.980] NOTICE:  BL31: v2.5(debug):7dddb263a-dirty
+[+ 273.980] NOTICE:  BL31: Built : 21:40:11, Dec 30 2024
+[+ 273.980] NOTICE:  BL31: No DTB found.
+[+ 273.980] ERROR:   Error initializing runtime service opteed_fast
+[+ 273.980] amp fw boot before!!!
+[+ 273.980] amp fw boot after!!!
+[+ 273.980] 
+[+ 273.980] 
+[+ 273.980] U-Boot 2018.07-orangepi-config-dirty (Sep 26 2026 - 02:25:07 +0800) Allwinner Technology
+[+ 273.980] 
+[+ 273.980] [04.720]CPU:   Allwinner Family
+[+ 273.980] [04.723]Model: sun60iw2
+[+ 273.980] I2C:   ready
+[+ 274.180] [04.784]DRAM:  4 GiB
+[+ 274.180] [04.792]Relocation Offset is: 6dd91000
+[+ 274.380] [05.119]secure enable bit: 0
+[+ 274.380] [05.122]PMU: AXP8191
+[+ 274.380] [05.124]PMU: AXP8191 VER_A
+[+ 274.380] [05.129]bmu_axp515_probe pmic_bus_read fail
+[+ 274.380] [05.133][AXP8191] onoff status: 0x50 = 0x4, 0x51 = 0x0
+[+ 274.380] [05.138][AXP8191] charge status: 0x4 = 0x1
+[+ 274.380] [05.141]CPU=1014 MHz,PLL6=1200 Mhz,AHB=200 Mhz, APB1=24Mhz  MBus=600Mhz
+[+ 274.581] [05.148]gic: sec monitor mode
+[+ 274.581] SPI ALL:   ready
+[+ 274.581] [05.191]flash init start
+[+ 274.581] [05.194]workmode = 0,storage type = 1
+[+ 274.581] [05.197][mmc]: mmc driver ver uboot2018:2024-10-18 9:01:00 -- uboot2018:2025-03-28 10:03:00
+[+ 274.581] [05.205][mmc]: get sdc_type fail and use default host:tm1.
+[+ 274.581] [05.213][mmc]: can't find node "mmc0",will add new node
+[+ 274.581] [05.218][mmc]: fdt err returned <no error>
+[+ 274.581] [05.222][mmc]: Using default timing para
+[+ 274.581] [05.225][mmc]: SUNXI SDMMC Controller Version:0x50530
+[+ 274.581] [05.243][mmc]: card_caps:0x3000000a
+[+ 274.581] [05.246][mmc]: host_caps:0x3000003f
+[+ 274.581] [05.250]sunxi flash init ok
+[+ 274.581] get value error
+[+ 274.581] [05.254]Loading Environment from EXT4... ** No device specified **
+[+ 274.581] Failed (-5)
+[+ 274.581] No ethernet found.
+[+ 274.581] [05.294]NOT support bridge yet
+[+ 274.581] [05.296]Warn: no find panel or bridge
+[+ 274.581] [05.300]hdmi0@5520000 disconnected
+[+ 274.581] [05.303]bad framebuffer width 0
+[+ 274.581] test
+[+ 274.581] [05.307]drm_framebuffer_alloc fail!
+[+ 274.581] [05.310]Get sunxi drm device fail!
+[+ 274.581] [05.316]battery temp is -1
+[+ 274.581] [05.322](not enough data: expected >= 8 cells, got 4 cells)
+[+ 276.784] Link up timeout
+[+ 276.984] Speed change timeout
+[+ 276.984] PCIe speed of Gen1
+[+ 276.984] [ufs]info:Driver version 0.0.24 2024.12.30 16:00
+[+ 277.785] Hit any key to stop autoboot:  1  0 
+[+ 278.786] mmc0 is current device
+[+ 278.786] Scanning mmc 0:1...
+[+ 278.986] Found U-Boot script /boot/boot.scr
+[+ 278.986] 1642 bytes read in 6 ms (266.6 KiB/s)
+[+ 278.986] ## Executing script at 43100000
+[+ 278.986] Zero 3W boot script from mmc 0
+[+ 278.986] ** File not found /boot/uInitrd **
+[+ 283.793] 33966152 bytes read in 4849 ms (6.7 MiB/s)
+[+ 283.793] 213666 bytes read in 16 ms (12.7 MiB/s)
+[+ 283.793] ## Booting kernel from Legacy Image at 41000000 ...
+[+ 283.793]    Image Name:   Linux kernel
+[+ 283.793]    Image Type:   ARM Linux Kernel Image (uncompressed)
+[+ 283.793]    Data Size:    33966088 Bytes = 32.4 MiB
+[+ 283.793]    Load Address: 41000000
+[+ 283.793]    Entry Point:  41000000
+[+ 283.793]    Verifying Checksum ... OK
+[+ 283.994] ## Flattened Device Tree blob at 44000000
+[+ 283.994]    Booting using the fdt blob at 0x44000000
+[+ 284.194] [14.798]Starting kernel ...
+[+ 284.194] 
+[+ 284.194] [14.800]total: 14800 ms
+[+ 284.194] 
+[+ 284.194] [14.803][mmc]: MMC Device 2 not found
+[+ 284.194] [14.806][mmc]: mmc 2 not find, so not exit
+[+ 284.795] [15.436]get_sunxi_drm_connector_by_device fail!
+[+ 284.795] [15.441]Failed to found available display route
+[+ 284.795] NOTICE:  [SCP] :wait arisc ready....
+[+ 285.195] NOTICE:  [SCP] :arisc version: [0170020e421772d892d569dad5ef8b0faffc120a-dirty]
+[+ 285.195] NOTICE:  [SCP] :arisc startup ready
+[+ 285.195] NOTICE:  [SCP] :arisc startup notify message feedback
+[+ 285.195] NOTICE:  [SCP] :sunxi-arisc driver is starting
+[+ 285.195] NOTICE:  BL3-1: Next image address = 0x41000000
+[+ 285.195] NOTICE:  BL3-1: Next image spsr = 0x3c5
+[+ 286.598] [    0.000000] AW BSP version: 7b992010f2-dirty, 2025-04-29 09:35:36
+[+ 296.012] 
+[+ 296.012] Welcome to Orange Pi Zero 3W (Tina/Buildroot port)
+[+ 296.012] zero3w login: 

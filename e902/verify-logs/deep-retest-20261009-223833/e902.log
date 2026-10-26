@@ -1,0 +1,118 @@
+# /dev/ttyUSB1 @57600, host start 2026-10-09 22:39:23
+[+   0.201] [0020.00] ------------------------------
+[+   0.201] [0020.00] system tick:500
+[+   0.201] [0020.00] debug_mask:3
+[+   0.201] [0020.00] uart_buadrate:57600
+[+   0.402] [0020.01] stack free:608byte
+[+   5.210] [0025.00] ------------------------------
+[+   5.210] [0025.00] system tick:500
+[+   5.210] [0025.00] debug_mask:3
+[+   5.210] [0025.00] uart_buadrate:57600
+[+   5.210] [0025.01] stack free:608byte
+[+   5.811] [0025.48] query asyn msg
+[+   5.811] [0025.48] MESSAGE FROM AC327
+[+   5.811] [0025.48] state:2
+[+   5.811] [0025.48] type:26
+[+   5.811] [0025.48] attr:2
+[+   5.811] [0025.49] count: 0x1
+[+   5.811] [0025.49] set wakeup src req
+[+   5.811] [0025.50] wakeup_root_irq: 200
+[+   5.811] [0025.50] WRN:ignore wake source 200 (r_pio level IRQ)
+[+   5.811] [0025.51] send feedback message
+[+   5.811] [0025.52] feedback hard syn message : 26
+[+   5.811] [0025.52] query asyn msg
+[+   5.811] [0025.53] MESSAGE FROM AC327
+[+   5.811] [0025.53] state:2
+[+   5.811] [0025.54] type:26
+[+   5.811] [0025.54] attr:2
+[+   5.811] [0025.54] count: 0x1
+[+   5.811] [0025.55] set wakeup src req
+[+   5.811] [0025.55] wakeup_root_irq: 160
+[+   5.811] [0025.56] install isr 10
+[+   5.811] [0025.56] intno:16 interrupt enable
+[+   5.811] [0025.57] send feedback message
+[+   5.811] [0025.58] feedback hard syn message : 26
+[+   5.811] [0025.58] query asyn msg
+[+   5.811] [0025.59] MESSAGE FROM AC327
+[+   5.811] [0025.59] state:2
+[+   5.811] [0025.60] type:26
+[+   5.811] [0025.60] attr:2
+[+   5.811] [0025.60] count: 0x1
+[+   5.811] [0025.61] set wakeup src req
+[+   6.012] [0025.61] wakeup_root_irq: 159
+[+   6.012] [0025.62] install isr 10
+[+   6.012] [0025.62] intno:16 interrupt enable
+[+   6.012] [0025.63] send feedback message
+[+   6.012] [0025.63] feedback hard syn message : 26
+[+   6.012] [0025.64] query asyn msg
+[+   6.012] [0025.65] MESSAGE FROM AC327
+[+   6.012] [0025.65] state:2
+[+   6.012] [0025.65] type:26
+[+   6.012] [0025.66] attr:2
+[+   6.012] [0025.66] count: 0x1
+[+   6.012] [0025.66] set wakeup src req
+[+   6.012] [0025.67] wakeup_root_irq: 196
+[+   6.012] [0025.67] install isr 18
+[+   6.012] [0025.68] intno:24 interrupt enable
+[+   6.012] [0025.69] send feedback message
+[+   6.012] [0025.69] feedback hard syn message : 26
+[+   6.212] [0025.97] query asyn msg
+[+   6.212] [0025.97] MESSAGE FROM AC327
+[+   6.212] [0025.97] state:2
+[+   6.212] [0025.97] type:22
+[+   6.212] [0025.97] attr:0
+[+   6.212] [0025.97] count: 0x5
+[+   6.212] [0025.98] cpu op req
+[+   6.212] [0025.98] mpidr:81000000, entrypoint:48000228; cpu_state:3, cluster_state:3, system_state:3
+[+   6.412] [0026.03] WRN:no standby_param: FFFFFFFB fdt:44000000
+[+   7.013] [0026.67] iosc_freq: 13463000
+[+   7.013] [0026.67] [usb_standby_port_support] 0x4101800:0x0 [0]
+[+   7.013] [0026.67] [usb_standby_port_support] 0x4200800:0x80008B0D [80000000]
+[+   7.013] [0026.68] SMC: Save region 0
+[+   7.013] [0026.69] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+   7.013] [0026.70] reset
+[+   7.013] [0026.70] restore bus status to 0x3a
+[+   7.013] [0026.71] init twi succeeded
+[+   7.013] [0026.72] cpu off 
+[+   7.013] [0026.74] the first time ddr standby
+[+   7.214] [0026.86] dram save done
+[+   7.214] [0026.86] clk_suspend
+[+   7.214] [0026.86] twi clk change request
+[+   7.214] [0026.86] uart source clock change requestlğ[°°’–œNWˆ­(.¶'J+‹•AÍÑÁİÎe ¤¿¶±‡…+&†–“‰ÊjµAuAeY î€™–¹YÜ5±ÍA}Ad°°˜˜–¹YX›5±­AuAal¸²˜Ÿ…„­˜˜™›—NŒ7(­WiË«1…¹ÕAÉİÜåŠ«˜˜™›—NŒ7¨«×ö•Íı½åéæpå®¤­¹ºX‹‹}ÑåáÉAt0ø²˜˜‡…+&†–“©ŠjÕíÁau °Œ½¹±L'$	)Í‰iAaY ¶¤´˜–¸KÑiAañeŠ«˜˜™›—NŒ7¨+&‚ÂÉÁAmmaqt °¸£˜˜˜˜˜˜˜C¡+–’“©ŠjíeµAağ20°“›˜œ˜¼š˜XXHLLC¡+&––“)ŠêíAµAañ2°“›˜¡˜¼LL¬¤¦!¡+–’“©ŠjíEµAağ²°››˜('$WRSHè‚’ò²âÆuíaµAağ2°“›š˜˜¼œ˜XXHLLLC¡+&––“)Šj­e½A`x²›™š˜˜<XC¡+’’“)ŠjíaµAaø·™˜™ML'$RH¨…‚ÒÒ²æÄu­e½A`ø·™˜™ML'$SH¨…‚’ò²âÆuíaµAağ2°“›˜œ˜¼XHHLLLLC¡+–’“)Šj­e½A`x²›™˜œ˜¼C¡+–’“©ŠjíAµAax²›™˜('$WRSH¨…‚’ÒºæÅu­e½A`x²˜›™˜('SHè‚’Ò²æÄuİÅÕé@w¡«µ»¸Cá[°šš—NÌ7 WV+KÁiAes¶Š¯˜˜™›—Î¬'¤+×WæÍı½áËóµµ±®.W–›}ÑõáË š¼™˜˜˜C¡’““)ŠjÕíÅaº€˜–İ®l–R	iÍÉyAc, ¶´²˜–xKÑiAañdŠ»˜˜™›—N&ÚAµAağ2°“›˜('SÈ¨‚ÒÒºåÍu­e½A`x²˜™&æ˜EEaaa0Š«˜˜™›—Î¦ÚAµAağ2°›™˜œ\HC¡+’““)¢j­e½A°¸š˜˜¦&“ÑAaaa`0°‚­˜˜™›—N'¤+f‚ÂİAeaej0º€˜¼œC¡’’“©ªj­e¹A°¸—˜˜˜™ML'$RHè‚ÒÒºäÕu­a¹@0¸’˜˜¦S‚ÂâáAaaa°°…„+&––“©²j­e»@°¸’˜˜¦&S‚Ââaaaa°°˜†…+–’“)²jía½A°¸š˜˜¦Ö”ÅEaaa°‚¯˜˜™›—ÎSÚEµAağ²°›™˜('WSSS“H¨…‚ÒÒºåáu­a¹@0¸’˜˜¦&“ÑAaaa`0°‚­˜˜™›—NÎ7 +f‚ÂIaaef0¸š˜¼(&SÈ¨‚ÒÒºäåuÁáíAo®‚­˜˜™›—NÎ7(­W)Ë³4¡ÅÙÍË@rå±½±¹ºC¡’Ó“	‚jÕÅáé ³¿¹¹,R†ëk«5¡ÅÙÍË ²µ¹»Ù.×hÿ[0027.02] uart buadrate change done
+[+  26.648] [0027.02] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+  26.648] [0027.03] twi clk change done
+[+  26.648] [0027.04] wake src 196 after 20 s real (rtc 52771 -> 52791), 0 ticks
+[+  26.648] [0027.05] dram up enter
+[+  26.648] [0027.05] DRAM BOOT DRIVE INFO: V0.6035
+[+  26.648] [0027.06] DRAM CLK =2400 MHZ
+[+  26.648] [0027.06] DRAM Type =9 (8:LPDDR4,9:LPDDR5)
+[+  26.648] [0027.14] the first time ddr standby
+[+  26.848] [0027.33] not the first time ddr standby
+[+  26.848] [0027.33] DRAM DFS VERSION INFO: V0.603
+[+  26.848] [0027.33] the counter for dfi_freq is = 22 
+[+  26.848] [0027.34] the dat_idx2 for dfi_freq is = 1 
+[+  26.848] [0027.35] the counter for ccu is = 38 
+[+  26.848] [0027.36] Actual DRAM SIZE =4096 M
+[+  26.848] [0027.36] DRAM SIZE =4096 MBytes, para1 = A0FA, para2 = 10001001, dram_tpr13 = 65
+[+  27.049] [0027.37] dram up done
+[+  27.049] [0027.38] dram sum bl31 899B65D3 -> 899B65D3 ok, kernel 4FBDBA83 -> 4FBDBA83 ok
+[+  27.049] [0027.38] cpu on 
+[+  27.049] [0027.43] SMC: non-secure chip
+[+  27.049] [0027.43] cpu0 start at 48000228
+[+  27.049] [0027.43] wait ac327 resume...
+[+  27.049] [0027.44] (type RST on this console to reboot the board)
+[+  27.049] [0027.45] hb 0: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 48000228 cpua 3000000 pll1 F8804500
+[+  27.049] [0027.46] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  27.049] [0027.47] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  31.456] [0031.90] hb 5: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 48000228 cpua 3000000 pll1 F8804500
+[+  31.456] [0031.91] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  31.456] [0031.92] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  36.463] [0036.90] hb 10: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 48000228 cpua 3000000 pll1 F8804500
+[+  36.463] [0036.91] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  36.463] [0036.92] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  41.472] [0041.90] hb 15: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 48000228 cpua 3000000 pll1 F8804500
+[+  41.472] [0041.90] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  41.472] [0041.91] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  46.481] [0046.90] hb 20: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 48000228 cpua 3000000 pll1 F8804500
+[+  46.481] [0046.90] hb: a2r st 0 0 0 0 irq 0 uart0 lsr 60 pb 22F
+[+  46.481] [0046.91] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F

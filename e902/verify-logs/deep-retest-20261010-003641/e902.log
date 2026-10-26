@@ -1,0 +1,73 @@
+# /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBB8C3B-if00-port0 @57600, host start 2026-10-10 00:37:33
+[+   0.602] [0020.00] ------------------------------
+[+   0.602] [0020.00] system tick:500
+[+   0.602] [0020.00] debug_mask:3
+[+   0.602] [0020.00] uart_buadrate:57600
+[+   0.602] [0020.01] stack free:604byte
+[+   5.609] [0025.00] ------------------------------
+[+   5.609] [0025.00] system tick:500
+[+   5.609] [0025.00] debug_mask:3
+[+   5.609] [0025.00] uart_buadrate:57600
+[+   5.609] [0025.01] stack free:604byte
+[+   6.010] [0025.37] query asyn msg
+[+   6.010] [0025.37] MESSAGE FROM AC327
+[+   6.010] [0025.37] state:2
+[+   6.010] [0025.37] type:26
+[+   6.010] [0025.37] attr:2
+[+   6.010] [0025.38] count: 0x1
+[+   6.010] [0025.38] set wakeup src req
+[+   6.010] [0025.39] wakeup_root_irq: 200
+[+   6.010] [0025.39] WRN:ignore wake source 200 (r_pio level IRQ)
+[+   6.010] [0025.40] send feedback message
+[+   6.010] [0025.41] feedback hard syn message : 26
+[+   6.010] [0025.41] query asyn msg
+[+   6.010] [0025.42] MESSAGE FROM AC327
+[+   6.010] [0025.42] state:2
+[+   6.010] [0025.43] type:26
+[+   6.010] [0025.43] attr:2
+[+   6.010] [0025.43] count: 0x1
+[+   6.010] [0025.44] set wakeup src req
+[+   6.010] [0025.44] wakeup_root_irq: 160
+[+   6.010] [0025.45] install isr 10
+[+   6.210] [0025.45] intno:16 interrupt enable
+[+   6.210] [0025.46] send feedback message
+[+   6.210] [0025.46] feedback hard syn message : 26
+[+   6.210] [0025.47] query asyn msg
+[+   6.210] [0025.48] MESSAGE FROM AC327
+[+   6.210] [0025.48] state:2
+[+   6.210] [0025.48] type:26
+[+   6.210] [0025.49] attr:2
+[+   6.210] [0025.49] count: 0x1
+[+   6.210] [0025.49] set wakeup src req
+[+   6.210] [0025.50] wakeup_root_irq: 159
+[+   6.210] [0025.51] install isr 10
+[+   6.210] [0025.51] intno:16 interrupt enable
+[+   6.210] [0025.52] send feedback message
+[+   6.210] [0025.52] feedback hard syn message : 26
+[+   6.210] [0025.53] query asyn msg
+[+   6.210] [0025.53] MESSAGE FROM AC327
+[+   6.210] [0025.54] state:2
+[+   6.210] [0025.54] type:26
+[+   6.210] [0025.55] attr:2
+[+   6.210] [0025.55] count: 0x1
+[+   6.210] [0025.55] set wakeup src req
+[+   6.210] [0025.56] wakeup_root_irq: 196
+[+   6.210] [0025.56] install isr 18
+[+   6.210] [0025.57] intno:24 interrupt enable
+[+   6.210] [0025.57] send feedback message
+[+   6.210] [0025.58] feedback hard syn message : 26
+[+  10.616] [0030.00] ------------------------------
+[+  10.616] [0030.00] system tick:500
+[+  10.616] [0030.00] debug_mask:3
+[+  10.616] [0030.00] uart_buadrate:57600
+[+  10.616] [0030.01] stack free:604byte
+[+  12.619] [0031.91] query asyn msg
+[+  12.619] [0031.91] MESSAGE FROM AC327
+[+  12.619] [0031.91] state:2
+[+  12.619] [0031.91] type:22
+[+  12.619] [0031.92] attr:0
+[+  12.619] [0031.92] count: 0x5
+[+  12.619] [0031.92] cpu op req
+[+  12.619] [0031.93] mpidr:81000000, entrypoint:48000228; cpu_state:3, cluster_state:3, system_state:3
+[+  12.619] [0031.94] std: enter
+[+  12.619] [0031.95] guard: R_WDOG armed (11 s)

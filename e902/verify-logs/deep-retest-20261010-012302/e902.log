@@ -1,0 +1,199 @@
+# /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTBB8C3B-if00-port0 @57600, host start 2026-10-10 01:23:54
+[+   0.802] [0020.00] ------------------------------
+[+   1.002] [0020.00] system tick:500
+[+   1.002] [0020.00] debug_mask:3
+[+   1.002] [0020.00] uart_buadrate:57600
+[+   1.002] [0020.01] stack free:608byte
+[+   5.809] [0025.00] ------------------------------
+[+   6.009] [0025.00] system tick:500
+[+   6.009] [0025.00] debug_mask:3
+[+   6.009] [0025.00] uart_buadrate:57600
+[+   6.009] [0025.01] stack free:608byte
+[+   6.209] [0025.34] query asyn msg
+[+   6.209] [0025.34] MESSAGE FROM AC327
+[+   6.209] [0025.34] state:2
+[+   6.209] [0025.34] type:26
+[+   6.209] [0025.35] attr:2
+[+   6.209] [0025.35] count: 0x1
+[+   6.209] [0025.35] set wakeup src req
+[+   6.209] [0025.36] wakeup_root_irq: 200
+[+   6.209] [0025.36] WRN:ignore wake source 200 (r_pio level IRQ)
+[+   6.209] [0025.37] send feedback message
+[+   6.209] [0025.38] feedback hard syn message : 26
+[+   6.409] [0025.39] query asyn msg
+[+   6.409] [0025.39] MESSAGE FROM AC327
+[+   6.409] [0025.40] state:2
+[+   6.409] [0025.40] type:26
+[+   6.409] [0025.40] attr:2
+[+   6.409] [0025.41] count: 0x1
+[+   6.409] [0025.41] set wakeup src req
+[+   6.409] [0025.41] wakeup_root_irq: 160
+[+   6.409] [0025.42] install isr 10
+[+   6.409] [0025.42] intno:16 interrupt enable
+[+   6.409] [0025.43] send feedback message
+[+   6.409] [0025.44] feedback hard syn message : 26
+[+   6.409] [0025.44] query asyn msg
+[+   6.409] [0025.45] MESSAGE FROM AC327
+[+   6.409] [0025.45] state:2
+[+   6.409] [0025.46] type:26
+[+   6.409] [0025.46] attr:2
+[+   6.409] [0025.46] count: 0x1
+[+   6.409] [0025.47] set wakeup src req
+[+   6.409] [0025.47] wakeup_root_irq: 159
+[+   6.409] [0025.48] install isr 10
+[+   6.409] [0025.48] intno:16 interrupt enable
+[+   6.409] [0025.49] send feedback message
+[+   6.409] [0025.49] feedback hard syn message : 26
+[+   6.409] [0025.50] query asyn msg
+[+   6.409] [0025.51] MESSAGE FROM AC327
+[+   6.409] [0025.51] state:2
+[+   6.409] [0025.51] type:26
+[+   6.409] [0025.52] attr:2
+[+   6.409] [0025.52] count: 0x1
+[+   6.409] [0025.52] set wakeup src req
+[+   6.409] [0025.53] wakeup_root_irq: 196
+[+   6.409] [0025.54] install isr 18
+[+   6.409] [0025.54] intno:24 interrupt enable
+[+   6.409] [0025.55] send feedback message
+[+   6.409] [0025.55] feedback hard syn message : 26
+[+   6.810] [0025.85] query syn msg
+[+   6.810] [0025.85] MESSAGE FROM AC327
+[+   6.810] [0025.85] state:2
+[+   6.810] [0025.85] type:22
+[+   6.810] [0025.86] attr:0
+[+   6.810] [0025.86] count: 0x5
+[+   6.810] [0025.86] cpu op req
+[+   6.810] [0025.87] mpidr:81000000, entrypoint:48000228; cpu_state:3, cluster_state:3, system_state:3
+[+   6.810] [0025.88] std: enter
+[+   6.810] [0025.89] guard: R_WDOG armed (11 s)
+[+   6.810] [0025.89] std: fdt 44000000 magic EDFE0DD0
+[+   6.810] [0025.94] WRN:no standby_param: FFFFFFFB fdt:44000000
+[+   6.810] [0025.94] std: dts parsed
+[+   7.411] [0026.59] iosc_freq: 13398000
+[+   7.411] [0026.59] std: iosc done
+[+   7.411] [0026.59] [usb_standby_port_support] 0x4101800:0x0 [0]
+[+   7.611] [0026.60] [usb_standby_port_support] 0x4200800:0x80008B0D [80000000]
+[+   7.611] [0026.61] SMC: Save region 0
+[+   7.611] [0026.61] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+   7.611] [0026.62] reset
+[+   7.611] [0026.63] restore bus status to 0x3a
+[+   7.611] [0026.63] init twi succeeded
+[+   7.611] [0026.64] cpu off 
+[+   7.611] [0026.66] pre  48000100: 0 AA010000 F100041F 9BB30813
+[+   7.611] [0026.67] mctl pre A130000: 0 17 0 3F0909 101 1F020202 2020200 1F1F1F08 8080808 8080808 8080808 808 0 0 0 0
+[+   7.611] [0026.68] mctl pre A110000: 3081008 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
+[+   7.611] [0026.69] mctl pre A510000: 3081008 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
+[+   7.611] [0026.71] mctl pre A020000: 800009F4 800009F4 800009F4 800009F4 273F 3 0 0 0 0 0 2000 0 0 0 0
+[+   7.611] [0026.73] the first time ddr standby
+[+   7.812] [0026.85] dram save done
+[+   7.812] [0026.85] clk_suspend
+[+   7.812] [0026.85] twi clk change request
+[+   7.812] [0026.86] uart source clock change requestlð[0°²¶®¸˜½€µ±º¼²¹±²¹°ºYÈ,­,ë«	ëËKÛ¨°‚’²òÂÂjµõM1AùAuAeYAåËã¾scìë ½€’˜˜˜”¸³±¶¯,k©Š²º¢ºªjRZÁÁÉÙ9aeµAñýÅAÍÙÕAÅÑÃÝÏÊ@Èone
+[+   7.812] Û°°²–Ž™‘­«¹»²¯µ¹·¯®××Ö‹«šÑ…¹‘‰å½ñõáÍAuañe``0
+[+   7.812] [0°²¶®¹‘½µ³²˜š˜–»¹±˜LKÈÝ.,'¤&	É‘‘éÁ1ÁýéñyAañe·``2¶®¹‘½«˜­˜¼™˜˜¦&&''$&ïRHè‚’²rÊÊjmÅuAáiaaeeaqu@`x´°°˜˜…„­˜˜™›—NÌWˆ+&‚ÂÉÁAMMayAañac``1±Š›’ž–™®«¦‚ÂÉÁÁÍMAiAaáeeaaaa
+[+   7.812] [0°²¶®™‘­«˜­˜¼™˜˜¦&“‚ÂáÁÁAAAAa½aaam]scº@[1] °ø²°““œ˜ž˜¼˜C¡+&&¦“)ŠêmÁuAá]AeaieauAað0Š›°’ž–™¯­LWHLÞS“S‚Âá5)íAAIyYue½Aµa»@0x²°°““˜˜ž˜¼š˜˜˜˜˜˜˜C¡+&&¦“)ŠêmEµAañiaaeg`8: °¸‚«˜˜˜›—NÌWˆ+¦‚ÂÉÁÁÍMAiAaáeeaaaa·a`d6.9± »‘­˜¸š˜˜™&¦('$&VHh‚’²òÊÊzÕÅéÁyA¡½¯ˆžG ä©³¡²µµ°‡„­˜˜™›—NLWÈWV‹Ý…­•ÕÁÿ[0°²–ž™™¯»X­VŠÊò*"jÁAIyYue¹A¶uó¢¿¹»·¯¹Y®W««šÑ…ùÑÉñ¿èyð¥€š˜¼˜˜˜˜C¡+&¦†“)ŠêÕÍÉaqAaX uó¢‘š™–].¬'T	É‘‘iAaYAáÞrôº€¸š‡…+&¦†“)ŠjíAµAañd00³³£š˜¼˜C¡+&¦†“)’jmEµAañea0³“£ž˜¼LLL,¤#¡+&†–“)šjíAµAañe`0³³˜ž˜¼˜C¡+&†–“)šjíEµAañd0°““˜œœ˜¼š˜˜˜˜˜XC¡+&¦¦“)¢jíAµAaño`10²•š˜¼œC¡+&†–“)¢jíEµAañn0±°’•˜œ˜¼˜C¡+&¦†“)ªêíAµAañea`³³”š˜¼œ˜˜˜˜˜˜˜C¡+&††“)ªêíEµAañe`0³³”š˜¼œ˜˜˜˜˜˜˜C¡+&†–“)²êíaµAañd0°³“£ž˜¼LL,,¤#¡+&†–“)²jíEµAañd0°““˜¡˜¼LLLŒ¬¤#¡+&¦–“)ºjmAµAañea`3³°˜š˜¼š˜˜˜˜˜˜˜C¡+&†–“)ÂêmEµAañeaaf3°¸š˜¼¡˜˜˜˜˜˜˜C¡+&†–“)ÂêÁáåAÝÜŠ›˜šš—NÎ(­WiË«9ƒåu•ÉÕååÍåé[°°’––¯]X.Ò×«É•AÍÑÝÅ×AÆhá®§µº³¸]Ù.Whÿ[0027.02] uart buadrate change done
+[+  26.438] [0027.02] m = 5, n = 1, req_sclk = 200000, real_clk = 200000
+[+  26.438] [0027.02] twi clk change done
+[+  26.438] [0027.04] wake src 196 after 19 s real (rtc 62642 -> 62661), 0 ticks
+[+  26.438] [0027.04] dram up enter
+[+  26.438] [0027.05] DRAM BOOT DRIVE INFO: V0.6035
+[+  26.438] [0027.05] DRAM CLK =2400 MHZ
+[+  26.438] [0027.06] DRAM Type =9 (8:LPDDR4,9:LPDDR5)
+[+  26.438] [0027.14] the first time ddr standby
+[+  26.638] [0027.32] not the first time ddr standby
+[+  26.638] [0027.33] DRAM DFS VERSION INFO: V0.603
+[+  26.638] [0027.33] the counter for dfi_freq is = 22 
+[+  26.638] [0027.34] the dat_idx2 for dfi_freq is = 1 
+[+  26.638] [0027.34] the counter for ccu is = 38 
+[+  26.638] [0027.35] Actual DRAM SIZE =4096 M
+[+  26.638] [0027.36] DRAM SIZE =4096 MBytes, para1 = A0FA, para2 = 10001001, dram_tpr13 = 65
+[+  26.638] [0027.37] dram up done
+[+  26.638] [0027.38] dram sum bl31 899B65D3 -> 899B65D3 ok, kernel 4FBDBA83 -> 4FBDBA83 ok
+[+  26.638] [0027.40] dram hash bl31 4CB8819C -> 4CB8819C ok, kernel C6D4D5BC -> C6D4D5BC ok
+[+  26.838] [0027.41] post 48000100: 0 AA010000 F100041F 9BB30813
+[+  26.838] [0027.42] cpu on 
+[+  26.838] [0027.46] SMC: non-secure chip
+[+  26.838] [0027.46] mctl post A130000: 0 17 0 3F0909 101 1F020202 2020200 1F1F1F08 8080808 8080808 8080808 808 0 0 0 0
+[+  26.838] [0027.47] mctl post A110000: 3081008 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
+[+  26.838] [0027.49] mctl post A510000: 3081008 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0
+[+  26.838] [0027.50] mctl post A020000: 800009F4 800009F4 800009F4 800009F4 273F 3 0 0 0 0 0 400 0 0 0 0
+[+  26.838] [0027.51] cpu0 start at 48000228
+[+  26.838] [0027.52] armprobe: 64 words at 6F800, then 48000228
+[+  26.838] [0027.53] wait ac327 resume...
+[+  26.838] [0027.54] (type RST on this console to reboot the board)
+[+  26.838] [0027.55] hb 0: ppu cl 1040108 c0 108 c1 100 pwrmode 1 rvbar 6F800 cpua 3000000 pll1 F8804500
+[+  26.838] [0027.56] hb: a2r st 0 0 0 2 irq 40 uart0 lsr 60 pb 22F
+[+  26.838] [0027.57] hb: c0 ctrl 1 st 1000 clrst 3F1 sysrst 7F
+[+  26.838] [0027.58] hb: clk gic 83000000 nsi C3000000 mbus 81000000
+[+  26.838] [0027.59] hb: gicd ctlr 32
+[+  26.838] [0027.60] hb: gicr0 ctlr 0 waker 0 pwrr 0
+[+  27.038] [0027.60] query asyn msg
+[+  27.038] [0027.61] cpu0 restore finished
+[+  27.038] [0027.61] send feedback message
+[+  27.038] [0027.62] feedback hard syn message : 11
+[+  27.038] [0027.74] query asyn msg
+[+  27.038] [0027.74] MESSAGE FROM AC327
+[+  27.038] [0027.74] state:2
+[+  27.038] [0027.74] type:25
+[+  27.038] [0027.74] attr:2
+[+  27.038] [0027.75] count: 0x1
+[+  27.038] [0027.75] clear wakeup src req
+[+  27.038] [0027.76] send feedback message
+[+  27.038] [0027.76] feedback hard syn message : 25
+[+  27.038] [0027.77] query asyn msg
+[+  27.038] [0027.77] MESSAGE FROM AC327
+[+  27.038] [0027.78] state:2
+[+  27.038] [0027.78] type:25
+[+  27.038] [0027.78] attr:2
+[+  27.038] [0027.79] count: 0x1
+[+  27.038] [0027.79] clear wakeup src req
+[+  27.038] [0027.80] send feedback message
+[+  27.038] [0027.80] feedback hard syn message : 25
+[+  27.239] [0027.81] query asyn msg
+[+  27.239] [0027.81] MESSAGE FROM AC327
+[+  27.239] [0027.82] state:2
+[+  27.239] [0027.82] type:25
+[+  27.239] [0027.83] attr:2
+[+  27.239] [0027.83] count: 0x1
+[+  27.239] [0027.83] clear wakeup src req
+[+  27.239] [0027.84] send feedback message
+[+  27.239] [0027.84] feedback hard syn message : 25
+[+  27.239] [0027.85] query asyn msg
+[+  27.239] [0027.86] MESSAGE FROM AC327
+[+  27.239] [0027.86] state:2
+[+  27.239] [0027.87] type:25
+[+  27.239] [0027.87] attr:2
+[+  27.239] [0027.87] count: 0x1
+[+  27.239] [0027.88] clear wakeup src req
+[+  27.239] [0027.88] send feedback message
+[+  27.239] [0027.89] feedback hard syn message : 25
+[+  29.241] [0030.00] ------------------------------
+[+  29.241] [0030.00] system tick:500
+[+  29.241] [0030.00] debug_mask:3
+[+  29.241] [0030.00] uart_buadrate:57600
+[+  29.442] [0030.01] stack free:412byte
+[+  34.249] [0035.00] ------------------------------
+[+  34.249] [0035.00] system tick:500
+[+  34.249] [0035.00] debug_mask:3
+[+  34.249] [0035.00] uart_buadrate:57600
+[+  34.249] [0035.01] stack free:412byte
+[+  39.255] [0040.00] ------------------------------
+[+  39.255] [0040.00] system tick:500
+[+  39.255] [0040.00] debug_mask:3
+[+  39.255] [0040.00] uart_buadrate:57600
+[+  39.255] [0040.01] stack free:412byte
+[+  44.263] [0045.00] ------------------------------
+[+  44.263] [0045.00] system tick:500
+[+  44.263] [0045.00] debug_mask:3
+[+  44.263] [0045.00] uart_buadrate:57600
+[+  44.263] [0045.01] stack free:412byte
+[+  49.269] [0050.00] ------------------------------
+[+  49.269] [0050.00] system tick:500
+[+  49.269] [0050.00] debug_mask:3
+[+  49.269] [0050.00] uart_buadrate:57600
+[+  49.269] [0050.01] stack free:412byte
+[+  54.276] [0055.00] ------------------------------
+[+  54.276] [0055.00] system tick:500
+[+  54.276] [0055.00] debug_mask:3
+[+  54.276] [0055.00] uart_buadrate:57600
+[+  54.276] [0055.01] stack free:412byte

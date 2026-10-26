@@ -1,0 +1,69 @@
+# /dev/ttyUSB0 @115200, host start 2026-10-09 23:53:08
+[+   5.608] [   24.001844] PM: suspend entry (deep)
+[+   5.608] [   24.001984] Filesystems sync: 0.000 seconds
+[+   5.608] [   24.003289] Freezing user space processes
+[+   5.608] [   24.005323] Freezing user space processes completed (elapsed 0.002 seconds)
+[+   5.608] [   24.005336] OOM killer disabled.
+[+   5.608] [   24.005339] Freezing remaining freezable tasks
+[+   5.608] [   24.006805] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[+   5.608] [   24.045783] platform soc@3000000:i2s0_mach: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: soc@3000000
+[+   5.608] [   24.045806] platform soc@3000000:i2s0_mach: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.608] [   24.045818] platform a020000.dmcfreq: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: platform
+[+   5.608] [   24.045827] platform a020000.dmcfreq: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.608] [   24.045849] rfkill rfkill3: PM: calling rfkill_suspend+0x0/0x40 @ 457, parent: hci0
+[+   5.608] [   24.045859] rfkill rfkill3: PM: rfkill_suspend+0x0/0x40 returned 0 after 1 usecs
+[+   5.608] [   24.045882] pvrsrvkm 1800000.gpu: PM: calling pvr_pm_suspend+0x0/0x58 [pvrsrvkm] @ 457, parent: soc@3000000
+[+   5.809] [   24.046020] pvrsrvkm 1800000.gpu: PM: pvr_pm_suspend+0x0/0x58 [pvrsrvkm] returned 0 after 14 usecs
+[+   5.809] [   24.046169] sunxi-vin-core 5832000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046180] sunxi-vin-core 5832000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046192] sunxi-vin-core 5830000.vinc: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046200] sunxi-vin-core 5830000.vinc: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046211] vin_sensor_helper 5812000.sensor: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046219] vin_sensor_helper 5812000.sensor: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046230] vin_scaler 5800800.vind:scaler@16: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046238] vin_scaler 5800800.vind:scaler@16: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046249] vin_scaler 5910800.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046257] vin_scaler 5910800.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046267] vin_scaler 5910000.scaler: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046275] vin_scaler 5910000.scaler: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046286] vin_isp 5900000.isp: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046294] vin_isp 5900000.isp: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046304] vin_tdm 5908000.tdm: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046311] vin_tdm 5908000.tdm: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046321] vin_mipi 5810300.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   5.809] [   24.046329] vin_mipi 5810300.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   5.809] [   24.046340] vin_mipi 5810200.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   6.009] [   24.046348] vin_mipi 5810200.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046358] vin_mipi 5810100.mipi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   6.009] [   24.046366] vin_mipi 5810100.mipi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046376] vin_csi 5822000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   6.009] [   24.046384] vin_csi 5822000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046395] vin_csi 5821000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   6.009] [   24.046402] vin_csi 5821000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046412] vin_csi 5820000.csi: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: 5800800.vind
+[+   6.009] [   24.046420] vin_csi 5820000.csi: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046440] sunxi-vin-media 5800800.vind: PM: calling vin_suspend+0x0/0x18 [vin_v4l2] @ 457, parent: soc@3000000
+[+   6.009] [   24.046486] sunxi-vin-media 5800800.vind: PM: vin_suspend+0x0/0x18 [vin_v4l2] returned 0 after 0 usecs
+[+   6.009] [   24.046531] platform 2527015.pwm0: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: soc@3000000
+[+   6.009] [   24.046540] platform 2527015.pwm0: PM: platform_pm_suspend+0x0/0x80 returned 0 after 0 usecs
+[+   6.009] [   24.046552] pwm-fan soc@3000000:pwm-fan: PM: calling platform_pm_suspend+0x0/0x80 @ 457, parent: soc@3000000
+[+   6.009] [   24.046562] pwm-fan soc@3000000:pwm-fan: PM: platform_pm_suspend+0x0/0x80 returned 0 after 1 usecs
+[+   6.009] [   24.046578] vipcore 3600000.npu: PM: calling vipdrv_system_suspend+0x0/0x30 [vipcore] @ 457, parent: soc@3000000
+[+   6.009] [   24.046611] vipcore 3600000.npu: PM: vipdrv_system_suspend+0x0/0x30 [vipcore] returned 0 after 1 usecs
+[+   6.009] [   24.046655] input input9: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2524000.lradc
+[+   6.009] [   24.046668] input input9: PM: input_dev_suspend+0x0/0x90 returned 0 after 2 usecs
+[+   6.210] [   24.046679] input input8: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046687] input input8: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046700] input input7: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046707] input input7: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046720] input input6: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046728] input input6: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046740] input input5: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046747] input input5: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046763] input input4: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046771] input input4: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046785] input input3: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046793] input input3: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046805] input input2: PM: calling input_dev_suspend+0x0/0x90 @ 457, parent: 2521000.gpadc
+[+   6.210] [   24.046813] input input2: PM: input_dev_suspend+0x0/0x90 returned 0 after 0 usecs
+[+   6.210] [   24.046825] input input1: PM: calling in
