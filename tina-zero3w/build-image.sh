@@ -25,7 +25,7 @@ WORK="$SDK/boot-work"
 IMAGES="$OUT/images"
 
 UB_DEB="$REPO_ROOT/output/debs/u-boot/linux-u-boot-current-orangepizero3w_1.0.2_arm64.deb"
-# = e902/vendor-scp/build.sh 的产物 e902/fw-out/vendor-scp.bin（sha256 302deda8…），
+# = e902/vendor-scp/build.sh 的产物 e902/fw-out/vendor-scp.bin（sha256 b51ac23b…，2026-10-10 deep 休眠修复版），
 # 同一文件已作为 orangepi-build 的打包件随仓库跟踪，干净 clone 即可用
 SCP_BIN="$REPO_ROOT/external/packages/pack-uboot/sun60iw2/bin/scp.fex"
 GPU_DEB="$REPO_ROOT/external/cache/sources/sun60iw2_packages/bullseye/xserver/xserver-xorg-img-bxm_1.21.1-2_arm64.deb"

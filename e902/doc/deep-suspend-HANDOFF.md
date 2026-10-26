@@ -1,8 +1,120 @@
-# Deep 休眠修复交接（2026-10-01）
+# Deep 休眠修复交接
+
+## ✅ 2026-10-10：deep 休眠已修好，板上通过
+
+`echo deep > /sys/power/mem_sleep` 后挂起 → RTC 闹钟 +20 s 唤醒 → 内核恢复（`PM: suspend exit`、
+`resume rc=0`），调试版和正式版 SCP 各通过一次：
+
+| 固件 | sha256 | 日志 |
+|---|---|---|
+| 正式版 `e902/fw-out/vendor-scp.bin`（= `pack-uboot/.../scp.fex`） | `b51ac23b…` | `verify-logs/deep-retest-20261010-012830/` |
+| 调试版（当时的 patches-debug 0001–0009；0007 后来移到 archive，现在编出来是 `74cc39a2…`） | `4db24bc3…` | `verify-logs/deep-retest-20261010-012302/` |
+
+### 最后一个根因：SCP 的 libdram 为 LPDDR5 算出的地址映射和 boot0 不同
+
+10-01 的结论"DRAM 完好、卡在 BL31 warm boot"只对了一半。DRAM 内容确实保住了，但恢复后
+**地址映射变了**：每个 64 字节块在所在的 64 KiB 窗口里换了位置。CPU0 从 BL31 入口
+`0x48000228` 读到的是别处的代码（`17fffff5`，文件里是 `d2810600`），一直在跑、从不 WFI、
+不打印，也不发 restore notify。之前用的加法校验和对"块换位置"不敏感，所以一直显示 `ok`。
+
+一步步排除和证实（`verify-logs/deep-retest-20261009-*` / `20261010-*`）：
+
+1. GIC 探针（debug 0005）：GICR0 仍掉电（WAKER 6、PWRR 0xD），GICD 在复位值——BL31 还没走到 GIC。
+2. 让 SCP 把 DRAM 里的 BL31 导出来（archive/0007 + `tools/bl31-from-log.py`）：
+   和 `monitor.fex` 比是 64 字节块的置换。
+3. 位置敏感哈希（debug 0006）：挂起前 `4cb8819c`，恢复后 `5a3e8c38`，每次都一样。
+4. 排除：SMC 交织（`0x0a000018`/`0x0a010018` 前后都是 0）、`mr1/mr2/tpr10` 换成 boot0
+   训练后的值（哈希结果不变）。
+5. CPU0 先跑 SRAM 里的探针（debug 0008，`tests/board/cpu0-resume-probe.S`）：A55 读到的
+   BL31 和 SCP 看到的一样乱——不是 SCP 自己访问通路的假象。
+6. 寄存器对比（debug 0009）：地址映射块 `0x0a130000` 有 4 个字不同
+
+   |  | +0x0c | +0x10 | +0x14 | +0x18 |
+   |---|---|---|---|---|
+   | boot0 | 003f0909 | 00000101 | 1f020202 | 02020200 |
+   | SCP 恢复后 | 003f0808 | 00000901 | 1f010101 | 01010100 |
+
+7. 反汇编 libar100s.a 的 `mctl_com_set_controller_address_map`：这 4 个寄存器各有一处
+   `dram_type == 9`（LPDDR5）专用分支，boot0 的 libdram 没有。按 para1 = 0xa0fa 手算，
+   非 LPDDR5 分支的结果正好是 boot0 的值。这些寄存器控制器起来后就锁住了（事后写回无效）。
+
+**修复**：`e902/tools/scp-addrmap-boot0.py`，由 `vendor-scp/build.sh` 在链接后自动执行：
+把这 4 条 `bne <type>, 9` 改成无条件跳到非 LPDDR5 分支，改前逐字核对，不符就不动。
+必须改链接后的镜像——`.a` 里这些分支带链接期重定位。改后 `0x0a130000` 恢复值和 boot0
+一致，哈希 `4cb8819c -> 4cb8819c ok`，BL31 发出 restore notify，内核恢复。
+
+### 顺带发现的坑
+
+- **SCP 开机时不能读 BL31 所在的 `0x48000000`**（TrustZone 安全内存）。试过开机从 monitor 头
+  读 boot0 的训练参数，结果之后挂起时 SCP 第一次读 DRAM 就卡死，只能断电。挂起流程里
+  （SMC region 保存之后）读是没问题的。
+- boot0 会把训练**后**的 DRAM 参数存进 monitor（BL31）头 `+0x30`：和它开始训练用的头部集合
+  相比 mr1/mr2 = 0x80/0x88、tpr10 = 0x125f0000。实测不影响恢复，兜底表没有改。
+- 调试固件很容易把 SCP 栈挤爆（栈顶 0x4002ec00，往下长到 .bss）：只剩 1636 字节时挂起流程
+  会卡死。`build.sh` 现在会检查，剩余不足 2 KiB 直接报错。
+- 挂起期间 FTDI 串口可能掉线重新枚举：`serial-cap.py` 会自动重连；救援用的 `RST` 发之前会
+  重新设 57600。
+- debug 0007 的 R_WDOG 守护没有生效（卡死后没有复位），已移到 `patches-debug/archive/`。
+
+### 2026-10-10 晚：连续挂起会卡死 → WiFi 驱动的问题，已修，50/50 通过
+
+`tests/board/deep-suspend-loop.sh`（N 次 RTC 唤醒的 deep 挂起，每次检查 rc、WiFi 网关、新 WARNING）
+用正式版 SCP 跑，过了一部分就卡死在某次恢复里：`deep-loop-20261010-014548/` 第 13 次，
+`-015845/`（LOGLEVEL=7）第 3 次。**不是 SCP/DRAM 的问题**，是 AIC8800 WiFi 驱动：
+
+1. `wiphy_suspend` 断开连接，cfg80211 把 `disconnect_work` 排进队列；
+2. 它跑起来时 `aicwf_sdio_suspend` 往往已经结束：`regulatory_hint_disconnect` →
+   `rwnx_reg_notifier` → `rwnx_send_me_chan_config_req` 排进一条命令，但 bus tx 线程看到
+   `is_bus_suspend` 已经停了 → 6 s 后 `cmd timed-out`（这个 kworker 绑在一个 CPU 上，
+   "Disabling non-boot CPUs" 也被拖住 6 s）；
+3. 超时路径直接 `aicwf_sdio_writeb` 写**已经挂起**的 SDIO 主机 → mmc 核心 retune →
+   `smhc1 already disabled / already unprepared` 两个 WARNING，时钟引用计数被减成负数；
+4. 当次或之后某次恢复卡在 `mmc2:390b` 的 `mmc_bus_resume`，A55 控制台此后无输出。
+
+调用栈来自 `deep-retest-20261010-002239/arm.log`（`Workqueue: events disconnect_work`），
+卡住的位置用 `pm_print_times` 找"calling 了但没 returned"的回调得到。
+
+**修复**：内核补丁 `userpatches/kernel/sun60iw2-current/0031-aic8800-refuse-firmware-commands-during-system-suspend.patch`
+——总线停下之前（等完 wake lock、摘掉 netdev 之后）开始拒绝新命令，再等 `ws_tx`
+让已经通过检查的命令在总线还活着时跑完；被拒的 `ME_CHAN_CONFIG_REQ` 在 resume 里补发；
+两个超时路径在总线挂起时不再碰 SDIO 主机。第一版是挂起一开始就拒，结果把断开时正常
+能发出去的 6 条 `MM_KEY_DEL_REQ` 也拒了，改成现在这样。
+
+**验证**：`deep-loop-20261010-204950/`，正式版 SCP（b51ac23b）+ 打了 0031 的 `aic8800_fdrv.ko`：
+**50/50 通过**，rc 全 0，WiFi 每次都恢复（网关 2–7 s 后可达，中位数 3 s），没有新 WARNING，
+没有 `cmd timed-out`；`cmd 0x1402 refused` 出现 ≥25 次（竞争仍在发生，但已无害）。
+主机脚本在第 29 次时误报 STALL（那段时间 ssh 一直没赶上板子醒着的窗口，板子实际一直在跑），
+板上日志 `board.log` 是事后取回的完整 50 次；`arm.log`（到 21:05:55）和 `arm-2.log`（21:06:44 起）之间有约 50 s 的串口空档（1–2 次循环）。
+`deep-suspend-loop.sh` 现在把 A55 控制台有输出也算作还活着。
+
+**注意：0031 还没进镜像。**板上（172.16.0.193）的 `aic8800_fdrv.ko` 是 10-10 在本机用
+`toolchains/gcc-arm-11.2-2022.02`（和 build.sh 用的同一个）按 prepare-kernel.sh 的规则
+（基线 2ac08e8c7 + 全部补丁 + a733 config）交叉编译后直接替换的（vermagic 一致，
+md5 a71af91e…）；原模块备份在板上 `/var/lib/aic8800_fdrv.ko.orig-0929`。下次在构建机上跑
+`tina-zero3w/build-image.sh`，内核 tarball 的 hash 会变，自动重编。
+
+**2026-10-26 更新：0031 和 b51ac23b 都已进最终镜像，无需再手工替换模块。**
+2026-10-26 在 Orin 构建的 Ubuntu 官方桌面最终镜像（`Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`，
+sha256 `30e89ed4…`）复用了 1.0.2 内核 deb（md5 `6037bd20…`，`aic8800_fdrv.ko` 含 0031 独有串
+`cmd 0x%x refused: bus suspending`，vermagic `6.6.98-rt58-sun60iw2 SMP preempt_rt`），启动包里的
+scp.fex 就是 b51ac23b（见仓库根 `ORIN-BUILD.md` 与交接根 `FINAL-DELIVERY.md`）。上面说的"待重编"
+已完成；板上 172.16.0.193 那份手工替换的模块刷新镜像后自然被取代。剩余工作只有上板验收
+（deep 挂起循环已验过 50/50；按键/USB/GPIO 唤醒尚未测过）。
+
+### 还可以做的
+
+- 只测了 RTC 闹钟唤醒；按键、USB、GPIO 唤醒没测。
+- 被拒后在 resume 里补发的 `ME_CHAN_CONFIG_REQ` 成功时没有打印，只能说没看到失败（失败会有 `cmd timed-out`）。
+- 正式版这次没被 R-PIO（SPI 200）提前唤醒；如果以后出现，参考 debug 0003。
+- 设备恢复总共约 2.2 s，可以看 `pm_print_times` 找慢的驱动。
+
+---
+
+# 以下是 2026-10-01 的交接（历史记录）
 
 给下一个接手的 agent / 工程师。前置阅读：`tina-zero3w/docs/STATUS.md` 第六、七节。
 
-## 现状一句话
+## 现状一句话（10-01）
 
 两个"未解决"问题在 10-01 03:02 那次测试（`verify-logs/deep-retest-20261001-030125/`）
 里都查清了：**"假唤醒"不存在**（是 SCP 时间戳冻结造成的错觉，唤醒其实是 +20 s 的

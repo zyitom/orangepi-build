@@ -76,10 +76,17 @@ vkcomp compute 256/256 正确（连跑 3 次）；`ld.so --list libpvr_mesa_wsi.
 | WiFi | power_save off（reason=4 踢线；**30 分钟以上空闲观察未做**）|
 | 蓝牙 | hciattach_opi + aic-btaddr(0xFC70) 每板唯一地址；/var/lib/bluetooth 进 tmpfiles |
 | s2idle | 可被 RTC 闹钟唤醒（挂起 20 s 定时唤醒实测）|
-| 深睡眠（deep） | 见下节，根因已定位，修复待上板 |
+| 深睡眠（deep） | ✅ 2026-10-10 板上通过（RTC 唤醒 + 内核恢复）；连续 50 次挂起/恢复 50/50 通过（需内核补丁 0031，AIC8800 挂起期间的命令超时会弄坏 SDIO 时钟计数；2026-10-26 的 Orin 最终 Ubuntu 桌面镜像已含 0031 与 b51ac23b scp.fex，待上板验收），见下节和 `e902/doc/deep-suspend-HANDOFF.md` |
 | Tina 构建缺陷 | 内核一直停在 9 月 25 日旧源码（buildroot 的 DL 缓存 tarball 未随补丁系列失效）；prepare-kernel.sh 改为内容寻址 hash 并删除旧缓存后重建 |
 
-## 六、深睡眠根因（2026-09-30，修复待上板验证）
+## 六、深睡眠根因
+
+> **2026-10-10 更新：已修好。**本节下面是 09-30 时的记录，只覆盖了第一层根因（FDT 无 DRAM 参数）。
+> 最后一层是 SCP 的 libdram 为 LPDDR5 算出的地址映射和 boot0 不同：恢复后 DRAM 按 64 字节块错位，
+> CPU0 跑进错位的 BL31。修复在 `e902/tools/scp-addrmap-boot0.py`（构建时改链接后的 SCP），
+> 打包的 `scp.fex` 已同步为 `b51ac23b…`。完整过程见 `e902/doc/deep-suspend-HANDOFF.md`。
+
+### 09-30 的记录
 
 症状：deep 进入后，调试版 SCP（`vendor-scp-debug.bin`，57600 on ttyUSB1）打出
 `WRN:no standby_param` → `cpu off` → `the first time ddr standby` 后静音，
