@@ -28,6 +28,9 @@ so no kernel change lives outside this directory.
 | 0027-gpadc-zero3w-sample-on-demand.patch | GPADC: no data IRQ per conversion (~800 IRQ/s on cpu0), runtime-PM on-demand reads, stale first read and a lock leak fixed |
 | 0028-g2d-export-of-match-table-for-autoload.patch | g2d_sunxi had no MODULE_DEVICE_TABLE, so it never autoloaded |
 | 0029-dts-zero3w-enable-soc-rtc.patch | SoC RTC enabled (was disabled for an unfitted hym8563 → no RTC at all); config HCTOSYS/SYSTOHC → rtc0 |
+| 0030-dts-zero3w-standby-param-and-dram-para.patch | `standby_param` node and `dram_para00..31` for the SCP's deep-standby DRAM save/restore (e902/doc/deep-suspend-HANDOFF.md) |
+| 0031-aic8800-refuse-firmware-commands-during-system-suspend.patch | deep suspend loop hung on resume in mmc_bus_resume (AIC8800 SDIO): cfg80211's disconnect_work sent ME_CHAN_CONFIG_REQ after the bus was suspended, the 6 s timeout path wrote through the suspended SDIO host and the retune underflowed the smhc1 clock counts. Commands are now refused from suspend until resume (a refused chan config is resent on resume) |
+| 0032-dts-zero3w-disable-phantom-ac101-sound-card.patch | `i2s0_mach` ("allwinner-ac101") was enabled with its codec and CPU dai disabled: the card deferred forever and printed "simple_dai_link_of failed" on every resume. HDMI audio (i2s3) unchanged |
 | experimental/ | NOT applied by the build (see below) |
 
 Numbering gaps are deliberate, so older notes still resolve: 0002/0004 were
