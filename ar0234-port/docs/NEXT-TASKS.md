@@ -31,6 +31,13 @@ gamma 走整文件重生成路线（make_isp_bin.py），字节补丁全部退�
 新挂账：**N7** 无 ctx 时 ISP 走上电默认配置的覆盖范围未系统验证（实测能出图）；**N8** 固定模式的
 AWB 钉扎（需要重生成参数文件）未实现。
 
+2026-10-25 更新（N8 软件层落地，见 `analysis/n8/REPORT-2026-10-25-n8-awb-pinning.md`）：
+**N8 软件实现完成、硬件验收未做**。已验证路径 = `tools/make_isp_bin.py --pin-awb K` 重生成参数文件
+（C14 同机制）；运行时 warmup bake（`/etc/ar0234.conf` 显式 `wb_bake=1`，默认关）为实验特性：
+恢复异常安全（构造期安全副本+原子回读比对，host 注入失败测试全过），但 2 s 会话→ctx 保存→恢复
+组合未上板，验收配方在 N8 报告（6500 K 对 `--pin-awb` 参考帧比 R/B 均值，3000 K 验方向）。
+在板上验收通过前 **N8 不算闭环**。N7 仍需板。
+
 | 报告 | 内容 |
 |---|---|
 | `analysis/round9/REPORT.md` | 第九轮：ISP 硬复位只读+写实验（T1/T1-C）、PM 引用计数修复（T2，= `patches/0012`）、第二节点压测（T3）、H.265@1200p120 未复现（T4）、G2D 位精确封装（T5）、`DMA_BUF_IOCTL_SYNC` 旧编码（新发现） |
@@ -108,7 +115,7 @@ vind@5800800       resets = <18 115>（只有 csi_ret；isp_ret 是空占位）�
 | G2D | `g2d_test.cpp`（⚠️ 见 C13：它的 `DMA_BUF_SYNC_*` 是 mainline 编码且忽略返回值，**sync 是空操作**）、`g2d-probes/*.c`（冲激/机制探针，同样有这个问题） |
 | 寄存器只读窥探 | `vinreg.c`（`/dev/mem` + mmap，root；**必须出流时读**，空闲时时钟被门控读全 0）、`dmcount.sh`、`dmfilter.sh` |
 | VPU / NPU | `jpeg_test.cpp`、`dec_test.cpp`、`cltest2.c` |
-| 串口救板 | `sysrq.py`、`sysrq2.py`、`sysrq3.py`（**这块板上 SysRq 实测不可用**，见 §3.25） |
+| 串口救板 | `sysrq.py`、`sysrq2.py`、`sysrq3.py`（**这块板上 SysRq 实测不可用**，见 §3.25）（2026-10-11 更正：串口 SysRq 可用，前提是 kernel.sysrq 掩码放开——镜像默认 16 只允许 sync；echo 1 > /proc/sys/kernel/sysrq 后 BREAK+h 有响应） |
 | 其它 | `36_config.sh`、`ar0234_tuning.h`、`t14*.sh`（第四轮双路现场）、`t16b.sh`、`t17-*`（第五轮） |
 
 **新封装（已交付、可直接复用）**：`userspace/include/ar0234/g2d.hpp` + `userspace/src/g2d.cpp`
@@ -121,7 +128,7 @@ vind@5800800       resets = <18 115>（只有 csi_ret；isp_ret 是空占位）�
 - **§3.1 / §3.16**：出过流之后不要 `rmmod`/重加载 vin 模块；`rmmod vin_v4l2` 在这块板上**根本不可能**（与 `vin_io` 循环 refcount），**只有重启能换模块**。
 - **§3.2**（已被两轮订正）：ISP 出错**不一定要重启**，按成因分 —— 行时序类（`frame_lost`/`sunxi_isp_reset` 风暴、开流坏启动）停流重开即自愈；**资源性原因（时钟被压低/供电）救不回来**，必须重启。
 - **§3.18**：dmesg 环形缓冲约 1900 行，刷屏会吃掉开机证据；**每次重启后第一件事就是落盘 dmesg**。
-- **§3.25**：不要用 `init=/bin/sh` 救砖（console 落到 HDMI、且没有 systemd 就没有 16 s 看门狗）；串口 SysRq 也不可用。
+- **§3.25**：不要用 `init=/bin/sh` 救砖（console 落到 HDMI、且没有 systemd 就没有 16 s 看门狗）；串口 SysRq 也不可用。（2026-10-11 更正：串口 SysRq 可用，前提是 kernel.sysrq 掩码放开——镜像默认 16 只允许 sync；echo 1 > /proc/sys/kernel/sysrq 后 BREAK+h 有响应）
 - **§3.26**：在 `sensor@5812010`/`5812020` 上设 `status = okay` 而**没有对应模组** ⇒ probe 阶段 panic + boot loop。**顺序永远是「先插模组，再开节点」。**
 - **§3.19 / T16c**：`isp01`（`isp@58ffffc`）**绝对不要打开** —— 一 enable 就把第一路变成静默 0 帧（内核一条错都不报）。
 - **§3.28c / §3.29**：参数文件偏移 +74；G2D 位精确性取决于路径；`LC21` 已改成显式 `EINVAL`；「只 open 不出流就 close」的三条 PM 报错**已由 `patches/0012` 修掉**；开流必须带看门狗。
@@ -602,7 +609,7 @@ vind@5800800       resets = <18 115>（只有 csi_ret；isp_ret 是空占位）�
 3. **用格式常量 `0x29` 当 NV12** —— ❌ `0x29`（`G2D_FORMAT_YUV420UVC_U1V1U0U0`）**其实是 NV21**，会把**红蓝对调**（YUV→YUV 拷贝自洽所以看不出来，但任何 ARGB 方向转换都会错）。**NV12 是 `0x28`**（`G2D_FORMAT_YUV420UVC_V1U1V0U0`，U 在偶字节）。第六/七轮的探针一直用的是 0x29。
 4. **`rmmod vin_v4l2` 想换模块** —— ❌ 与 `vin_io` 循环 refcount（`rmmod` 报 `Module vin_v4l2 is in use`，`lsmod` 里 use count 1 但 used-by 为空），**卸不掉**；换模块只能装好 → `depmod -a` → **重启**。
 5. **没有模组就 enable sensor 槽位节点** —— ❌ probe 阶段 panic + boot loop（`v4l2_i2c_new_subdev()` 建了 client 后认为驱动没绑上 → 回滚 `i2c_unregister_device()` → `ar0234_mipi.remove` → `cci_dev_remove_helper()` → 对没建成的 device `device_unregister()` → NULL 解引用，`pc : device_del+0x48`，完整栈在 `analysis/t14/serial-recover.log`）。**顺序永远是「先插模组，再开节点」。**
-6. **用 `init=/bin/sh` 救板子** —— ❌ `boot.scr` 生成的 consoleargs 是 `console=ttyS0,115200 console=tty1`，**`/dev/console` 是 tty1（HDMI）**，shell 落在 HDMI 上、串口既看不到也进不去；而且没有 systemd ⇒ **16 s 看门狗不会被打开**，卡住只能断电。要用就显式写 `setenv extraargs "console=ttyS0,115200 init=/bin/sh"`。**串口 SysRq 也不可用**（厂商 `uart-ng` 控制台驱动；BREAK / `tcsendbreak` / 降波特率造长 BREAK 三种实测都没反应）。
+6. **用 `init=/bin/sh` 救板子** —— ❌ `boot.scr` 生成的 consoleargs 是 `console=ttyS0,115200 console=tty1`，**`/dev/console` 是 tty1（HDMI）**，shell 落在 HDMI 上、串口既看不到也进不去；而且没有 systemd ⇒ **16 s 看门狗不会被打开**，卡住只能断电。要用就显式写 `setenv extraargs "console=ttyS0,115200 init=/bin/sh"`。**串口 SysRq 也不可用**（厂商 `uart-ng` 控制台驱动；BREAK / `tcsendbreak` / 降波特率造长 BREAK 三种实测都没反应）。（2026-10-11 更正：串口 SysRq 可用，前提是 kernel.sysrq 掩码放开——镜像默认 16 只允许 sync；echo 1 > /proc/sys/kernel/sysrq 后 BREAK+h 有响应）
 7. **H.265@1920×1200@120 的「高度对齐」假设** —— ❌ **已证伪**。第九轮 **6/6 次精确重复全部全速通过**（117.67–118.66 fps，最快 7.0 ms/帧，比同参数 H.264 的 113.6 fps **还快**）。而且「对齐 64」这个变量本身无法成立：capture 节点上请求 `height=1216/1280` 会被**静默改回 1200**（`vi0 prs_in` 始终 `y:1200`），而 1080（同样非 64 倍数）的 H.265 一直正常。第六轮那次「6 帧失败」最可能是 **P0-2/T6 的开流坏启动（5–10%）**：签名完全一致（出几帧 + 2 s wall），且 ISP 的 `configuration error`/`height error` **与失败无因果**（有一次运行里 ISP 打了 2 条错、照样 240/240 帧 117.67 fps）。
 
 ---
