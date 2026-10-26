@@ -160,3 +160,21 @@ sudo bash /home/zyi/a733-final-acceptance/ubuntu-desktop-check.sh --board "$BOAR
 ```
   c750 入口 sha `c750c908…`（实测 PASS 27/27 + GPU 16/16 + locale 5/5）；品牌入口最终 sha `cee2524f…`（实测 PASS 52/52）。完整记录见托管根 `FINAL-DELIVERY.md`。
 - 硬件 not_tested：未刷卡未上电；无唯一介质身份与覆盖授权不写盘。
+
+## 上板验收清单（2026-10-26，等唯一介质与上电）
+
+最终像 `30e89ed4…` 已含 deep 休眠两个修复（内核 deb `6037bd20` 带 0031，启动包 scp.fex =
+b51ac23b，源码已提交：2e516bf/11836c8/29377d4），刷卡后按序验收：
+
+1. **基础**：上电串口登录零干预；`uname -r` = `6.6.98-rt58-sun60iw2`；WiFi 连上、ssh 可达。
+2. **deep 挂起循环**（镜像验证的核心项）：主机跑
+   `BOARD=<ip> N=50 bash e902/tests/board/deep-suspend-loop.sh`
+   （`echo deep > /sys/power/mem_sleep` + RTC +15 s 唤醒；判 rc=0、WiFi 网关恢复、无新 WARNING）。
+   参考：10-10 在 Tina 镜像 + 手工替换模块上 50/50 通过；镜像上的模块是构建产物，首次跑建议先 `N=5`。
+3. **s2idle 回归**：`echo s2idle > /sys/power/mem_sleep` 后同法挂起一次，确认未退化。
+4. **deep 源码校验**（可选）：板上 `sudo devmem 0x0709010C`（save_state_flag）挂起后应为 0xf3f3XXXX 流程值；
+   `dmesg | grep -i "suspend exit"` 应有 `PM: suspend exit`。
+5. **镜像内 0031 生效证据**：挂起循环日志无 `aic8800 cmd timed-out`；`cmd 0x1402 refused` 可出现（无害）。
+6. **尚未测过的唤醒源**：按键（PL3 PWR）、USB、GPIO 唤醒——测到再记。
+
+烧写用 Orin 上的 `flash-image.sh` 流程或本仓 `tina-zero3w/flash-image.sh`；无唯一介质身份与覆盖授权仍不写盘。
