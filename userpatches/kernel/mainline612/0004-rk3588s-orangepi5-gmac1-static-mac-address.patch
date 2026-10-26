@@ -1,0 +1,41 @@
+# Orange Pi 5 board-level &gmac1 mac-address hunk (mainline 6.12.114 build
+# tree).  RECORDING-ONLY: this hunk exists in the working-tree dts (offline
+# edit from the 2026-10-24 ethernet bring-up, rationale: EtherCAT master
+# EC_MAC device binding needs a stable MAC; mainline dwmac-rk has no
+# vendor-storage MAC derivation).  Patch regenerated 2026-10-25 against the
+# pristine dts from output/mainline612/downloads/linux-6.12.114.tar.xz;
+# verified 0001+0003+0004 applied to pristine reproduce the working tree
+# byte-identically.
+#
+# IMPORTANT runtime caveat (verified 2026-10-25 evening, evidence
+# output/hw-audit-20261025/gpu-prep/../netfix-mac-facts-20261025.txt):
+#   - the DEPLOYED disk DTB (/boot/dtb-6.12.114/.../rk3588s-orangepi-5.dtb,
+#     sha 4e3fbeea...) gmac1 node carries mac-address/local-mac-address =
+#     02:10:00:00:00:02, NOT this patch's 00:00:a4:0a:65:eb — the deployed
+#     DTB was built from a different dts state;
+#   - runtime /proc/device-tree/ethernet@fe1c0000 mac-address =
+#     e2:9d:be:f1:8d:ab, DIFFERENT from the disk DTB value while
+#     local-mac-address keeps 02:10:00:00:00:02 — this difference only
+#     proves the property was rewritten before the kernel received it;
+#     the rewriter is NOT identified from this evidence alone (U-Boot env
+#     is one common candidate, unproven/undetermined);
+#   - live eth0 = e2:9d:be:f1:8d:ab, addr_assign_type=0 (permanent);
+#     the same value appears in prior observations (16:38 hwsnap.txt,
+#     19:28 cold boot, host ARP now) — the mechanism of that stability is
+#     undetermined; no further MAC investigation in this round.
+# HUMAN DECISION POINT (not taken): keep this hunk for a future boot path
+# without u-boot MAC fixup, or drop it to avoid a misleading in-tree value.
+# No deployed artifact is changed by this patch.
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+@@ -144,6 +144,10 @@
+ 	pinctrl-names = "default";
+ 	tx_delay = <0x42>;
+ 	status = "okay";
++
++	/* EtherCAT 主站按 MAC 绑设备（ecat-native EC_MAC）。
++	 * 主线 dwmac-rk 没有 vendor-storage MAC 派生，不写死则每次上电随机。 */
++	mac-address = [00 00 a4 0a 65 eb];
+ };
+ 
+ &gpu {

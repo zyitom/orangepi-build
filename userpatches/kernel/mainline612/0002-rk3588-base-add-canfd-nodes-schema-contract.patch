@@ -1,0 +1,58 @@
+From: hardware audit 2026-10-25
+Subject: [PATCH] arm64: dts: rockchip: rk3588: add CANFD nodes with schema contract
+
+Add can0/can1/can2 (fea50000/fea60000/fea70000) per
+rockchip,rk3568v2-canfd.yaml: compatible v3+v2 fallback, clock-names
+baud/pclk, resets core/apb using mainline rk3588-cru.h IDs
+(SRST_CAN0=80/P_CAN0=79, CAN1=82/81, CAN2=84/83).
+Verified on Orange Pi 5: both controllers probe (rev2.2), classical
+CAN internal loopback PASS, FD rejected by RKCANFD_QUIRK_CANFD_BROKEN.
+
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi	2026-10-25 17:58:29.550728308 +0800
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi	2026-10-25 17:58:29.552728275 +0800
+@@ -2314,6 +2314,45 @@
+ 		status = "disabled";
+ 	};
+ 
++	can0: can@fea50000 {
++		compatible = "rockchip,rk3568v3-canfd", "rockchip,rk3568v2-canfd";
++		reg = <0x0 0xfea50000 0x0 0x1000>;
++		interrupts = <GIC_SPI 341 IRQ_TYPE_LEVEL_HIGH 0>;
++		clocks = <&cru CLK_CAN0>, <&cru PCLK_CAN0>;
++		clock-names = "baud", "pclk";
++		resets = <&cru SRST_CAN0>, <&cru SRST_P_CAN0>;
++		reset-names = "core", "apb";
++		pinctrl-names = "default";
++		pinctrl-0 = <&can0m0_pins>;
++		status = "disabled";
++	};
++
++	can1: can@fea60000 {
++		compatible = "rockchip,rk3568v3-canfd", "rockchip,rk3568v2-canfd";
++		reg = <0x0 0xfea60000 0x0 0x1000>;
++		interrupts = <GIC_SPI 342 IRQ_TYPE_LEVEL_HIGH 0>;
++		clocks = <&cru CLK_CAN1>, <&cru PCLK_CAN1>;
++		clock-names = "baud", "pclk";
++		resets = <&cru SRST_CAN1>, <&cru SRST_P_CAN1>;
++		reset-names = "core", "apb";
++		pinctrl-names = "default";
++		pinctrl-0 = <&can1m0_pins>;
++		status = "disabled";
++	};
++
++	can2: can@fea70000 {
++		compatible = "rockchip,rk3568v3-canfd", "rockchip,rk3568v2-canfd";
++		reg = <0x0 0xfea70000 0x0 0x1000>;
++		interrupts = <GIC_SPI 343 IRQ_TYPE_LEVEL_HIGH 0>;
++		clocks = <&cru CLK_CAN2>, <&cru PCLK_CAN2>;
++		clock-names = "baud", "pclk";
++		resets = <&cru SRST_CAN2>, <&cru SRST_P_CAN2>;
++		reset-names = "core", "apb";
++		pinctrl-names = "default";
++		pinctrl-0 = <&can2m0_pins>;
++		status = "disabled";
++	};
++
+ 	pwm4: pwm@febd0000 {
+ 		compatible = "rockchip,rk3588-pwm", "rockchip,rk3328-pwm";
+ 		reg = <0x0 0xfebd0000 0x0 0x10>;

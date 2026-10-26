@@ -1,0 +1,43 @@
+# Orange Pi 5 board-level CAN enablement (mainline 6.12.114 build tree,
+# output/mainline612/linux-6.12.114).  This only RECORDS the &can1/&can2
+# sections that are already built into the deployed board DTB
+# /boot/dtb-6.12.114/rockchip/rk3588s-orangepi-5.dtb
+# (sha256 4e3fbeeaee3e0c2e27a45c930332afe55446623376e74dcf20df507431b1491e,
+# verified on board 2026-10-25) — no clock or deployed artifact is changed.
+#
+# Node definitions live in rk3588-base.dtsi (added by 0002).  DT labels are
+# NOT Linux netdev names: can1=fea60000 -> netdev can0, can2=fea70000 ->
+# netdev can1 (both enabled); can0=fea50000 stays disabled (pins unused on
+# this board).  assigned-clock-rates 200 MHz divides down to 198 MHz from
+# gpll (dmesg "Erratum 5" warns 198 MHz is below the known-good 300 MHz;
+# the actual performance impact is NOT yet quantified — no datasheet spec
+# check or bus stress test has been done, loopback success alone does not
+# close it); both enabled controllers probed and passed internal
+# classical-CAN loopback at 1 Mbit/s on 2026-10-25
+# (evidence: output/hw-audit-20261025/can-*), no transceivers
+# attached so no external bus test was possible.
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+@@ -712,6 +712,22 @@
+ 	status = "okay";
+ };
+ 
++/* CAN-FD（移植自 BSP 0003-dts 补丁；节点定义在 rk3588-base.dtsi，
++ * 主线 rkcanfd 驱动 clk_bulk[0] 取第一个 clock 做波特率时钟） */
++&can1 {
++	pinctrl-0 = <&can1m1_pins>;
++	assigned-clocks = <&cru CLK_CAN1>;
++	assigned-clock-rates = <200000000>;
++	status = "okay";
++};
++
++&can2 {
++	pinctrl-0 = <&can2m1_pins>;
++	assigned-clocks = <&cru CLK_CAN2>;
++	assigned-clock-rates = <200000000>;
++	status = "okay";
++};
++
+ &usbdp_phy0 {
+ 	mode-switch;
+ 	orientation-switch;

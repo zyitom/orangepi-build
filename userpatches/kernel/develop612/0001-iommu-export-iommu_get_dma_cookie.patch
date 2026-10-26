@@ -1,0 +1,28 @@
+From: OPI5 mainline-6.12 vendor-stack build
+Subject: [PATCH] iommu: re-export iommu_get_dma_cookie for modules
+
+Upstream dropped the EXPORT_SYMBOL_GPL when the last in-tree modular user
+went away; Rockchip's out-of-tree rknpu driver (built as =m from
+develop-6.12) still calls it from rknpu_iommu.c, so modpost fails with
+"iommu_get_dma_cookie undefined". Re-add the export.
+
+Signed-off-by: Claude Code <noreply@anthropic.com>
+---
+ drivers/iommu/dma-iommu.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 111111111111..222222222222 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -401,6 +401,7 @@ int iommu_get_dma_cookie(struct iommu_domain *domain)
+ 	mutex_init(&domain->iova_cookie->mutex);
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(iommu_get_dma_cookie);
+
+ /**
+  * iommu_get_msi_cookie - Acquire just MSI remapping resources
+--
+2.34.1
+
