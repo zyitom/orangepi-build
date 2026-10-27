@@ -186,3 +186,67 @@ b51ac23b，源码已提交：2e516bf/11836c8/29377d4），刷卡后按序验收�
 6. **尚未测过的唤醒源**：按键（PL3 PWR）、USB、GPIO 唤醒——测到再记。
 
 烧写用 Orin 上的 `flash-image.sh` 流程或本仓 `tina-zero3w/flash-image.sh`；无唯一介质身份与覆盖授权仍不写盘。
+
+## P1 pvrsrvkm 显示修复（2026-10-27，全部时间真实 UTC；session zero3w-zcode-exec e4a4284b）
+
+### 背景
+板上 6.6.98-rt58-sun60iw2 的厂商 GPU 模块 pvrsrvkm 存在 dmabuf exporter 契约缺陷
+（MapCommon 手填 raw 物理 SG 无 DMA map、UnmapCommon 却 dma_unmap_sg、跨 attach 共享表），
+实证为 DE0 IOMMU 故障风暴（~120/s）与 GNOME 楔死根因（HW/display-diagnosis/61-66 号证据）。
+P1 rev8 修复：CPU 页 SG + PhysHeap 转换 + 每 attach 独立表 + dma_map_sgtable/
+dma_unmap_sgtable 正规配对 + PMR pin 1:1 + 全失败路径清理。Codex 批准链：
+display-diagnosis/CODEX-APPROVED.txt（15:12Z 编译+方案）→ lanes/zero3w-zcode-exec/
+CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
+
+### 源补丁
+- **userpatches/kernel/sun60iw2-current/0033-pvrsrvkm-dmabuf-sgtable-dma-pairing.patch**
+  sha256 = 7be62d4f2922016003927bd8fa9fd43493fa5e8312e047cfc3ddede6d423880b
+  内容 = candidate-p1 rev8 + 已批准的未用标签 OkUnlock 删除（最终态单文件 diff，237 行）。
+  本地 git 提交 **39b90ae**（另含 AGENTS.md 模型入口句更新）。
+- 目标文件（**真实编译变体 = img-bxm**，勿取 img-rgx）：
+  `bsp/modules/gpu/img-bxm/linux/rogue_km/services/server/env/linux/physmem_dmabuf.c`
+  img-rgx/linux（405ecd3e）与 android（0afe1efe）变体未补丁未编译，保持原样。
+- 复现闭环（已实测）：pristine 源 sha c85fafd871e5… + 0033 补丁 `patch -p1 -N`
+  （dry-run clean）→ 应用后 sha **e4326d7876f91611…** == Orin 生产树被编译文件
+  == 容器 kbuild staging 副本。pristine 副本留存于构建容器 /tmp/physmem_dmabuf.c.pre-p1
+  （docker cp 中转 Orin /tmp/pre-p1.c）。
+
+### 构建环境（Orin AGX，2026-10-27 15:0x–15:2x UTC 实录）
+- host zyi@192.168.55.1，容器 **zero3w-gpu-fix**（orangepi:latest，gcc **11.4.0**，
+  -j4 上限），生产树 /home/zyi/zero3w-build/kernel/orange-pi-6.6-sun60iw2（挂载 /root/orangepi）。
+- 树前置（原为缺 RT 的 pristine 快照）：按 compilation.sh:1022 语义平铺应用
+  userpatches/kernel/sun60iw2-current/ 26 个补丁（0000-rt58..0032，experimental/ 不自动应用），
+  以 headers deb 的权威 .config（md5 8eef6443…，CONFIG_PREEMPT_RT=y）olddefconfig，
+  Module.symvers 取自本地权威树 Oct25 17:42 构建态（13838 行，与 headers deb 同行数），
+  make LOCALVERSION=-sun60iw2 prepare modules_prepare → UTS_RELEASE 精确
+  "6.6.98-rt58-sun60iw2"（无 "+"）。详见 zero3w-hardware/focused-exec/GPU-BUILD-CHECKPOINT.md。
+- 模块构建命令（容器内，语义同 compilation.sh:532）：
+  `make -C bsp/modules/gpu LICHEE_TOOLCHAIN_PATH=/usr/bin/ LICHEE_CROSS_COMPILER= LICHEE_PLATFORM=linux LICHEE_KERN_DIR=/root/orangepi/kernel/orange-pi-6.6-sun60iw2 ARCH=arm64 LOCALVERSION=-sun60iw2 -j4`
+  rc 文件：基线 /tmp/gpu-build3.rc=0、P1 /tmp/gpu-p1b.rc=0（真实 rc）。
+- 产物：/tmp/pvrsrvkm-p1.ko 40,227,072B sha **192ec1c1359369ca6d6c54bd2c0016de6588027d636ba76b82a1f175fb2be90b**
+  （vermagic 6.6.98-rt58-sun60iw2 SMP preempt_rt mod_unload aarch64；新增外部符号仅
+  dma_map_sgtable、mem_section，其余 317 与旧全同；GNU build-id 5c06f76f7cd542018274a3eda748cde05e82a684）。
+  本地归档 HW/evidence/assets/gpu-fix/pvrsrvkm-p1-192ec1c1.ko（同 hash）。
+
+### 缓存与部署
+- 缓存 .tmp/gpu_modules_sun60iw2/：pvrsrvkm.ko 已更新为 P1（192ec1c1），原件保留为
+  pvrsrvkm.ko.orig-d85b3564（d85b3564f94ecf…），MANIFEST.txt 记全链（16:33Z）。
+- 部署（板，普通文件三步+验证，全部批准程序）：唯一备份 /root/pvrsrvkm-deploy-backup-
+  20261027T154326Z（旧 ko+13 个 modules.*+systemd/GDM 配置+ROLLBACK.sh）→ 同 fs 临时
+  hash → atomic rename → depmod rc0 → 受控 multi-user boot → modprobe → **sysfs
+  .note.gnu.build-id 解码 == 5c06f76f…（主判据）**。出厂 ko 无 srcversion，vermagic/文件
+  hash 不作身份证明。
+- 实机结果：DE0(3900000.iommu) 故障 IRQ 自 P1 boot 起 0（旧 driver ~120/s、39min 累计
+  368164）；默认 graphical 正常 reboot ~39s 自动起会话；clpeak rc0 逐项与基线一致
+  （float2 62.24/62.25 等）；GUI 态 RTC20s s2idle 真实进出（wakeup IRQ65）；PowerVR GBM
+  GLES probe（a581bdb2）rc0 32 帧毒化 readback 全过。证据 zero3w-hardware/evidence/74-*,76-*。
+- native Wayland 客户端（glmark2/eglgears rc139）为**独立未决项**：gdb 定位 vendor
+  libEGL 对 wl_display 的 legacy 派发缺守护（X11 DRI2 路径解引用）；其 Wayland platform
+  是否编译存在待 M1/M2 显式探针确认（lanes/zero3w-zcode-gpu-probe/probe/EGL-PLATFORM-REVIEW.md）。
+
+### 旧镜像保留
+最终已交付镜像 **不覆盖**：
+`/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/…img`
+7,952,400,384B sha 30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1
+（内含旧 pvrsrvkm d85b3564 与旧 boot BMP；P1 修复与品牌 BMP 需下一次组装才进新镜像）。
+新镜像组装待 EGL 差异定位完成后一次进行（不覆盖旧 hash）。
