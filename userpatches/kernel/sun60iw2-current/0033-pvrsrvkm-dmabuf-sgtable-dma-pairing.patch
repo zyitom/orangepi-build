@@ -1,0 +1,237 @@
+--- a/bsp/modules/gpu/img-bxm/linux/rogue_km/services/server/env/linux/physmem_dmabuf.c
++++ b/bsp/modules/gpu/img-bxm/linux/rogue_km/services/server/env/linux/physmem_dmabuf.c
+@@ -49,11 +49,13 @@
+ #include "physmem.h"
+ #include "pvrsrv.h"
+ #include "pmr.h"
++#include "physheap.h"
+ 
+ #include <linux/err.h>
+ #include <linux/slab.h>
+ #include <linux/dma-buf.h>
+ #include <linux/scatterlist.h>
++#include <linux/mm.h>
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 5, 0))
+ #include <drm/drm_prime.h>
+ #else
+@@ -298,12 +300,14 @@
+ 
+ 	psPMRWrapper->uiDeviceMappingRefCnt++;
+ 
+-	if (psPMRWrapper->uiDeviceMappingRefCnt > 1)
+-	{
+-		goto OkUnlock;
+-	}
+-
+-	PVR_ASSERT(psPMRWrapper->psTable == NULL);
++	/*
++	 * Every map_attachment call builds, pins and DMA-maps its OWN sg_table
++	 * for psAttachment->dev, and every unmap unpins/unmaps its own table
++	 * (1:1 PMRLockSysPhysAddresses/PMRUnlockSysPhysAddresses per call).
++	 * The old refcnt>1 early-return handed the shared
++	 * psPMRWrapper->psTable to a second attachment, i.e. "DMA" addresses
++	 * that were never mapped for that device.
++	 */
+ 
+ 	uiDevPageShift = PMR_GetLog2Contiguity(psPMR);
+ 	uiDevPageSize = 1u << uiDevPageShift;
+@@ -365,7 +369,8 @@
+ 	{
+ 		PVR_LOG_ERROR(eError, "PMR_DevPhysAddr");
+ 		iRet = PVRSRVToNativeError(eError);
+-		goto ErrFreePAddrData;
++		/* sg table entries not allocated yet: must skip sg_free_table() */
++		goto ErrFreePAddrNoSg;
+ 	}
+ 
+ 	/* Calculate how many contiguous regions there are in the PMR. This
+@@ -411,62 +416,131 @@
+ 	if (iRet != 0)
+ 	{
+ 		PVR_DPF((PVR_DBG_ERROR, "sg_alloc_table() failed with error %d", iRet));
+-		goto ErrFreePAddrData;
++		goto ErrFreePAddrNoSg;
+ 	}
+ 
+-	/* Fill in all of the physical addresses and sizes for all of the
+-	 * contiguous regions that were calculated. */
++	/*
++	 * Minimal sanity guards before building the CPU-view table.
++	 */
++	if (uiNents == 0 || uiDevPageSize < PAGE_SIZE)
++	{
++		PVR_DPF((PVR_DBG_ERROR, "%s: bad sg params (nents=%u page=0x%x)",
++		         __func__, uiNents, uiDevPageSize));
++		iRet = -EINVAL;
++		goto ErrFreePAddrData;
++	}
+ 
+-	for (i = 0; i < uiNumVirtPages && !pbValid[i]; i++);
++	/*
++	 * Fill CPU-view sg entries: dma_map_sgtable() below consumes
++	 * sg_page()/sg->length and produces sg_dma_address()/sg_dma_len()
++	 * valid for psAttachment->dev. The previous code wrote raw PMR
++	 * device-physical addresses straight into sg_dma_address() with no
++	 * DMA-map pairing, while PVRDmaBufOpsUnmapCommon() called
++	 * dma_unmap_sg(); the unmap side then derived its range from those
++	 * scattered "DMA" fields (end - start in iommu_dma_unmap_sg),
++	 * which underflowed and ran away (board evidence 61/63/64).
++	 */
++	{
++		IMG_CPU_PHYADDR sCpuAddr;
++		size_t uiChunkLen;
+ 
+-	psSg = psTable->sgl;
+-	sPAddrPrev = psPAddr[i];
++		for (i = 0; i < uiNumVirtPages && !pbValid[i]; i++);
+ 
+-	sg_dma_address(psSg) = sPAddrPrev.uiAddr;
+-	sg_dma_len(psSg) = uiDevPageSize;
++		psSg = psTable->sgl;
++		sPAddrPrev = psPAddr[i];
+ 
+-	for (i = i + 1; i < uiNumVirtPages; i++)
+-	{
+-		if (!pbValid[i])
++		PhysHeapDevPAddrToCpuPAddr(PMR_PhysHeap(psPMR), 1, &sCpuAddr, &sPAddrPrev);
++		if (!pfn_valid(sCpuAddr.uiAddr >> PAGE_SHIFT))
+ 		{
+-			continue;
++			PVR_DPF((PVR_DBG_ERROR, "%s: paddr 0x%llx has no struct page",
++			         __func__, (unsigned long long)sPAddrPrev.uiAddr));
++			iRet = -ENOTSUPP;
++			goto ErrFreePAddrData;
+ 		}
+ 
+-		sPAddrCurr = psPAddr[i];
++		uiChunkLen = uiDevPageSize;
++		sg_set_page(psSg, pfn_to_page(sCpuAddr.uiAddr >> PAGE_SHIFT),
++			    uiChunkLen, 0);
+ 
+-		if (sPAddrCurr.uiAddr != (sPAddrPrev.uiAddr + uiDevPageSize))
++		for (i = i + 1; i < uiNumVirtPages; i++)
+ 		{
+-			psSg = sg_next(psSg);
+-			PVR_ASSERT(psSg != NULL);
++			if (!pbValid[i])
++			{
++				continue;
++			}
++
++			sPAddrCurr = psPAddr[i];
++
++			if (sPAddrCurr.uiAddr != (sPAddrPrev.uiAddr + uiDevPageSize))
++			{
++				psSg = sg_next(psSg);
++				PVR_ASSERT(psSg != NULL);
++
++				PhysHeapDevPAddrToCpuPAddr(PMR_PhysHeap(psPMR), 1, &sCpuAddr, &sPAddrCurr);
++				if (!pfn_valid(sCpuAddr.uiAddr >> PAGE_SHIFT))
++				{
++					PVR_DPF((PVR_DBG_ERROR, "%s: paddr 0x%llx has no struct page",
++					         __func__, (unsigned long long)sPAddrCurr.uiAddr));
++					iRet = -ENOTSUPP;
++					goto ErrFreePAddrData;
++				}
++
++				uiChunkLen = uiDevPageSize;
++				sg_set_page(psSg, pfn_to_page(sCpuAddr.uiAddr >> PAGE_SHIFT),
++					    uiChunkLen, 0);
++			}
++			else
++			{
++				uiChunkLen += uiDevPageSize;
++				sg_set_page(psSg, sg_page(psSg), uiChunkLen, 0);
++			}
+ 
+-			sg_dma_address(psSg) = sPAddrCurr.uiAddr;
+-			sg_dma_len(psSg) = uiDevPageSize;
++			sPAddrPrev = sPAddrCurr;
+ 		}
+-		else
+-		{
+-			sg_dma_len(psSg) += uiDevPageSize;
+-		}
+-
+-		sPAddrPrev = sPAddrCurr;
+ 	}
+ 
+ 	if (pvPAddrData != NULL)
+ 	{
+ 		OSFreeMem(pvPAddrData);
++		pvPAddrData = NULL; /* nothing else may touch/free it again */
+ 	}
+ 
+-	psPMRWrapper->psTable = psTable;
++	/*
++	 * DMA-map for the attaching device; PVRDmaBufOpsUnmapCommon() pairs
++	 * this with dma_unmap_sgtable(). dma_map_sgtable() maps
++	 * sgt->orig_nents entries as a single contiguous IOVA allocation and
++	 * stores the mapped entry count in sgt->nents; dma_unmap_sgtable()
++	 * correctly unmaps sgt->orig_nents again. This also satisfies the
++	 * contiguity check in drm_gem_dma_prime_import_sg_table() that used
++	 * to fail on the raw scattered physical addresses.
++	 */
++	iRet = dma_map_sgtable(psAttachment->dev, psTable, eDirection, 0);
++	if (iRet != 0)
++	{
++		PVR_DPF((PVR_DBG_ERROR, "dma_map_sgtable() failed with %d", iRet));
++		goto ErrFreeSgTable;
++	}
+ 
+-OkUnlock:
+ 	OSLockRelease(psPMRWrapper->hDeviceMappingLock);
+ 
+-	return psPMRWrapper->psTable;
++	return psTable;
++
++ErrFreePAddrNoSg:
++	if (pvPAddrData != NULL)
++	{
++		OSFreeMem(pvPAddrData);
++		pvPAddrData = NULL;
++	}
++	goto ErrFreeTable;
+ 
+ ErrFreePAddrData:
+ 	if (pvPAddrData != NULL)
+ 	{
+ 		OSFreeMem(pvPAddrData);
++		pvPAddrData = NULL;
+ 	}
++ErrFreeSgTable:
++	sg_free_table(psTable);
+ ErrFreeTable:
+ 	OSFreeMem(psTable);
+ ErrUnlockPhysAddresses:
+@@ -498,20 +572,21 @@
+ 
+ 	psPMRWrapper->uiDeviceMappingRefCnt--;
+ 
+-	if (psPMRWrapper->uiDeviceMappingRefCnt > 0)
+-	{
+-		goto ErrUnlock;
+-	}
+-
+-	dma_unmap_sg(psAttachment->dev, psTable->sgl, psTable->nents, eDirection);
++	/*
++	 * psTable is the per-attachment table built and pinned by
++	 * PVRDmaBufOpsMapCommon(). Unmap exactly what that call mapped:
++	 * dma_unmap_sgtable() uses sgt->orig_nents (the count passed to
++	 * dma_map_sgtable()), which the old manual dma_unmap_sg(...,
++	 * psTable->nents ...) got wrong whenever the DMA layer merged
++	 * entries. PMR physical pinning is also 1:1 per map/unmap call.
++	 */
++	dma_unmap_sgtable(psAttachment->dev, psTable, eDirection, 0);
+ 	sg_free_table(psTable);
++	OSFreeMem(psTable);
+ 
+ 	eError = PMRUnlockSysPhysAddresses(psPMRWrapper->psPMR);
+ 	PVR_LOG_IF_ERROR(eError, "PMRUnlockSysPhysAddresses");
+ 
+-	OSFreeMem(psPMRWrapper->psTable);
+-	psPMRWrapper->psTable = NULL;
+-
+ ErrUnlock:
+ 	OSLockRelease(psPMRWrapper->hDeviceMappingLock);
+ }

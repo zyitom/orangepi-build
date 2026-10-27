@@ -6,7 +6,7 @@
   **当前已验证的执行环境是 Orin 上的 arm64 容器**（`orangepi:latest`），内核/rootfs/
   镜像组装等重型构建在其中执行。不要自动退回本机 x86 Docker/QEMU；固定的是
   主机而非永久强制容器（本轮不做裸机迁移）。本机只做权威 Git、源码编辑与协调。
-  模型执行走用户授权的 GLM-5.3-Flash 单次 CLI 覆盖；账号池/全局模型配置不动。
+  模型执行经 `source /home/zyi/zcode.sh`（GLM glm-5.3-flash[1m]）；账号池/全局模型配置不动。
 - 实测：Zero3W / A7Z 的 Noble+GNOME 镜像在 Orin 原生缓存组装约 6 分钟
   （x86 Docker/QEMU 同流程数小时且曾反复中断）。
 - Orin 不可达时：保留现场并报告，等待人工决定，不自动换回本机 x86。
@@ -22,7 +22,8 @@
 ## 通用约束
 
 - 保留既有修改：不 reset/clean、不全树 `git add`，只选择性提交本轮文件。
-- 模型执行经 `source ~/zcode-claude.sh glm-5.3-pool`（GLM），不启动其他模型。
+- 模型执行经 `source /home/zyi/zcode.sh`（GLM glm-5.3-flash[1m]），不启动其他模型，
+  不使用旧入口（glm.sh / zcode-claude.sh）作为本项目入口或 fallback。
 - 无唯一明确目标介质与覆盖授权，不刷写真实磁盘/引导区；构建成功不等于
   软件验收完成，更不等于上板通过。
 - 本任务不操作 Orange Pi 5 / RK3588。
