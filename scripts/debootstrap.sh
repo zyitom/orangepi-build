@@ -91,6 +91,46 @@ PRE_INSTALL_DISTRIBUTION_SPECIFIC
 			done
 		fi
 
+		# Final boot-splash brand gate (orangepizero3w / sun60iw2 / noble / desktop
+		# only): U-Boot on this board (CONFIG_AW_DRM, u-boot drivers/video/drm/
+		# load_file.c) reads /boot/boot.bmp from the ext4 root partition and
+		# displays it centered on HDMI before the kernel starts. install_common()
+		# copies vendor OrangePi BMPs early in debootstrap_ng; the official Ubuntu
+		# plymouth spinner watermark only exists after customize_image() has
+		# installed plymouth-theme-spinner, so regenerate both /boot BMPs here,
+		# after that hook. Missing official asset or failed conversion is a hard
+		# error for this profile: never silently ship the vendor boot logo again.
+		# identify/convert run on the build host; they are an already-declared
+		# dependency of this build system: boot_logo() (scripts/general.sh:750,
+		# identify at :755, convert at :760-761) uses the same host tools.
+		if [[ $BOARD == orangepizero3w && $BOARDFAMILY == sun60iw2 && $RELEASE == noble && $BUILD_DESKTOP == yes && $DESKTOP_ENVIRONMENT == gnome ]]; then
+			ub_png="${SDCARD}"/usr/share/plymouth/themes/spinner/watermark.png
+			[[ -f ${ub_png} ]] || exit_with_error "Official plymouth spinner watermark missing after customize_image" "${ub_png}"
+			ub_dims=$(identify "${ub_png}" | head -1 | awk '{print $3}')
+			ub_w=${ub_dims%x*}; ub_h=${ub_dims#*x}
+			[[ ${ub_w} =~ ^[0-9]+$ && ${ub_h} =~ ^[0-9]+$ ]] || exit_with_error "Cannot parse official watermark geometry" "${ub_dims}"
+			ub_tmp="${SDCARD}"/tmp/ubuntu-boot-logo.bmp
+			convert "${ub_png}" -background "#000000" -alpha remove -alpha off -type TrueColor BMP3:"${ub_tmp}" \
+				|| exit_with_error "Official watermark to BMP conversion failed" "convert ${ub_w}x${ub_h} BMP3 24bpp"
+			# Sanity: 'BM' magic, 24bpp, BI_RGB, exact 54B-header size for w x h.
+			ub_magic=$(dd if="${ub_tmp}" bs=1 count=2 2>/dev/null)
+			ub_bpp=$(od -An -tu2 -j28 -N2 "${ub_tmp}" | tr -d ' ')
+			ub_comp=$(od -An -tu4 -j30 -N4 "${ub_tmp}" | tr -d ' ')
+			ub_stride=$(( (ub_w * 3 + 3) / 4 * 4 ))
+			ub_want=$(( 54 + ub_stride * ub_h ))
+			ub_got=$(stat -c %s "${ub_tmp}")
+			[[ ${ub_magic} == BM && ${ub_bpp} == 24 && ${ub_comp} == 0 && ${ub_got} == ${ub_want} ]] \
+				|| exit_with_error "Generated boot BMP failed sanity check" \
+				"magic=${ub_magic} bpp=${ub_bpp} comp=${ub_comp} size=${ub_got} want=${ub_want}"
+			# One generated file copied to both paths keeps boot.bmp/logo.bmp identical.
+			cp -f "${ub_tmp}" "${SDCARD}"/boot/boot.bmp \
+				|| exit_with_error "Failed to install generated /boot/boot.bmp" "${ub_tmp}"
+			cp -f "${ub_tmp}" "${SDCARD}"/boot/logo.bmp \
+				|| exit_with_error "Failed to install generated /boot/logo.bmp" "${ub_tmp}"
+			rm -f "${ub_tmp}"
+			display_alert "Boot splash BMPs from official Ubuntu spinner watermark" "${ub_w}x${ub_h} 24bpp -> /boot/boot.bmp /boot/logo.bmp" "info"
+		fi
+
 		# create list of installed packages for debug purposes
 		chroot $SDCARD /bin/bash -c "dpkg --get-selections" | grep -v deinstall | awk '{print $1}' | cut -f1 -d':' > $DEST/${LOG_SUBPATH}/installed-packages-${RELEASE}$([[ ${BUILD_MINIMAL} == yes ]] && echo "-minimal")$([[ ${BUILD_DESKTOP} == yes  ]] && echo "-desktop").list 2>&1
 
