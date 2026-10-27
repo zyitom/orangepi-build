@@ -228,6 +228,14 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
   dma_map_sgtable、mem_section，其余 317 与旧全同；GNU build-id 5c06f76f7cd542018274a3eda748cde05e82a684）。
   本地归档 HW/evidence/assets/gpu-fix/pvrsrvkm-p1-192ec1c1.ko（同 hash）。
 
+### 持久复现 bundle
+- 不可变归档：`zero3w-hardware/evidence/assets/gpu-fix/repro-bundle.tar.gz`
+  sha256 = 29f35174713448177893b014b2398704825b9e3a3f03322e1bd0033d5a4b2d93
+  （内含权威 .config sha d18d9b85 [CONFIG_PREEMPT_RT=y]、Module.symvers sha a16912d3 [13838 行]、
+  真实 rc 文件 gpu-build3.rc=0 / gpu-p1b.rc=0、容器镜像 sha256:ad1f0186…、gcc 版本；
+  26 个 build-time userpatch sha 清单见 zero3w-hardware/evidence/78-repro-bundle-manifest.txt）。
+  不再只依赖 /tmp 或可变 orangepi:latest 标签。
+
 ### 缓存与部署
 - 缓存 .tmp/gpu_modules_sun60iw2/：pvrsrvkm.ko 已更新为 P1（192ec1c1），原件保留为
   pvrsrvkm.ko.orig-d85b3564（d85b3564f94ecf…），MANIFEST.txt 记全链（16:33Z）。
