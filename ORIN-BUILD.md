@@ -16,9 +16,9 @@
   **新像尚未刷写**：live 板仍运行旧像 + 已部署补丁/sidecar——live 实测
   （P1 build-id、GBM probe、s2idle 等）**不能**当作新像的整体验证。
 - **交付清单**：`/home/zyi/.local/state/zcode-build-host/orangepi-build/lanes/zero3w-zcode-exec/DELIVERY-MANIFEST.md`（主 lane 正更新至 v3，以该文件为交付明细）。
-- 原像（30e89ed4…，7,952,400,384 B）已改名
-  `Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98_old-30e89ed4.img`
-  同目录保留，不删除。
+- 原像目录**整体改名**（img 文件 basename 不变）：
+  `/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98_old-30e89ed4/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+  （30e89ed4…，7,952,400,384 B），同名 `.img.sha` 随目录。不删除。
 
 ## 历史交付【已被上方 8311 新像替代】：2026-10-25 locale-r2（9c080…，验收记录保留）
 
@@ -279,5 +279,5 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
 `/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/…img`
 7,952,400,384B sha 30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1
 （内含旧 pvrsrvkm d85b3564 与旧 boot BMP；P1 修复与品牌 BMP 需下一次组装才进新镜像）。
-新镜像组装**已完成**（8311de66…，见顶部"当前权威状态"）；原 30e89 像已改名
-`…_old-30e89ed4.img` 同目录保留。
+新镜像组装**已完成**（8311de66…，见顶部"当前权威状态"）；原 30e89 像目录已
+整体改名 `…_old-30e89ed4/`（img basename 不变）。
