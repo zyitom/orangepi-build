@@ -4,7 +4,23 @@
 默认重型构建主机固定 Jetson Orin AGX；当前已验证的执行环境是 Orin 上的 arm64
 容器。规则总览见仓库根 `AGENTS.md`。
 
-## 当前最终交付（2026-10-25 locale-r2，软件验收完成）
+## 当前权威状态（2026-10-27T19:53:03Z · Zero3W）
+
+- **当前 Zero 新镜像（权威）**：Orin
+  `/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+  7,948,206,080 B，SHA256
+  `8311de66d9cf065e40446f356d23c2eb99ef70fe23937fd0f22d8def83ff8b15`
+  （同目录 sidecar `.img.sha`，构建器生成，`sha256sum -c` OK；
+  组装容器 `zero3w-imgbuild-20261027` Exit 0 / 6min）。
+- **内容**：新像已含 P1 `pvrsrvkm.ko`（192ec1c1）与 Ubuntu 品牌 BMP（8d2d）。
+  **新像尚未刷写**：live 板仍运行旧像 + 已部署补丁/sidecar——live 实测
+  （P1 build-id、GBM probe、s2idle 等）**不能**当作新像的整体验证。
+- **交付清单**：`/home/zyi/.local/state/zcode-build-host/orangepi-build/lanes/zero3w-zcode-exec/DELIVERY-MANIFEST.md`（主 lane 正更新至 v3，以该文件为交付明细）。
+- 原像（30e89ed4…，7,952,400,384 B）已改名
+  `Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98_old-30e89ed4.img`
+  同目录保留，不删除。
+
+## 历史交付【已被上方 8311 新像替代】：2026-10-25 locale-r2（9c080…，验收记录保留）
 
 - **最终候选镜像**：Orin
   `/home/zyi/zero3w-locale-r2/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
@@ -148,7 +164,7 @@ docker run --privileged -w /root/orangepi --entrypoint /bin/bash \
 ```
 
 - 必须显式 `--privileged --entrypoint /bin/bash`：镜像默认 ENTRYPOINT `["/bin/bash","/root/orangepi/build.sh"]` 会把 `bash -c` 后参数当构建配置吞掉；无 privileged 容器内无 loop 设备。输出 bind 只套一层（实际 base/output → `/root/orangepi/output`）。`IGNORE_UPDATES=yes` 是 env 前缀，`CTHREADS/CLEAN_LEVEL/PROGRESS_LOG_TO_FILE` 是 build.sh 后命令行覆盖（实测位置）。
-- 本轮产物：容器 `zero3w-ubfinal-20261026-005321` Exit 0，`/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`，7,952,400,384 B，SHA256 `30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1`（sidecar `.img.sha` 在位）。rootfs 缓存 `noble-gnome-arm64.ae8892269d247db1947ae6fb937f7eae.tar.lz4`（sha256 `adbe9ff9…dae5a`）同哈希复用；`CLEAN_LEVEL=oldcache` 内核/U-Boot 1.0.2 debs 不清不重编；旧 bsp-cli 在 `output/debs/noble/backup-pre-ubfinal/`。
+- 【历史，已被 8311 新像替代】本轮产物：容器 `zero3w-ubfinal-20261026-005321` Exit 0，`/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`，7,952,400,384 B，SHA256 `30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1`（sidecar `.img.sha` 在位）。rootfs 缓存 `noble-gnome-arm64.ae8892269d247db1947ae6fb937f7eae.tar.lz4`（sha256 `adbe9ff9…dae5a`）同哈希复用；`CLEAN_LEVEL=oldcache` 内核/U-Boot 1.0.2 debs 不清不重编；旧 bsp-cli 在 `output/debs/noble/backup-pre-ubfinal/`。
 - 验收（只读，可复制）：
 ```bash
 BOARD=zero3w
@@ -246,15 +262,22 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
   hash 不作身份证明。
 - 实机结果：DE0(3900000.iommu) 故障 IRQ 自 P1 boot 起 0（旧 driver ~120/s、39min 累计
   368164）；默认 graphical 正常 reboot ~39s 自动起会话；clpeak rc0 逐项与基线一致
-  （float2 62.24/62.25 等）；GUI 态 RTC20s s2idle 真实进出（wakeup IRQ65）；PowerVR GBM
+  （float2 62.24/62.25 等）；GUI 态 RTC20s s2idle 真实进出（wakeup IRQ65）；
+  注意早期 50/50 通过是**旧镜像+停 GDM** 的特定条件，与本轮 GUI-only s2idle
+  是不同条件下的记录，不互相覆盖；PowerVR GBM
   GLES probe（a581bdb2）rc0 32 帧毒化 readback 全过。证据 zero3w-hardware/evidence/74-*,76-*。
-- native Wayland 客户端（glmark2/eglgears rc139）为**独立未决项**：gdb 定位 vendor
-  libEGL 对 wl_display 的 legacy 派发缺守护（X11 DRI2 路径解引用）；其 Wayland platform
-  是否编译存在待 M1/M2 显式探针确认（lanes/zero3w-zcode-gpu-probe/probe/EGL-PLATFORM-REVIEW.md）。
+- native Wayland 客户端（glmark2/eglgears rc139）候选**已被实际证据拒绝并关闭**：
+  M1/M2 探针证实 vendor libEGL 客户端扩展无 platform_wayland、显式请求返回
+  EGL_BAD_PARAMETER（evidence 78-egl-platform-m1m2）；Zink 25.0.7 运行时失败
+  （vendor Vulkan geometryShader=false）；GCM 16B 契约探针等材料存
+  lanes/zero3w-zcode-gpu-probe/probe/（EGL-PLATFORM-REVIEW.md /
+  ZINK-*.md / DIAGNOSTIC-*.md）。无可用兼容路线承诺；如需继续走厂商 SDK/新
+  ICD 前提，见 WAYLAND-COMPATIBILITY-PLAN §6 F1–F6。
 
 ### 旧镜像保留
 最终已交付镜像 **不覆盖**：
 `/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/…img`
 7,952,400,384B sha 30e89ed42bd0e6f6e6b2b7268eeaacb2b88eb5a5fb47748743d0890052933cc1
 （内含旧 pvrsrvkm d85b3564 与旧 boot BMP；P1 修复与品牌 BMP 需下一次组装才进新镜像）。
-新镜像组装待 EGL 差异定位完成后一次进行（不覆盖旧 hash）。
+新镜像组装**已完成**（8311de66…，见顶部"当前权威状态"）；原 30e89 像已改名
+`…_old-30e89ed4.img` 同目录保留。
