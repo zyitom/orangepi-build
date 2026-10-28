@@ -35,6 +35,8 @@ mksandbox(){ rm -rf "$1"; mkdir -p "$1/opt/yolov5" "$1/lib"
 # T1 success: exactly two private files, backup dir, pins verified, no other change
 R="$TMP/r1"; mksandbox "$R"
 BEFORE=$(find "$R" -type f | sort | xargs sha256sum | sha256sum | awk '{print $1}')
+for f in opt/yolov5/yolov5 lib/libopencv_core.so.4.5 lib/libopencv_imgproc.so.4.5; do
+  sha256sum "$R/$f"; done > "$TMP/t1.vendor.before"
 CVABI_ROOT="$R" CVABI_DEST=/opt/yolov5 "$TMP/installer" > "$TMP/t1.out" 2>&1; rc=$?
 [ $rc -eq 0 ] && ok "T1 installer rc0" || bad "T1 rc=$rc: $(cat "$TMP/t1.out")"
 grep -q "backup:" "$TMP/t1.out" && ok "T1 unique backup dir reported" || bad "T1 no backup line"
@@ -43,6 +45,9 @@ N=$(find "$R/opt/yolov5" -maxdepth 1 -type f | wc -l); BK=$(find "$R/opt/yolov5"
 cmp -s "$SRC/yolo-launch.sh" "$R/opt/yolov5/yolo-launch.sh" && cmp -s "$TMP/shim.so" "$R/opt/yolov5/cvabi_wrap.so" && ok "T1 installed contents exact" || bad "T1 contents differ"
 [ -x "$R/opt/yolov5/yolo-launch.sh" ] && [ "$(stat -c %a "$R/opt/yolov5/cvabi_wrap.so")" = 755 ] && ok "T1 modes 0755" || bad "T1 modes"
 BKF=$(find "$R/opt/yolov5" -path '*cvabi-shim-backup-*' -name cvabi_wrap.so | head -1); [ -n "$BKF" ] && [ "$(cat "$BKF")" = "OLD-SHIM" ] && ok "T1 backup preserved old shim" || bad "T1 backup content"
+for f in opt/yolov5/yolov5 lib/libopencv_core.so.4.5 lib/libopencv_imgproc.so.4.5; do
+  sha256sum "$R/$f"; done > "$TMP/t1.vendor.after"
+cmp -s "$TMP/t1.vendor.before" "$TMP/t1.vendor.after" && ok "T1 vendor/core/imgproc full contents invariant" || bad "T1 vendor files changed"
 # T2 pin mismatch BEFORE any write (vendor tampered) -> rc1, tree untouched
 R="$TMP/r2"; mksandbox "$R"; printf 'TAMPERED\n' >> "$R/opt/yolov5/yolov5"
 CVABI_ROOT="$R" CVABI_DEST=/opt/yolov5 "$TMP/installer" > "$TMP/t2.out" 2>&1; rc=$?
@@ -66,10 +71,15 @@ CVABI_ROOT=/ CVABI_DEST=/elsewhere "$TMP/installer" > "$TMP/t4b.out" 2>&1; rc=$?
 [ $rc -eq 1 ] && grep -q "refusing non-default DEST with root=/" "$TMP/t4b.out" && ok "T4 root=/ + non-default DEST refused" || bad "T4b rc=$rc: $(cat "$TMP/t4b.out")"
 CVABI_ROOT="$R/../$R" CVABI_DEST=/opt/yolov5 "$TMP/installer" > "$TMP/t4c.out" 2>&1; rc=$?
 [ $rc -eq 1 ] && ok "T4 '..' in ROOT refused" || bad "T4c rc=$rc"
-# T5 DEST escape via symlinked root resolved containment
-R="$TMP/r5"; mksandbox "$R"; mkdir -p "$TMP/outside"
+# T5 REAL escape: DEST dir replaced by symlink to outside + external sentinel
+R="$TMP/r5"; mksandbox "$R"; rm -rf "$R/opt/yolov5"
+mkdir -p "$TMP/outside-opt"; printf 'SENTINEL\n' > "$TMP/outside-opt/sentinel"
+ln -s "$TMP/outside-opt" "$R/opt/yolov5"
 CVABI_ROOT="$R" CVABI_DEST=/opt/yolov5 "$TMP/installer" > "$TMP/t5.out" 2>&1; rc=$?
-[ $rc -eq 0 ] && [ ! -e "$TMP/outside/opt" ] && ok "T5 no escape outside root" || bad "T5 rc=$rc"
+[ $rc -eq 1 ] && grep -q "escapes ROOT" "$TMP/t5.out" \
+  && [ "$(cat "$TMP/outside-opt/sentinel")" = "SENTINEL" ] \
+  && [ ! -e "$TMP/outside-opt/yolov5" ] \
+  && ok "T5 escape symlink rejected rc1, external sentinel untouched" || bad "T5 rc=$rc: $(cat "$TMP/t5.out")"
 # T6 packager: whitelist 6 members, self-verify, README v5 facts, deterministic
 P="$TMP/pkg"; mkdir -p "$P"; cp "$TMP/shim.so" "$P/cvabi_wrap.so"; cp "$SRC/yolo-launch.sh" "$SRC/install-cvabi-shim.sh" "$SRC/cvabi-wrap.c" "$P/"
 sed -e "s|^SHIM_SHA=.*|SHIM_SHA=$SSHA|" "$SRC/make-cvabi-shim-pkg.sh" > "$P/mkpkg"; chmod +x "$P/mkpkg"
@@ -78,9 +88,14 @@ sed -e "s|^SHIM_SHA=.*|SHIM_SHA=$SSHA|" "$SRC/make-cvabi-shim-pkg.sh" > "$P/mkpk
 tar -tzf "$P/cvabi-shim-pkg-v5-test.tar.gz" | sed 's|^[^/]*/||' | grep -v '^$' | LC_ALL=C sort | tr '\n' ' ' > "$TMP/members"
 [ "$(cat "$TMP/members")" = "README.txt SHA256SUMS cvabi-wrap.c cvabi_wrap.so install-cvabi-shim.sh yolo-launch.sh " ] && ok "T6 member whitelist exact" || bad "T6 members: $(cat "$TMP/members")"
 TARSHA1=$(sha256sum "$P/cvabi-shim-pkg-v5-test.tar.gz" | awk '{print $1}')
-rm -f "$P/cvabi-shim-pkg-v5-test.tar.gz"; (cd "$P" && ./mkpkg cvabi-shim-pkg-v5-test >> mk.log 2>&1)
+rm -rf "$TMP/x1"; mkdir "$TMP/x1"; tar -xzf "$P/cvabi-shim-pkg-v5-test.tar.gz" -C "$TMP/x1"
+# perturb EVERYTHING the old tar used to leak: mtimes days apart + hostile umask
+touch -d "2020-01-02 03:04:05 UTC" "$P"/*; touch -d "2019-12-31 23:59:59 UTC" "$P"/cvabi_wrap.so
+rm -f "$P/cvabi-shim-pkg-v5-test.tar.gz"; (cd "$P" && umask 077 && ./mkpkg cvabi-shim-pkg-v5-test >> mk.log 2>&1)
 TARSHA2=$(sha256sum "$P/cvabi-shim-pkg-v5-test.tar.gz" | awk '{print $1}')
-[ "$TARSHA1" = "$TARSHA2" ] && ok "T6 tar byte-deterministic across runs" || bad "T6 nondeterministic ($TARSHA1 vs $TARSHA2)"
+[ "$TARSHA1" = "$TARSHA2" ] && ok "T6 tar byte-deterministic across mtimes/umask (metadata-normalized)" || bad "T6 nondeterministic ($TARSHA1 vs $TARSHA2)"
+rm -rf "$TMP/x2"; mkdir "$TMP/x2"; tar -xzf "$P/cvabi-shim-pkg-v5-test.tar.gz" -C "$TMP/x2"
+diff -r "$TMP/x1/cvabi-shim-pkg-v5-test" "$TMP/x2/cvabi-shim-pkg-v5-test" >/dev/null && ok "T6 member contents identical across generations" || bad "T6 member contents differ"
 [ "$TARSHA1" != "$SSHA" ] && ok "T6 tar sha distinct from shim sha (not guessed here)" || bad "T6 tar==shim sha impossible"
 grep -q "ce597\|getTextSize" "$P/pkgdir_readme" 2>/dev/null || true
 rm -rf "$TMP/vx"; mkdir "$TMP/vx"; tar -xzf "$P/cvabi-shim-pkg-v5-test.tar.gz" -C "$TMP/vx"

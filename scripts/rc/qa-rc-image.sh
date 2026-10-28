@@ -51,6 +51,7 @@ for f in vmlinux System.map config; do
   [ "$a" = "$b" ] && note OK "boot/$f == deb payload ($a)" || note FAIL "boot/$f: img=$a deb=$b"
 done
 [ "$(sha256sum "$KX/boot/config-$KV" | cut -d' ' -f1)" = "$WANT_CFG" ] && note OK "config sha == expected" || note FAIL "config sha"
+grep -qm1 "^CONFIG_TMPFS_POSIX_ACL=y" "$KX/boot/config-$KV" && note OK "config CONFIG_TMPFS_POSIX_ACL=y" || note FAIL "config missing CONFIG_TMPFS_POSIX_ACL=y"
 [ "$(sha256sum "$KX/boot/vmlinux-$KV" | cut -d' ' -f1)" = "$WANT_KIMG" ] && note OK "kernel Image sha == expected" || note FAIL "kernel Image sha"
 BN=$(strings "$R/boot/vmlinux-$KV" | grep -m1 "Linux version $KV" || true)
 case "$BN" in *"SMP PREEMPT_RT"*) note OK "banner: $BN";; *) note FAIL "banner: ${BN:-none}";; esac
@@ -100,6 +101,8 @@ for pkg in libegl-mesa0 libgbm1 libegl1 libgles2 libglvnd0; do
 done
 # ---- kernel deb + private deb versions/Status + FULL Depends installed ----
 pkgstat linux-image-current-sun60iw2 | grep -q "install ok installed" && note OK "kernel deb installed ($(pkgver linux-image-current-sun60iw2))" || note FAIL "kernel deb: $(pkgstat linux-image-current-sun60iw2)"
+KDEB_VER=$(dpkg-deb -f "$KDEB" Version 2>/dev/null || true)
+[ -n "$KDEB_VER" ] && [ "$(pkgver linux-image-current-sun60iw2)" = "$KDEB_VER" ] && note OK "kernel dpkg Version == exact KDEB Version ($KDEB_VER)" || note FAIL "kernel dpkg Version $(pkgver linux-image-current-sun60iw2) != exact KDEB Version ${KDEB_VER:-unparseable}"
 [ "$(pkgver a733-mesa2507)" = "25.0.7-r3" ] && note OK "a733-mesa2507 25.0.7-r3" || note FAIL "a733-mesa2507: $(pkgver a733-mesa2507)"
 DEPS=$(dpkg-deb -f "$KDEB" Package >/dev/null 2>&1 && dpkg-deb -f /dev/null 2>/dev/null; awk '/^Package: a733-mesa2507$/{f=1} f&&/^Depends:/{sub(/^Depends: /,""); gsub(/,/,""); print; exit}' "$R/var/lib/dpkg/status")
 miss=0
@@ -118,7 +121,7 @@ for l in libEGL.so.1.1.0 libGLESv2.so.2.1.0 libGLdispatch.so.0.0.0; do [ -f "$R/
 for c in "opt/yolov5/yolov5 5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1" "lib/libopencv_core.so.4.5 89641cd004221797c3f02cc8fd8f31189de7fedfb518db2c2c99dc9d7ec8e375" "lib/libopencv_imgproc.so.4.5 686a8558599ca301bc669a2e3ffccfd50035cd3bacf0fe85b22d20d137adb7b6" "opt/yolov5/cvabi_wrap.so ce597494b08b82e2de7ea26633f386e055785f20effbc3c3dbb0f71c706e1780"; do
   set -- $c; sha256sum -c <<<"$2  $R/$1" >/dev/null 2>&1 && note OK "pin $1" || note FAIL "pin $1"
 done
-[ -f "$R/opt/yolov5/yolo-launch.sh" ] && note OK "yolo-launch.sh" || note FAIL "yolo-launch.sh"
+sha256sum -c <<<"e691e95a47219d3f06c091535fbdb2076693a15418dede5963ab002c0e8e7350  $R/opt/yolov5/yolo-launch.sh" >/dev/null 2>&1 && note OK "yolo-launch.sh == full sha pin e691e95a…" || note FAIL "yolo-launch.sh sha != pinned e691e95a…"
 [ -d "$R/opt/rc-extra-debs" ] && note FAIL "staging leftovers" || note OK "no staging leftovers"
 # ---- camera: ZERO only, exact postinst contract ----
 if [ "$BOARD" = zero ]; then

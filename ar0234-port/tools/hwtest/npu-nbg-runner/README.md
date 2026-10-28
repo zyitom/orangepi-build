@@ -148,20 +148,31 @@ INITIAL-AUDIT 复现条件）下现应 rc65 而非误导 rc0；真 NPU 输出与
 Orin 用 make-cvabi-shim-pkg.sh 重打 v4 包（cvabi_wrap.so 不在本机源树，本机不可
 重打），新包须真板验证后才算交付。
 
-## v4 shim 正式 pin ce597494…（2026-10-28T17:42:44Z，产品 pin 更新轮）
+## v4 shim 正式 pin ce597494…（2026-10-28T17:42:44Z 建立产品 pin；证据口径同日 rev2 修正）
 exec 的 NPU-V4-CANDIDATE-RESULT 与 NPU-V4-NATIVE-RESULT 全文已过审：**A/B/C 全
-PASS**——旧 vendor 二进制 13 次确定性运行（文字正确、零垃圾 rect）；current-ABI
-distro 客户端 + exact-vendor 14 名 raw 逐字节 cmp 与 native 参考在**两输入图**
-（dog.jpg / dog_640_640.jpg）hash 完全一致。正式产品 pin 由 edb9a654… 更新为
+PASS**——(a) 旧 vendor 二进制 13 次确定性运行（文字正确、零垃圾 rect）；(b)
+native 参考/14 名 raw 逐字节 cmp = **harness 合成 Mat + 三个 exact label**、以
+发行版/vendor 库为准的参考对照（shim==native），**不是** dog 照片整图 native
+oracle；(c) 两张 dog 输入图对应 **B 阶段 10+3 次真实 vendor 推理**，整图输出
+full hash 分别为
+`64d7acd8727d082583518072137e1cfb1bd6f4b5d699ac39e332bfe65a8a948a`（dog.jpg）/
+`4148e35804c045f0957f46ff662dab952392d88285cb734b6e0539e14af293bb`
+（dog_640_640.jpg）。正式产品 pin 由 edb9a654… 更新为
 **ce597494b08b82e2de7ea26633f386e055785f20effbc3c3dbb0f71c706e1780**（源码
-cvabi-wrap.c 36249fc33492d2eeb046dbe59728aa60ae6a59bb395d1837db8cc06c69d268b3：
-getTextSize x8-sret 返回修复（asm 入口 trampoline）+ putText packed-Point 修复）。
+**SHA** cvabi-wrap.c 36249fc33492d2eeb046dbe59728aa60ae6a59bb395d1837db8cc06c69d268b3；
+编译环境=Orin 旧 `orangepi:latest` 容器 **Ubuntu 22.04 / gcc 11.4 / glibc 2.35**，
+非 Noble：getTextSize x8-sret 返回修复（asm 入口 trampoline）+ putText
+packed-Point 修复）。
 同步更新：install-cvabi-shim.sh / make-cvabi-shim-pkg.sh（新默认包名
-cvabi-shim-pkg-v5）/ finalize-rc-image.sh / qa-rc-image.sh /
+cvabi-shim-pkg-v5；可复现归档=排序成员+固定 mtime/owner/group/numeric-owner+
+规范化 stage mode+gzip -n，SOURCE_DATE_EPOCH 仅为**归档元数据**非构建时间声明）/
+finalize-rc-image.sh / qa-rc-image.sh（新增 kernel dpkg Version==exact KDEB
+Version、launcher full sha pin、CONFIG_TMPFS_POSIX_ACL=y 三查）/
 repair-private-payload-qa.sh 及 QA README。**不变**：yolo-launch.sh 仍
 e691e95a…；vendor 5cdd2677…/core 89641cd0…/imgproc 686a8558… immutable；
 scripts/rc/ce4_image_updater.py 的 LAUNCHER_PIN_TABLE[SHIM_REL] **保持
 edb9a654…**（那是 CE4 前置基线 pin，new-shim 声明参数负责写后 ce597）。
-历史记录保留：edb9a654… 为上一代产品 pin（117/120/122 证据）、v4 包
-369061d9… 等历史 tar/SHA 不覆盖。新 v5 包由 exec 在 Orin 用
-make-cvabi-shim-pkg.sh 生成（复用已验证二进制，不重编）；A7Z 仍未上板。
+历史记录保留：edb9a654… 为上一代产品 pin（117/120/122 证据）；**369061d9… 是
+v3 包**（非 v4；实际 v4 包 hash 以交付记录 c574… 为准）；各历史 tar/SHA 不
+覆盖。新 v5 包由 exec 在 Orin 用 make-cvabi-shim-pkg.sh 生成（复用已验证
+二进制，不重编；tar 实际 SHA 生成后实测）；A7Z 仍未上板。
