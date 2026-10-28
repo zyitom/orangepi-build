@@ -11,39 +11,54 @@
  * argv[1] may override the text for additional cases (must be IDENTICAL for
  * both plain and shim runs of a comparison; it is not a vendor claim).
  *
- * Identity honesty (per CODEX-NATIVE-HARNESS-REVIEW): the program prints the
- * OpenCV version and the actually-loaded libopencv paths (from
- * /proc/self/maps); exec must record sha256 of those files per run. Only a
- * run whose loaded core/imgproc SHA match the board pins (89641cd0/686a8558)
- * may be cited as a vendor-geometry reference; a run against distro libs
- * proves current-ABI passthrough equivalence ONLY (state which mode in the
- * report; bind the pinned libs via LD_LIBRARY_PATH on a staging copy, never
- * by replacing system libraries).
+ * Identity honesty (per CODEX-NATIVE-HARNESS-REVIEW 1/2): ALL identity records
+ * (OpenCV version, loaded libopencv paths from /proc/self/maps, raw dump
+ * status) go to STDERR — they contain ASLR addresses and (under the shim)
+ * per-run [cvabi] logs, so raw stderr is per-run evidence and is NOT diffed.
+ * STDOUT is deterministic semantic output: plain vs shim `diff` must be empty.
+ * exec must, per run: sha256sum every libopencv path listed on stderr; keep
+ * the full stderr; and cmp every raw dump of the fixed 14-case manifest below
+ * (missing/empty dump or any dump IO error = nonzero rc, never a pass).
+ * Only a run whose loaded core/imgproc SHA match the board pins (89641cd0/
+ * 686a8558) may be cited as a vendor-geometry reference; a run against
+ * distro libs proves current-ABI passthrough equivalence ONLY (state the
+ * mode in the report; bind pinned libs via LD_LIBRARY_PATH on a staging
+ * copy, never by replacing system libraries).
  *
  * Build (board or Orin arm64, libopencv-dev present):
  *   g++ -O2 -Wall -o nabi-cvabi-test nabi-cvabi-test.cpp \
  *       $(pkg-config --cflags --libs opencv4)
  * Run:
- *   ./nabi-cvabi-test > /tmp/nabi-plain.txt
- *   LD_PRELOAD=/opt/yolov5/cvabi_wrap.so ./nabi-cvabi-test > /tmp/nabi-shim.txt
- *   diff /tmp/nabi-plain.txt /tmp/nabi-shim.txt   # must be empty
- * Optional raw-buffer comparison (stronger than digests; exec may `cmp`):
- *   NABI_DUMP_DIR=/tmp/nabi-plain  ./nabi-cvabi-test
- *   NABI_DUMP_DIR=/tmp/nabi-shim   LD_PRELOAD=… ./nabi-cvabi-test
- *   for each dump: cmp plain/X.bin shim/X.bin (names identical)
+ *   ./nabi-cvabi-test                                > /tmp/nabi-plain.out 2> /tmp/nabi-plain.err
+ *   LD_PRELOAD=... /opt/yolov5/cvabi_wrap.so path ./nabi-cvabi-test > /tmp/nabi-shim.out 2> /tmp/nabi-shim.err
+ *   diff /tmp/nabi-plain.out /tmp/nabi-shim.out      # semantic stdout: MUST be empty (rc0)
+ *   # stderr: do NOT diff raw (ASLR + [cvabi] per-run logs); instead verify the
+ *   # shim .err shows the expected [cvabi] getTextSize/putText lines and run
+ *   # sha256sum over the libopencv paths from each .err (record per run).
+ * Optional raw-buffer comparison (primary byte oracle over the digests):
+ *   NABI_DUMP_DIR=/tmp/nabi-plain  ./nabi-cvabi-test                2> /tmp/nabi-plain.err
+ *   NABI_DUMP_DIR=/tmp/nabi-shim  LD_PRELOAD=… ./nabi-cvabi-test    2> /tmp/nabi-shim.err
+ *   # the program prints its fixed 14-name dump manifest; cmp each exactly:
+ *   for n in normal origin0 negative edge outside t2b_normal t2b_origin0 \
+ *            t2b_negative t2b_edge t2b_outside t3_resize_fx t4_resize_size \
+ *            t5_rect_outline t6_rect_filled; do
+ *       cmp /tmp/nabi-plain/$n.bin /tmp/nabi-shim/$n.bin || exit 1; done
+ * rc: 0 pass; 1 failed assertion; 2 dump IO failure; 3 dump manifest incomplete.
  */
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>
 #include <cstring>
+#include <sys/stat.h>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
 
-/* FNV-1a 64 over the full byte content (digest diagnostic; the primary
- * oracle is stdout equality, raw dumps are the byte-exact cross-check). */
+/* FNV-1a 64 (standard offset basis 0xcbf29ce484222325 / prime
+ * 0x00000100000001b3) over the full byte content. DIAGNOSTIC ONLY — the
+ * primary oracles are the semantic stdout diff and the raw dump cmp. */
 static uint64_t fnv1a(const cv::Mat &m)
 {
-    uint64_t h = 1469598103934665603ULL;
+    uint64_t h = 14695981039346656037ULL;
     for (int r = 0; r < m.rows; r++) {
         const uint8_t *p = m.ptr<uint8_t>(r);
         size_t n = (size_t)m.cols * m.elemSize();   /* bytes per row */
@@ -52,17 +67,43 @@ static uint64_t fnv1a(const cv::Mat &m)
     return h;
 }
 
+/* raw dump: fail-hard. Path truncation, open error, short write, flush or
+ * close error each print a FAIL assert on stdout and exit(2) — a broken dump
+ * must never be reported as success. */
 static void dump_if(const char *name, const cv::Mat &m)
 {
     const char *dir = getenv("NABI_DUMP_DIR");
     if (!dir || !dir[0]) return;
     char path[512];
-    snprintf(path, sizeof path, "%s/%s.bin", dir, name);
+    int need = snprintf(path, sizeof path, "%s/%s.bin", dir, name);
+    if (need < 0 || (size_t)need >= sizeof path) {
+        fprintf(stderr, "[nabi] dump %s FAIL(path truncated)\n", name);
+        printf("A dump %s FAIL(path truncated)\n", name);
+        exit(2);
+    }
     FILE *f = fopen(path, "wb");
-    if (!f) { printf("A dump %s FAIL(io)\n", name); return; }
-    for (int r = 0; r < m.rows; r++)
-        fwrite(m.ptr<uint8_t>(r), 1, (size_t)m.cols * m.elemSize(), f);
-    fclose(f);
+    if (!f) {
+        fprintf(stderr, "[nabi] dump %s FAIL(open %s)\n", name, path);
+        printf("A dump %s FAIL(open)\n", name);
+        exit(2);
+    }
+    size_t rowbytes = (size_t)m.cols * m.elemSize();
+    for (int r = 0; r < m.rows; r++) {
+        size_t w = fwrite(m.ptr<uint8_t>(r), 1, rowbytes, f);
+        if (w != rowbytes) {
+            fprintf(stderr, "[nabi] dump %s FAIL(short write row %d: %zu/%zu)\n",
+                    name, r, w, rowbytes);
+            printf("A dump %s FAIL(short write)\n", name);
+            fclose(f);
+            exit(2);
+        }
+    }
+    if (fflush(f) != 0 || ferror(f) || fclose(f) != 0) {
+        fprintf(stderr, "[nabi] dump %s FAIL(flush/close)\n", name);
+        printf("A dump %s FAIL(flush/close)\n", name);
+        exit(2);
+    }
+    fprintf(stderr, "[nabi] dump %s OK -> %s\n", name, path);
 }
 
 /* bounding box of pixels differing from reference (for geometry checks) */
@@ -91,12 +132,16 @@ static bool diff_bbox(const cv::Mat &a, const cv::Mat &b, int *x0, int *y0, int 
 
 static void print_identity(void)
 {
-    printf("I opencv=%s\n", CV_VERSION);
+    /* stderr: identity contains ASLR addresses — per-run evidence only */
+    fprintf(stderr, "[nabi] opencv=%s\n", CV_VERSION);
     FILE *f = fopen("/proc/self/maps", "r");
-    if (!f) return;
+    if (!f) {
+        fprintf(stderr, "[nabi] maps unavailable\n");
+        return;
+    }
     char line[1024];
     while (fgets(line, sizeof line, f))
-        if (strstr(line, "libopencv")) printf("I maps %s", line);
+        if (strstr(line, "libopencv")) fprintf(stderr, "[nabi] maps %s", line);
     fclose(f);
 }
 
@@ -190,6 +235,33 @@ int main(int argc, char **argv)
     cv::rectangle(rb, cv::Rect(133, 83, 236, 17), cv::Scalar(255, 255, 255), -1, 8, 0);
     printf("T6 rect filled fnv=%016llx\n", (unsigned long long)fnv1a(rb));
     dump_if("t6_rect_filled", rb);
+
+    /* fixed raw-dump manifest (CODEX-HARNESS-REVIEW-2 #1/#2): the expected
+     * set is complete and known here — any missing/empty file is a hard
+     * failure; cmp of every name is mandatory in the run recipe. */
+    static const char *expected[] = {
+        "normal", "origin0", "negative", "edge", "outside",
+        "t2b_normal", "t2b_origin0", "t2b_negative", "t2b_edge", "t2b_outside",
+        "t3_resize_fx", "t4_resize_size", "t5_rect_outline", "t6_rect_filled"
+    };
+    const char *dir = getenv("NABI_DUMP_DIR");
+    if (dir && dir[0]) {
+        int missing = 0;
+        for (size_t i = 0; i < sizeof expected / sizeof expected[0]; i++) {
+            char path[512];
+            int need = snprintf(path, sizeof path, "%s/%s.bin", dir, expected[i]);
+            struct stat st;
+            if (need < 0 || (size_t)need >= sizeof path ||
+                stat(path, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size == 0) {
+                fprintf(stderr, "[nabi] manifest %s MISSING/EMPTY\n", expected[i]);
+                printf("A dump-manifest %s FAIL(missing/empty)\n", expected[i]);
+                missing++;
+            }
+        }
+        if (missing) return 3;
+        printf("A dump-manifest %zu/%zu files present OK\n",
+               sizeof expected / sizeof expected[0], sizeof expected / sizeof expected[0]);
+    }
 
     printf("DONE rc=0\n");
     return 0;

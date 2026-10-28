@@ -44,25 +44,36 @@ gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl -lpthread
 **native current-ABI 参考回归（nabi-cvabi-test.cpp）**：
 ```
 g++ -O2 -Wall -o nabi-cvabi-test nabi-cvabi-test.cpp $(pkg-config --cflags --libs opencv4)
-./nabi-cvabi-test                                      > /tmp/nabi-plain.txt
-LD_PRELOAD=$PWD/cvabi_wrap.so ./nabi-cvabi-test        > /tmp/nabi-shim.txt
-diff /tmp/nabi-plain.txt /tmp/nabi-shim.txt            # 必须为空（rc0）
-# 可选字节级交叉核对（强于摘要）：两次运行分别 NABI_DUMP_DIR=<dir> 再逐文件 cmp
-#   for f in <plain-dir>/*.bin; do cmp $f <shim-dir>/$(basename $f); done
+# 语义 stdout 确定性（无ASLR）；身份/maps/逐dump状态在 stderr（逐run证据，不做raw diff）
+./nabi-cvabi-test                                > /tmp/nabi-plain.out 2> /tmp/nabi-plain.err
+LD_PRELOAD=$PWD/cvabi_wrap.so ./nabi-cvabi-test  > /tmp/nabi-shim.out  2> /tmp/nabi-shim.err
+diff /tmp/nabi-plain.out /tmp/nabi-shim.out      # 必须为空（rc0）；失败断言行也会出现在stdout
+# 字节级主oracle：14个固定dump名逐一cmp（禁止空glob当PASS；缺文件/空文件=程序rc3）
+NABI_DUMP_DIR=/tmp/nabi-plain ./nabi-cvabi-test                 2> /dev/null
+NABI_DUMP_DIR=/tmp/nabi-shim  LD_PRELOAD=$PWD/cvabi_wrap.so \
+    ./nabi-cvabi-test                                           2> /dev/null
+for n in normal origin0 negative edge outside t2b_normal t2b_origin0 \
+         t2b_negative t2b_edge t2b_outside t3_resize_fx t4_resize_size \
+         t5_rect_outline t6_rect_filled; do
+    cmp /tmp/nabi-plain/$n.bin /tmp/nabi-shim/$n.bin || echo "CMP-FAIL $n"; done
+# stderr 用途（每run保留，不diff）：shim .err 必须出现预期 [cvabi] getTextSize/putText 行；
+# 对两个 .err 中列出的 libopencv 路径逐run sha256sum 记录。
 ```
 - **默认label非杜撰**：= vendor 实际绘制格式 `sprintf("%s %.1f%%", classname, prob*100)`
   （提取自 pinned vendor .rodata 0xc340，sprintf callsite 0x40cc–0x40e0；观测 run 取
   "dog"/0.87 → `dog 87.0%`）。argv[1] 可覆盖文本做附加用例（plain/shim 两次必须同参）。
-- **身份诚实（CODEX-NATIVE-HARNESS-REVIEW）**：程序打印 OpenCV 版本 + /proc/self/maps 中
-  实际加载的 libopencv 路径；exec 必须**逐 run** 对这些文件做 sha256sum 并记录。仅当加载的
-  core/imgproc SHA == 板 pin（89641cd0/686a8558）才可引用为 vendor 几何参考；对发行版
-  OpenCV 的运行只证 current-ABI passthrough 等价，报告须注明模式。钉扎库模式用
+- **身份诚实（CODEX-NATIVE-HARNESS-REVIEW 1/2）**：版本/加载路径/逐dump状态全部走 stderr
+  （含ASLR地址与 [cvabi] 逐run日志 → raw stderr 不做diff）；stdout 只含确定性语义输出。
+  仅当加载的 core/imgproc SHA == 板 pin（89641cd0/686a8558）才可引用为 vendor 几何参考；
+  对发行版 OpenCV 的运行只证 current-ABI passthrough 等价，报告须注明模式。钉扎库模式用
   LD_LIBRARY_PATH 指向 pin 库的 staging 副本，**绝不替换系统库**。
+- **dump 失败=非零退出**：路径截断/打开失败/short write/flush-close 错误 → stdout 出现
+  `A dump … FAIL(…)` + rc2；固定14名 manifest 缺失/空文件 → rc3；断言失败 rc1。
+  rc 语义：0=pass 1=断言失败 2=dump IO失败 3=manifest不完整。
 - 覆盖：T1 getTextSize（font0/0.5/thick1，vendor 同参，Size+baseline）、T2 putText 渲染
-  全字节 FNV（(0,0)/负坐标/(767,575)/越界 与 bottomLeftOrigin 两值）、T2g normal 点几何
-  bbox 断言（由 T1 extent 推导，抓静默平移）、T3 resize Size(0,0)+fx/fy→160x120 断言、
-  T4 Size(64,48)、T5/T6 rectangle 描边/填充。plain vs shim 全行逐字节一致=shim 对
-  current-ABI 语义中性；每行 A* 为程序内断言；pixel 求和仅诊断，oracle=字节级等价。
+  全字节 FNV（标准 FNV-1a 64 常量；诊断用，主oracle=stdout diff+dump cmp）、T2g normal
+  点几何 bbox 断言（由 T1 extent 推导，抓静默平移）、T3 resize Size(0,0)+fx/fy→160x120
+  断言、T4 Size(64,48)、T5/T6 rectangle 描边/填充。
 **old vendor ABI 回归**：exec lane 真板 10×非方(dog.jpg)+3×方(dog_640_640) 串行，新 shim 下预期
 10/10+3/3 确定性、全输出含正确文字几何（与 native getTextSize 参考对拍），NPU 检出坐标/置信度
 与旧基线不变；旧 90cdd734/6bdd685e 缺文字属受损渲染，不再作金标（PNG hash 允许变化）。
