@@ -1,7 +1,9 @@
 # CE（Security System）修复补丁链 0034–0037（2026-10-28T03:33:04Z）
 
-**状态：源码级修复 + 离线验证；编译由 Orin 构建；板测未做（板当前因
-U-Boot 误操作挂起，硬件新内核未验收）。** 以下事实区分"已修"与"已验"。
+**状态：源码级修复 + 离线验证；编译由 Orin 构建；新内核未上板验收。**
+用户已重启并恢复旧系统（旧内核健康由 exec lane 验证）；2026-10-28 的历史
+U-Boot hang 事故只作历史记录（lanes/zero3w-zcode-exec/CE-UBOOT-PREFLIGHT-INCIDENT.md），
+不代表当前板态。以下事实区分"已修"与"已验"。
 
 ## 补丁（按 apply 顺序）
 | # | 文件 | SHA256 |
@@ -30,10 +32,12 @@ sunxi_ce.c = 234ceca9b047d8039b7250ce822ea1d58aa2199c7b73d38c2d5d2af883f5bc41。
 ## 未验证 / 未修（不称通过）
 - **GCM 仍无完整 AEAD 验证与认证失败错误码语义**：ESR 无文档化的
   tag-mismatch 专属码，故 0037 默认**不注册** ss-gcm-aes；generic
-  "gcm(aes)" 落到 CPU 实例——**CPU 默认路径待板测确认**。诊断 opt-in
+  "gcm(aes)" 由通用模板提供，**可能组合硬件 CTR（ss-ctr-aes）**；实际
+  驱动链与 API 行为**待板测**，不声称"纯 CPU 路径"。诊断 opt-in
   bootarg（只读参数）：`sunxi_ce.ss_gcm_enable=1`，**不鼓励一般用户开启**。
 - key/task_iv/ctr/descriptor 继承的 DMA 句柄问题未全审——**不称全 DMA 修复**。
-- 旧镜像 / 板上已装旧默认内核**未改变**；待板重启恢复后验证。
+- 旧镜像 / 板上已装旧默认内核**未改变**；新内核（uImage 0497f318…）**未上板**，
+  不做已验声明。
 
 ## 证据索引
 zero3w-hardware/evidence/111（SS SHA 流式 FAIL）、112（CPU 对照 PASS）、
