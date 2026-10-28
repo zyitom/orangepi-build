@@ -316,23 +316,44 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
   缓存：rootfs `noble-gnome-arm64.ae889226….tar.lz4` 复用；Zero kernel 源态=冻结 v3+peer-v2+0009（.tmp/ce-gcm-off-…）；
   A7Z=a7z-build 树补齐 0035-0038 后重建（.tmp/a7z-ce-r3-…，build-id 9dc3142c…）。
 
-### 可复现命令（实际参数，未为演示重跑）
-1) kernel deb（无重编；输入为旧 deb+新 Image/System.map/.config）：
-   `bash /home/zyi/zero3w-build/scripts/rc/make-kernel-ce-deb.sh <old.deb> <ver> <Image> <System.map> <.config> <outdir>`
-   Zero 实例：old=`/home/zyi/zero3w-build/output/debs/linux-image-current-sun60iw2_1.0.2_arm64.deb`(d1549944…)，
-   Image/System.map=`/home/zyi/zero3w-build/.tmp/ce-gcm-off-20261028T032816Z/artifacts/{Image,System.map}`，
-   config=树 `.config`(d18d9b85)，ver=1.0.2+ce3；A7Z：old=1.0.1(5300376c…)、
-   artifacts=`/home/zyi/a7z-build/.tmp/a7z-ce-r3-20261028T035614Z/artifacts/`、config=ff930a56，ver=1.0.1+ce3。
-2) 镜像组装（既有缓存流程；OUT 全新目录）：
-   Zero：`docker run -d --name <TAG> --privileged -w /root/orangepi -v /home/zyi/zero3w-build:/root/orangepi -v $OUT:/root/orangepi/output --entrypoint /bin/bash orangepi:latest -c 'git config --global --add safe.directory "*" || true; exec env IGNORE_UPDATES=yes KERNEL_IMAGE_DEB_VERSION=1.0.2+ce3 RC_EXTRA_DEBS=/root/orangepi/rc-extra-debs ./build.sh a733-noble-desktop CTHREADS=-j4 CLEAN_LEVEL=oldcache PROGRESS_LOG_TO_FILE=yes'`（OUT/debs 预 cp -a 旧 debs+新 kernel deb；rc-extra-debs 内容见 §manifest）
-   A7Z：同构，`-v /home/zyi/a7z-build:/root/orangepi`，env 加 `REVISION=1.0.1 KERNEL_IMAGE_DEB_VERSION=1.0.1+ce3`，`./build.sh a7z`。
-3) shim 装入（打包后；finalizer 绝对路径实参；特权容器内 rw bind 镜像目录）：
-   `bash /home/zyi/zero3w-build/scripts/rc/finalize-rc-image.sh /imgdir/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img /extras/cvabi-shim-pkg-v3-20261028T1235Z.tar.gz`
-4) 严格只读 QA（8 实参；board/期望值两板实测值如下）：
-   `bash /home/zyi/zero3w-build/scripts/rc/qa-rc-image.sh zero <img> bdf4a2b7… 66d30e8d… d18d9b85… 192ec1c1… <exact-deb> <packager>` →
-   实例 img=/imgdir/Orangepizero3w_…img、deb=kernel-debs/linux-image-current-sun60iw2_1.0.2+ce3_arm64.deb、
-   packager=/home/zyi/zero3w-build/scripts/rc/make-a733-mesa2507-deb.sh；A7Z：a7z <img> 74255c3b… 1b8f16b4… ff930a56…
-   071e1ef7… …1.0.1+ce3…deb <同 packager>。结果：Zero 51 OK / A7Z 45 OK，0 FAIL（qa-strict2-*.log）。
+### 只读 QA（完整可复制命令；**勿在已交付镜像上实际重跑**——以下为留档复现模板）
+QA 需 8 个实参且全为 FULL SHA/精确路径；容器内工具路径=/root/orangepi/scripts/rc（bind 源
+/home/zyi/zero3w-build）。两例均以已交付镜像 ro bind + 期望值（取自 qa-strict2 日志与 state）构成：
+
+Zero（镜像 bdf4a2b7849ee7794ed500fae17d5db90045510fc3490326421b5329bcf32aa2；kernel
+66d30e8d9bdce7334bb97072918fbff1ad43c9d2863e174a19b89ed7ca25a2c6；config
+d18d9b8516c67516759f150efa2bb2b1ac9ccd25f7c888f3399e89b7f5cfc034；P1
+192ec1c1359369ca6d6c54bd2c0016de6588027d636ba76b82a1f175fb2be90b）：
+```
+docker run --rm -it --privileged --entrypoint /bin/bash   -v /home/zyi/zero3w-build:/root/orangepi:ro   -v /home/zyi/rc-delivery-20261028T0400Z/images/Orangepizero3w-RC-ce3:/imgz:ro   -v /home/zyi/rc-delivery-20261028T0400Z/kernel-debs:/debs:ro   orangepi:latest -c 'apt-get update -qq >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq device-tree-compiler python3 binutils >/dev/null 2>&1; bash /root/orangepi/scripts/rc/qa-rc-image.sh zero /imgz/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img bdf4a2b7849ee7794ed500fae17d5db90045510fc3490326421b5329bcf32aa2 66d30e8d9bdce7334bb97072918fbff1ad43c9d2863e174a19b89ed7ca25a2c6 d18d9b8516c67516759f150efa2bb2b1ac9ccd25f7c888f3399e89b7f5cfc034 192ec1c1359369ca6d6c54bd2c0016de6588027d636ba76b82a1f175fb2be90b /debs/linux-image-current-sun60iw2_1.0.2+ce3_arm64.deb /root/orangepi/scripts/rc/make-a733-mesa2507-deb.sh'
+```
+A7Z（镜像 74255c3bd41e747ea7ee0f950d7372fe7732ecd163397752af3e344757cf6727；kernel
+1b8f16b468289769e00d604821cc1b246ef43f36171dacfe23506f010a788be3；config
+ff930a569f8d3bf24bfc74e5a666bc91280d72ab2445e8ae49d02020506cc01a；P1
+071e1ef7f6ab11dadffe7837367470687f44ff77cf1f68630202dd2b00a40f9b）：
+```
+docker run --rm -it --privileged --entrypoint /bin/bash   -v /home/zyi/zero3w-build:/root/orangepi:ro   -v /home/zyi/rc-delivery-20261028T0400Z/images/Cubiea7z-RC-ce3:/imga:ro   -v /home/zyi/rc-delivery-20261028T0400Z/kernel-debs:/debs:ro   orangepi:latest -c 'apt-get update -qq >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq device-tree-compiler python3 binutils >/dev/null 2>&1; bash /root/orangepi/scripts/rc/qa-rc-image.sh a7z /imga/Cubiea7z_1.0.1_ubuntu_noble_desktop_gnome_linux6.6.98.img 74255c3bd41e747ea7ee0f950d7372fe7732ecd163397752af3e344757cf6727 1b8f16b468289769e00d604821cc1b246ef43f36171dacfe23506f010a788be3 ff930a569f8d3bf24bfc74e5a666bc91280d72ab2445e8ae49d02020506cc01a 071e1ef7f6ab11dadffe7837367470687f44ff77cf1f68630202dd2b00a40f9b /debs/linux-image-current-sun60iw2_1.0.1+ce3_arm64.deb /root/orangepi/scripts/rc/make-a733-mesa2507-deb.sh'
+```
+（历史实测输出=qa-strict2-zero.log 51 OK / qa-strict2-a7z.log 45 OK，rc=0。）
+
+### kernel deb 重打包与镜像组装（同前节要点，命令入口）
+- kernel deb：`bash /root/orangepi/scripts/rc/make-kernel-ce-deb.sh <old.deb> <ver> <Image> <System.map> <.config> <outdir>`
+  Zero 输入：old=/root/orangepi/output/debs/linux-image-current-sun60iw2_1.0.2_arm64.deb，
+  Image/System.map=/root/orangepi/.tmp/ce-gcm-off-20261028T032816Z/artifacts/ 下同名文件，config=树 .config，
+  ver=1.0.2+ce3；A7Z：old=1.0.1、artifacts=/root/orangepi/.tmp/a7z-ce-r3-20261028T035614Z/artifacts/、ver=1.0.1+ce3。
+- 镜像组装（既有缓存流程，OUT 全新目录，见上文 env）→ 组装后对**该次新 OUT 产物**执行 finalize（下）。
+
+### finalize（shim 装入）——仅用于**未来新构建 OUT 目录**的新镜像
+- 边界：只对当次组装产出的新 .img 使用；**绝不**对已交付/已接受镜像重做后处理（重跑会在镜像内追加
+  新的 backup 目录、改变 hash；旧交付 SHA 也不构成未来重新组装产物必相同的承诺——每次组装后必须重算）。
+- 模板（工具 ro bind 到 /root/orangepi/scripts/rc；新输出 imgdir **rw** bind；extras ro bind；新输出须已存在）：
+```
+docker run --rm -it --privileged --entrypoint /bin/bash   -v /home/zyi/zero3w-build:/root/orangepi:ro   -v /home/zyi/<NEW-TAG>-output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98:/imgdir:rw   -v /home/zyi/zero3w-build/rc-extra-debs:/extras:ro   orangepi:latest -c 'bash /root/orangepi/scripts/rc/finalize-rc-image.sh /imgdir/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img /extras/cvabi-shim-pkg-v3-20261028T1235Z.tar.gz'
+```
+（A7Z 同构：源 bind 换 /home/zyi/a7z-build，extras 换 /home/zyi/a7z-build/rc-extra-debs，imgdir 换
+Cubiea7z_1.0.1_… 目录。脚本自身做 MBR 验证→ro pins→成员白名单→manifest/pins→rw 装入自有文件→清
+staging→sidecar 重算；负控 F1-F4 已测。）
+
 - 旧 62 项 QA（qa/qa-rc3.log）保留为**历史**，范围有限（无全镜像 SHA、DTB glob 误中 .orig、相机/依赖/GLVND-md5 缺项）；
   权威=qa-strict2-*.log。相机证据为静态 DT/dpkg/服务条件（Zero），不称 sensor 运行。
 - 硬件边界：**新 CE 内核与新 RC 镜像未上板未验收**（板仍待外部断电上电；上板/刷写需另行批准）；
