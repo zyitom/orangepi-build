@@ -72,10 +72,11 @@ def valid_version(v: str) -> bool:
 # (yolo-launch.sh v2.2); the source of truth for those values stays there.
 # Tests substitute this module constant; production keeps these values.
 LAUNCHER_REL = "opt/yolov5/yolo-launch.sh"
+SHIM_REL = "opt/yolov5/cvabi_wrap.so"
 LAUNCHER_PIN_TABLE = {
     "opt/yolov5/yolov5":
         "5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1",
-    "opt/yolov5/cvabi_wrap.so":
+    SHIM_REL:
         "edb9a65400ce9fc6d657bc9ef9880437eaae80c0460ea74952387ff81599b474",
     "lib/libopencv_core.so.4.5":
         "89641cd004221797c3f02cc8fd8f31189de7fedfb518db2c2c99dc9d7ec8e375",
@@ -88,6 +89,12 @@ def launcher_update_requested(cfg: "Config") -> bool:
     return any(o is not None for o in
                (cfg.expected_old_launcher_sha, cfg.new_launcher_source,
                 cfg.new_launcher_sha))
+
+
+def shim_update_requested(cfg: "Config") -> bool:
+    return any(o is not None for o in
+               (cfg.expected_old_shim_sha, cfg.new_shim_source,
+                cfg.new_shim_sha))
 
 
 class UpdaterError(RuntimeError):
@@ -685,6 +692,13 @@ class Config:
     expected_old_launcher_sha: str | None = None
     new_launcher_source: str | None = None
     new_launcher_sha: str | None = None
+    # opt-in private-shim self-update: all three together; the ONLY target is
+    # SHIM_REL (opt/yolov5/cvabi_wrap.so).  The OLD shim must equal the CE4
+    # base pin (LAUNCHER_PIN_TABLE[SHIM_REL]); after the explicit update only
+    # the shim may differ (new declared sha) — vendor/core/imgproc never.
+    expected_old_shim_sha: str | None = None
+    new_shim_source: str | None = None
+    new_shim_sha: str | None = None
 
     def fingerprint(self) -> dict:
         return {
@@ -700,6 +714,8 @@ class Config:
             "base_version": self.expected_base_version,
             "launcher_old_sha": self.expected_old_launcher_sha,
             "launcher_new_sha": self.new_launcher_sha,
+            "shim_old_sha": self.expected_old_shim_sha,
+            "shim_new_sha": self.new_shim_sha,
         }
 
 
@@ -729,6 +745,22 @@ def validate_config(cfg: Config) -> None:
         require(cfg.expected_old_launcher_sha != cfg.new_launcher_sha,
                 "old and new launcher sha are identical: nothing to update")
         require_regular_abs(cfg.new_launcher_source, "new-launcher-source")
+    if shim_update_requested(cfg):
+        require(all(o is not None for o in
+                    (cfg.expected_old_shim_sha, cfg.new_shim_source,
+                     cfg.new_shim_sha)),
+                "shim update requires --expected-old-shim-sha, "
+                "--new-shim-source and --new-shim-sha together")
+        for name in ("expected_old_shim_sha", "new_shim_sha"):
+            require(re.fullmatch(r"[0-9a-f]{64}", getattr(cfg, name) or "") is not None,
+                    f"{name} must be full 64-hex when shim update is requested")
+        require(cfg.expected_old_shim_sha != cfg.new_shim_sha,
+                "old and new shim sha are identical: nothing to update")
+        require(cfg.expected_old_shim_sha == LAUNCHER_PIN_TABLE[SHIM_REL],
+                "expected old shim sha != the CE4 base pin for "
+                f"{SHIM_REL}: the predecessor image must still carry the "
+                "pinned shim")
+        require_regular_abs(cfg.new_shim_source, "new-shim-source")
     require_dir_abs(cfg.newroot, "newroot")
     require_dir_abs(cfg.oldroot, "oldroot")
     require_regular_abs(cfg.image, "image", os.path.join(cfg.newroot, "images"))
@@ -874,6 +906,43 @@ def _expected_base_version(cfg: Config) -> str:
     return cfg.expected_version.replace("+ce4", "+ce3")
 
 
+def _read_pinned_bytes(path: str, expected_sha: str, what: str) -> bytes:
+    """Read the exact bytes that will be written and pin-verify them BEFORE
+    any prepared checkpoint / image write."""
+    with open(path, "rb") as f:
+        data = f.read()
+    require(hashlib.sha256(data).hexdigest() == expected_sha,
+            f"new {what} bytes sha != pinned (verified before any write)")
+    require(data, f"new {what} source is empty")
+    return data
+
+
+def _verify_shim_prereqs(mounted: MountedImage, cfg: Config) -> dict:
+    """Read-only verification of the opt-in private-shim self-update prereqs
+    on the mounted TARGET image (no write happens here)."""
+    sp = guarded_existing(mounted, SHIM_REL)
+    before = sha256_file(sp)
+    require(before == cfg.expected_old_shim_sha,
+            f"target shim sha {before} != expected old {cfg.expected_old_shim_sha}")
+    return {"rel": SHIM_REL, "before": before}
+
+
+def _verify_pins_after(mounted: MountedImage, cfg: Config) -> dict:
+    """Post-update pin re-verification: only the explicitly updated private
+    file may deviate from the CE4 base pin table (new declared sha); vendor/
+    core/imgproc must be byte-identical to the base pins."""
+    pins: dict[str, str] = {}
+    for rel, want in LAUNCHER_PIN_TABLE.items():
+        expect = cfg.new_shim_sha if (rel == SHIM_REL and
+                                      shim_update_requested(cfg)) else want
+        real = resolve_in_mount(mounted.mnt, rel)
+        require(os.path.isfile(real), f"pin target missing: {rel}")
+        got = sha256_file(real)
+        require(got == expect, f"pin mismatch after update: {rel}")
+        pins[rel] = got
+    return pins
+
+
 def _verify_launcher_prereqs(mounted: MountedImage, cfg: Config) -> dict:
     """Read-only verification of the opt-in launcher self-update prereqs.
 
@@ -948,6 +1017,9 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
             # host-side source prereq, verified before anything is mounted
             require(sha256_file(cfg.new_launcher_source) == cfg.new_launcher_sha,
                     "new launcher source sha != pinned")
+        if shim_update_requested(cfg):
+            require(sha256_file(cfg.new_shim_source) == cfg.new_shim_sha,
+                    "new shim source sha != pinned")
         payload = read_deb(cfg.deb, work, cfg.kver)
         require(payload.control.get("Package") == PKG,
                 f"deb package {payload.control.get('Package')!r} != {PKG}")
@@ -972,10 +1044,11 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
         verify_uimage(uimage_src, cfg.expected_image_sha)
 
         if not execute:
-            # explicit-base-version (with or without launcher opts) and
-            # launcher mode: dry-run mounts READ-ONLY and validates the
-            # target-side version prereq + launcher pins before any trust
-            if launcher_update_requested(cfg) or cfg.expected_base_version is not None:
+            # explicit-base-version (with or without private-file opts) and
+            # launcher/shim modes: dry-run mounts READ-ONLY and validates the
+            # target-side version prereq + launcher/shim pins before any trust
+            if (launcher_update_requested(cfg) or shim_update_requested(cfg)
+                    or cfg.expected_base_version is not None):
                 with MountedImage(ops, cfg.image, start, length, read_only=True) as ro:
                     ver = _package_stanza_version(
                         guarded_existing(ro, "var/lib/dpkg/status"), PKG)
@@ -991,6 +1064,8 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                                 f"expected base version {base_expected!r}")
                     lres = (_verify_launcher_prereqs(ro, cfg)
                             if launcher_update_requested(cfg) else None)
+                    sres = (_verify_shim_prereqs(ro, cfg)
+                            if shim_update_requested(cfg) else None)
                 result = {"status": "dry-run-ok", "mode": mode, "image_sha": image_sha,
                           "partition": {"start": start, "length": length},
                           "deb": payload.control,
@@ -999,6 +1074,8 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                                      "sha256": cfg.expected_uimage_sha}}
                 if lres is not None:
                     result["launcher"] = lres
+                if sres is not None:
+                    result["shim"] = sres
                 return result
             return {"status": "dry-run-ok", "mode": mode, "image_sha": image_sha,
                     "partition": {"start": start, "length": length},
@@ -1061,15 +1138,14 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
             launcher_bytes: bytes | None = None
             if launcher_update_requested(cfg):
                 launcher_info = _verify_launcher_prereqs(new, cfg)
-                with open(cfg.new_launcher_source, "rb") as f:
-                    launcher_bytes = f.read()
-                # hash the BYTES that will actually be written, before the
-                # prepared checkpoint and before any image write; a source
-                # mutated after the pre-mount preflight fails here
-                require(hashlib.sha256(launcher_bytes).hexdigest()
-                        == cfg.new_launcher_sha,
-                        "new launcher bytes sha != pinned (verified before any write)")
-                require(launcher_bytes, "new launcher source is empty")
+                launcher_bytes = _read_pinned_bytes(
+                    cfg.new_launcher_source, cfg.new_launcher_sha, "launcher")
+            shim_info: dict | None = None
+            shim_bytes: bytes | None = None
+            if shim_update_requested(cfg):
+                shim_info = _verify_shim_prereqs(new, cfg)
+                shim_bytes = _read_pinned_bytes(
+                    cfg.new_shim_source, cfg.new_shim_sha, "shim")
             _write_state(state_path, {"version": 1, "phase": "prepared",
                                       "inputs": fp, "mode": mode,
                                       "pre": pre, "pre_version": pre_versions["new"]})
@@ -1106,6 +1182,11 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                 # opt-in launcher self-update: single guarded file, atomic,
                 # 0755, no md5 table rewrite (not dpkg-managed)
                 atomic_write(guard_target(new, LAUNCHER_REL), launcher_bytes, mode=0o755)
+            if shim_bytes is not None:
+                # opt-in private-shim self-update: single guarded file,
+                # atomic, 0755; only this one file may deviate from the base
+                # pin table afterwards (new declared sha)
+                atomic_write(guard_target(new, SHIM_REL), shim_bytes, mode=0o755)
 
             # ---- post verification ----
             verify_uimage(guarded_existing(new, "boot/uImage"), cfg.expected_image_sha)
@@ -1119,12 +1200,17 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                         "launcher post-write mode != 0755")
                 launcher_info["after"] = cfg.new_launcher_sha
                 # explicit before/after invariance: the pinned vendor/OpenCV/
-                # shim files must be byte-identical after the launcher write
-                for rel, want in LAUNCHER_PIN_TABLE.items():
-                    real = resolve_in_mount(new.mnt, rel)
-                    require(os.path.isfile(real), f"pin target missing: {rel}")
-                    require(sha256_file(real) == want, f"pin changed during run: {rel}")
-                launcher_info["pins_after"] = dict(LAUNCHER_PIN_TABLE)
+                # shim files must match the pin table (shim row = new declared
+                # sha when the shim itself was explicitly updated)
+                launcher_info["pins_after"] = _verify_pins_after(new, cfg)
+            if shim_info is not None:
+                spost = guarded_existing(new, SHIM_REL)
+                require(sha256_file(spost) == cfg.new_shim_sha,
+                        "shim post-write sha mismatch")
+                require(stat.S_IMODE(os.stat(spost).st_mode) == 0o755,
+                        "shim post-write mode != 0755")
+                shim_info["after"] = cfg.new_shim_sha
+                shim_info["pins_after"] = _verify_pins_after(new, cfg)
             new_table = parse_md5_table(payload.md5_raw)
             md5_failures = _verify_md5(new, base, new_table, old_table, cfg.kver)
 
@@ -1166,10 +1252,12 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                                   "post_image_sha": post_sha,
                                   "md5_generated_index_failures": md5_failures,
                                   "p1_depmod_path": p1,
-                                  "launcher": launcher_info})
+                                  "launcher": launcher_info,
+                                  "shim": shim_info})
         return {"status": "complete", "mode": mode, "post_image_sha": post_sha,
                 "sidecar": sidecar, "md5_failures": md5_failures,
-                "p1_depmod_path": p1, "launcher": launcher_info}
+                "p1_depmod_path": p1, "launcher": launcher_info,
+                "shim": shim_info}
     finally:
         try:
             work_mounted = ops.is_mount(work)
@@ -1215,6 +1303,14 @@ def build_parser() -> argparse.ArgumentParser:
                     help="opt-in launcher update: host file with the new launcher bytes")
     ap.add_argument("--new-launcher-sha", default=None,
                     help="opt-in launcher update: sha256 the new launcher source must have")
+    ap.add_argument("--expected-old-shim-sha", default=None,
+                    help="opt-in private-shim update: required current sha of "
+                         "opt/yolov5/cvabi_wrap.so (all three shim opts together; "
+                         "must equal the CE4 base pin)")
+    ap.add_argument("--new-shim-source", default=None,
+                    help="opt-in private-shim update: host file with the new shim bytes")
+    ap.add_argument("--new-shim-sha", default=None,
+                    help="opt-in private-shim update: sha256 the new shim source must have")
     ap.add_argument("--execute", action="store_true",
                     help="actually mount and write (default: static preflight only)")
     return ap

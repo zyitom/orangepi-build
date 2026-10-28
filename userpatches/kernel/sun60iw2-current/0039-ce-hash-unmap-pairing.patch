@@ -1,0 +1,22 @@
+--- a/bsp/drivers/ce/v5/sunxi_ce_proc.c
++++ b/bsp/drivers/ce/v5/sunxi_ce_proc.c
+@@ -1588,8 +1588,17 @@
+ 	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(task), sizeof(ce_new_task_desc_t), DMA_TO_DEVICE);
+ 	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(digest), SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
+ 	dma_unmap_sg(&ss_dev->pdev->dev, req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->key), ctx->key_size, DMA_FROM_DEVICE);
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->md), ctx->md_size, DMA_FROM_DEVICE);
++#ifdef SS_HMAC_ENABLE
++	/* P1a: guard identical to the key map above (same #ifdef and the same
++	 * CE_METHOD_IS_HMAC runtime condition); direction TO_DEVICE pairs the
++	 * TO_DEVICE map.  Non-HMAC hashes no longer unmap an unmapped buffer. */
++	if (CE_METHOD_IS_HMAC(req_ctx->type))
++		dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->key),
++				 ctx->key_size, DMA_TO_DEVICE);
++#endif
++	/* P1a: md unmap direction TO_DEVICE pairs the TO_DEVICE map above
++	 * (the engine READS ctx->md as the IV state input). */
++	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->md), ctx->md_size, DMA_TO_DEVICE);
+ 
+ #ifdef SS_HASH_HW_PADDING
+ 	if (last == 1) {

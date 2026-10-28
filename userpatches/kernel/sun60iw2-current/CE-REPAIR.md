@@ -95,3 +95,20 @@ CE-GCM-OFF-BOARD-RESULT.md；根因与方案：lanes/zero3w-deepseek-source/
 GCM-DEFAULT-REGRESSION-SOURCE-REVIEW.md、GCM-OPTION3-IMPLEMENTED.md；
 CE4 内核上板/KAT：lanes/zero3w-deepseek-exec/evidence/85-ce4-postboot.txt、
 86-ce4-kat.txt。
+
+## 0039 ce-hash-unmap-pairing（2026-10-28T17:31Z，源码轮；Codex 批准候选
+629769933529dc07a98f38a34f1110c4939d6baa6c8d5de353981ff0a24903cf 的 durable 版）
+范围严格最小：仅 ss_hash_start() unmap 段——key unmap 加与 map 完全相同的
+`#ifdef SS_HMAC_ENABLE` + `CE_METHOD_IS_HMAC(req_ctx->type)` 守卫（消除非 HMAC
+的 unmap-without-map）且方向改 TO_DEVICE（配对 TO_DEVICE map）；md unmap 方向
+FROM→TO（配对 map）。**不引入** dma handle 保留/新错误 unwind/硬件 desc·DRQ
+地址变化；virt_to_phys 恒等假设保持 open（更广 handle 丢弃：skcipher 737/753/
+667/674/775/785、GCM 除 0034-iv 外、RNG 883-1090、cdev——均未修，另行提案）。
+性质：修复**两个静态可证、默认可达**（hash/hmac 默认注册且优先于软件实现）的
+DMA API 合同缺陷；**不是**全 DMA 安全/IOMMU 兼容证明。硬件 KAT 历史（如实）：
+exec V4 已真板通过 SS SHA512（direct driver）与 SS ECB/CBC；generic ghash/ctr
+GCM 为软件路径；SS 硬件 GCM 保持默认关（0037 门）。预期后继内核版本
+1.0.2+ce4.acl2（ACL+P1a），由 exec 后续 Orin 构建；acl1 部署保留为回滚。
+验证：独立普通 tempfiles（/tmp/z0039）应用 0034-0038+0039 全 rc0，应用后
+v5/sunxi_ce_proc.c 全 SHA=2d2a4962313ebcf1667bd721a8d85d5ee0e5888c136be308459d375e229ddb52；
+repo 权威树全程未触碰（PRE SHA 51a93589… 不变）。

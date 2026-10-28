@@ -606,6 +606,7 @@ class TestLauncherAndVersions(Base):
 
     OLD_LAUNCHER = b"OLD-LAUNCHER-SCRIPT\n"
     NEW_LAUNCHER = b"#!/bin/bash\nNEW-LAUNCHER-SCRIPT\n"
+    NEW_SHIM = b"\x7fELF-NEW-SHIM-BYTES"   # ELF-magic placeholder (arch check is exec-side)
 
     def setUp(self):
         super().setUp()
@@ -622,26 +623,31 @@ class TestLauncherAndVersions(Base):
             {rel: sha(data) for rel, data in self.pin_contents.items()})
         self.launcher_src = os.path.join(self.tmpdir, "new-launcher.sh")
         write(self.launcher_src, self.NEW_LAUNCHER)
+        self.shim_src = os.path.join(self.tmpdir, "new-shim.so")
+        write(self.shim_src, self.NEW_SHIM)
 
     def tearDown(self):
         upd.LAUNCHER_PIN_TABLE.clear()
         upd.LAUNCHER_PIN_TABLE.update(self._orig_pins)
         super().tearDown()
 
-    def acl_cfg(self, launcher: bool):
-        # successor run: clean 1.0.2+ce4 image copy -> 1.0.2+ce4.acl1
+    def _setup_acl_state(self, launcher: bool):
+        """successor-run precondition: ce4 status in BOTH trees, pin files in
+        BOTH trees, optional old launcher in BOTH trees"""
         for root in (self.fx.old_root, self.fx.new_root):
             p = os.path.join(root, "var/lib/dpkg/status")
             Path(p).write_bytes(Path(p).read_bytes().replace(
                 b"Version: 1.0.2+ce3", b"Version: 1.0.2+ce4"))
-            # pin files must pre-exist in BOTH trees so the clean-base-copy
-            # invariant is not the thing under test here
             for rel, data in self.pin_contents.items():
                 write(os.path.join(root, rel), data)
             if launcher:
                 write(os.path.join(root, "opt/yolov5/yolo-launch.sh"),
                       self.OLD_LAUNCHER)
         self.deb_control["Version"] = "1.0.2+ce4.acl1"
+
+    def acl_cfg(self, launcher: bool):
+        # successor run: clean 1.0.2+ce4 image copy -> 1.0.2+ce4.acl1
+        self._setup_acl_state(launcher)
         return dataclasses.replace(
             self.fx.cfg, expected_version="1.0.2+ce4.acl1",
             expected_base_version="1.0.2+ce4",
@@ -778,28 +784,29 @@ class TestLauncherAndVersions(Base):
         self.assertFalse(os.path.exists(os.path.join(self.fx.backup, "state.json")))
 
     def test_dryrun_status_symlink_rejected_launcher_mode(self):
-        self.acl_cfg(launcher=True)
+        cfg = self._cfg_launcher()
         lp = os.path.join(self.fx.new_root, "var/lib/dpkg/status")
         os.unlink(lp)
         os.symlink("/etc/passwd", lp)
         with self.assertRaises(upd.UpdaterError) as cm:
-            upd.run(self.fx.cfg and self._cfg_launcher(), self.ops, execute=False)
+            upd.run(cfg, self.ops, execute=False)
         self.assertIn("target is a symlink", str(cm.exception))
         self.assertEqual(self.ops.mounts, {})
         self.assert_no_writes()
 
     def test_dryrun_status_symlink_rejected_base_version_only(self):
-        self.acl_cfg(launcher=False)
+        cfg = self._cfg_base_only()
         lp = os.path.join(self.fx.new_root, "var/lib/dpkg/status")
         os.unlink(lp)
         os.symlink("/etc/passwd", lp)
         with self.assertRaises(upd.UpdaterError) as cm:
-            upd.run(self._cfg_base_only(), self.ops, execute=False)
+            upd.run(cfg, self.ops, execute=False)
         self.assertIn("target is a symlink", str(cm.exception))
         self.assertEqual(self.ops.mounts, {})
         self.assert_no_writes()
 
     def _cfg_launcher(self):
+        self._setup_acl_state(launcher=True)
         return dataclasses.replace(
             self.fx.cfg, expected_version="1.0.2+ce4.acl1",
             expected_base_version="1.0.2+ce4",
@@ -808,8 +815,114 @@ class TestLauncherAndVersions(Base):
             new_launcher_sha=sha(self.NEW_LAUNCHER))
 
     def _cfg_base_only(self):
+        self._setup_acl_state(launcher=False)
         return dataclasses.replace(self.fx.cfg, expected_version="1.0.2+ce4.acl1",
                                    expected_base_version="1.0.2+ce4")
+
+    def _cfg_shim(self, launcher=False):
+        self._setup_acl_state(launcher=launcher)
+        return dataclasses.replace(
+            self._cfg_launcher() if launcher else self._cfg_base_only(),
+            expected_old_shim_sha=upd.LAUNCHER_PIN_TABLE["opt/yolov5/cvabi_wrap.so"],
+            new_shim_source=self.shim_src,
+            new_shim_sha=sha(self.NEW_SHIM))
+
+    def test_acl2_shim_success(self):
+        cfg = self._cfg_shim(launcher=False)
+        res = upd.run(cfg, self.ops, execute=True)
+        self.assertEqual(res["status"], "complete")
+        new = self.fx.new_root + ".mounted"
+        sp = os.path.join(new, "opt/yolov5/cvabi_wrap.so")
+        self.assertEqual(Path(sp).read_bytes(), self.NEW_SHIM)
+        self.assertEqual(os.stat(sp).st_mode & 0o777, 0o755)
+        # vendor/core/imgproc immutable; shim = new declared sha
+        self.assertEqual(Path(new, "opt/yolov5/yolov5").read_bytes(), b"FAKE-VENDOR-EXE")
+        self.assertEqual(Path(new, "lib/libopencv_core.so.4.5").read_bytes(), b"FAKE-CORE")
+        self.assertEqual(Path(new, "lib/libopencv_imgproc.so.4.5").read_bytes(), b"FAKE-IMGPROC")
+        st = json.loads(Path(self.fx.backup, "state.json").read_text())
+        self.assertEqual(st["shim"]["before"], upd.LAUNCHER_PIN_TABLE["opt/yolov5/cvabi_wrap.so"])
+        self.assertEqual(st["shim"]["after"], sha(self.NEW_SHIM))
+        self.assertEqual(st["shim"]["pins_after"]["opt/yolov5/cvabi_wrap.so"], sha(self.NEW_SHIM))
+        self.assertEqual(st["shim"]["pins_after"]["opt/yolov5/yolov5"],
+                         upd.LAUNCHER_PIN_TABLE["opt/yolov5/yolov5"])
+        self.assertEqual(st["inputs"]["shim_old_sha"],
+                         upd.LAUNCHER_PIN_TABLE["opt/yolov5/cvabi_wrap.so"])
+
+    def test_shim_and_launcher_combo_success(self):
+        cfg = self._cfg_shim(launcher=True)
+        res = upd.run(cfg, self.ops, execute=True)
+        self.assertEqual(res["status"], "complete")
+        new = self.fx.new_root + ".mounted"
+        self.assertEqual(Path(new, "opt/yolov5/yolo-launch.sh").read_bytes(), self.NEW_LAUNCHER)
+        self.assertEqual(Path(new, "opt/yolov5/cvabi_wrap.so").read_bytes(), self.NEW_SHIM)
+        st = json.loads(Path(self.fx.backup, "state.json").read_text())
+        self.assertEqual(st["launcher"]["after"], sha(self.NEW_LAUNCHER))
+        self.assertEqual(st["shim"]["after"], sha(self.NEW_SHIM))
+        self.assertEqual(st["launcher"]["pins_after"]["opt/yolov5/cvabi_wrap.so"],
+                         sha(self.NEW_SHIM))
+
+    def test_shim_dryrun_readonly(self):
+        cfg = self._cfg_shim(launcher=False)
+        res = upd.run(cfg, self.ops, execute=False)
+        self.assertEqual(res["status"], "dry-run-ok")
+        self.assertEqual(res["shim"]["before"],
+                         upd.LAUNCHER_PIN_TABLE["opt/yolov5/cvabi_wrap.so"])
+        self.assertEqual(res["target_version_seen"], "1.0.2+ce4")
+        self.assertEqual(self.ops.mounts, {})
+        self.assert_no_writes()
+
+    def test_shim_partial_args_rejected(self):
+        cfg = dataclasses.replace(self._cfg_base_only(),
+                                  expected_old_shim_sha="a" * 64)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=False)
+        self.assertIn("together", str(cm.exception))
+
+    def test_shim_old_sha_mismatch(self):
+        # old-sha option still equals the base pin, but the TARGET file content
+        # was altered -> prereq must fail on the target read
+        cfg = self._cfg_shim(launcher=False)
+        write(os.path.join(self.fx.new_root, "opt/yolov5/cvabi_wrap.so"),
+              b"TAMPERED-OLD-SHIM")
+        self.expect_fail_for(cfg, "target shim sha")
+        self.assert_no_writes()
+
+    def test_shim_old_not_base_pin_rejected(self):
+        cfg = self._cfg_shim(launcher=False)
+        cfg = dataclasses.replace(cfg, expected_old_shim_sha="c" * 64)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=False)
+        self.assertIn("CE4 base pin", str(cm.exception))
+
+    def test_shim_target_symlink_rejected(self):
+        cfg = self._cfg_shim(launcher=False)
+        sp = os.path.join(self.fx.new_root, "opt/yolov5/cvabi_wrap.so")
+        os.unlink(sp)
+        os.symlink("/etc/passwd", sp)
+        self.expect_fail_for(cfg, "target is a symlink")
+        self.assert_no_writes()
+
+    def test_shim_source_sha_mismatch(self):
+        cfg = self._cfg_shim(launcher=False)
+        cfg = dataclasses.replace(cfg, new_shim_sha="d" * 64)
+        # pre-mount host preflight must reject before any mount
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=True)
+        self.assertIn("new shim source sha != pinned", str(cm.exception))
+        self.assertEqual(self.ops.mounts, {})
+
+    def test_shim_mutated_after_preflight(self):
+        cfg = self._cfg_shim(launcher=False)
+        mutated = set()
+
+        def mutate_on_first_mount(mnt):
+            if mnt not in mutated:
+                mutated.add(mnt)
+                write(self.shim_src, b"TAMPERED-SHIM")
+        self.ops.hooks.append(mutate_on_first_mount)
+        self.expect_fail_for(cfg, "new shim bytes sha != pinned")
+        self.assertFalse(os.path.exists(os.path.join(self.fx.backup, "state.json")))
+        self.assertEqual(snapshot(self.fx.new_root), snapshot(self.fx.old_root))
 
     # helper on this class only
     def expect_fail_for(self, cfg, needle):
