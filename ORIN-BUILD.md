@@ -57,7 +57,10 @@
   最小扩展支持后继版本（+ce4.aclN 白名单、opt-in `--expected-base-version`、
   opt-in launcher 三参自更新；原 33 测试全过 + 新 12 = 45 OK rc0）。新 hash：
   `ce4_image_updater.py`=`441690b8ef0dd9979cd6b1453c5f134eff53e0bee3090d2df4558f7cf03ed258`、
-  `test_ce4_image_updater.py`=`029c9551242c42b18afa9c396b6296c1e92c4913c13fef883c1378a522efb46e`。
+  `test_ce4_image_updater.py`=`029c9551242c42b18afa9c396b6296c1e92c4913c13fef883c1378a522efb46e`；
+  **16:14Z CODEX-UPDATER-REVIEW 修订后现行值（commit 6b81a40）**：
+  `ce4_image_updater.py`=`8a82d46a0369e366e60b44be90f91c3fe4dbb2d201fcc31e56f2364b182b003a`、
+  `test_ce4_image_updater.py`=`2cedeeee2b78272c882f733ab4089414a19cdc7c7b6396110239ecc29b456140`（49 OK rc0）。
   上行 `76173f73/6f06f2e2` 为 CE4 历史交付记录，保持原字节不覆写。方案/args/
   测试 rc 见 lane 目录 FOLLOWUP-TOOL-REVIEW.md；exec 物理验证待 Codex 审核。
 - 验收（现有 strict QA 未改）：容器内先用 `sha256sum` 核对 QA/packager/deb/img，
