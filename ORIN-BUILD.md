@@ -373,12 +373,16 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
   `qa-rc-image.sh`=`60ff0b0c34f36904d277d00d80c42f2df606a85d292d7623012e76619945d914`、
   `make-kernel-ce-deb.sh`=`833cb6bd67175d54379f92dcdb6bbb60163e96bfdf00793e54fb3a81aeb7a949`、
   `make-a733-mesa2507-deb.sh`（packager）=`bed732d994598652184c255ad129dc500af0fbb30b115d1fa6fb85d84a26772b`。
-  **2026-10-28 晚更新（源码轮，待 Codex 审核）**：`finalize-rc-image.sh`
-  LAUNCH_SHA 由 63a39a7… 同步为 yolo-launch.sh v2 `17f87e49ecbb04ff03730f3ac0a323f0fd4b6ddbac9b2e84f5cff46c85fce57c`
-  （普通用户私有 workspace，详见 ar0234-port/tools/hwtest/npu-nbg-runner/README.md
-  与 test-yolo-launch-fixture.sh host 回归 12/12 PASS）。vendor/OpenCV/shim 三
-  pin 未动。旧 cvabi-shim-pkg-v3 tar（369061d9…，内含 v1 launcher）对新
-  finalizer 故意 fail-closed；需 Orin 重打 v4 包（cvabi_wrap.so 仅在 Orin）。
+  **2026-10-28 晚更新（源码轮，含 Codex-NPU-REVIEW-1 修正，待复审）**：
+  `finalize-rc-image.sh` LAUNCH_SHA 现行值 = yolo-launch.sh v2.1
+  `f1fae15fd77379a3bbf27fb4f9f7ded394b42092af7ae1386b7759896536fefd`
+  （普通用户私有 workspace + rc0 无输出拒绝 rc65 + vendor 相对参数优先；详见
+  ar0234-port/tools/hwtest/npu-nbg-runner/README.md 与
+  test-yolo-launch-fixture.sh host 回归 17/17 PASS rc0）。中间版 v2
+  17f87e49… 与 v1 63a39a7… 均为历史记录，不用于任何新校验。vendor/OpenCV/shim
+  三 pin 未动。旧 cvabi-shim-pkg-v3 tar（369061d9…，内含 v1 launcher）对新
+  finalizer 故意 fail-closed；需 Orin 重打 v4 包（cvabi_wrap.so 仅在 Orin）并
+  真板验证后才算交付。
 - 路径映射（真实 docker mount）：镜像组装容器 `-v /home/zyi/zero3w-build:/root/orangepi` +
   `-v $OUT:/root/orangepi/output`（A7Z 同构换 `/home/zyi/a7z-build`）；kernel 编译容器
   `-v /home/zyi/zero3w-build:/root/orangepi`（zero3w-gpu-fix）/ `-v /home/zyi/a7z-build:/root/orangepi`（a7z-kernel-r3）；

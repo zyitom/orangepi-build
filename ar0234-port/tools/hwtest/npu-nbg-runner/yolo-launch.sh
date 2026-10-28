@@ -1,36 +1,47 @@
 #!/bin/bash
-# yolo-launch.sh v2 — pinned launcher for vendor /opt/yolov5/yolov5 + cvabi shim,
-# with a per-run USER-PRIVATE workspace so normal (non-root) users can run it:
-# the vendor app hardcodes cwd-relative "result.png" (imwrite) and /opt/yolov5
-# is root-owned, so the previous `cd /opt/yolov5` failed for normal users with
-# permission denied. Fix = run with cwd in a fresh 0700 workspace owned by the
-# invoking user; result.png lands there. NO chmod/chown of the vendor tree, no
-# root-only path, no global LD_PRELOAD (still per-process only).
+# yolo-launch.sh v2.1 — pinned launcher for vendor /opt/yolov5/yolov5 + cvabi
+# shim, with a per-run USER-PRIVATE workspace so normal (non-root) users can
+# run it. Board evidence (exec lane): vendor returns rc=0 EVEN WHEN its
+# cwd-relative imwrite("result.png") fails (permission denied), so rc alone
+# is not a success signal. This launcher therefore:
+#   * runs the vendor app with cwd in a fresh 0700 user-owned workspace
+#     (${YOLO_OUT_DIR:-$HOME/yolov5-runs}/run-XXXXXXXX) — result.png lands
+#     there, user-writable; NO chmod/chown of the vendor tree, no root-only
+#     path, no global LD_PRELOAD (still per-process only);
+#   * after vendor rc==0 with the documented >=2-argument inference form,
+#     REQUIRES a nonempty regular result.png in the workspace; missing =>
+#     misleading success rejected with rc=65 (no-arg help/error calls are
+#     NOT subject to this check);
+#   * removes the workspace on any nonzero outcome (vendor rc!=0, rc65)
+#     unless YOLO_KEEP=1; rm -rf of the unique mode-0700 user-owned dir is
+#     sufficient — NO recursive chmod (symlink targets are never touched,
+#     rm removes the link only). Outputs inside are user-owned by
+#     construction; the workspace path is printed to STDERR (locator).
 #
-# Pins unchanged: vendor exe AND OpenCV core/imgproc FULL SHA256 verified before
-# every run; any mismatch => exit 1 (no launch). The in-.so ctor path check is
-# a coarse guard only — the identity guarantee is THIS launcher's hash pin.
+# Pins unchanged: vendor exe AND OpenCV core/imgproc FULL SHA256 verified
+# before every run; any mismatch => exit 1 (no launch). The in-.so ctor path
+# check is a coarse guard only — the identity guarantee is THIS launcher's
+# hash pin.
 #
-# Call compatibility (v1 semantics preserved):
-#   yolo-launch.sh model/yolov5.nb input_data/dog.jpg   (relative to /opt/yolov5)
-#   yolo-launch.sh /abs/model.nb /abs/img.jpg           (absolute)
-# Argument resolution per path-like arg: if it exists relative to the CURRENT
-# cwd it is absolutized as-is (user's own file wins); else if it exists under
-# /opt/yolov5 it is absolutized against the vendor dir (v1 compat, since v1
-# effectively resolved args against the post-`cd` cwd); otherwise passed
-# through literally (flags etc.). Empty args are passed through untouched.
+# Argument semantics (v1 compatible): v1 did `cd /opt/yolov5` FIRST, so its
+# relative args (and relative SHIM_SO override) resolved against the VENDOR
+# dir. That priority is PRESERVED: per arg — vendor-relative existing entry
+# wins (documented collision rule); caller-cwd-existing fallback only when
+# the vendor dir has no such entry; absolute paths pass through; anything
+# else literally (flags, empty args). Relative SHIM_SO override is
+# canonicalized BEFORE any cwd change, same priority order (vendor-relative
+# first = v1 behavior, caller-cwd fallback documented); unresolved keeps the
+# literal path and is clearly rejected by the -f existence check below.
 # Static evidence for the relative-asset set (strings on pinned vendor exe,
 # SHA 5cdd2677…): the ONLY bare relative filename is "result.png"; the
 # %s.input_N/%s.output_N dump names derive from the (now absolutized) args
 # and are not produced by the documented 2-arg CLI (no *.txt in the vendor
 # dir after the verified root runs).
 #
-# Workspace: one fresh dir per run under ${YOLO_OUT_DIR:-$HOME/yolov5-runs}
-# (mktemp -d, mode 0700) => concurrent runs are isolated and results are
-# locatable (workspace path printed to stderr before launch). On nonzero
-# vendor rc the workspace is removed unless YOLO_KEEP=1; the vendor rc is
-# propagated either way. v1 used exec; v2 runs the vendor app as a child so
-# cleanup is possible — same foreground signal behavior for interactive use.
+# Signal behavior makes no tested claim: the vendor app runs as a foreground
+# child; interactive SIGINT/SIGTERM reach the foreground process group as
+# usual. v1 used exec; v2.1 runs a child to enable output verification and
+# cleanup.
 set -u
 VENDOR_DIR=/opt/yolov5
 VENDOR_SHA=5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1
@@ -41,14 +52,21 @@ chk(){ sha256sum -c <<<"$2  $1" >/dev/null 2>&1 || { echo "PIN-FAIL: $1"; exit 1
 chk "$VENDOR_DIR/yolov5" "$VENDOR_SHA"
 chk /lib/libopencv_core.so.4.5 "$CORE_SHA"
 chk /lib/libopencv_imgproc.so.4.5 "$IMGPROC_SHA"
+# canonicalize relative SHIM_SO BEFORE any cwd change (vendor-relative = v1)
+case "$SHIM_SO" in
+  /*) ;;
+  *)  if [ -e "$VENDOR_DIR/$SHIM_SO" ]; then SHIM_SO="$VENDOR_DIR/$SHIM_SO"
+      elif [ -e "$SHIM_SO" ]; then SHIM_SO="$(realpath -e -- "$SHIM_SO")"
+      fi ;;
+esac
 [ -f "$SHIM_SO" ] || { echo "missing $SHIM_SO"; exit 1; }
-# absolutize path-like args (cwd-existing first, then vendor-relative)
+# absolutize args: vendor-relative priority (v1), caller-cwd fallback, literal
 ARGS=()
 for a in "$@"; do
-  if [ -n "$a" ] && [ -e "$a" ]; then
-    ARGS+=("$(realpath -e -- "$a")")
-  elif [ -n "$a" ] && [ "${a:0:1}" != "/" ] && [ -e "$VENDOR_DIR/$a" ]; then
+  if [ -n "$a" ] && [ "${a:0:1}" != "/" ] && [ -e "$VENDOR_DIR/$a" ]; then
     ARGS+=("$VENDOR_DIR/$a")
+  elif [ -n "$a" ] && [ -e "$a" ]; then
+    ARGS+=("$(realpath -e -- "$a")")
   else
     ARGS+=("$a")
   fi
@@ -61,11 +79,18 @@ echo "yolo-launch: workspace $RUN (result.png lands here)" >&2
 cd -- "$RUN" || { echo "yolo-launch: cannot enter $RUN"; rm -rf -- "$RUN"; exit 1; }
 LD_PRELOAD="$SHIM_SO" "$VENDOR_DIR/yolov5" "${ARGS[@]}"
 rc=$?
+# vendor rc0 is NOT proof of success (board: imwrite fail kept rc0): require
+# the documented inference form (>=2 args) to leave a nonempty regular result.png
+if [ "$rc" -eq 0 ] && [ "$#" -ge 2 ]; then
+  if [ ! -f result.png ] || [ ! -s result.png ]; then
+    echo "yolo-launch: vendor rc=0 but result.png missing/empty in $RUN — rejecting (rc65)" >&2
+    rc=65
+  fi
+fi
 if [ "$rc" -ne 0 ] && [ "${YOLO_KEEP:-0}" != "1" ]; then
-  chmod -R u+rwx -- "$RUN" 2>/dev/null
   rm -rf -- "$RUN"
-  echo "yolo-launch: vendor rc=$rc; workspace removed (set YOLO_KEEP=1 to keep)" >&2
+  echo "yolo-launch: outcome rc=$rc; workspace removed (set YOLO_KEEP=1 to keep)" >&2
 elif [ "$rc" -ne 0 ]; then
-  echo "yolo-launch: vendor rc=$rc; workspace kept" >&2
+  echo "yolo-launch: outcome rc=$rc; workspace kept" >&2
 fi
 exit "$rc"
