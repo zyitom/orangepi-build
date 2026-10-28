@@ -21,6 +21,41 @@ yolov5.nb：in[640,640,3,1]uint8 quant(1/255,zp0)；vip_run_network 26.7-26.8ms�
 根因（gdb 实证）：vendor 二进制旧 OpenCV 头 ABI（Size/Rect 按隐藏指针传参）vs 系统
 libopencv 4.5 按值——resize/rectangle 两处断言崩溃。本 per-process LD_PRELOAD shim
 拦截两个 mangled 符号做指针→按值重组（无全局 .so/库改动、原二进制不动）。
+
+### v4（2026-10-28，CODEX 审核 NPU-ABI-AUDIT.md 后实现；源码 SHA 367ae1da…）
+另两个旧↔新 ABI 断点（双侧反汇编实证，vendor 5cdd2677…/imgproc 686a8558… 均与 pin 同字节）：
+- **getTextSize 返回值**：vendor 传隐藏 sret 于 x8、丢弃 x0、事后读 *x8；新库 packed 于 x0 返回且
+  从不写 x8 → vendor 读到未初始化栈（=全部标签矩形垃圾/3-of-10 PNG 离群的唯一来源）。
+  修复=纯 asm entry（在任何 C prologue 前 x8→x4、x30→x5，x0..x3/d0 不动，tail-branch）+ hidden
+  noinline helper：转发真实 Size 并恰好 8 字节容错写回调用者 x8 槽；失效 exit(94) fail-closed。
+  不用 >16B struct 返回法（会整块覆盖 *x8 连带 vendor 帧内 baseLine int）。
+- **putText Point 参数**：vendor x2=&Point，新库按 packed 解包（low32=x,high32=y）→ 文字原点=
+  被截断栈地址，所有历史输出从未有文字。修复=同名 C wrapper（寄存器布局两ABI一致，仅 x2
+  指针→packed 转换）；Scalar 两侧均在 x4 按引用（scalarToRawData 实证），不动；失效 exit(95)。
+- entry 反汇编合同（gcc-13 -O2 实编）：`bti c; mov x4,x8; mov x5,x30; b cvabi_gts_helper`，
+  符号 GLOBAL FUNC 16B 对齐；`bti c` 在非 BTI 映射上为 NOP，BTI 使能构建亦安全。
+- current-ABI 调用者：getTextSize 原样 packed 返回（不写未知 x8）、putText x2 透传——语义不变。
+
+**v4 shim 编译**（Orin aarch64 受控编译后定新 SHA，再更新 installer/makepkg/finalizer/updater pin）：
+```
+gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl -lpthread
+```
+
+**native current-ABI 参考回归（nabi-cvabi-test.cpp）**：
+```
+g++ -O2 -Wall -o nabi-cvabi-test nabi-cvabi-test.cpp $(pkg-config --cflags --libs opencv4)
+./nabi-cvabi-test                                      > /tmp/nabi-plain.txt
+LD_PRELOAD=$PWD/cvabi_wrap.so ./nabi-cvabi-test        > /tmp/nabi-shim.txt
+diff /tmp/nabi-plain.txt /tmp/nabi-shim.txt            # 必须为空（rc0）
+```
+覆盖：T1 getTextSize（font0/0.5/thick1，vendor 同参，Size+baseline）、T2 putText 渲染像素和
+（含 (0,0)/负坐标/(767,575)/越界 与 bottomLeftOrigin 两值）、T3 resize Size(0,0)+fx/fy→160x120
+断言、T4 Size(64,48)、T5/T6 rectangle 描边/填充。plain vs shim 全行逐字节一致=shim 对
+current-ABI 语义中性；每行 A* 为程序内断言。
+**old vendor ABI 回归**：exec lane 真板 10×非方(dog.jpg)+3×方(dog_640_640) 串行，新 shim 下预期
+10/10+3/3 确定性、全输出含正确文字几何（与 native getTextSize 参考对拍），NPU 检出坐标/置信度
+与旧基线不变；旧 90cdd734/6bdd685e 缺文字属受损渲染，不再作金标（PNG hash 允许变化）。
+
 **v3 硬化**（CODEX-CVABI-SHIPPING-REVIEW-v2）：全部远端读经 **process_vm_readv**（含诊断，
 零裸解引用）；caller **钉扎**=ctor 验证 /proc/self/exe==vendor 路径，未匹配一律 CURRENT
 透传（fail-closed）；3 个"异常"Rect 已定性=同 exe old-ABI 标签背景填充（t=-1,h=132，
