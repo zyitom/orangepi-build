@@ -1,0 +1,53 @@
+From: Orange Pi Zero 3W / Cubie A7Z CE maintenance
+Date: 2026-10-28
+Subject: [PATCH] ce: register the SS CTR implementation as "ss-ctr-aes" only
+
+The gcm and ccm templates require the CTR skcipher they spawn to have
+cra_blocksize == 1 (crypto/gcm.c crypto_gcm_create_common(), crypto/ccm.c).
+This driver registers its CTR implementation under the generic name
+"ctr(aes)" while declaring cra_blocksize = AES_BLOCK_SIZE (16). Generic
+name resolution therefore picks this implementation, and gcm(aes)/ccm(aes)
+template instantiation fails; userspace sees -ENOENT because the crypto
+manager does not propagate template creation errors.
+
+Register the implementation only under its driver name "ss-ctr-aes".
+Generic "ctr(aes)" users then get the software ctr template over
+aes-generic (blocksize 1), and explicit users can still allocate
+"ss-ctr-aes" by name. The driver name and the declared blocksize are
+unchanged.
+
+No control flow in this driver depends on cra_name (mode handling uses
+req_ctx->mode); the name rewrite is idempotent because a second call no
+longer matches "ctr(aes)".
+
+--- a/bsp/drivers/ce/sunxi_ce.c
++++ b/bsp/drivers/ce/sunxi_ce.c
+@@ -15,6 +15,7 @@
+ #include <linux/init.h>
+ #include <linux/module.h>
+ #include <linux/kernel.h>
++#include <linux/string.h>
+ #include <linux/spinlock.h>
+ #include <linux/errno.h>
+ #include <linux/interrupt.h>
+@@ -1262,6 +1263,20 @@
+ 	for (i = 0; i < ARRAY_SIZE(sunxi_ss_algs); i++) {
+ 		INIT_LIST_HEAD(&sunxi_ss_algs[i].alg.skcipher.base.cra_list);
+ 		SS_DBG("Add %s...\n", sunxi_ss_algs[i].alg.skcipher.base.cra_name);
++		/* Keep this implementation off the generic "ctr(aes)" name:
++		 * the gcm/ccm templates require the ctr skcipher they spawn to
++		 * have cra_blocksize == 1 (crypto/gcm.c crypto_gcm_create_common,
++		 * crypto/ccm.c), while this registration declares
++		 * AES_BLOCK_SIZE. Under the generic name this implementation
++		 * wins name resolution and makes those templates fail to
++		 * instantiate. Register it only as "ss-ctr-aes" so generic
++		 * users get the software ctr template over aes-generic, while
++		 * explicit users can still allocate "ss-ctr-aes".
++		 */
++		if (!strcmp(sunxi_ss_algs[i].alg.skcipher.base.cra_name,
++			    "ctr(aes)"))
++			strscpy(sunxi_ss_algs[i].alg.skcipher.base.cra_name,
++				"ss-ctr-aes", CRYPTO_MAX_ALG_NAME);
+ 		sunxi_ss_algs[i].alg.skcipher.base.cra_priority = SS_ALG_PRIORITY;
+ 		sunxi_ss_algs[i].alg.skcipher.base.cra_ctxsize = sizeof(ss_aes_ctx_t);
+ 		sunxi_ss_algs[i].alg.skcipher.base.cra_module = THIS_MODULE;
