@@ -1,0 +1,751 @@
+CE-HASH-SG-FIX-CANDIDATE-v5 (source lane zero3w-zcode-current-source, 2026-10-29)
+sun60iw2 CE v5 hash path: SG boundary / large-input / error-propagation fix.
+v5 = v4 design kept, Codex review round 3 applied:
+ - ss_hash_create_data_buf NULLs update_buf after the update_sg-failure kfree
+   (abort/destroy chains are now dangling-pointer free);
+ - save_tail: centralized err_free_buf exit (buf freed exactly once on every
+   path), ctx->tail_len committed only after all fallible steps;
+ - ss_hash_task_dma_addr_set(): hash-path 5-byte task field writer that
+   encodes a 0 DMA handle correctly (ce_task_addr_set() would fall into
+   virt_to_phys(NULL)); used for iv(md)/key(HMAC)/src(bounce)/dst(digest)
+   fields with the real saved handles; ss_hash_rng_ctrl_start() task
+   addressing kept legacy (inherited identity assumption, documented);
+ - final() HMAC branch NULLs save_hmac_data after kfree (no cross-arch
+   double-free with abort); update() returns -EINVAL cleanly on an aborted
+   (ctx==NULL) request; final() checks !req before ahash_request_ctx();
+ - reports corrected: PRE err init came from 0036 (old uninitialized claim
+   withdrawn); pre-task-map failures do NOT leave npackets untouched.
+
+Base: PRE = pristine CE source (v5/sunxi_ce_proc.c 51a93589...,
+sunxi_ce_proc_comm.c 892149a1..., sunxi_ce_proc.h 16e950a2...,
+sunxi_ce.c c4807b2f...) + applied chain 0035,0036,0037,0038,0039,
+0040(=P1a).  PRE full SHA256 (see REVIEW-v5.md):
+  v5/sunxi_ce_proc.c      2d2a4962313ebcf1667bd721a8d85d5ee0e5888c136be308459d375e229ddb52
+  sunxi_ce_proc_comm.c    cea0ff3999755586131e66c04fdb054d273d3d3daa48a81ef9bd8f54f37d01ea
+Hash path only.  Details in REVIEW-v5.md.
+Apply: patch -p1 --fuzz=0 < CE-HASH-SG-FIX-CANDIDATE-v5.patch (on top of the
+applied CE4+P1a chain, i.e. exactly the PRE state above).
+---
+--- a/bsp/drivers/ce/v5/sunxi_ce_proc.c
++++ b/bsp/drivers/ce/v5/sunxi_ce_proc.c
+@@ -1458,12 +1458,38 @@
+ }
+ #endif
+ 
+-u32 ss_hash_start(ss_hash_ctx_t *ctx, ss_aes_req_ctx_t *req_ctx, u32 len, u32 last)
++/* v5: encode a real DMA handle into a 5-byte task address field.  Unlike
++ * ce_task_addr_set(), a handle of 0 is a legitimate value here and is written
++ * as such instead of falling into the virt_to_phys(vir_addr==NULL) fallback.
++ * Field encoding mirrors ce_task_addr_set() exactly: 40-bit CE_ADDR_MASK and
++ * 5-byte store above 32 bits, 4-byte store below (dst[4] stays 0 from the
++ * descriptor memset, which ce_task_addr_get() reads as the 32-bit flag).
++ * Field width check: ce_task_addr_t fields are u8[5] = 40 bits >= 40-bit
++ * mask.  Hash path only; other algorithms keep ce_task_addr_set(). */
++static void ss_hash_task_dma_addr_set(dma_addr_t dma, u8 *dst)
++{
++	u64 phy = (u64)dma;
++
++	if (phy > 0xffffffff) {
++		phy &= CE_ADDR_MASK;
++		memcpy(dst, (void *)&phy, 5);
++	} else {
++		memcpy(dst, (void *)&phy, 4);
++	}
++}
++
++int ss_hash_start(ss_hash_ctx_t *ctx, ss_aes_req_ctx_t *req_ctx, u32 len, u32 last)
+ {
+ 	int ret = 0;
+ 	int flow = ctx->comm.flow;
+ 	u32 blk_size = ss_hash_blk_size(req_ctx->type);
+ 	char *digest = NULL;
++	char *bounce = NULL;
++	int src_nents;
++	size_t copied;
++	int md_mapped = 0, key_mapped = 0, bounce_mapped = 0, digest_mapped = 0;
++	dma_addr_t md_dma = 0, key_dma = 0, bounce_dma = 0, digest_dma = 0;
++	dma_addr_t task_dma = 0;
+ 	phys_addr_t phy_addr = 0;
+ 	ce_new_task_desc_t *task = (ce_new_task_desc_t *)&ss_dev->flows[flow].task;
+ #ifdef SS_TOTAL_DATALEN_ENABLE
+@@ -1476,16 +1502,113 @@
+ 		return 0;
+ 	}
+ 
++	/* v5 preflight: everything that can fail happens HERE, before
++	 * ss_new_task_desc_init(), ss_irq_enable(), npackets++, any DMA map
++	 * or other descriptor/ctx state advance - failures in this phase
++	 * leave the engine and ctx untouched.  The one later failure point,
++	 * the task map in the descriptor phase, leaves ctx->npackets advanced
++	 * (it is incremented during descriptor construction): harmless - it
++	 * only selects IV-continuation mode for the next packet, ctx->md is
++	 * unchanged and no data is processed.  A zero-length engine
++	 * submission is a caller bug: fail it explicitly instead of building
++	 * an empty task.  No v5 caller produces len==0: final() pads with
++	 * ss_hash_hw_padding()==SS_HASH_PAD_SIZE (nonzero even for an empty
++	 * message) and updates are length-guarded upstream. */
++	if (len == 0) {
++		SS_ERR("Invalid hash submission length 0\n");
++		return -EINVAL;
++	}
++
++	/* CE-HASH-SG-v4: linearize exactly the `len` bytes of THIS request
++	 * into one contiguous kmalloc'd lowmem buffer and submit it as a
++	 * single scatter entry.  This keeps the engine table at 1 entry for
++	 * every hash submission (AF_ALG feeds multi-entry 64KiB-class chunks,
++	 * which overflowed CE_SCATTERS_PER_TASK=8 and made the old chain
++	 * walk treat allocated-but-unfilled sg capacity as data), never
++	 * truncates input, and leaves req_ctx->dma_src as well as the
++	 * caller's sg chain completely untouched.  The bounce buffer is
++	 * kmalloc'd lowmem only (never vmalloc'd memory: dma_map_single()
++	 * explicitly rejects vmalloc addresses and the buffer goes through
++	 * the real DMA handle below).  On allocation, length-verification or
++	 * copy failure the request fails with -ENOMEM/-EINVAL and NO data is
++	 * processed. */
++	bounce = kmalloc(len, GFP_KERNEL);
++	if (bounce == NULL) {
++		SS_ERR("Failed to kmalloc(%u) hash bounce buffer\n", len);
++		return -ENOMEM;
++	}
++
++	/* CE-HASH-SG-v4: sg_nents_for_len() is the kernel-standard
++	 * non-mutating, length-validating entry count (ss_sg_cnt() would
++	 * sg_mark_end() the caller's chain; the custom v3 count helper is
++	 * replaced by this standard API). */
++	src_nents = sg_nents_for_len(req_ctx->dma_src.sg, len);
++	if (src_nents < 0) {
++		kfree(bounce);
++		return src_nents;
++	}
++	copied = sg_pcopy_to_buffer(req_ctx->dma_src.sg, src_nents, bounce, len, 0);
++	if (copied != len) {
++		/* Unreachable after sg_nents_for_len() - kept as an explicit
++		 * engine-preceding failure, never a silent short DMA. */
++		SS_ERR("sg copy got %zu of %u bytes\n", copied, len);
++		kfree(bounce);
++		return -EINVAL;
++	}
++
+ 	digest = kzalloc(SHA512_DIGEST_SIZE, GFP_KERNEL);
+ 	if (digest == NULL) {
+ 		SS_ERR("Failed to kmalloc(%d)\n", SHA512_DIGEST_SIZE);
++		kfree(bounce);
+ 		return -ENOMEM;
+ 	}
+ 
+-	ss_new_task_desc_init(task, flow);
++	/* CE-HASH-SG-v4: every map saves the real dma_map_single() handle
++	 * (dma_map_single is NOT a void API - it returns dma_addr_t), is
++	 * checked with dma_mapping_error(), is tracked with its own mapped
++	 * flag (never "handle != 0") and is unmap'd exactly once with the
++	 * same length and direction.  The src/dst descriptor entries carry
++	 * the real handles. */
++	md_dma = dma_map_single(&ss_dev->pdev->dev, ctx->md, ctx->md_size, DMA_TO_DEVICE);
++	if (dma_mapping_error(&ss_dev->pdev->dev, md_dma)) {
++		ret = -EIO;
++		goto err_unmap;
++	}
++	md_mapped = 1;
+ 
+-	ss_pending_clear(flow);
+-	ss_irq_enable(flow);
++#ifdef SS_HMAC_ENABLE
++	if (CE_METHOD_IS_HMAC(req_ctx->type)) {
++		key_dma = dma_map_single(&ss_dev->pdev->dev, ctx->key, ctx->key_size, DMA_TO_DEVICE);
++		if (dma_mapping_error(&ss_dev->pdev->dev, key_dma)) {
++			ret = -EIO;
++			goto err_unmap;
++		}
++		key_mapped = 1;
++	}
++#endif
++
++	bounce_dma = dma_map_single(&ss_dev->pdev->dev, bounce, len, DMA_TO_DEVICE);
++	if (dma_mapping_error(&ss_dev->pdev->dev, bounce_dma)) {
++		ret = -EIO;
++		goto err_unmap;
++	}
++	bounce_mapped = 1;
++
++	digest_dma = dma_map_single(&ss_dev->pdev->dev, digest, SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
++	if (dma_mapping_error(&ss_dev->pdev->dev, digest_dma)) {
++		ret = -EIO;
++		goto err_unmap;
++	}
++	digest_mapped = 1;
++
++	/* v5: descriptor construction - pure CPU-side writes, strictly BEFORE
++	 * the task TO_DEVICE map.  The flow irq is enabled only after the
++	 * task map succeeds (just before the engine start), so every failure
++	 * above this point needs no controller quiesce.  The IV and HMAC key
++	 * fields carry the real saved DMA handles (a 0 handle encodes
++	 * correctly via ss_hash_task_dma_addr_set) instead of the legacy
++	 * helpers' internal virt_to_phys. */
++	ss_new_task_desc_init(task, flow);
+ 
+ 	if (req_ctx->type == SS_METHOD_HMAC_SHA1)
+ 		ss_hmac_method_set(SS_METHOD_SHA1, task);
+@@ -1500,17 +1623,17 @@
+ 	phy_addr = virt_to_phys(task);
+ 	SS_DBG("Task addr, vir = 0x%px, phy = 0x%pa\n", task, &phy_addr);
+ 
+-	ss_hash_iv_set(ctx->md, ctx->md_size, task);
++	/* v5: IV field = the saved md_dma handle (ss_hash_iv_set() would
++	 * virt_to_phys internally; the handle is the address actually paired
++	 * with the unmap). */
++	ss_hash_task_dma_addr_set(md_dma, task->iv_addr);
+ 	if (ctx->npackets++)
+ 		ss_hash_iv_mode_set(1, task);
+ 
+-	dma_map_single(&ss_dev->pdev->dev, ctx->md, ctx->md_size, DMA_TO_DEVICE);
+-
+ #ifdef SS_HMAC_ENABLE
+ 	if (CE_METHOD_IS_HMAC(req_ctx->type)) {
+-		/* hamc_hash set key operation same as rng */
+-		ss_rng_key_set(ctx->key, ctx->key_size, task);
+-		dma_map_single(&ss_dev->pdev->dev, ctx->key, ctx->key_size, DMA_TO_DEVICE);
++		/* v5: key field = the saved key_dma handle. */
++		ss_hash_task_dma_addr_set(key_dma, task->key_addr);
+ 		ctx->comm.flags &= ~SS_FLAG_NEW_KEY;
+ 		phy_addr = virt_to_phys(ctx->key);
+ 		SS_DBG("key addr, vir = 0x%px, phy = 0x%pa\n", ctx->key, &phy_addr);
+@@ -1534,10 +1657,17 @@
+ #endif
+ 	}
+ 
+-	/* Prepare the src scatterlist */
+-	req_ctx->dma_src.nents = ss_sg_cnt(req_ctx->dma_src.sg, len);
+-	dma_map_sg(&ss_dev->pdev->dev, req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
+-	ss_sg_config(task->ce_sg, &req_ctx->dma_src, req_ctx->type, 0, len % blk_size, 1, SRC_FLAG);
++	/* Prepare the src scatterlist.
++	 * CE-HASH-SG-v4: one contiguous bounce entry replaces the old
++	 * dma_map_sg()/ss_sg_config() walk, whose return values were both
++	 * ignored.  src_len keeps the old tail semantics of the
++	 * ss_sg_config(hash_type=1) call: the DMA span covers len % blk_size
++	 * fewer bytes than the copied region, and the SS_HASH_HW_PADDING
++	 * block below still overwrites it with ctx->tail_len for last==1.
++	 * The descriptor carries the real bounce_dma handle captured from
++	 * dma_map_single() above. */
++	ss_hash_task_dma_addr_set(bounce_dma, task->ce_sg[0].src_addr);
++	task->ce_sg[0].src_len = len - (len % blk_size);
+ 
+ #ifdef SS_HASH_HW_PADDING
+ 	if (last == 1) {
+@@ -1554,7 +1684,7 @@
+ #endif
+ 
+ 	/* Prepare the dst scatterlist */
+-	ce_task_addr_set(digest, 0, task->ce_sg[0].dst_addr);
++	ss_hash_task_dma_addr_set(digest_dma, task->ce_sg[0].dst_addr);
+ 	task->ce_sg[0].dst_len = ctx->md_size;
+ 
+ 	if (last == 1) {
+@@ -1565,13 +1695,22 @@
+ 			task->ce_sg[0].dst_len  = SHA384_DIGEST_SIZE;
+ 	}
+ 
+-	dma_map_single(&ss_dev->pdev->dev, digest, SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
+ 	phy_addr = virt_to_phys(digest);
+ 	SS_DBG("digest addr, vir = 0x%px, phy = 0x%pa\n", digest, &phy_addr);
+ 
+-	/* Start CE controller. */
++	/* CE-HASH-SG-v4: task map is LAST - the descriptor is fully built
++	 * above.  This is the only map after which no other map can fail. */
++	task_dma = dma_map_single(&ss_dev->pdev->dev, task, sizeof(ce_new_task_desc_t), DMA_TO_DEVICE);
++	if (dma_mapping_error(&ss_dev->pdev->dev, task_dma)) {
++		ret = -EIO;
++		goto err_unmap;
++	}
++
++	/* Start CE controller.  The flow irq is enabled only now, after the
++	 * last failure point. */
++	ss_pending_clear(flow);
++	ss_irq_enable(flow);
+ 	init_completion(&ss_dev->flows[flow].done);
+-	dma_map_single(&ss_dev->pdev->dev, task, sizeof(ce_new_task_desc_t), DMA_TO_DEVICE);
+ 
+ 	ce_print_new_task_desc(task);
+ 	SS_DBG("Before CE, COMM_CTL: 0x%08x, ICR: 0x%08x\n", task->comm_ctl, ss_reg_rd(CE_REG_ICR));
+@@ -1582,23 +1721,33 @@
+ 		SS_ERR("Timed out\n");
+ 		ss_reset();
+ 		ret = -ETIMEDOUT;
++	} else {
++		/* CE-HASH-SG-v4: wait_for_completion_timeout() returns the
++		 * remaining jiffies (>0) on success, NOT a status.  Normalize
++		 * so 0 really means success - the digest copy and the
++		 * flow-error check below key off this. */
++		ret = 0;
+ 	}
+ 	ss_irq_disable(flow);
+ 
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(task), sizeof(ce_new_task_desc_t), DMA_TO_DEVICE);
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(digest), SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
+-	dma_unmap_sg(&ss_dev->pdev->dev, req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
++	/* CE-HASH-SG-v4 engine epilogue (linear success flow): reverse-order
++	 * unmap of every map with the exact handle/len/direction captured at
++	 * map time, each exactly once; the digest is CPU-read only AFTER its
++	 * FROM_DEVICE unmap below.  Covers success, timeout and flow-error
++	 * alike. */
++	dma_unmap_single(&ss_dev->pdev->dev, task_dma, sizeof(ce_new_task_desc_t), DMA_TO_DEVICE);
++	dma_unmap_single(&ss_dev->pdev->dev, digest_dma, SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
++	dma_unmap_single(&ss_dev->pdev->dev, bounce_dma, len, DMA_TO_DEVICE);
+ #ifdef SS_HMAC_ENABLE
+-	/* P1a: guard identical to the key map above (same #ifdef and the same
+-	 * CE_METHOD_IS_HMAC runtime condition); direction TO_DEVICE pairs the
+-	 * TO_DEVICE map.  Non-HMAC hashes no longer unmap an unmapped buffer. */
+-	if (CE_METHOD_IS_HMAC(req_ctx->type))
+-		dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->key),
+-				 ctx->key_size, DMA_TO_DEVICE);
++	/* P1a guard (same #ifdef and CE_METHOD_IS_HMAC condition as the key
++	 * map, now in the preflight phase); key_mapped==1 exactly when the
++	 * key was mapped. */
++	if (key_mapped)
++		dma_unmap_single(&ss_dev->pdev->dev, key_dma, ctx->key_size, DMA_TO_DEVICE);
+ #endif
+ 	/* P1a: md unmap direction TO_DEVICE pairs the TO_DEVICE map above
+ 	 * (the engine READS ctx->md as the IV state input). */
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->md), ctx->md_size, DMA_TO_DEVICE);
++	dma_unmap_single(&ss_dev->pdev->dev, md_dma, ctx->md_size, DMA_TO_DEVICE);
+ 
+ #ifdef SS_HASH_HW_PADDING
+ 	if (last == 1) {
+@@ -1610,19 +1759,49 @@
+ 	SS_DBG("After CE, dst data:\n");
+ 	ss_print_hex(digest, SHA512_DIGEST_SIZE, digest);
+ 
+-	if (ss_flow_err(flow)) {
++	/* CE-HASH-SG-v3: timeout and engine errors are propagated to the
++	 * caller instead of falling into the digest copy - ctx->md keeps its
++	 * previous value, so no request can observe a stale/initial-IV digest
++	 * reported as success (the old code returned 0 after a timeout that
++	 * did not set the flow-error bit). */
++	if (ret == 0 && ss_flow_err(flow)) {
+ 		SS_ERR("CE return error: %d\n", ss_flow_err(flow));
+-		kfree(digest);
+-		return -EINVAL;
++		ret = -EINVAL;
++	}
++
++	if (ret == 0) {
++		/* Backup the MD to ctx->md. */
++		memcpy(ctx->md, digest, ctx->md_size);
++
++		if (last == 0)
++			ctx->cnt += len;
+ 	}
+ 
+-	/* Backup the MD to ctx->md. */
+-	memcpy(ctx->md, digest, ctx->md_size);
++	kfree(bounce);
++	kfree(digest);
++	return ret;
+ 
+-	if (last == 0)
+-		ctx->cnt += len;
++err_unmap:
++	/* v5: pre-engine failure unwind, entered ONLY via the gotos above (the
++	 * success path returns before this label - no fallthrough).  The
++	 * engine was never started and the flow irq was never enabled at
++	 * these points; cnt and the HW-padding bookkeeping are untouched.
++	 * For the task-map failure ctx->npackets has already been advanced
++	 * during descriptor construction (harmless: IV-continuation mode
++	 * only, ctx->md unchanged, no data processed).  Unmap exactly what
++	 * succeeded, then free - bounce and digest are freed only after
++	 * their own unmaps. */
++	if (digest_mapped)
++		dma_unmap_single(&ss_dev->pdev->dev, digest_dma, SHA512_DIGEST_SIZE, DMA_FROM_DEVICE);
++	if (bounce_mapped)
++		dma_unmap_single(&ss_dev->pdev->dev, bounce_dma, len, DMA_TO_DEVICE);
++	if (key_mapped)
++		dma_unmap_single(&ss_dev->pdev->dev, key_dma, ctx->key_size, DMA_TO_DEVICE);
++	if (md_mapped)
++		dma_unmap_single(&ss_dev->pdev->dev, md_dma, ctx->md_size, DMA_TO_DEVICE);
++	kfree(bounce);
+ 	kfree(digest);
+-	return 0;
++	return ret;
+ }
+ 
+ void ss_load_iv(ss_aes_ctx_t *ctx, ss_aes_req_ctx_t *req_ctx,
+--- a/bsp/drivers/ce/sunxi_ce_proc_comm.c
++++ b/bsp/drivers/ce/sunxi_ce_proc_comm.c
+@@ -273,6 +273,9 @@
+ 	if (!ctx->update_sg) {
+ 		SS_ERR("Fail to kmalloc scatterlist\n");
+ 		kfree(ctx->update_buf);
++		/* v5: NULL the pointer - a later destroy/abort on this ctx must
++		 * not kfree the dangling update_buf a second time. */
++		ctx->update_buf = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -295,13 +298,41 @@
+ 	}
+ }
+ 
++/* CE-HASH-SG-v4: single owner of the per-request hash ctx teardown
++ * (req_ctx->ctx is kzalloc'd by ss_hash_init and was previously freed only by
++ * ss_hash_final - a failed update/one_req on the abort path of finup/digest or
++ * a plain update error leaked it, and a subsequent init() on the same request
++ * leaked it again).  Aborts release the update bounce/sg state, any HMAC
++ * reprocess buffer, the ctx itself, and NULL the pointer so neither a later
++ * final() nor a later init() can double-free or touch a dangling ctx.  Never
++ * called with the ctx already freed (final() checks req_ctx->ctx first). */
++static void ss_hash_req_ctx_abort(struct ahash_request *req)
++{
++	ss_aes_req_ctx_t *req_ctx = ahash_request_ctx(req);
++	ss_hash_ctx_t *ctx = req_ctx->ctx;
++
++	if (!ctx)
++		return;
++
++	ss_hash_destroy_data_buf(req);
++
++#if defined(SS_SUPPORT_CE_V3_1) && defined(SS_HMAC_ENABLE)
++	kfree(ctx->save_hmac_data);
++	ctx->save_hmac_data = NULL;
++#endif
++
++	kfree(ctx);
++	req_ctx->ctx = NULL;
++}
++
+ static int ss_hash_adjust_update_data(struct ahash_request *req)
+ {
+ 	ss_aes_req_ctx_t *req_ctx = ahash_request_ctx(req);
+ 	ss_hash_ctx_t *ctx = req_ctx->ctx;
+ 	s32 sg_cnt = 0;
+ 	s32 padlen = 0;
+-	int err;
++	size_t copied;
++	int err = 0;
+ 
+ 	SS_DBG("adjust update data, padlen = %d, update nbytes = %d\n", padlen, req->nbytes);
+ 	padlen = ctx->tail_len;
+@@ -315,8 +346,22 @@
+ 	memcpy(ctx->update_buf, ctx->pad, padlen);
+ 	memset(ctx->pad, 0, padlen);
+ 
+-	sg_cnt = ss_sg_cnt(req->src, req->nbytes);
+-	sg_copy_to_buffer(req->src, sg_cnt, ctx->update_buf + padlen, req->nbytes);
++	/* CE-HASH-SG-v4: sg_nents_for_len() replaces the mutating ss_sg_cnt()
++	 * (which sg_mark_end()s the caller's chain) for this hash-only copy,
++	 * and the copied byte count is checked - a short chain or short copy
++	 * is an explicit failure, never a silent partial rebase. */
++	sg_cnt = sg_nents_for_len(req->src, req->nbytes);
++	if (sg_cnt < 0) {
++		SS_ERR("sg chain shorter than update nbytes(%d)\n", req->nbytes);
++		ss_hash_destroy_data_buf(req);
++		return sg_cnt;
++	}
++	copied = sg_copy_to_buffer(req->src, sg_cnt, ctx->update_buf + padlen, req->nbytes);
++	if (copied != req->nbytes) {
++		SS_ERR("sg copy got %zu of %d bytes\n", copied, req->nbytes);
++		ss_hash_destroy_data_buf(req);
++		return -EINVAL;
++	}
+ 
+ 	sg_init_one(ctx->update_sg, ctx->update_buf, req->nbytes + padlen);
+ 
+@@ -346,10 +391,15 @@
+ 		req_ctx->dma_src.sg = req->src;
+ 
+ 	ret = ss_hash_start(ctx, req_ctx, req->nbytes, 0);
+-	if (ret < 0)
+-		SS_ERR("ss_hash_start fail(%d)\n", ret);
+-
+ 	ss_dev_unlock();
++	if (ret < 0) {
++		/* CE-HASH-SG-v4: engine failure aborts the request - release
++		 * the update bufs AND the per-request ctx (single teardown
++		 * owner), so a later init()/final() cannot leak or double-free. */
++		SS_ERR("ss_hash_start fail(%d)\n", ret);
++		ss_hash_req_ctx_abort(req);
++		return ret;
++	}
+ 	ss_hash_destroy_data_buf(req);
+ 	return ret;
+ }
+@@ -360,6 +410,7 @@
+ 	s8 *buf = NULL;
+ 	s32 sg_cnt = 0;
+ 	s32 taillen = 0;
++	size_t copied;
+ 	ss_aes_req_ctx_t *req_ctx = ahash_request_ctx(req);
+ 	ss_hash_ctx_t *ctx = req_ctx->ctx;
+ 	s32 padlen = ctx->tail_len;
+@@ -373,15 +424,17 @@
+ 
+ 	taillen = req->nbytes % ss_hash_blk_size(req_ctx->type);
+ 	SS_DBG("type: %d, mode: %d, len: %d, tail: %d\n", req_ctx->type, req_ctx->mode, req->nbytes, taillen);
+-	ctx->tail_len = taillen;
+ 	if (taillen == 0) {
+ #ifndef HMAC_DATA_RREPROCE_ENABLE
++		ctx->tail_len = taillen;
+ 		return err;  /* The package don't need to backup. */
+ #else
+ 		if (CE_METHOD_IS_HMAC(req_ctx->type))
+ 			ctx->hmac_all_data_len = req->nbytes + SHA1_BLOCK_SIZE;
+-		else
++		else {
++			ctx->tail_len = taillen;
+ 			return err;
++		}
+ 	} else {
+ 		if (CE_METHOD_IS_HMAC(req_ctx->type))
+ 			ctx->hmac_all_data_len = req->nbytes / ss_hash_blk_size(req_ctx->type) * 64
+@@ -389,6 +442,10 @@
+ #endif
+ 	}
+ 
++	/* v4: allocate BEFORE committing ctx->tail_len - a failed kmalloc must
++	 * leave ctx->tail_len (and therefore the next request's adjust path)
++	 * pointing at the PREVIOUS tail, not at a tail whose bytes were never
++	 * backed up into ctx->pad. */
+ 	buf = kmalloc(req->nbytes - padlen, GFP_KERNEL);
+ 	if (!buf) {
+ 		SS_ERR("Fail to kmalloc(%d)\n", req->nbytes - padlen);
+@@ -396,8 +453,27 @@
+ 		goto err0;
+ 	}
+ 
+-	sg_cnt = ss_sg_cnt(req->src, req->nbytes - padlen);
+-	sg_copy_to_buffer(req->src, sg_cnt, buf, req->nbytes - padlen); /* copy data from req->src to buf */
++	/* v5: sg_nents_for_len() replaces the mutating ss_sg_cnt() (which
++	 * sg_mark_end()s the caller's chain) for this hash-only copy, and the
++	 * copied byte count is checked - a short chain or short copy is an
++	 * explicit failure before the tail is trusted, never a silent partial
++	 * backup.  Both unwind via err_free_buf: buf is freed exactly once on
++	 * every path and ctx->tail_len is still untouched. */
++	sg_cnt = sg_nents_for_len(req->src, req->nbytes - padlen);
++	if (sg_cnt < 0) {
++		SS_ERR("sg chain shorter than %d bytes\n", req->nbytes - padlen);
++		err = sg_cnt;
++		goto err_free_buf;
++	}
++	copied = sg_copy_to_buffer(req->src, sg_cnt, buf, req->nbytes - padlen); /* copy data from req->src to buf */
++	if (copied != req->nbytes - padlen) {
++		SS_ERR("sg copy got %zu of %d bytes\n", copied, req->nbytes - padlen);
++		err = -EINVAL;
++		goto err_free_buf;
++	}
++
++	/* v5: commit the new tail only after every fallible step above. */
++	ctx->tail_len = taillen;
+ 	/* ctx->pad must hold the LAST 'taillen' bytes of the data this update
+ 	 * presents to the engine. Only the adjust path breaks: when a previous
+ 	 * tail existed (padlen > 0), ss_hash_adjust_update_data() rebased
+@@ -439,6 +515,9 @@
+ 	}
+ err1:
+ #endif
++err_free_buf:
++	/* v5: single exit that releases buf for every failure after its
++	 * allocation (and for the success path); err0 below never frees it. */
+ 	kfree(buf);
+ err0:
+ 	if (err)
+@@ -448,6 +527,9 @@
+ 
+ int ss_hash_update(struct ahash_request *req)
+ {
++	ss_aes_req_ctx_t *req_ctx;
++	int ret = 0;
++
+ 	if (!req) {
+ 		SS_ERR("Invalid parameter.\n");
+ 		return -EAGAIN;
+@@ -458,13 +540,28 @@
+ 		return 0;
+ 	}
+ 
+-	if (ss_hash_save_tail(req))
+-		return -ENOMEM;
++	req_ctx = ahash_request_ctx(req);
++	/* v5: a previous error aborted this request (per-request ctx freed and
++	 * NULLed) - fail cleanly like final() instead of dereferencing NULL. */
++	if (!req_ctx->ctx) {
++		SS_ERR("No per-request hash context (request aborted).\n");
++		return -EINVAL;
++	}
++
++	/* CE-HASH-SG-v4: propagate the real errno from save_tail (which can
++	 * also fail in ss_hash_adjust_update_data), not a blanket -ENOMEM;
++	 * a failed update aborts the per-request ctx (single teardown owner)
++	 * instead of leaking it to a later init()/abandonment. */
++	ret = ss_hash_save_tail(req);
++	if (ret) {
++		ss_hash_req_ctx_abort(req);
++		return ret;
++	}
+ 
+ 	SS_DBG("Flags: %#x, len = %d\n", req->base.flags, req->nbytes);
+ 	if (ss_dev->suspend) {
+ 		SS_ERR("SS has already suspend.\n");
+-		ss_hash_destroy_data_buf(req);
++		ss_hash_req_ctx_abort(req);
+ 		return -EAGAIN;
+ 	}
+ 
+@@ -475,16 +572,26 @@
+ int ss_hash_final(struct ahash_request *req)
+ {
+ 	int pad_len = 0;
+-	ss_aes_req_ctx_t *req_ctx = ahash_request_ctx(req);
++	int ret = 0;
++	ss_aes_req_ctx_t *req_ctx;
+ 	ss_hash_ctx_t *ctx;
+ 	struct scatterlist last = {0}; /* make a sg struct for padding data. */
+ 
++	/* v5: validate req before ahash_request_ctx(req) touches it. */
+ 	if (!req) {
+ 		SS_ERR("Invalid parameter.\n");
+ 		return -EAGAIN;
+ 	}
+ 
++	req_ctx = ahash_request_ctx(req);
+ 	ctx = req_ctx->ctx;
++	/* CE-HASH-SG-v4: init() was never called, or a previous error aborted
++	 * the request (ctx freed and NULLed).  Fail cleanly instead of
++	 * dereferencing NULL or double-freeing. */
++	if (!ctx) {
++		SS_ERR("No per-request hash context (init not called or request aborted).\n");
++		return -EINVAL;
++	}
+ 
+ 	if (!req->result) {
+ 		SS_ERR("Invalid result porinter.\n");
+@@ -501,6 +608,11 @@
+ 	SS_DBG("Pad len: %d\n", pad_len);
+ 	req_ctx->dma_src.sg = &last;
+ 	sg_init_table(&last, 1);
++	/* CE-HASH-SG-v3: the dev lock is taken for BOTH branches - the HMAC
++	 * reprocess branch also drives the engine, and the old code fell
++	 * through to ss_dev_unlock() without ever having locked on this
++	 * path. */
++	ss_dev_lock();
+ #ifdef HMAC_DATA_RREPROCE_ENABLE
+ 	if (CE_METHOD_IS_HMAC(req_ctx->type)) {
+ 		memcpy(ctx->save_hmac_data + SHA1_BLOCK_SIZE + req->nbytes - ctx->tail_len,
+@@ -510,8 +622,12 @@
+ 		sg_set_buf(&last, ctx->save_hmac_data, ctx->hmac_all_data_len);
+ 		SS_DBG("HMAC all data:\n");
+ 		ss_print_hex((s8 *)ctx->save_hmac_data, ctx->hmac_all_data_len, ctx->save_hmac_data);
+-		ss_hash_start(ctx, req_ctx, ctx->hmac_all_data_len, 1);
++		ret = ss_hash_start(ctx, req_ctx, ctx->hmac_all_data_len, 1);
++		/* v5: NULL after the free - ss_hash_req_ctx_abort() also releases
++		 * this buffer on the abort paths, so leaving a dangling pointer
++		 * here would be a double-free on configs where both run. */
+ 		kfree(ctx->save_hmac_data);
++		ctx->save_hmac_data = NULL;
+ 	} else
+ #endif
+ 	{
+@@ -519,13 +635,31 @@
+ 		SS_DBG("Padding data:\n");
+ 		ss_print_hex((s8 *)ctx->pad, pad_len, ctx->pad);
+ 
+-		ss_dev_lock();
+ #ifdef SS_HASH_HW_PADDING_ALIGN_CASE
+ 		if (ctx->tail_len == 0)
+-			ss_hash_start(ctx, req_ctx, pad_len, 0);
++			ret = ss_hash_start(ctx, req_ctx, pad_len, 0);
+ 		else
+ #endif
+-			ss_hash_start(ctx, req_ctx, pad_len, 1);
++			ret = ss_hash_start(ctx, req_ctx, pad_len, 1);
++	}
++
++	if (ret < 0) {
++		/* CE-HASH-SG-v4: engine failure - quiesce the same way the
++		 * success path does (the no-op v5 ss_sha_final/ctrl_stop
++		 * hooks are kept for teardown parity), release the lock, then
++		 * abort the per-request ctx through the single teardown owner
++		 * and return the error WITHOUT copying any (stale/initial-IV)
++		 * digest into req->result.  ss_hash_start has already disabled
++		 * the flow irq and undone all of its DMA maps (ss_reset() on
++		 * timeout). */
++		SS_ERR("ss_hash_start(final) fail(%d)\n", ret);
++		ss_sha_final();
++		ctx->tail_len = 0;
++		ss_check_sha_end();
++		ss_ctrl_stop();
++		ss_dev_unlock();
++		ss_hash_req_ctx_abort(req);
++		return ret;
+ 	}
+ 
+ 	ss_sha_final();
+@@ -558,26 +692,43 @@
+ 		ss_hash_swap(req->result, ctx->md_size);
+ #endif
+ 
+-	if (ctx)
+-		kfree(ctx);
++	/* CE-HASH-SG-v4: free the per-request ctx and NULL req_ctx->ctx so a
++	 * later request on this req_ctx cannot touch a dangling pointer
++	 * (non-NULL guaranteed by the guard at the top). */
++	kfree(ctx);
++	req_ctx->ctx = NULL;
+ 
+ 	return 0;
+ }
+ 
+ int ss_hash_finup(struct ahash_request *req)
+ {
+-	ss_hash_update(req);
++	int ret = 0;
++
++	/* CE-HASH-SG-v4: a failed update must not fall through to final(),
++	 * which would digest stale/initial-IV state and report success. */
++	ret = ss_hash_update(req);
++	if (ret)
++		return ret;
+ 	return ss_hash_final(req);
+ }
+ 
+ int ss_hash_digest(struct ahash_request *req)
+ {
++	int ret = 0;
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
+-	crypto_ahash_reqtfm(req)->init(req);
++	ret = crypto_ahash_reqtfm(req)->init(req);
+ #else
+-	crypto_ahash_init(req);
++	ret = crypto_ahash_init(req);
+ #endif
+-	ss_hash_update(req);
++	/* CE-HASH-SG-v4: init failure (the kzalloc of the per-request ctx in
++	 * ss_hash_init) must stop here - update/final on a NULL req_ctx->ctx
++	 * would dereference NULL (final() also guards ctx==NULL itself). */
++	if (ret)
++		return ret;
++	ret = ss_hash_update(req);
++	if (ret)
++		return ret;
+ 	return ss_hash_final(req);
+ }
+ 
+--- a/bsp/drivers/ce/sunxi_ce_proc.h
++++ b/bsp/drivers/ce/sunxi_ce_proc.h
+@@ -42,8 +42,19 @@
+ 
+ int ss_rng_get_random(struct crypto_rng *tfm, u8 *rdata, u32 dlen, u32 trng);
+ 
++/* CE-HASH-SG-v4: on v5 the signature is int - callers check ret < 0 and must
++ * receive the negative errno (-ENOMEM/-EINVAL/-EIO/-ETIMEDOUT) that the v5
++ * ss_hash_start returns.  SS_SUPPORT_CE_V5 is defined above by
++ * sunxi_ce_cdev.h (CONFIG_ARCH_* gated), so non-v5 CE versions keep their
++ * original u32 prototype and their own u32 definitions - no cross-version
++ * type conflict is introduced. */
++#ifdef SS_SUPPORT_CE_V5
++int ss_hash_start(ss_hash_ctx_t *ctx,
++		ss_aes_req_ctx_t *req_ctx, u32 len, u32 last);
++#else
+ u32 ss_hash_start(ss_hash_ctx_t *ctx,
+ 		ss_aes_req_ctx_t *req_ctx, u32 len, u32 last);
++#endif
+ 
+ irqreturn_t sunxi_ss_irq_handler(int irq, void *dev_id);
+ 

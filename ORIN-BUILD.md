@@ -34,6 +34,19 @@
   Zero Image `31643c6c…`、config `d18d9b85…`、P1 `192ec1c1…`；A7Z Image
   `a545ca66…`、config `ff930a56…`、P1 `071e1ef7…`（明细见
   `GCM-OPTION3-BUILD-RESULT` / `CE4-ZERO-IMAGE-QA` / `CE4-BOARD` 报告）。
+- **CE hash SG 补丁入库（2026-10-29，源码级，未部署）**：CE v5 hash 路径
+  SG 边界/大输入/错误传播修复已入两仓 userpatches：Zero
+  `0040-ce-hash-sg-boundary-error-propagation.patch`、A7Z
+  `0041-ce-hash-sg-boundary-error-propagation.patch`（同体，
+  SHA256 `3ac6372ef41859e4715ba816ae73465cde41995579a271321b292fcfec79384d`）。
+  已通过 **PRIVATE AArch64 gcc-11.4 compile-only gate（rc=0/0 warnings，
+  POST 3 SHA 与批文件匹配；见 exec `CE-PRIVATE-COMPILE-RESULT.md`）**——
+  私有编译不是运行验收。**板上仍是 acl2（ce4+P1a 链，未含该补丁）；
+  正式 acl3 build/board/image 尚未开始/完成**。可复现板测工具（待板验）：
+  `scripts/rc/ce-hash-kat-v8.py` + `scripts/rc/README-ce-hash-kat.md` +
+  guardrail `scripts/rc/test_ce_hash_kat_v8_mock.py`（guardrail 不是板测）。
+  旧 sunxi-uart.c remove 候选为本 kernel 死代码（板上实际 uart-ng，
+  CONFIG_AW_UART_NG=y），不入产品；uart-ng 封闭路径由 exec 受控测试中。
 - 源码补丁 commit：Zero 0038 `957fa34`；A7Z 0039 `1ce8aea`。safe updater 与其
   测试已入 Zero 权威仓 commit `5a1924c`：`scripts/rc/ce4_image_updater.py`
   `76173f73a134328b2b7af57e37fb2af50e429026b8b3199db13c2160e0d1d0d1`、
