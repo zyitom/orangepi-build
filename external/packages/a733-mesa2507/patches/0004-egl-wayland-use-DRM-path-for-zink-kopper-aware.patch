@@ -1,0 +1,59 @@
+--- a/src/egl/drivers/dri2/platform_wayland.c
++++ b/src/egl/drivers/dri2/platform_wayland.c
+@@ -2850,6 +2850,11 @@
+ 
+    .SetSurfaceCreateInfo = kopperSetSurfaceCreateInfo,
+ };
++static const __DRIextension *kopper_loader_extensions[] = {
++   &kopper_loader_extension.base,
++   &image_lookup_extension.base,
++   NULL,
++};
+ static EGLBoolean
+ dri2_initialize_wayland_drm(_EGLDisplay *disp)
+ {
+@@ -2915,18 +2920,23 @@
+    dri2_dpy->is_render_node =
+       drmGetNodeTypeFromFd(dri2_dpy->fd_render_gpu) == DRM_NODE_RENDER;
+ 
+-   dri2_dpy->driver_name = loader_get_driver_for_fd(dri2_dpy->fd_render_gpu);
++   if (disp->Options.Zink)
++      dri2_dpy->driver_name = strdup("zink");
++   else
++      dri2_dpy->driver_name = loader_get_driver_for_fd(dri2_dpy->fd_render_gpu);
+    if (dri2_dpy->driver_name == NULL) {
+       _eglError(EGL_BAD_ALLOC, "DRI2: failed to get driver name");
+       goto cleanup;
+    }
+ 
+-   dri2_dpy->loader_extensions = dri2_loader_extensions;
+    if (!dri2_load_driver(disp)) {
+       _eglError(EGL_BAD_ALLOC, "DRI2: failed to load driver");
+       goto cleanup;
+    }
+ 
++   dri2_dpy->loader_extensions = dri2_dpy->kopper ? kopper_loader_extensions
++                                                  : dri2_loader_extensions;
++
+    if (!dri2_create_screen(disp))
+       goto cleanup;
+ 
+@@ -2970,7 +2980,8 @@
+    /* Fill vtbl last to prevent accidentally calling virtual function during
+     * initialization.
+     */
+-   dri2_dpy->vtbl = &dri2_wl_display_vtbl;
++   dri2_dpy->vtbl = dri2_dpy->kopper ? &dri2_wl_kopper_display_vtbl
++                                     : &dri2_wl_display_vtbl;
+ 
+    return EGL_TRUE;
+ 
+@@ -3112,7 +3123,7 @@
+ EGLBoolean
+ dri2_initialize_wayland(_EGLDisplay *disp)
+ {
+-   if (disp->Options.ForceSoftware || disp->Options.Zink)
++   if (disp->Options.ForceSoftware)
+       return dri2_initialize_wayland_swrast(disp);
+    else
+       return dri2_initialize_wayland_drm(disp);

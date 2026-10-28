@@ -7,9 +7,10 @@ a time). This file is the complete input set; everything is hash-pinned.
 - https://snapshot.ubuntu.com/ubuntu/20250901T000000Z/pool/main/m/mesa/mesa_25.0.7.orig.tar.xz
   sha256 592272df3cf01e85e7db300c449df5061092574d099da275d19e97ef0510f8a6
   (debian.tar.xz dfaff063094eb86d3a04e188caa8ed2bc85048a2e81a0c59ea86641b826fae98 — packaging only, not needed)
-- Apply ../patches/0001..0004 in order (`patch -p1 --fuzz=0`), then verify
-  the two source gates in ../PATCHES-MANIFEST.md (zink_screen.c 44b52215…,
-  platform_wayland.c bf7bb601…).
+- Apply patches/0001..0004 in order (`patch -p1 --fuzz=0` — the patches/
+  directory is a sibling of this file inside external/packages/a733-mesa2507/),
+  then verify the two source gates in PATCHES-MANIFEST.md (zink_screen.c
+  44b52215…, platform_wayland.c bf7bb601…).
 
 ## 2. Configure (exact flags of the validated R3 build)
 ```

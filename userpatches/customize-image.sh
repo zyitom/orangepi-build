@@ -477,10 +477,12 @@ Main "$@"
 if [[ -d /opt/rc-extra-debs ]]; then
 	shopt -s nullglob
 	debs=(/opt/rc-extra-debs/*.deb)
-	[ ${#debs[@]} -gt 0 ] && dpkg -i "${debs[@]}" || echo "RC-EXTRA dpkg failed"
+	# Fail-stop: staged private debs MUST install (build aborts via
+	# customize_image rc propagation). An absent/empty staging dir never
+	# reaches this line (guarded above), so default builds are unaffected.
+	if [ ${#debs[@]} -gt 0 ]; then dpkg -i "${debs[@]}" || { echo "RC-EXTRA dpkg FAILED (aborting build)"; exit 1; }; fi
 	for t in /opt/rc-extra-debs/cvabi-shim-pkg-*.tar.gz; do
-		d=$(tar -tzf "$t" | head -1 | cut -d/ -f1)
-		tar -xzf "$t" -C /tmp && bash "/tmp/$d/install-cvabi-shim.sh" || echo "RC-EXTRA shim install failed: $t"
+		echo "RC-EXTRA shim deferred to finalize-rc-image.sh (post-pack): $t"
 	done
 	shopt -u nullglob
 	# keep the staging dir if the shim tar is still present (install failed):
