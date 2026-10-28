@@ -26,6 +26,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 #include <limits.h>
+#include <stdlib.h>
 
 static ssize_t safe_read_self(void *dst, const void *src, size_t len)
 {
@@ -34,17 +35,17 @@ static ssize_t safe_read_self(void *dst, const void *src, size_t len)
     return process_vm_readv(getpid(), &l, 1, &r, 1, 0);
 }
 
-/* pinned main-executable identity */
-static int g_exe_ok;               /* ctor verified /proc/self/exe == vendor app */
+/* coarse path guard only (launcher yolo-launch.sh provides the real
+ * SHA-256 identity pin of vendor exe + OpenCV libs before exec). */
+static int g_exe_ok;
 static void pin_ctor(void) __attribute__((constructor));
 static void pin_ctor(void)
 {
-    char exe[512], tgt[] = "/opt/yolov5/yolov5";
+    char exe[PATH_MAX], real_t[PATH_MAX];
     ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
     if (n <= 0) return;
     exe[n] = 0;
-    char real_t[512];
-    if (!realpath(tgt, real_t)) return;
+    if (!realpath("/opt/yolov5/yolov5", real_t)) return;
     g_exe_ok = (strcmp(exe, real_t) == 0);
     dprintf(2, "[cvabi] ctor: exe=%s pinned_target=%s match=%d\n", exe, real_t, g_exe_ok);
 }
@@ -56,20 +57,11 @@ static enum caller_kind classify(void *ra)
     if (!g_exe_ok) return CK_CURRENT;              /* not the pinned launcher */
     if (dladdr(ra, &info) == 0 || !info.dli_fname || !info.dli_fname[0])
         return CK_CURRENT;                          /* unknown -> fail-closed */
-    if ((uintptr_t)info.dli_fbase != 0) {
-        /* main exe module has dli_fbase == our own link_map base only when RA
-         * lies in the executable; compare against dladdr of a known main-exe
-         * address: use &main via weak trick -> simpler: main exe is the module
-         * whose name matches the pinned target. */
-    }
-    char real_f[512];
+    char real_f[PATH_MAX], real_t[PATH_MAX];
     if (!realpath(info.dli_fname, real_f)) return CK_CURRENT;
-    char real_t[512];
     if (!realpath("/opt/yolov5/yolov5", real_t)) return CK_CURRENT;
     return (strcmp(real_f, real_t) == 0) ? CK_OLD : CK_CURRENT;
 }
-
-static int dim_ok(int32_t v) { return v > -1000000 && v < 1000000; }
 
 /* ---- cv::resize(InputArray, OutputArray, Size<int>, fx, fy, interp) ---- */
 typedef void (*resize_fn)(const void *, const void *, uint64_t, double, double, int);
@@ -130,7 +122,7 @@ void _ZN2cv9rectangleERKNS_17_InputOutputArrayENS_5Rect_IiEERKNS_7Scalar_IdEEiii
                    (int)x3, (int)x4, (int)x5);
             return;
         }
-        Dl_info di;
+        Dl_info di = {0};
         const char *mod = (dladdr(ra, &di) && di.dli_fname) ? di.dli_fname : "?";
         dprintf(2, "[cvabi] rect OLD INVALID ptr=%p RAW x0=%lx x1=%lx x2=%lx x3=%lx x4=%lx x5=%lx x6=%lx RA=%p mod=%s+%ld\n",
                 (void *)(uintptr_t)x1, (unsigned long)x0, (unsigned long)x1,
