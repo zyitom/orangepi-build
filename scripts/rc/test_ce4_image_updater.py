@@ -748,6 +748,69 @@ class TestLauncherAndVersions(Base):
         res = upd.run(cfg, self.ops, execute=True)
         self.assertEqual(res["status"], "complete")
 
+    def test_launcher_source_mutated_after_preflight(self):
+        # pre-mount preflight hashes the source OK; a mutation before the
+        # in-mount read must fail on the BYTES hash BEFORE any boot/status
+        # write (no reliance on post-write rejection)
+        cfg = self.acl_cfg(launcher=True)
+        mutated = set()
+
+        def mutate_on_first_mount(mnt):
+            if mnt not in mutated:
+                mutated.add(mnt)
+                write(self.launcher_src, b"TAMPERED-LAUNCHER\n")
+        self.ops.hooks.append(mutate_on_first_mount)
+        self.expect_fail_for(cfg, "new launcher bytes sha != pinned")
+        # no prepared state, no image-tree mutation
+        self.assertFalse(os.path.exists(os.path.join(self.fx.backup, "state.json")))
+        self.assertEqual(snapshot(self.fx.new_root), snapshot(self.fx.old_root))
+
+    def test_dryrun_wrong_base_version_no_launcher(self):
+        # explicit base version is validated even when launcher opts are absent
+        cfg = self.acl_cfg(launcher=False)
+        cfg = dataclasses.replace(cfg, expected_base_version="1.0.2+ce4.acl9")
+        before_img = upd.sha256_file(self.fx.new_img)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=False)
+        self.assertIn("not the expected base version", str(cm.exception))
+        self.assertEqual(upd.sha256_file(self.fx.new_img), before_img)
+        self.assertEqual(self.ops.mounts, {})
+        self.assertFalse(os.path.exists(os.path.join(self.fx.backup, "state.json")))
+
+    def test_dryrun_status_symlink_rejected_launcher_mode(self):
+        self.acl_cfg(launcher=True)
+        lp = os.path.join(self.fx.new_root, "var/lib/dpkg/status")
+        os.unlink(lp)
+        os.symlink("/etc/passwd", lp)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(self.fx.cfg and self._cfg_launcher(), self.ops, execute=False)
+        self.assertIn("target is a symlink", str(cm.exception))
+        self.assertEqual(self.ops.mounts, {})
+        self.assert_no_writes()
+
+    def test_dryrun_status_symlink_rejected_base_version_only(self):
+        self.acl_cfg(launcher=False)
+        lp = os.path.join(self.fx.new_root, "var/lib/dpkg/status")
+        os.unlink(lp)
+        os.symlink("/etc/passwd", lp)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(self._cfg_base_only(), self.ops, execute=False)
+        self.assertIn("target is a symlink", str(cm.exception))
+        self.assertEqual(self.ops.mounts, {})
+        self.assert_no_writes()
+
+    def _cfg_launcher(self):
+        return dataclasses.replace(
+            self.fx.cfg, expected_version="1.0.2+ce4.acl1",
+            expected_base_version="1.0.2+ce4",
+            expected_old_launcher_sha=sha(self.OLD_LAUNCHER),
+            new_launcher_source=self.launcher_src,
+            new_launcher_sha=sha(self.NEW_LAUNCHER))
+
+    def _cfg_base_only(self):
+        return dataclasses.replace(self.fx.cfg, expected_version="1.0.2+ce4.acl1",
+                                   expected_base_version="1.0.2+ce4")
+
     # helper on this class only
     def expect_fail_for(self, cfg, needle):
         with self.assertRaises(upd.UpdaterError) as cm:
