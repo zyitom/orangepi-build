@@ -16,8 +16,17 @@ trap 'rm -rf "$STAGE" "$VRF"' EXIT
 mkdir -p "$STAGE/$OUT"
 cp "$SRC_DIR/cvabi_wrap.so" "$SRC_DIR/yolo-launch.sh" "$SRC_DIR/install-cvabi-shim.sh" "$SRC_DIR/cvabi-wrap.c" "$STAGE/$OUT/"
 cat > "$STAGE/$OUT/README.txt" <<'RDOC'
-Private CVABI shim package (binary NOT board-run yet; historical live tests
-117/120/122 were earlier binaries). Install on board:
+Private CVABI shim package.
+cvabi_wrap.so is the SAME pinned binary (SHA edb9a654...) that already passed
+live Zero board tests (RC0, evidence 117/120/122); this package REUSES that
+verified binary unchanged — do NOT recompile it. What is NEW in each package
+is the package set itself and the bundled yolo-launch.sh; NEITHER the new
+package tar nor the new launcher has been board-run at generation time.
+Acceptance of a generated package/launcher is tracked by the external
+acceptance report (source-lane PATCH-REVIEW / lane state + exec-lane board
+evidence) and must never be assumed from this static build.
+
+Install on board:
   sudo bash install-cvabi-shim.sh
 (verifies all pins incl. vendor exe + OpenCV full SHAs, unique backup, atomic
 install of OUR two files only; isolated testing: CVABI_ROOT/CVABI_DEST).

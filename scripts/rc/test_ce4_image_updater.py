@@ -600,5 +600,162 @@ class TestNegatives(Base):
         self.assertIn("different inputs", str(cm.exception))
 
 
+class TestLauncherAndVersions(Base):
+    """ACL/NPU successor extension: version whitelist, opt-in base version,
+    opt-in launcher self-update.  All mount ops stay stubbed (FakeOps)."""
+
+    OLD_LAUNCHER = b"OLD-LAUNCHER-SCRIPT\n"
+    NEW_LAUNCHER = b"#!/bin/bash\nNEW-LAUNCHER-SCRIPT\n"
+
+    def setUp(self):
+        super().setUp()
+        self._orig_pins = dict(upd.LAUNCHER_PIN_TABLE)
+        # fake pin contents hashed to the values the table will require
+        self.pin_contents = {
+            "opt/yolov5/yolov5": b"FAKE-VENDOR-EXE",
+            "opt/yolov5/cvabi_wrap.so": b"FAKE-SHIM-SO",
+            "lib/libopencv_core.so.4.5": b"FAKE-CORE",
+            "lib/libopencv_imgproc.so.4.5": b"FAKE-IMGPROC",
+        }
+        upd.LAUNCHER_PIN_TABLE.clear()
+        upd.LAUNCHER_PIN_TABLE.update(
+            {rel: sha(data) for rel, data in self.pin_contents.items()})
+        self.launcher_src = os.path.join(self.tmpdir, "new-launcher.sh")
+        write(self.launcher_src, self.NEW_LAUNCHER)
+
+    def tearDown(self):
+        upd.LAUNCHER_PIN_TABLE.clear()
+        upd.LAUNCHER_PIN_TABLE.update(self._orig_pins)
+        super().tearDown()
+
+    def acl_cfg(self, launcher: bool):
+        # successor run: clean 1.0.2+ce4 image copy -> 1.0.2+ce4.acl1
+        for root in (self.fx.old_root, self.fx.new_root):
+            p = os.path.join(root, "var/lib/dpkg/status")
+            Path(p).write_bytes(Path(p).read_bytes().replace(
+                b"Version: 1.0.2+ce3", b"Version: 1.0.2+ce4"))
+            # pin files must pre-exist in BOTH trees so the clean-base-copy
+            # invariant is not the thing under test here
+            for rel, data in self.pin_contents.items():
+                write(os.path.join(root, rel), data)
+            if launcher:
+                write(os.path.join(root, "opt/yolov5/yolo-launch.sh"),
+                      self.OLD_LAUNCHER)
+        self.deb_control["Version"] = "1.0.2+ce4.acl1"
+        return dataclasses.replace(
+            self.fx.cfg, expected_version="1.0.2+ce4.acl1",
+            expected_base_version="1.0.2+ce4",
+            expected_old_launcher_sha=sha(self.OLD_LAUNCHER) if launcher else None,
+            new_launcher_source=self.launcher_src if launcher else None,
+            new_launcher_sha=sha(self.NEW_LAUNCHER) if launcher else None)
+
+    def test_acl1_launcher_success(self):
+        cfg = self.acl_cfg(launcher=True)
+        res = upd.run(cfg, self.ops, execute=True)
+        self.assertEqual(res["status"], "complete")
+        new = self.fx.new_root + ".mounted"
+        lp = os.path.join(new, "opt/yolov5/yolo-launch.sh")
+        self.assertEqual(Path(lp).read_bytes(), self.NEW_LAUNCHER)
+        self.assertEqual(os.stat(lp).st_mode & 0o777, 0o755)
+        status = Path(new, "var/lib/dpkg/status").read_bytes()
+        self.assertIn(b"Version: 1.0.2+ce4.acl1\n", status)
+        self.assertNotIn(b"Version: 1.0.2+ce4\n", status.replace(
+            b"Version: 1.0.2+ce4.acl1\n", b""))
+        st = json.loads(Path(self.fx.backup, "state.json").read_text())
+        self.assertEqual(st["launcher"]["before"], sha(self.OLD_LAUNCHER))
+        self.assertEqual(st["launcher"]["after"], sha(self.NEW_LAUNCHER))
+        self.assertEqual(st["launcher"]["rel"], "opt/yolov5/yolo-launch.sh")
+        self.assertEqual(st["launcher"]["pins"],
+                         upd.LAUNCHER_PIN_TABLE)
+        self.assertEqual(st["inputs"]["base_version"], "1.0.2+ce4")
+
+    def test_acl1_dry_run_verifies_target(self):
+        cfg = self.acl_cfg(launcher=True)
+        res = upd.run(cfg, self.ops, execute=False)
+        self.assertEqual(res["status"], "dry-run-ok")
+        self.assertEqual(res["launcher"]["before"], sha(self.OLD_LAUNCHER))
+        self.assertEqual(res["launcher"]["target_version_seen"], "1.0.2+ce4")
+        self.assertEqual(self.ops.mounts, {})   # read-only mount fully cleaned
+        self.assert_no_writes()
+
+    def test_acl1_version_only_success(self):
+        cfg = self.acl_cfg(launcher=False)
+        res = upd.run(cfg, self.ops, execute=True)
+        self.assertEqual(res["status"], "complete")
+        new = self.fx.new_root + ".mounted"
+        self.assertIn(b"Version: 1.0.2+ce4.acl1\n",
+                      Path(new, "var/lib/dpkg/status").read_bytes())
+        self.assertIsNone(res["launcher"])
+
+    def test_version_whitelist_rejects(self):
+        for bad in ("1.0.2+ce9", "1.0.2+ce4.acl", "1.0.2+ce4.aclX",
+                    "1.0.2+ce5", "1.0.2+ce4acl1"):
+            cfg = dataclasses.replace(self.fx.cfg, expected_version=bad)
+            with self.assertRaises(upd.UpdaterError) as cm:
+                upd.run(cfg, self.ops, execute=False)
+            self.assertIn("unexpected version", str(cm.exception))
+        self.assert_no_writes()
+
+    def test_base_version_mismatch(self):
+        cfg = self.acl_cfg(launcher=False)
+        cfg = dataclasses.replace(cfg, expected_base_version="1.0.2+ce4.acl9")
+        self.expect_fail_for(cfg, "not the expected base version")
+        self.assert_no_writes()
+
+    def test_default_derivation_still_ce3_message(self):
+        # opt-in absent: wrong target version must still fail with the
+        # historical CE3-derivation message (old behaviour unchanged)
+        p = os.path.join(self.fx.new_root, "var/lib/dpkg/status")
+        Path(p).write_bytes(Path(p).read_bytes().replace(
+            b"Version: 1.0.2+ce3", b"Version: 1.0.2+ce9"))
+        self.expect_fail_for(self.fx.cfg, "is not the CE3 version")
+        self.assert_no_writes()
+
+    def test_launcher_pin_mismatch(self):
+        cfg = self.acl_cfg(launcher=True)
+        upd.LAUNCHER_PIN_TABLE["opt/yolov5/cvabi_wrap.so"] = "f" * 64
+        self.expect_fail_for(cfg, "launcher pin mismatch: opt/yolov5/cvabi_wrap.so")
+        self.assert_no_writes()
+
+    def test_launcher_target_symlink_rejected(self):
+        cfg = self.acl_cfg(launcher=True)
+        os.unlink(os.path.join(self.fx.new_root, "opt/yolov5/yolo-launch.sh"))
+        os.symlink("/etc/passwd", os.path.join(self.fx.new_root, "opt/yolov5/yolo-launch.sh"))
+        self.expect_fail_for(cfg, "target is a symlink")
+        self.assert_no_writes()
+
+    def test_launcher_old_sha_mismatch(self):
+        cfg = self.acl_cfg(launcher=True)
+        cfg = dataclasses.replace(cfg, expected_old_launcher_sha="e" * 64)
+        self.expect_fail_for(cfg, "target launcher sha")
+        self.assert_no_writes()
+
+    def test_launcher_source_sha_mismatch(self):
+        cfg = self.acl_cfg(launcher=True)
+        cfg = dataclasses.replace(cfg, new_launcher_sha="d" * 64)
+        self.expect_fail_for(cfg, "new launcher source sha != pinned")
+        self.assert_no_writes()
+
+    def test_launcher_opts_partial_rejected(self):
+        cfg = dataclasses.replace(self.fx.cfg,
+                                  expected_old_launcher_sha="a" * 64)
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=False)
+        self.assertIn("together", str(cm.exception))
+
+    def test_expect_fail_for(self):  # helper sanity: success cfg passes itself
+        cfg = self.acl_cfg(launcher=True)
+        res = upd.run(cfg, self.ops, execute=True)
+        self.assertEqual(res["status"], "complete")
+
+    # helper on this class only
+    def expect_fail_for(self, cfg, needle):
+        with self.assertRaises(upd.UpdaterError) as cm:
+            upd.run(cfg, self.ops, execute=True)
+        if needle:
+            self.assertIn(needle, str(cm.exception))
+        return str(cm.exception)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

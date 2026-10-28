@@ -53,6 +53,13 @@
   Orin 上 rev3 工具当前文件名为 `ce4_image_updater.rev3.py`（`76173f73…`），
   交付 `scripts/rc` 的 canonical 以 `5a1924c` 为准（exec 终审同步，旧文件留
   backup）。**不要使用旧 unsafe bash updater，也不要把旧 967 工具当最新入口。**
+  **2026-10-28T16:07Z 更新（源码轮，待 Codex 审 diff 与 rc）**：canonical 工具
+  最小扩展支持后继版本（+ce4.aclN 白名单、opt-in `--expected-base-version`、
+  opt-in launcher 三参自更新；原 33 测试全过 + 新 12 = 45 OK rc0）。新 hash：
+  `ce4_image_updater.py`=`441690b8ef0dd9979cd6b1453c5f134eff53e0bee3090d2df4558f7cf03ed258`、
+  `test_ce4_image_updater.py`=`029c9551242c42b18afa9c396b6296c1e92c4913c13fef883c1378a522efb46e`。
+  上行 `76173f73/6f06f2e2` 为 CE4 历史交付记录，保持原字节不覆写。方案/args/
+  测试 rc 见 lane 目录 FOLLOWUP-TOOL-REVIEW.md；exec 物理验证待 Codex 审核。
 - 验收（现有 strict QA 未改）：容器内先用 `sha256sum` 核对 QA/packager/deb/img，
   再
   `qa-rc-image.sh <board> <img> <imgSHA> <ImageSHA> <configSHA> <P1SHA> <deb> <packager>`；

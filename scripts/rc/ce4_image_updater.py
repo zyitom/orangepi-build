@@ -58,6 +58,37 @@ PROTECTED_BOOT = (
 UIMAGE_LOAD = 0x41000000
 UIMAGE_OS, UIMAGE_ARCH, UIMAGE_TYPE, UIMAGE_COMP = 5, 2, 2, 0
 
+# Successor version whitelist: the ORIGINAL CE3->CE4 transition (+ce4) and the
+# opt-in ACL/NPU successor line (+ce4.aclN).  Nothing else is accepted.
+_VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\+ce4(?:\.acl[0-9]+)?")
+
+
+def valid_version(v: str) -> bool:
+    return _VERSION_RE.fullmatch(v) is not None
+
+
+# Launcher self-update (opt-in): the ONLY non-dpkg file this tool may rewrite.
+# The pin table below mirrors the identity pins INSIDE the tracked launcher
+# (yolo-launch.sh v2.2); the source of truth for those values stays there.
+# Tests substitute this module constant; production keeps these values.
+LAUNCHER_REL = "opt/yolov5/yolo-launch.sh"
+LAUNCHER_PIN_TABLE = {
+    "opt/yolov5/yolov5":
+        "5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1",
+    "opt/yolov5/cvabi_wrap.so":
+        "edb9a65400ce9fc6d657bc9ef9880437eaae80c0460ea74952387ff81599b474",
+    "lib/libopencv_core.so.4.5":
+        "89641cd004221797c3f02cc8fd8f31189de7fedfb518db2c2c99dc9d7ec8e375",
+    "lib/libopencv_imgproc.so.4.5":
+        "686a8558599ca301bc669a2e3ffccfd50035cd3bacf0fe85b22d20d137adb7b6",
+}
+
+
+def launcher_update_requested(cfg: "Config") -> bool:
+    return any(o is not None for o in
+               (cfg.expected_old_launcher_sha, cfg.new_launcher_source,
+                cfg.new_launcher_sha))
+
 
 class UpdaterError(RuntimeError):
     pass
@@ -645,6 +676,15 @@ class Config:
     kver: str = KVER_DEFAULT
     partition_index: int = 1
     expected_start_lba: int = 65536
+    # opt-in: explicit predecessor version inside the target image (e.g.
+    # "1.0.2+ce4" for the acl1 successor).  None keeps the historical
+    # CE3 derivation unchanged: expected_version.replace("+ce4", "+ce3").
+    expected_base_version: str | None = None
+    # opt-in launcher self-update: all three must be given together.  Only
+    # LAUNCHER_REL may be written; no tar extraction, no other path.
+    expected_old_launcher_sha: str | None = None
+    new_launcher_source: str | None = None
+    new_launcher_sha: str | None = None
 
     def fingerprint(self) -> dict:
         return {
@@ -657,6 +697,9 @@ class Config:
             "version": self.expected_version,
             "p1_sha": self.expected_p1_sha,
             "kver": self.kver,
+            "base_version": self.expected_base_version,
+            "launcher_old_sha": self.expected_old_launcher_sha,
+            "launcher_new_sha": self.new_launcher_sha,
         }
 
 
@@ -667,8 +710,25 @@ def validate_config(cfg: Config) -> None:
                  "expected_config_sha", "expected_p1_sha"):
         require(re.fullmatch(r"[0-9a-f]{64}", getattr(cfg, name)) is not None,
                 f"{name} must be full 64-hex")
-    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\+ce4", cfg.expected_version) is not None,
+    require(valid_version(cfg.expected_version),
             f"unexpected version: {cfg.expected_version}")
+    if cfg.expected_base_version is not None:
+        require(valid_version(cfg.expected_base_version),
+                f"unexpected base version: {cfg.expected_base_version}")
+        require(cfg.expected_base_version != cfg.expected_version,
+                "base version equals target version")
+    if launcher_update_requested(cfg):
+        require(all(o is not None for o in
+                    (cfg.expected_old_launcher_sha, cfg.new_launcher_source,
+                     cfg.new_launcher_sha)),
+                "launcher update requires --expected-old-launcher-sha, "
+                "--new-launcher-source and --new-launcher-sha together")
+        for name in ("expected_old_launcher_sha", "new_launcher_sha"):
+            require(re.fullmatch(r"[0-9a-f]{64}", getattr(cfg, name) or "") is not None,
+                    f"{name} must be full 64-hex when launcher update is requested")
+        require(cfg.expected_old_launcher_sha != cfg.new_launcher_sha,
+                "old and new launcher sha are identical: nothing to update")
+        require_regular_abs(cfg.new_launcher_source, "new-launcher-source")
     require_dir_abs(cfg.newroot, "newroot")
     require_dir_abs(cfg.oldroot, "oldroot")
     require_regular_abs(cfg.image, "image", os.path.join(cfg.newroot, "images"))
@@ -808,6 +868,43 @@ def _package_stanza_version(status_path: str, pkg: str) -> str:
     raise UpdaterError(f"package {pkg} not found in status")
 
 
+def _expected_base_version(cfg: Config) -> str:
+    if cfg.expected_base_version is not None:
+        return cfg.expected_base_version
+    return cfg.expected_version.replace("+ce4", "+ce3")
+
+
+def _verify_launcher_prereqs(mounted: MountedImage, cfg: Config) -> dict:
+    """Read-only verification of the opt-in launcher self-update prereqs.
+
+    Verifies, on the mounted TARGET image: the existing launcher is a guarded
+    regular file matching --expected-old-launcher-sha; the vendor/OpenCV/shim
+    files the launcher pins match the pin table (usrmerge-correct read via
+    resolve_in_mount, st_dev confined to the mount); and the dpkg status
+    version matches the expected base version.  No write happens here.
+    """
+    lp = guarded_existing(mounted, LAUNCHER_REL)
+    before = sha256_file(lp)
+    require(before == cfg.expected_old_launcher_sha,
+            f"target launcher sha {before} != expected old {cfg.expected_old_launcher_sha}")
+    pins: dict[str, str] = {}
+    for rel, want in LAUNCHER_PIN_TABLE.items():
+        real = resolve_in_mount(mounted.mnt, rel)
+        require(os.path.isfile(real), f"pin target missing: {rel}")
+        require(mounted.ops.st_dev(real) == mounted.ops.st_dev(mounted.mnt),
+                f"pin st_dev differs from mount root: {rel}")
+        got = sha256_file(real)
+        require(got == want, f"launcher pin mismatch: {rel}")
+        pins[rel] = got
+    ver = _package_stanza_version(os.path.join(mounted.mnt, "var/lib/dpkg/status"), PKG)
+    require(ver != cfg.expected_version,
+            f"target status already has {ver!r}; refusing blind write")
+    require(ver == _expected_base_version(cfg),
+            f"target status version {ver!r} is not the expected base version")
+    return {"rel": LAUNCHER_REL, "before": before, "pins": pins,
+            "target_version_seen": ver}
+
+
 def run(cfg: Config, ops: Ops, execute: bool) -> dict:
     validate_config(cfg)
     image_sha = sha256_file(cfg.image)
@@ -846,6 +943,12 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
         ops.check_privileges()
     work = tempfile.mkdtemp(prefix="ce4work-")
     try:
+        launcher_source_ok = False
+        if launcher_update_requested(cfg):
+            # host-side source prereq, verified before anything is mounted
+            require(sha256_file(cfg.new_launcher_source) == cfg.new_launcher_sha,
+                    "new launcher source sha != pinned")
+            launcher_source_ok = True
         payload = read_deb(cfg.deb, work, cfg.kver)
         require(payload.control.get("Package") == PKG,
                 f"deb package {payload.control.get('Package')!r} != {PKG}")
@@ -870,6 +973,14 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
         verify_uimage(uimage_src, cfg.expected_image_sha)
 
         if not execute:
+            if launcher_update_requested(cfg):
+                # dry-run still verifies every target-side prereq, read-only
+                with MountedImage(ops, cfg.image, start, length, read_only=True) as ro:
+                    lres = _verify_launcher_prereqs(ro, cfg)
+                return {"status": "dry-run-ok", "mode": mode, "image_sha": image_sha,
+                        "partition": {"start": start, "length": length},
+                        "deb": payload.control, "launcher": lres,
+                        "uimage": {"source": uimage_src, "sha256": cfg.expected_uimage_sha}}
             return {"status": "dry-run-ok", "mode": mode, "image_sha": image_sha,
                     "partition": {"start": start, "length": length},
                     "deb": payload.control, "uimage": {"source": uimage_src,
@@ -895,8 +1006,14 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                 os.path.join(new.mnt, "var/lib/dpkg/status"), PKG)
             require(pre_versions["new"] != cfg.expected_version,
                     f"target status already has {pre_versions['new']!r}; refusing blind write")
-            require(pre_versions["new"] == cfg.expected_version.replace("+ce4", "+ce3"),
-                    f"target status version {pre_versions['new']!r} is not the CE3 version")
+            base_expected = _expected_base_version(cfg)
+            if cfg.expected_base_version is None:
+                require(pre_versions["new"] == base_expected,
+                        f"target status version {pre_versions['new']!r} is not the CE3 version")
+            else:
+                require(pre_versions["new"] == base_expected,
+                        f"target status version {pre_versions['new']!r} is not the "
+                        f"expected base version {base_expected!r}")
             with open(os.path.join(base.mnt,
                                    f"var/lib/dpkg/info/{PKG}.md5sums"), "rb") as f:
                 old_table = parse_md5_table(f.read())
@@ -921,6 +1038,16 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
             # static md5 consistency of the CURRENT image, before any write:
             # exactly the six generated indices may pre-exist as mismatches
             _verify_md5(new, base, image_table, old_table, cfg.kver)
+            launcher_info: dict | None = None
+            launcher_bytes: bytes | None = None
+            if launcher_update_requested(cfg):
+                launcher_info = _verify_launcher_prereqs(new, cfg)
+                with open(cfg.new_launcher_source, "rb") as f:
+                    launcher_bytes = f.read()
+                require(launcher_source_ok and
+                        sha256_file(cfg.new_launcher_source) == cfg.new_launcher_sha,
+                        "new launcher source sha != pinned (recheck after read)")
+                require(launcher_bytes, "new launcher source is empty")
             _write_state(state_path, {"version": 1, "phase": "prepared",
                                       "inputs": fp, "mode": mode,
                                       "pre": pre, "pre_version": pre_versions["new"]})
@@ -953,11 +1080,22 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                 else:
                     atomic_copy(src, target)
             atomic_write(guard_target(new, "var/lib/dpkg/status"), new_status)
+            if launcher_bytes is not None:
+                # opt-in launcher self-update: single guarded file, atomic,
+                # 0755, no md5 table rewrite (not dpkg-managed)
+                atomic_write(guard_target(new, LAUNCHER_REL), launcher_bytes, mode=0o755)
 
             # ---- post verification ----
             verify_uimage(guarded_existing(new, "boot/uImage"), cfg.expected_image_sha)
             require(_package_stanza_version(status_path, PKG) == cfg.expected_version,
                     "status version mismatch after write")
+            if launcher_info is not None:
+                lpost = guarded_existing(new, LAUNCHER_REL)
+                require(sha256_file(lpost) == cfg.new_launcher_sha,
+                        "launcher post-write sha mismatch")
+                require(stat.S_IMODE(os.stat(lpost).st_mode) == 0o755,
+                        "launcher post-write mode != 0755")
+                launcher_info["after"] = cfg.new_launcher_sha
             new_table = parse_md5_table(payload.md5_raw)
             md5_failures = _verify_md5(new, base, new_table, old_table, cfg.kver)
 
@@ -998,10 +1136,11 @@ def run(cfg: Config, ops: Ops, execute: bool) -> dict:
                                   "mode": mode, "pre_version": pre_versions["new"],
                                   "post_image_sha": post_sha,
                                   "md5_generated_index_failures": md5_failures,
-                                  "p1_depmod_path": p1})
+                                  "p1_depmod_path": p1,
+                                  "launcher": launcher_info})
         return {"status": "complete", "mode": mode, "post_image_sha": post_sha,
                 "sidecar": sidecar, "md5_failures": md5_failures,
-                "p1_depmod_path": p1}
+                "p1_depmod_path": p1, "launcher": launcher_info}
     finally:
         try:
             work_mounted = ops.is_mount(work)
@@ -1037,6 +1176,16 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--kver", default=KVER_DEFAULT)
     ap.add_argument("--partition", dest="partition_index", type=int, default=1)
     ap.add_argument("--expected-start-lba", type=int, default=65536)
+    ap.add_argument("--expected-base-version", default=None,
+                    help="opt-in explicit predecessor version in the target "
+                         "(default: historical CE3 derivation unchanged)")
+    ap.add_argument("--expected-old-launcher-sha", default=None,
+                    help="opt-in launcher update: required current sha of "
+                         "opt/yolov5/yolo-launch.sh (all three launcher opts together)")
+    ap.add_argument("--new-launcher-source", default=None,
+                    help="opt-in launcher update: host file with the new launcher bytes")
+    ap.add_argument("--new-launcher-sha", default=None,
+                    help="opt-in launcher update: sha256 the new launcher source must have")
     ap.add_argument("--execute", action="store_true",
                     help="actually mount and write (default: static preflight only)")
     return ap
