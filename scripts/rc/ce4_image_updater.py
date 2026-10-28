@@ -1,0 +1,1058 @@
+#!/usr/bin/env python3
+"""ce4_image_updater.py -- fail-closed offline updater for the CE4 RC images.
+
+Replaces ONLY the kernel payload inside an already-assembled CE4 image copy:
+  boot/vmlinux-$KVER, boot/System.map-$KVER, boot/config-$KVER, boot/uImage,
+  /var/lib/dpkg/info/linux-image-current-sun60iw2.md5sums,
+  /var/lib/dpkg/status (Version + Installed-Size of that one package).
+
+Design rules (from the 2026-10-28 host-write incident):
+  * Never trust an empty/foreign mount: every mount is created by this tool on
+    its own loop device, and mount identity is proven through findmnt (SOURCE)
+    and losetup (BACK-FILE/OFFSET/SIZELIMIT) before anything is written.
+  * MBR partition offset is parsed from the image, never hard-coded; the
+    expected start LBA is only a cross-check.
+  * No writes before all preflight/mount/content checks pass.  Each target is
+    re-guarded immediately before its atomic write: resolved inside the mount
+    root, parent st_dev == mount st_dev, mount still active on our loop.
+  * No assert() for security checks (asserts vanish under -O); explicit
+    UpdaterError failures.
+  * Cleanup only removes resources this process created (its own mountpoint
+    dirs, loop devices, temp dirs) and never masks the primary error.
+  * No postinst/depmod/initramfs/finalizer is executed.
+
+Test hook: the `Ops` interface is stubbed by test_ce4_image_updater.py for
+logic tests.  Real loop/mount execution must be reviewed and run by the exec
+lane inside a privileged arm64 container.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import dataclasses
+import errno
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path, PurePosixPath
+
+KVER_DEFAULT = "6.6.98-rt58-sun60iw2"
+PKG = "linux-image-current-sun60iw2"
+SECTOR = 512
+GENERATED_INDEX = (
+    "modules.dep", "modules.dep.bin", "modules.alias",
+    "modules.alias.bin", "modules.symbols", "modules.symbols.bin",
+)
+PROTECTED_BOOT = (
+    "boot/uInitrd", "boot/uInitrd-{kv}", "boot/initrd.img-{kv}",
+    "boot/boot.scr", "boot/boot.cmd", "boot/orangepiEnv.txt", "boot/boot.bmp",
+    "lib/modules/{kv}/extra/pvrsrvkm.ko",
+)
+UIMAGE_LOAD = 0x41000000
+UIMAGE_OS, UIMAGE_ARCH, UIMAGE_TYPE, UIMAGE_COMP = 5, 2, 2, 0
+
+
+class UpdaterError(RuntimeError):
+    pass
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise UpdaterError(msg)
+
+
+# --------------------------------------------------------------------------- #
+# hashing / paths
+# --------------------------------------------------------------------------- #
+def sha256_file(path: str, limit: int | None = None) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(1 << 20) if limit is None else f.read(min(1 << 20, limit))
+            if not chunk:
+                break
+            h.update(chunk)
+            if limit is not None:
+                limit -= len(chunk)
+                if limit <= 0:
+                    break
+    return h.hexdigest()
+
+
+def md5_file(path: str) -> str:
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def realpath(p: str) -> str:
+    return os.path.realpath(os.path.abspath(p))
+
+
+def inside(path: str, root: str) -> bool:
+    try:
+        return os.path.commonpath([realpath(path), realpath(root)]) == realpath(root)
+    except ValueError:
+        return False
+
+
+def require_regular_abs(path: str, what: str, root: str | None = None) -> str:
+    require(os.path.isabs(path), f"{what}: must be an absolute path: {path!r}")
+    require(os.path.lexists(path), f"{what}: does not exist: {path}")
+    require(not os.path.islink(path), f"{what}: symlink not accepted: {path}")
+    st = os.stat(path)
+    require(stat.S_ISREG(st.st_mode), f"{what}: not a regular file: {path}")
+    require(not (stat.S_ISBLK(st.st_mode) or stat.S_ISCHR(st.st_mode)),
+            f"{what}: block/char device not accepted")
+    require(st.st_size > 0, f"{what}: empty file: {path}")
+    if root is not None:
+        require(inside(path, root), f"{what}: not under {root}: {path}")
+    return realpath(path)
+
+
+def require_dir_abs(path: str, what: str) -> str:
+    require(os.path.isabs(path), f"{what}: must be absolute: {path!r}")
+    require(os.path.isdir(path) and not os.path.islink(path),
+            f"{what}: not a real directory: {path}")
+    return realpath(path)
+
+
+def _write_all(fd: int, data: bytes) -> None:
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        require(n > 0, "short write")
+        view = view[n:]
+
+
+def atomic_write(path: str, data: bytes, mode: int = 0o644, uid: int = 0, gid: int = 0) -> None:
+    d = os.path.dirname(path)
+    fd, tmp = tempfile.mkstemp(prefix=".ce4tmp.", dir=d)
+    try:
+        try:
+            os.fchmod(fd, mode)
+            if os.geteuid() == 0:
+                os.fchown(fd, uid, gid)
+            _write_all(fd, data)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(tmp, path)
+        dfd = os.open(d, os.O_DIRECTORY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+
+
+def atomic_copy(src: str, dst: str, mode: int = 0o644) -> None:
+    d = os.path.dirname(dst)
+    fd, tmp = tempfile.mkstemp(prefix=".ce4tmp.", dir=d)
+    try:
+        try:
+            os.fchmod(fd, mode)
+            if os.geteuid() == 0:
+                os.fchown(fd, 0, 0)
+            with open(src, "rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    _write_all(fd, chunk)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.replace(tmp, dst)
+        dfd = os.open(d, os.O_DIRECTORY)
+        try:
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+
+
+# --------------------------------------------------------------------------- #
+# MBR
+# --------------------------------------------------------------------------- #
+def parse_mbr_partition(image: str, index: int) -> tuple[int, int]:
+    require(index in (1, 2, 3, 4), "partition index must be 1..4")
+    size = os.stat(image).st_size
+    require(size >= SECTOR, "image smaller than one sector")
+    with open(image, "rb") as f:
+        mbr = f.read(SECTOR)
+    require(len(mbr) == SECTOR and mbr[510:512] == b"\x55\xaa", "bad MBR signature")
+    e = mbr[446 + (index - 1) * 16: 446 + index * 16]
+    ptype = e[4]
+    status = e[0]
+    lba = int.from_bytes(e[8:12], "little")
+    nsec = int.from_bytes(e[12:16], "little")
+    require(status in (0x00, 0x80), f"partition {index}: bad status {status:#x}")
+    require(ptype == 0x83, f"partition {index}: not Linux 0x83 (type {ptype:#x})")
+    require(lba > 0 and nsec > 0, f"partition {index}: zero lba/sectors")
+    start = lba * SECTOR
+    length = nsec * SECTOR
+    require(start + length <= size, f"partition {index}: beyond image end")
+    require(start >= SECTOR, "partition starts inside MBR")
+    return start, length
+
+
+# --------------------------------------------------------------------------- #
+# ops / mounts
+# --------------------------------------------------------------------------- #
+def run_checked(argv: list[str], what: str) -> subprocess.CompletedProcess:
+    cp = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if cp.returncode != 0:
+        raise UpdaterError(f"{what} failed rc={cp.returncode}: {' '.join(argv)}\n"
+                           f"stdout={cp.stdout.strip()}\nstderr={cp.stderr.strip()}")
+    return cp
+
+
+class Ops:
+    """Real system operations.  Tests subclass/replace this."""
+
+    def losetup_attach(self, image: str, offset: int, sizelimit: int, read_only: bool) -> str:
+        argv = ["losetup", "--find", "--show"]
+        if read_only:
+            argv.append("-r")
+        argv += ["-o", str(offset), "--sizelimit", str(sizelimit), image]
+        return run_checked(argv, "losetup attach").stdout.strip()
+
+    def losetup_detach(self, loop: str) -> None:
+        if os.path.exists(loop):
+            run_checked(["losetup", "-d", loop], "losetup detach")
+
+    def mount(self, loop: str, mnt: str, read_only: bool) -> None:
+        opts = "ro,noload" if read_only else "rw"
+        run_checked(["mount", "-o", opts, loop, mnt], "mount")
+
+    def umount(self, mnt: str) -> None:
+        run_checked(["umount", mnt], "umount")
+
+    def findmnt(self, mnt: str) -> tuple[str, str, str]:
+        cp = run_checked(["findmnt", "-n", "-o", "SOURCE,FSTYPE,OPTIONS", "--target", mnt],
+                         "findmnt")
+        parts = cp.stdout.strip().split(None, 2)
+        require(len(parts) == 3, f"findmnt: unexpected output: {cp.stdout!r}")
+        return parts[0], parts[1], parts[2]
+
+    def loop_backfile(self, loop: str) -> tuple[str, int, int]:
+        cp = run_checked(["losetup", "--list", "--json", "--output",
+                          "NAME,BACK-FILE,OFFSET,SIZELIMIT", loop], "losetup list")
+        try:
+            dev = json.loads(cp.stdout)["loopdevices"][0]
+            return dev["back-file"], int(dev["offset"]), int(dev["sizelimit"])
+        except (KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
+            raise UpdaterError(f"losetup list: cannot parse: {exc}: {cp.stdout!r}") from exc
+
+    def check_privileges(self) -> None:
+        require(os.geteuid() == 0,
+                "--execute needs root inside a privileged container (loop/mount)")
+
+    def is_mount(self, path: str) -> bool:
+        return os.path.ismount(path)
+
+    def st_dev(self, path: str) -> int:
+        return os.stat(path).st_dev
+
+
+class MountedImage:
+    """Owns exactly one loop device and one mountpoint; cleans up only those."""
+
+    def __init__(self, ops: Ops, image: str, start: int, length: int, read_only: bool):
+        self.ops = ops
+        self.image = image
+        self.offset = start
+        self.sizelimit = length
+        self.read_only = read_only
+        self.loop: str | None = None
+        self.mnt: str | None = None
+        self._mounted = False
+        self._created_dir: str | None = None
+        self.cleanup_errors: list[str] = []
+        self.leftovers: list[str] = []
+
+    def __enter__(self) -> "MountedImage":
+        self.loop = self.ops.losetup_attach(self.image, self.offset, self.sizelimit,
+                                            self.read_only)
+        require(isinstance(self.loop, str) and self.loop.startswith("/dev/loop"),
+                f"losetup returned unexpected device: {self.loop!r}")
+        self.mnt = tempfile.mkdtemp(prefix="ce4mnt-")
+        self._created_dir = os.path.abspath(self.mnt)
+        try:
+            self.ops.mount(self.loop, self.mnt, self.read_only)
+            self._mounted = True
+            self.verify_identity()
+        except BaseException as exc:
+            self.close(suppress=True)
+            self.report_cleanup(exc)
+            raise
+        return self
+
+    def verify_identity(self) -> None:
+        require(self.loop is not None and self.mnt is not None, "mount not initialised")
+        require(self.ops.is_mount(self.mnt), f"not a mountpoint: {self.mnt}")
+        require(not os.path.islink(self.mnt), f"mountpoint is a symlink: {self.mnt}")
+        src, fstype, opts = self.ops.findmnt(self.mnt)
+        require(realpath(src) == realpath(self.loop),
+                f"findmnt source {src!r} is not our loop {self.loop!r}")
+        require(fstype == "ext4", f"unexpected filesystem {fstype!r}")
+        oset = set(opts.split(","))
+        if self.read_only:
+            require("ro" in oset, f"base mount not read-only: {opts!r}")
+            require("noload" in oset or "norecovery" in oset,
+                    f"base mount lacks noload/norecovery: {opts!r}")
+        else:
+            require("rw" in oset and "ro" not in oset,
+                    f"target mount not rw: {opts!r}")
+        back, off, lim = self.ops.loop_backfile(self.loop)
+        require(realpath(back) == realpath(self.image),
+                f"loop back-file {back!r} is not image {self.image!r}")
+        require(off == self.offset and lim == self.sizelimit,
+                f"loop offset/sizelimit mismatch ({off},{lim}) != ({self.offset},{self.sizelimit})")
+        require(self.ops.st_dev(self.mnt) != self.ops.st_dev("/"),
+                "mountpoint st_dev equals host root: refusing to write")
+
+    def _loop_is_ours(self) -> bool:
+        if not self.loop:
+            return False
+        try:
+            back, off, lim = self.ops.loop_backfile(self.loop)
+        except Exception as exc:  # noqa: BLE001
+            self.cleanup_errors.append(f"cannot verify loop {self.loop}: {exc}")
+            return False
+        return (realpath(back) == realpath(self.image)
+                and off == self.offset and lim == self.sizelimit)
+
+    def _finish_cleanup(self, errs: list[str], leftovers: list[str], suppress: bool) -> None:
+        self.cleanup_errors = errs
+        self.leftovers = leftovers
+        if errs or leftovers:
+            msg = "; ".join(errs + [f"LEFTOVER {x}" for x in leftovers])
+            if not suppress:
+                raise UpdaterError("cleanup failed: " + msg)
+
+    def report_cleanup(self, exc: BaseException | None = None) -> None:
+        for e in self.cleanup_errors:
+            print(f"CE4-UPDATER-CLEANUP-ERROR: {e}", file=sys.stderr)
+            if exc is not None:
+                with contextlib.suppress(Exception):
+                    exc.add_note(f"cleanup error: {e}")
+        for x in self.leftovers:
+            print(f"CE4-UPDATER-CLEANUP-LEFTOVER: {x}", file=sys.stderr)
+            if exc is not None:
+                with contextlib.suppress(Exception):
+                    exc.add_note(f"leftover resource: {x}")
+
+    def close(self, suppress: bool) -> None:
+        errs: list[str] = list(self.cleanup_errors)
+        leftovers: list[str] = list(self.leftovers)
+        # Phase 1: unmount first, and never continue to detach/remove if it
+        # still looks mounted.  Deleting a still-mounted rw image directory
+        # would recursively delete the whole filesystem.  Check is_mount even
+        # when mount() reported failure, in case it actually mounted.
+        if self.mnt:
+            try:
+                mounted_now = self.ops.is_mount(self.mnt)
+            except Exception as exc:  # noqa: BLE001
+                errs.append(f"is_mount {self.mnt} failed: {exc}")
+                mounted_now = True
+            if mounted_now:
+                try:
+                    self.ops.umount(self.mnt)
+                except Exception as exc:  # noqa: BLE001
+                    errs.append(f"umount {self.mnt} failed: {exc}")
+                try:
+                    still = self.ops.is_mount(self.mnt)
+                except Exception as exc:  # noqa: BLE001
+                    errs.append(f"is_mount {self.mnt} failed: {exc}")
+                    still = True
+                if still:
+                    leftovers.append(f"MOUNTED {self.mnt} (loop {self.loop}, image {self.image})")
+                    # keep BOTH the mountpoint and the loop device
+                    self._finish_cleanup(errs, leftovers, suppress)
+                    return
+            self._mounted = False
+        # Phase 2: detach only when confirmed unmounted and the loop still
+        # belongs to this exact input.
+        if self.loop:
+            if self._loop_is_ours():
+                try:
+                    self.ops.losetup_detach(self.loop)
+                    self.loop = None
+                except Exception as exc:  # noqa: BLE001
+                    errs.append(f"detach {self.loop} failed: {exc}")
+                    leftovers.append(f"LOOP {self.loop} (image {self.image})")
+            else:
+                leftovers.append(f"LOOP {self.loop} NOT detached (ownership unverified)")
+        # Phase 3: remove only our own mkdtemp directory, only when it is
+        # empty, not a mountpoint and not a symlink.  Never recurse.
+        if self.mnt:
+            m = self.mnt
+            owned = (self._created_dir is not None
+                     and realpath(m) == realpath(self._created_dir))
+            try:
+                mounted = self.ops.is_mount(m)
+            except Exception as exc:  # noqa: BLE001
+                errs.append(f"is_mount {m} failed: {exc}")
+                mounted = True
+            if owned and not mounted and not os.path.islink(m):
+                try:
+                    os.rmdir(m)  # empty directory only; never rmtree
+                    self.mnt = None
+                except OSError as exc:
+                    errs.append(f"rmdir {m} failed: {exc}")
+                    leftovers.append(f"DIR {m}")
+            elif mounted:
+                leftovers.append(f"MOUNTED {m} (kept)")
+            else:
+                errs.append(f"refusing to remove non-owned/symlink dir {m}")
+                leftovers.append(f"DIR {m}")
+        self._finish_cleanup(errs, leftovers, suppress)
+
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        if exc_type is not None:
+            self.close(suppress=True)
+            self.report_cleanup(exc)
+            return False
+        self.close(suppress=False)
+        return False
+
+
+# --------------------------------------------------------------------------- #
+# guards for targets
+# --------------------------------------------------------------------------- #
+def resolve_in_mount(root: str, rel: str, max_links: int = 40) -> str:
+    """Resolve rel inside root, treating absolute symlinks as root-relative.
+
+    This never follows a host-absolute symlink out of the mounted tree.
+    """
+    from collections import deque
+    root = realpath(root)
+    parts = deque(PurePosixPath(rel).parts)
+    cur: list[str] = []
+    links = 0
+    while parts:
+        p = parts.popleft()
+        if p in ("", "."):
+            continue
+        if p == "..":
+            require(cur, f"path escapes mount root: {rel}")
+            cur.pop()
+            continue
+        cand = os.path.join(root, *cur, p)
+        if os.path.islink(cand):
+            links += 1
+            require(links <= max_links, f"too many symlinks resolving {rel}")
+            tgt = os.readlink(cand)
+            if os.path.isabs(tgt):
+                cur = []
+            # drop the filesystem-root component so an absolute target such as
+            # "/etc" becomes mount-relative "etc", never host "/etc"
+            parts = deque(x for x in PurePosixPath(tgt).parts if x != "/") + parts
+            continue
+        cur.append(p)
+    final = os.path.join(root, *cur)
+    require(inside(final, root), f"resolved path escapes mount: {rel} -> {final}")
+    require(realpath(final) == final, f"resolved path still contains a symlink: {final}")
+    return final
+
+
+def entry_id(root: str, rel: str) -> tuple:
+    """Identity of a protected file for old/new comparison.
+
+    Read path: resolve every component inside the image root (absolute
+    symlinks are image-root-relative, never host paths).  The final component
+    is lstat'ed so a symlink such as /boot/uInitrd is compared by its link
+    text AND by the content of its mount-relative target (if a regular file).
+    """
+    pure = PurePosixPath(rel)
+    parent_rel = str(pure.parent)
+    parent = root if parent_rel in ("", ".") else resolve_in_mount(root, parent_rel)
+    full = os.path.join(parent, pure.name)
+    require(inside(full, root), f"outside mount: {rel}")
+    if os.path.islink(full):
+        tgt = os.readlink(full)
+        try:
+            resolved = resolve_in_mount(root, rel)
+        except UpdaterError:
+            resolved = None
+        content = sha256_file(resolved) if resolved and os.path.isfile(resolved) else None
+        return ("LINK", tgt, content)
+    require(os.path.isfile(full), f"expected file missing: {rel}")
+    require(os.stat(full).st_dev == os.stat(root).st_dev, f"st_dev differs: {rel}")
+    return ("FILE", sha256_file(full))
+
+
+def guard_target(mounted: MountedImage, rel: str, check_mount: bool = True) -> str:
+    require(mounted.mnt is not None and mounted.loop is not None, "mount not active")
+    pure = PurePosixPath(rel)
+    require(not pure.is_absolute() and ".." not in pure.parts, f"illegal relative path: {rel}")
+    root = realpath(mounted.mnt)
+    mnt_dev = mounted.ops.st_dev(mounted.mnt)
+    cur = root
+    for part in pure.parts[:-1]:
+        cur = os.path.join(cur, part)
+        require(not os.path.islink(cur), f"symlinked path component: {cur}")
+        require(os.path.isdir(cur), f"missing directory: {cur}")
+    target = os.path.join(root, *pure.parts)
+    parent = os.path.dirname(target)
+    require(realpath(parent) == parent, f"parent path escapes via symlink: {parent}")
+    require(inside(parent, root), f"parent outside mount: {parent}")
+    require(mounted.ops.st_dev(parent) == mnt_dev, f"parent st_dev differs: {parent}")
+    require(not os.path.islink(target), f"target is a symlink: {target}")
+    if check_mount:
+        # mount must still be ours right now
+        src, _, _ = mounted.ops.findmnt(mounted.mnt)
+        require(realpath(src) == realpath(mounted.loop), f"mount changed under us: {src}")
+    return target
+
+
+def guarded_existing(mounted: MountedImage, rel: str, check_mount: bool = True) -> str:
+    p = guard_target(mounted, rel, check_mount=check_mount)
+    require(os.path.isfile(p), f"expected file missing: {rel}")
+    return p
+
+
+# --------------------------------------------------------------------------- #
+# deb / control / md5
+# --------------------------------------------------------------------------- #
+def parse_control(path: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.strip():
+                break
+            if line[0] in " \t":
+                continue
+            if ":" in line:
+                k, v = line.split(":", 1)
+                out[k.strip()] = v.strip()
+    return out
+
+
+def parse_md5_table(data: bytes) -> dict[str, str]:
+    table: dict[str, str] = {}
+    for line in data.decode("utf-8", "replace").splitlines():
+        if not line.strip():
+            continue
+        m = re.match(r"^([0-9a-fA-F]{32})\s+\*?(.+?)\s*$", line)
+        require(m is not None, f"bad md5sums line: {line!r}")
+        digest, path = m.group(1).lower(), m.group(2)
+        if path.startswith("./"):
+            path = path[2:]
+        pure = PurePosixPath(path)
+        require(not pure.is_absolute() and ".." not in pure.parts,
+                f"md5sums path escapes: {path!r}")
+        require(path not in table, f"duplicate md5sums entry: {path}")
+        table[path] = digest
+    return table
+
+
+@dataclasses.dataclass
+class DebPayload:
+    root: str
+    control: dict[str, str]
+    md5sums: dict[str, str]
+    md5_raw: bytes
+
+
+def read_deb(deb: str, work: str, kver: str) -> DebPayload:
+    x = os.path.join(work, "deb-root")
+    c = os.path.join(work, "deb-ctl")
+    os.makedirs(x, exist_ok=True)
+    os.makedirs(c, exist_ok=True)
+    run_checked(["dpkg-deb", "-x", deb, x], "dpkg-deb -x")
+    run_checked(["dpkg-deb", "-e", deb, c], "dpkg-deb -e")
+    ctl = parse_control(os.path.join(c, "control"))
+    md5path = os.path.join(c, "md5sums")
+    require(os.path.isfile(md5path), "deb has no md5sums")
+    with open(md5path, "rb") as f:
+        raw = f.read()
+    return DebPayload(root=x, control=ctl, md5sums=parse_md5_table(raw), md5_raw=raw)
+
+
+# --------------------------------------------------------------------------- #
+# uImage
+# --------------------------------------------------------------------------- #
+def verify_uimage(path: str, expected_payload_sha: str) -> None:
+    import zlib
+    size = os.stat(path).st_size
+    require(size > 64, "uImage too small")
+    with open(path, "rb") as f:
+        hdr = f.read(64)
+        require(len(hdr) == 64, "short uImage header")
+        payload_sha = hashlib.sha256()
+        dcrc_calc = 0
+        remain = size - 64
+        while remain > 0:
+            chunk = f.read(min(1 << 20, remain))
+            require(chunk, "short read on uImage payload")
+            payload_sha.update(chunk)
+            dcrc_calc = zlib.crc32(chunk, dcrc_calc)
+            remain -= len(chunk)
+    require(hdr[:4] == b"\x27\x05\x19\x56", "uImage bad magic")
+    hcrc, _ts, dsize, load, entry, dcrc = (
+        int.from_bytes(hdr[4:8], "big"), int.from_bytes(hdr[8:12], "big"),
+        int.from_bytes(hdr[12:16], "big"), int.from_bytes(hdr[16:20], "big"),
+        int.from_bytes(hdr[20:24], "big"), int.from_bytes(hdr[24:28], "big"))
+    os_, arch, typ, comp = hdr[28], hdr[29], hdr[30], hdr[31]
+    h = bytearray(hdr)
+    h[4:8] = b"\x00\x00\x00\x00"
+    require(zlib.crc32(bytes(h)) & 0xFFFFFFFF == hcrc, "uImage header CRC mismatch")
+    require(dcrc_calc & 0xFFFFFFFF == dcrc, "uImage data CRC mismatch")
+    require(dsize == size - 64, "uImage size field mismatch")
+    require((load, entry) == (UIMAGE_LOAD, UIMAGE_LOAD),
+            f"uImage load/entry {load:#x}/{entry:#x} != {UIMAGE_LOAD:#x}")
+    require((os_, arch, typ, comp) == (UIMAGE_OS, UIMAGE_ARCH, UIMAGE_TYPE, UIMAGE_COMP),
+            "uImage os/arch/type/comp mismatch")
+    require(payload_sha.hexdigest() == expected_payload_sha,
+            "uImage payload != expected kernel Image")
+
+
+# --------------------------------------------------------------------------- #
+# config / status
+# --------------------------------------------------------------------------- #
+@dataclasses.dataclass(frozen=True)
+class Config:
+    board: str
+    newroot: str
+    oldroot: str
+    image: str
+    base_image: str
+    expected_base_sha: str
+    deb: str
+    expected_deb_sha: str
+    uimage: str
+    expected_uimage_sha: str
+    expected_image_sha: str
+    expected_config_sha: str
+    expected_version: str
+    expected_p1_sha: str
+    backup_dir: str
+    kver: str = KVER_DEFAULT
+    partition_index: int = 1
+    expected_start_lba: int = 65536
+
+    def fingerprint(self) -> dict:
+        return {
+            "board": self.board,
+            "base_sha": self.expected_base_sha,
+            "deb_sha": self.expected_deb_sha,
+            "uimage_sha": self.expected_uimage_sha,
+            "image_sha": self.expected_image_sha,
+            "config_sha": self.expected_config_sha,
+            "version": self.expected_version,
+            "p1_sha": self.expected_p1_sha,
+            "kver": self.kver,
+        }
+
+
+def validate_config(cfg: Config) -> None:
+    require(cfg.board in ("zero", "a7z"), f"bad board: {cfg.board}")
+    require(re.fullmatch(r"[0-9a-f]{64}", cfg.expected_base_sha) is not None, "base sha")
+    for name in ("expected_deb_sha", "expected_uimage_sha", "expected_image_sha",
+                 "expected_config_sha", "expected_p1_sha"):
+        require(re.fullmatch(r"[0-9a-f]{64}", getattr(cfg, name)) is not None,
+                f"{name} must be full 64-hex")
+    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\+ce4", cfg.expected_version) is not None,
+            f"unexpected version: {cfg.expected_version}")
+    require_dir_abs(cfg.newroot, "newroot")
+    require_dir_abs(cfg.oldroot, "oldroot")
+    require_regular_abs(cfg.image, "image", os.path.join(cfg.newroot, "images"))
+    require_regular_abs(cfg.base_image, "base_image", os.path.join(cfg.oldroot, "images"))
+    require_regular_abs(cfg.deb, "deb")
+    require_regular_abs(cfg.uimage, "uimage")
+    require_dir_abs(cfg.backup_dir, "backup_dir")
+    require(not inside(cfg.backup_dir, cfg.newroot),
+            "backup_dir must not live under newroot")
+    require(realpath(cfg.newroot) != realpath(cfg.oldroot), "newroot == oldroot")
+    require(realpath(cfg.image) != realpath(cfg.base_image), "image == base_image")
+
+
+# --------------------------------------------------------------------------- #
+# core
+# --------------------------------------------------------------------------- #
+def _load_state(path: str) -> dict | None:
+    if not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        try:
+            return json.load(f)
+        except json.JSONDecodeError as exc:
+            raise UpdaterError(f"corrupt state file {path}: {exc}") from exc
+
+
+def _write_state(path: str, state: dict) -> None:
+    atomic_write(path, (json.dumps(state, sort_keys=True, indent=2) + "\n").encode())
+
+
+def _walk_files(root: str, sub: str) -> dict[str, tuple]:
+    # Resolve the starting directory inside the mounted image so a usrmerge
+    # symlink such as /lib -> usr/lib (or an absolute /lib -> /usr/lib) is
+    # interpreted relative to the image root and never follows to the host.
+    base = resolve_in_mount(root, sub)
+    out: dict[str, tuple] = {}
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames.sort()
+        for name in sorted(dirnames):
+            p = os.path.join(dirpath, name)
+            if os.path.islink(p):
+                rel = os.path.relpath(p, root).replace(os.sep, "/")
+                out[rel] = ("LINK", os.readlink(p))
+        for name in sorted(filenames):
+            p = os.path.join(dirpath, name)
+            rel = os.path.relpath(p, root).replace(os.sep, "/")
+            if os.path.islink(p):
+                out[rel] = ("LINK", os.readlink(p))
+            else:
+                out[rel] = ("FILE", sha256_file(p), os.stat(p).st_mode & 0o777)
+    return out
+
+
+def _status_rewrite(old: bytes, pkg: str, ver: str, isz: str) -> bytes:
+    """Rewrite ONLY Version and Installed-Size of exactly one package stanza.
+
+    The real CE3->CE4 transition changes only Version (Installed-Size 51500 is
+    identical), so a one-line diff is valid; a two-line diff is also valid when
+    the size differs.  Zero changed lines (already updated) is rejected so a
+    blind write cannot happen; run() also refuses that state up front.
+    """
+    require(re.fullmatch(r"[0-9]+", isz) is not None, f"bad Installed-Size {isz!r}")
+    lines = old.decode("utf-8", "surrogateescape").splitlines(keepends=True)
+    out: list[str] = []
+    inb = False
+    stanza_count = nv = nis = 0
+    for ln in lines:
+        if not ln.strip():
+            inb = False
+            out.append(ln)
+            continue
+        if ln.startswith("Package:"):
+            inb = ln.split(":", 1)[1].strip() == pkg
+            if inb:
+                stanza_count += 1
+        elif inb and ln.startswith("Version:"):
+            nv += 1
+            out.append(f"Version: {ver}\n")
+            continue
+        elif inb and ln.startswith("Installed-Size:"):
+            nis += 1
+            out.append(f"Installed-Size: {isz}\n")
+            continue
+        out.append(ln)
+    require(stanza_count == 1, f"package stanza count {stanza_count} (expected 1)")
+    require(nv == 1, f"version field count {nv} (expected 1)")
+    require(nis == 1, f"installed-size field count {nis} (expected 1)")
+    new = "".join(out).encode("utf-8", "surrogateescape")
+    old_l = old.splitlines(keepends=True)
+    new_l = new.splitlines(keepends=True)
+    require(len(old_l) == len(new_l), "status line count changed")
+    diff = [(a, b) for a, b in zip(old_l, new_l) if a != b]
+    require(1 <= len(diff) <= 2, f"status diff count {len(diff)} (allowed 1..2)")
+    for a, b in diff:
+        if a.startswith(b"Version:"):
+            require(b == f"Version: {ver}\n".encode("utf-8", "surrogateescape"),
+                    f"new Version line is not the exact requested value: {b!r}")
+        elif a.startswith(b"Installed-Size:"):
+            require(b == f"Installed-Size: {isz}\n".encode("utf-8", "surrogateescape"),
+                    f"new Installed-Size line is not the exact requested value: {b!r}")
+        else:
+            raise UpdaterError(f"unexpected status change: {a!r} -> {b!r}")
+    return new
+
+
+def _verify_md5(mounted: MountedImage, old_mounted: MountedImage, table: dict[str, str],
+                old_table: dict[str, str], kver: str) -> list[str]:
+    expected = {f"lib/modules/{kver}/{x}" for x in GENERATED_INDEX}
+    failures: set[str] = set()
+    for rel, want in table.items():
+        real = resolve_in_mount(mounted.mnt, rel)
+        require(os.path.isfile(real), f"md5 target missing: {rel}")
+        got = md5_file(real)
+        if got != want:
+            failures.add(rel)
+    require(failures == expected,
+            f"md5 failures {sorted(failures)} != expected generated-index set {sorted(expected)}")
+    for rel in sorted(expected):
+        new_actual = md5_file(resolve_in_mount(mounted.mnt, rel))
+        old_actual = md5_file(resolve_in_mount(old_mounted.mnt, rel))
+        require(new_actual == old_actual, f"{rel}: actual content changed old->new")
+        require(old_table.get(rel) != old_actual,
+                f"{rel}: old table unexpectedly matched actual (amendment precondition)")
+    return sorted(failures)
+
+
+def _package_stanza_version(status_path: str, pkg: str) -> str:
+    inb = False
+    with open(status_path, "r", encoding="utf-8", errors="replace") as f:
+        for ln in f:
+            if not ln.strip():
+                inb = False
+            elif ln.startswith("Package:"):
+                inb = ln.split(":", 1)[1].strip() == pkg
+            elif inb and ln.startswith("Version:"):
+                return ln.split(":", 1)[1].strip()
+    raise UpdaterError(f"package {pkg} not found in status")
+
+
+def run(cfg: Config, ops: Ops, execute: bool) -> dict:
+    validate_config(cfg)
+    image_sha = sha256_file(cfg.image)
+    base_sha = sha256_file(cfg.base_image)
+    deb_sha = sha256_file(cfg.deb)
+    uimg_sha = sha256_file(cfg.uimage)
+    require(base_sha == cfg.expected_base_sha, "base image sha != pinned CE3 value")
+    require(deb_sha == cfg.expected_deb_sha, f"deb sha {deb_sha} != pinned")
+    require(uimg_sha == cfg.expected_uimage_sha, f"uimage sha {uimg_sha} != pinned")
+
+    start, length = parse_mbr_partition(cfg.image, cfg.partition_index)
+    bstart, blen = parse_mbr_partition(cfg.base_image, cfg.partition_index)
+    require(start == bstart and length == blen,
+            f"image/base partition differ: ({start},{length}) vs ({bstart},{blen})")
+    require(start // SECTOR == cfg.expected_start_lba,
+            f"partition start LBA {start // SECTOR} != expected {cfg.expected_start_lba}")
+
+    state_path = os.path.join(cfg.backup_dir, "state.json")
+    old_state = _load_state(state_path)
+    fp = cfg.fingerprint()
+    if old_state is not None:
+        require(old_state.get("version") == 1, "unknown state version")
+        if old_state.get("phase") == "complete":
+            require(old_state.get("inputs") == fp,
+                    "existing completed state has different inputs; refusing to overwrite")
+            require(old_state.get("post_image_sha") == image_sha,
+                    f"image sha {image_sha} != completed {old_state.get('post_image_sha')}")
+            return {"status": "already-complete", "image_sha": image_sha}
+    if image_sha == cfg.expected_base_sha:
+        mode = "clean-base"
+    else:
+        raise UpdaterError(
+            f"image sha {image_sha} is neither the pinned clean base nor a completed run")
+
+    if execute:
+        ops.check_privileges()
+    work = tempfile.mkdtemp(prefix="ce4work-")
+    try:
+        payload = read_deb(cfg.deb, work, cfg.kver)
+        require(payload.control.get("Package") == PKG,
+                f"deb package {payload.control.get('Package')!r} != {PKG}")
+        require(payload.control.get("Architecture") == "arm64", "deb architecture != arm64")
+        require(payload.control.get("Version") == cfg.expected_version,
+                f"deb version {payload.control.get('Version')!r} != {cfg.expected_version}")
+        require_regular_abs(os.path.join(payload.root, f"boot/vmlinux-{cfg.kver}"),
+                            "deb vmlinux")
+        require(sha256_file(os.path.join(payload.root, f"boot/vmlinux-{cfg.kver}"))
+                == cfg.expected_image_sha, "deb Image sha != pinned")
+        require(sha256_file(os.path.join(payload.root, f"boot/config-{cfg.kver}"))
+                == cfg.expected_config_sha, "deb config sha != pinned")
+        smap = os.path.join(payload.root, f"boot/System.map-{cfg.kver}")
+        require(os.path.isfile(smap), "deb System.map missing")
+        deb_uimage = os.path.join(payload.root, "boot/uImage")
+        if os.path.isfile(deb_uimage):
+            require(sha256_file(deb_uimage) == cfg.expected_uimage_sha,
+                    "deb uImage sha != pinned")
+            uimage_src = deb_uimage
+        else:
+            uimage_src = cfg.uimage
+        verify_uimage(uimage_src, cfg.expected_image_sha)
+
+        if not execute:
+            return {"status": "dry-run-ok", "mode": mode, "image_sha": image_sha,
+                    "partition": {"start": start, "length": length},
+                    "deb": payload.control, "uimage": {"source": uimage_src,
+                                                       "sha256": cfg.expected_uimage_sha}}
+
+        pre_versions: dict[str, str] = {}
+        with MountedImage(ops, cfg.base_image, bstart, blen, read_only=True) as base, \
+             MountedImage(ops, cfg.image, start, length, read_only=False) as new:
+            require(os.path.isfile(os.path.join(new.mnt, "etc/os-release")),
+                    "target mount is empty/foreign (no etc/os-release)")
+            require(os.path.isfile(os.path.join(base.mnt, "etc/os-release")),
+                    "base mount is empty/foreign (no etc/os-release)")
+            for rel in (f"boot/vmlinux-{cfg.kver}", f"boot/System.map-{cfg.kver}",
+                        f"boot/config-{cfg.kver}", "boot/uImage",
+                        "var/lib/dpkg/status",
+                        f"var/lib/dpkg/info/{PKG}.md5sums"):
+                guarded_existing(base, rel)
+                guarded_existing(new, rel)
+            for rel in (x.format(kv=cfg.kver) for x in PROTECTED_BOOT):
+                entry_id(base.mnt, rel)
+                entry_id(new.mnt, rel)
+            pre_versions["new"] = _package_stanza_version(
+                os.path.join(new.mnt, "var/lib/dpkg/status"), PKG)
+            require(pre_versions["new"] != cfg.expected_version,
+                    f"target status already has {pre_versions['new']!r}; refusing blind write")
+            require(pre_versions["new"] == cfg.expected_version.replace("+ce4", "+ce3"),
+                    f"target status version {pre_versions['new']!r} is not the CE3 version")
+            with open(os.path.join(base.mnt,
+                                   f"var/lib/dpkg/info/{PKG}.md5sums"), "rb") as f:
+                old_table = parse_md5_table(f.read())
+            with open(os.path.join(new.mnt,
+                                   f"var/lib/dpkg/info/{PKG}.md5sums"), "rb") as f:
+                image_table = parse_md5_table(f.read())
+            require(image_table == old_table,
+                    "target image md5sums table differs from the clean CE3 base")
+            protected = [x.format(kv=cfg.kver) for x in PROTECTED_BOOT]
+            pre = {"protected": {}, "modules": {}, "dtb": {}}
+            for rel in protected:
+                b = entry_id(base.mnt, rel)
+                n = entry_id(new.mnt, rel)
+                require(b == n, f"target is not a clean base copy: {rel} differs")
+                pre["protected"][rel] = b
+            pre["modules"] = _walk_files(base.mnt, f"lib/modules/{cfg.kver}")
+            require(_walk_files(new.mnt, f"lib/modules/{cfg.kver}") == pre["modules"],
+                    "target is not a clean base copy: modules tree differs")
+            pre["dtb"] = _walk_files(base.mnt, f"boot/dtb-{cfg.kver}")
+            require(_walk_files(new.mnt, f"boot/dtb-{cfg.kver}") == pre["dtb"],
+                    "target is not a clean base copy: DTB tree differs")
+            # static md5 consistency of the CURRENT image, before any write:
+            # exactly the six generated indices may pre-exist as mismatches
+            _verify_md5(new, base, image_table, old_table, cfg.kver)
+            _write_state(state_path, {"version": 1, "phase": "prepared",
+                                      "inputs": fp, "mode": mode,
+                                      "pre": pre, "pre_version": pre_versions["new"]})
+
+            # Compute the new status bytes and validate every input BEFORE any
+            # image write, so a status error cannot leave partial boot updates.
+            old_ver = pre_versions["new"]
+            require(old_ver != cfg.expected_version,
+                    f"target status already has {old_ver}; refusing blind write")
+            isz = payload.control.get("Installed-Size")
+            require(isz is not None, "deb Installed-Size missing")
+            status_path = guard_target(new, "var/lib/dpkg/status")
+            with open(status_path, "rb") as f:
+                old_status = f.read()
+            new_status = _status_rewrite(old_status, PKG, cfg.expected_version, isz)
+            require(parse_md5_table(payload.md5_raw) == payload.md5sums,
+                    "deb md5sums copy mismatch")
+            # ---- writes (guarded immediately before each) ----
+            writes = [
+                (f"boot/vmlinux-{cfg.kver}", os.path.join(payload.root, f"boot/vmlinux-{cfg.kver}")),
+                (f"boot/System.map-{cfg.kver}", smap),
+                (f"boot/config-{cfg.kver}", os.path.join(payload.root, f"boot/config-{cfg.kver}")),
+                ("boot/uImage", uimage_src),
+                (f"var/lib/dpkg/info/{PKG}.md5sums", None),  # raw bytes below
+            ]
+            for rel, src in writes:
+                target = guard_target(new, rel)
+                if src is None:
+                    atomic_write(target, payload.md5_raw)
+                else:
+                    atomic_copy(src, target)
+            atomic_write(guard_target(new, "var/lib/dpkg/status"), new_status)
+
+            # ---- post verification ----
+            verify_uimage(guarded_existing(new, "boot/uImage"), cfg.expected_image_sha)
+            require(_package_stanza_version(status_path, PKG) == cfg.expected_version,
+                    "status version mismatch after write")
+            new_table = parse_md5_table(payload.md5_raw)
+            md5_failures = _verify_md5(new, base, new_table, old_table, cfg.kver)
+
+            for rel, want in pre["protected"].items():
+                got = entry_id(new.mnt, rel)
+                require(got == want, f"protected file changed: {rel}")
+            require(_walk_files(new.mnt, f"lib/modules/{cfg.kver}") == pre["modules"],
+                    "modules tree changed")
+            require(_walk_files(new.mnt, f"boot/dtb-{cfg.kver}") == pre["dtb"],
+                    "DTB tree changed")
+            p1 = None
+            with open(os.path.join(new.mnt, f"lib/modules/{cfg.kver}/modules.dep"),
+                      "r", encoding="utf-8", errors="replace") as dep:
+                for line in dep:
+                    if "pvrsrvkm" in line:
+                        p1 = line.split(":", 1)[0]
+                        break
+            require(p1 is not None, "pvrsrvkm missing from modules.dep")
+            # READ path: /lib may be a usrmerge symlink (lib -> usr/lib).
+            # Resolve it inside the mounted image (absolute symlinks are
+            # interpreted relative to the image root, never the host) and then
+            # prove it is a regular file on the mount's st_dev.  The WRITE
+            # guards above stay strict (no symlink components).
+            p1_rel = f"lib/modules/{cfg.kver}/{p1}"
+            p1_real = resolve_in_mount(new.mnt, p1_rel)
+            require(os.path.isfile(p1_real),
+                    f"P1 is not a regular file after mount-root resolution: {p1_rel}")
+            require(new.ops.st_dev(p1_real) == new.ops.st_dev(new.mnt),
+                    f"P1 st_dev differs from mount root: {p1_rel}")
+            require(sha256_file(p1_real) == cfg.expected_p1_sha,
+                    "P1 sha != pinned")
+
+        post_sha = sha256_file(cfg.image)
+        require(post_sha != cfg.expected_base_sha, "image did not change")
+        sidecar = cfg.image + ".sha"
+        atomic_write(sidecar, f"{post_sha}  {os.path.basename(cfg.image)}\n".encode())
+        _write_state(state_path, {"version": 1, "phase": "complete", "inputs": fp,
+                                  "mode": mode, "pre_version": pre_versions["new"],
+                                  "post_image_sha": post_sha,
+                                  "md5_generated_index_failures": md5_failures,
+                                  "p1_depmod_path": p1})
+        return {"status": "complete", "mode": mode, "post_image_sha": post_sha,
+                "sidecar": sidecar, "md5_failures": md5_failures,
+                "p1_depmod_path": p1}
+    finally:
+        try:
+            work_mounted = ops.is_mount(work)
+        except Exception:  # noqa: BLE001
+            work_mounted = True
+        if work_mounted:
+            print(f"CE4-UPDATER-CLEANUP-LEFTOVER: WORKDIR {work} (mountpoint kept)",
+                  file=sys.stderr)
+        else:
+            shutil.rmtree(work, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------- #
+# CLI
+# --------------------------------------------------------------------------- #
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="Fail-closed CE4 image kernel updater")
+    ap.add_argument("--board", required=True, choices=("zero", "a7z"))
+    ap.add_argument("--newroot", required=True)
+    ap.add_argument("--oldroot", required=True)
+    ap.add_argument("--image", required=True)
+    ap.add_argument("--base-image", required=True)
+    ap.add_argument("--expected-base-sha", required=True)
+    ap.add_argument("--deb", required=True)
+    ap.add_argument("--expected-deb-sha", required=True)
+    ap.add_argument("--uimage", required=True)
+    ap.add_argument("--expected-uimage-sha", required=True)
+    ap.add_argument("--expected-image-sha", required=True)
+    ap.add_argument("--expected-config-sha", required=True)
+    ap.add_argument("--expected-version", required=True)
+    ap.add_argument("--expected-p1-sha", required=True)
+    ap.add_argument("--backup-dir", required=True)
+    ap.add_argument("--kver", default=KVER_DEFAULT)
+    ap.add_argument("--partition", dest="partition_index", type=int, default=1)
+    ap.add_argument("--expected-start-lba", type=int, default=65536)
+    ap.add_argument("--execute", action="store_true",
+                    help="actually mount and write (default: static preflight only)")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    cfg = Config(**{k: v for k, v in vars(args).items() if k != "execute"})
+    try:
+        result = run(cfg, Ops(), args.execute)
+    except UpdaterError as exc:
+        print(f"CE4-UPDATER-FAIL: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
