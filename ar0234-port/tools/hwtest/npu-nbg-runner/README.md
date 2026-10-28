@@ -37,3 +37,35 @@ cd /opt/yolov5 && env LD_PRELOAD=$PWD/cvabi_wrap.so \
 实测（Zero3W, 2026-10-28）：RC=0，官方 pre/NPU/post 全链路，
 dog 82-87% / truck|car 54-69% / bicycle 47-49%（经典样张），result.png 由 app 重绘。
 证据：zero3w-hardware/evidence/117-*（含 gdb ABI 实录与标注图）。
+
+## yolo-launch.sh v2 — 固定身份 launcher + 用户私有 workspace（2026-10-28 源码轮）
+v1（63a39a7…）`cd /opt/yolov5` 后 vendor app 固定向**cwd 相对** `result.png`
+（strings 实证：pinned vendor exe 5cdd2677… 中唯一裸相对文件名就是 result.png；
+%s.input_N/%s.output_N 由参数派生且 2 参 CLI 实测不触发——vendor 目录无 *.txt），
+普通用户对 root 属主 /opt/yolov5 无写权限 → permission denied。
+v2（17f87e49…）修复方式（**不 chmod/chown vendor 树、无 root-only 变通、仍仅
+per-process LD_PRELOAD**）：
+- 每次 run 在 `${YOLO_OUT_DIR:-$HOME/yolov5-runs}` 下 `mktemp -d` 建 0700 私有
+  run 目录并 cd 进去：result.png 落在其中；并发 run 天然隔离；workspace 路径
+  打到 **stderr**（stdout 保持 app 原样），结果可定位。
+- 参数语义（保持 v1 调用兼容）：逐参判断——cwd 下已存在 → 按用户本地文件
+  absolutize（用户自己的文件优先）；否则在 /opt/yolov5 下存在 → vendor 相对
+  形式（`model/yolov5.nb input_data/dog.jpg` 照旧可用）；其余字面透传（flag、
+  空参不动）。v1 等价于"cd 后按 cwd 解析"，新调用方写绝对路径亦完全支持。
+- 失败清理：vendor rc≠0 时删除该 run 目录（YOLO_KEEP=1 保留），rc 原样透传；
+  rc=0 保留 workspace。v1 的 exec 改为前台子进程以支持清理（交互信号行为不变）。
+- **身份 pin 不变**：vendor exe + OpenCV core/imgproc 全 SHA256 每次 run 前校验，
+  mismatch rc1 不启动；shim 缺失 rc1。ABI shim（cvabi-wrap.c/edb9a654…）与
+  vendor/OpenCV/shim 三包 pin 均未改动。
+**Host fixture 回归**（`test-yolo-launch-fixture.sh`，host-only，模拟 launcher
+路径/workspace/清理/pin 行为，假 vendor 目录 + 临时 sed 副本，不触真板、不碰
+/opt/yolov5、无任何 NPU 实测宣称）：12 项 PASS / 0 FAIL rc0——相对参数
+absolutize+rc0、result.png 落 workspace 而非用户 cwd、workspace 0700、用户本地
+同名文件优先、字面参数透传、失败 rc 透传+workspace 清理、YOLO_KEEP=1 保留、
+并发隔离、pin 篡改 fail-closed rc1、shim 缺失 rc1、绝对参数不变、空参透传。
+**待真板项**：普通用户实跑 `yolo-launch.sh model/yolov5.nb input_data/dog.jpg`
+rc0 且 result.png 落 `$HOME/yolov5-runs/run-*/`（Codex 审核后再上板）。
+**打包联动**：finalize-rc-image.sh LAUNCH_SHA 已同步 17f87e49…；旧
+cvabi-shim-pkg-v3 tar（369061d9…，内含 63a39a7 launcher）对新 finalizer **故意
+fail-closed**——需在 Orin 用 make-cvabi-shim-pkg.sh 重打 v4 包后才能进新一轮
+finalize（cvabi_wrap.so 不在本机源树，本机不可重打）。

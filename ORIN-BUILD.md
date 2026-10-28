@@ -41,7 +41,8 @@
   `6f06f2e2b097effd7b0f66572d11065b10a2315ef77a186d65400da760e2a013`。
 - 构建实参：`make ARCH=arm64 LOCALVERSION=-sun60iw2 -j4 Image`（复用 Orin arm64
   container；首次遗漏 `LOCALVERSION` 的隔离构建未部署、未用于任何结果）。
-  CLI 入口：`source /home/zyi/deepseek.sh`（模型由该脚本配置）。
+  CLI 入口：`source /home/zyi/zcode.sh`（模型由该脚本配置；旧 deepseek.sh 等
+  入口及其会话已退役、不可恢复）。
 - A7Z 交付**复用 Zero `scripts/rc` 工具**（`qa-rc-image.sh` `60ff0b0c…`、
   `make-a733-mesa2507-deb.sh` `bed732d9…`）；A7Z 仓根换路径**不假定**工具存在。
 - 镜像更新（A7Z 实测；Zero 已由 exec 完成）：隔离 container
@@ -372,6 +373,12 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
   `qa-rc-image.sh`=`60ff0b0c34f36904d277d00d80c42f2df606a85d292d7623012e76619945d914`、
   `make-kernel-ce-deb.sh`=`833cb6bd67175d54379f92dcdb6bbb60163e96bfdf00793e54fb3a81aeb7a949`、
   `make-a733-mesa2507-deb.sh`（packager）=`bed732d994598652184c255ad129dc500af0fbb30b115d1fa6fb85d84a26772b`。
+  **2026-10-28 晚更新（源码轮，待 Codex 审核）**：`finalize-rc-image.sh`
+  LAUNCH_SHA 由 63a39a7… 同步为 yolo-launch.sh v2 `17f87e49ecbb04ff03730f3ac0a323f0fd4b6ddbac9b2e84f5cff46c85fce57c`
+  （普通用户私有 workspace，详见 ar0234-port/tools/hwtest/npu-nbg-runner/README.md
+  与 test-yolo-launch-fixture.sh host 回归 12/12 PASS）。vendor/OpenCV/shim 三
+  pin 未动。旧 cvabi-shim-pkg-v3 tar（369061d9…，内含 v1 launcher）对新
+  finalizer 故意 fail-closed；需 Orin 重打 v4 包（cvabi_wrap.so 仅在 Orin）。
 - 路径映射（真实 docker mount）：镜像组装容器 `-v /home/zyi/zero3w-build:/root/orangepi` +
   `-v $OUT:/root/orangepi/output`（A7Z 同构换 `/home/zyi/a7z-build`）；kernel 编译容器
   `-v /home/zyi/zero3w-build:/root/orangepi`（zero3w-gpu-fix）/ `-v /home/zyi/a7z-build:/root/orangepi`（a7z-kernel-r3）；
