@@ -1,0 +1,32 @@
+UART-NG name fix candidate v1 (source lane zero3w-zcode-current-source, 2026-10-28)
+Keep registered UART platform device name: remove the single probe-time
+`pdev->dev.init_name = uart_port->name;` assignment in
+bsp/drivers/uart/sunxi-uart-ng-core.c (line 1972 of pristine).
+
+Root cause (Codex source-traced, exec read-only evidence pending): the uart-ng
+platform device is already registered when its probe runs (sysfs kobject name
+"2502000.uart"); overwriting dev->init_name makes dev_name() (include/linux/
+device.h:858) return "uart-ng<N>" instead, so driver-core unbind
+(driver/base/bus.c:242 unbind_store -> bus_find_device_by_name ->
+device_match_name) cannot find the device by its sysfs name and unbind fails
+with -ENODEV.  The snprintf() into uart_port->name stays (IRQ names etc.
+unchanged); tty numbering, DT aliases and console parameters are untouched.
+No dev_set_name/device_rename (also wrong on a registered device), no
+remove/DMA/clock/sysfs reordering.
+
+PRE  sunxi-uart-ng-core.c 29237c6c3497c6f1dfd7b850d7b8596030e1d7d99a728cff79436ec1fb084fda
+POST sunxi-uart-ng-core.c de9329ca288e5ae77e25d42458d33d0cfb1fc2b111f74e11ae2927b2a48ab435
+Scope: exactly one deleted line (see hunk).  Needs the real Orin build to
+compile the NG driver and board validation to confirm the ENODEV recovery -
+NOT claimed fixed by this patch alone.
+---
+--- a/bsp/drivers/uart/sunxi-uart-ng-core.c
++++ b/bsp/drivers/uart/sunxi-uart-ng-core.c
+@@ -1969,7 +1969,6 @@
+ 	uart_port->reg.dll = 0;
+ 	uart_port->reg.dlh = 0;
+ 	snprintf(uart_port->name, 16, SUNXI_UART_DEV_NAME"%d", pdev->id);
+-	pdev->dev.init_name = uart_port->name;
+ 	pdev->dev.platform_data = uart_port->pdata;
+ 
+ 	snprintf(uart_para, sizeof(uart_para), "uart%d_regulator", pdev->id);
