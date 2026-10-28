@@ -17,3 +17,15 @@ yolov5.nb：in[640,640,3,1]uint8 quant(1/255,zp0)；vip_run_network 26.7-26.8ms�
 仅执行网络+dump 原始输出；**不做 YOLO 后处理 decode**（vendor 闭源后处理的 bbox 通道排列
 未破解；obj/cls 通道 C2 平面布局已证，planar-RGB 输入结构最强）。模型/测试图来自厂商
 /opt/yolov5 原包（external/cache/sources/sun60iw2_packages/npu 同源）。
+## cvabi-wrap.c — 修复原 vendor /opt/yolov5/yolov5（同目录）
+根因（gdb 实证）：vendor 二进制旧 OpenCV 头 ABI（Size/Rect 按隐藏指针传参）vs 系统
+libopencv 4.5 按值——resize/rectangle 两处断言崩溃。本 per-process LD_PRELOAD shim
+拦截两个 mangled 符号做指针→按值重组（无全局 .so/库改动、原二进制不动）：
+```
+gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl
+cd /opt/yolov5 && env LD_PRELOAD=$PWD/cvabi_wrap.so \
+    ./yolov5 model/yolov5.nb input_data/dog_640_640.jpg   # 或 dog.jpg（非方形同样通过）
+```
+实测（Zero3W, 2026-10-28）：RC=0，官方 pre/NPU/post 全链路，
+dog 82-87% / truck|car 54-69% / bicycle 47-49%（经典样张），result.png 由 app 重绘。
+证据：zero3w-hardware/evidence/117-*（含 gdb ABI 实录与标注图）。
