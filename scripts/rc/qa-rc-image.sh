@@ -12,8 +12,8 @@
 set -euo pipefail
 BOARD="$1"; IMG="$2"; WANT_SHA="$3"; WANT_KIMG="$4"; WANT_CFG="$5"; WANT_P1="$6"; KDEB="$7"; PACKAGER="$8"
 FAIL=0
-MNT=""; LOOP=""
-cleanup(){ [ -n "$MNT" ] && { umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null || true; }; [ -n "$LOOP" ] && losetup -d "$LOOP" 2>/dev/null || true; [ -n "$MNT" ] && rmdir "$MNT" 2>/dev/null || true; return 0; }
+MNT=""; LOOP=""; KX=""; PP=""
+cleanup(){ [ -n "$MNT" ] && { umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null || true; }; [ -n "$LOOP" ] && losetup -d "$LOOP" 2>/dev/null || true; [ -n "$KX" ] && rm -rf "$KX" 2>/dev/null || true; [ -n "$PP" ] && rm -f "$PP" 2>/dev/null || true; [ -n "$MNT" ] && rmdir "$MNT" 2>/dev/null || true; return 0; }
 trap cleanup EXIT
 note(){ echo "[$1] $2"; if [ "$1" = FAIL ]; then FAIL=1; fi; return 0; }
 echo "board=$BOARD img=$IMG"
@@ -44,7 +44,7 @@ MOPTS=$(grep " $MNT ext4 " /proc/mounts | head -1 | awk '{print $4}')
 R=$MNT; KV=6.6.98-rt58-sun60iw2
 # ---- kernel identity vs the EXACT shipped deb payload ----
 [ -f "$KDEB" ] || { note FAIL "kernel deb missing: $KDEB"; exit 1; }
-KX=$(mktemp -d); dpkg-deb -x "$KDEB" "$KX"
+KX=$(mktemp -d); dpkg-deb -x "$KDEB" "$KX"  # cleaned by EXIT trap
 for f in vmlinux System.map config; do
   a=$(sha256sum "$R/boot/$f-$KV" 2>/dev/null | cut -d' ' -f1)
   b=$(sha256sum "$KX/boot/$f-$KV" 2>/dev/null | cut -d' ' -f1)
@@ -69,9 +69,9 @@ print("  hcrc=%08x dcrc=%08x size=%d load=%08x ep=%08x"%(hcrc,dcrc,dsz,load,ep))
 assert load==0x41000000 and ep==0x41000000
 PY
 [ "$(stat -c %s "$U")" -eq $(( $(stat -c %s "$R/boot/vmlinux-$KV") + 64 )) ] && note OK "uImage size == payload+64" || note FAIL "uImage size"
-P=$(mktemp); dd if="$U" of="$P" bs=64 skip=1 status=none
+PP=$(mktemp); P="$PP"; dd if="$U" of="$P" bs=64 skip=1 status=none
 [ "$(sha256sum "$P" | cut -d' ' -f1)" = "$WANT_KIMG" ] && note OK "uImage payload == kernel" || note FAIL "uImage payload"
-rm -f "$P"
+rm -f "$P"; PP=""
 # ---- modules + P1 at depmod-selected path ----
 MD=$R/lib/modules/$KV
 [ -f "$MD/modules.dep" ] && note OK "modules.dep" || note FAIL "modules.dep"

@@ -32,21 +32,22 @@ PKG_MEMBERS="README.txt SHA256SUMS cvabi-wrap.c cvabi_wrap.so install-cvabi-shim
 # MBR partition validation: entry #1 must be a 0x83 (Linux) partition whose
 # start/length cover the assumed offset — no blind hardcoded trust.
 python3 - "$IMG" <<'PY' || fail "MBR partition validation"
-import sys,struct
+import sys,struct,os
 d=open(sys.argv[1],'rb').read(512)
 assert d[510:512]==b'\x55\xaa', 'MBR signature'
 e=d[446:462]  # partition entry 1: status(1) CHS(3) type(1) CHS(3) LBA(4) nsec(4)
 ptype=e[4]; lba,nsec=struct.unpack('<II',e[8:16])
 assert ptype==0x83, 'p1 not Linux (0x83): %#x'%ptype
-sz=(len(open(sys.argv[1],'rb').read())//512)
+sz=(os.stat(sys.argv[1]).st_size//512)  # metadata only (no 8GB read)
 assert lba==65536, 'p1 start LBA %d != 65536'%lba
 assert 0 < nsec <= sz-lba, 'p1 length %d invalid'%nsec
 print('MBR p1: type=0x83 start=%d nsec=%d (validated)'%(lba,nsec))
 PY
 SZ=$(stat -c %s "$IMG"); SECT=$((SZ/512)); START=65536
 [[ $SECT -gt $START ]] || fail "image too small / unexpected layout"
+MNT=""; LOOP=""; X=""
 MNT=$(mktemp -d)
-cleanup(){ umount "$MNT" 2>/dev/null || true; losetup -d "$LOOP" 2>/dev/null || true; rmdir "$MNT" 2>/dev/null || true; }
+cleanup(){ [ -n "$MNT" ] && { umount "$MNT" 2>/dev/null || umount -l "$MNT" 2>/dev/null || true; }; [ -n "$LOOP" ] && losetup -d "$LOOP" 2>/dev/null || true; [ -n "$X" ] && rm -rf "$X" 2>/dev/null || true; [ -n "$MNT" ] && rmdir "$MNT" 2>/dev/null || true; return 0; }
 trap cleanup EXIT
 # ---- phase 1: read-only pin verification on the FINAL image content ----
 LOOP=$(losetup -r -o $(( START*512 )) --sizelimit $(( (SECT-START)*512 )) -f --show "$IMG") || fail "ro losetup"

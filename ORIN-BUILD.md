@@ -1,5 +1,9 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
+> **当前推荐交付（RC-ce3，2026-10-28）**：见本文末"RC-ce3 软件交付"节 —— 两板新 RC 镜像/kernel deb/uImage、
+> 私有 Mesa deb、NPU shim v3 与完整可复现命令。旧 8311/3677 镜像与 Wayland R3 板测为**历史基线**
+> （R3 旧板已通过 evidence 125/126；新 CE 内核/新镜像/新包**均未上板**）。
+
 本机（x86）上的 Docker/QEMU 构建流程已过时，仅作历史保留，**默认不再使用**。
 默认重型构建主机固定 Jetson Orin AGX；当前已验证的执行环境是 Orin 上的 arm64
 容器。规则总览见仓库根 `AGENTS.md`。
@@ -281,3 +285,55 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
 （内含旧 pvrsrvkm d85b3564 与旧 boot BMP；P1 修复与品牌 BMP 需下一次组装才进新镜像）。
 新镜像组装**已完成**（8311de66…，见顶部"当前权威状态"）；原 30e89 像目录已
 整体改名 `…_old-30e89ed4/`（img basename 不变）。
+
+## RC-ce3 软件交付（执行区间 2026-10-28T03:46–12:32Z 真实 UTC；板暂停期纯软件，未刷板；产物文件名时间戳仅为标识）
+
+- **推荐产物**（Orin `/home/zyi/rc-delivery-20261028T0400Z/`；manifest `SHA256SUMS-DELIVERY.txt`
+  fullSHA `12e84f498a2583fa4a2020126f39fa20778e464803fe8d138fd159551bd6b847`，35 条，小文件 sha256 -c rc=0）：
+  - Zero RC `images/Orangepizero3w-RC-ce3/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+    = `bdf4a2b7849ee7794ed500fae17d5db90045510fc3490326421b5329bcf32aa2`（7,990,149,120 B）
+  - A7Z RC `images/Cubiea7z-RC-ce3/Cubiea7z_1.0.1_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+    = `74255c3bd41e747ea7ee0f950d7372fe7732ecd163397752af3e344757cf6727`
+  - kernel deb：`kernel-debs/linux-image-current-sun60iw2_1.0.2+ce3_arm64.deb`=`2d5f9602dd55163ebb058ecb1ffccafc904cd9d4a6b5a2bd5ed0fcd405d33465`；
+    `…1.0.1+ce3_arm64.deb`=`c22902c5b01af7af41025b1603a3ae04fefbbf8812bbabf56c89ab0779f20025`
+  - uImage：`kernel-debs/uImage-zero-1.0.2+ce3`=`0497f3180c16bdec130cdd16caeb5e8cc01f07de997b56180fc806ada4fe0535`；
+    `uImage-a7z-1.0.1+ce3`=`749675578a748e03cfdb0a59d7d30729d0669bd9fa268387327a79823eae8cc8`
+  - 私有 Mesa deb `a733-mesa2507_25.0.7-r3_arm64.deb`=`1c6b727af433287919b886ef61f7c531dc7f3e6108893f3e8ea6abc16a9e6d49`
+  - NPU shim 推荐 **v3** `cvabi-shim-pkg-v3-20261028T1235Z.tar.gz`=`369061d9638b8c2beedc9ed945b9a84e8d0dce539f28944acf11535dc11863c2`
+    （v1 fb7a43b5 WITHDRAWN；v2 bfbdd061 SUPERSEDED；说明文件在交付目录）
+
+### 源码位置与 Orin 工具（真实路径，hash 实核一致）
+- 本机权威仓 commit：orangepi-build **最终 commit 见 git log（本文件随其后提交）**、a7z-build `424ffac`。
+- Orin 持久工具目录 `/home/zyi/zero3w-build/scripts/rc/`（非 /tmp）：
+  `finalize-rc-image.sh`=`f1cfb511f3981e315f993845e8b872db3945f9cfa592f737c7c8e656e0768cf1`、
+  `qa-rc-image.sh`=`60ff0b0c34f36904d277d00d80c42f2df606a85d292d7623012e76619945d914`、
+  `make-kernel-ce-deb.sh`=`833cb6bd67175d54379f92dcdb6bbb60163e96bfdf00793e54fb3a81aeb7a949`、
+  `make-a733-mesa2507-deb.sh`（packager）=`bed732d994598652184c255ad129dc500af0fbb30b115d1fa6fb85d84a26772b`。
+- 路径映射（真实 docker mount）：镜像组装容器 `-v /home/zyi/zero3w-build:/root/orangepi` +
+  `-v $OUT:/root/orangepi/output`（A7Z 同构换 `/home/zyi/a7z-build`）；kernel 编译容器
+  `-v /home/zyi/zero3w-build:/root/orangepi`（zero3w-gpu-fix）/ `-v /home/zyi/a7z-build:/root/orangepi`（a7z-kernel-r3）；
+  QA 在特权容器 ro bind 镜像目录 + rw /qaout；finalizer 在特权容器 **rw bind 镜像目录**执行。
+  缓存：rootfs `noble-gnome-arm64.ae889226….tar.lz4` 复用；Zero kernel 源态=冻结 v3+peer-v2+0009（.tmp/ce-gcm-off-…）；
+  A7Z=a7z-build 树补齐 0035-0038 后重建（.tmp/a7z-ce-r3-…，build-id 9dc3142c…）。
+
+### 可复现命令（实际参数，未为演示重跑）
+1) kernel deb（无重编；输入为旧 deb+新 Image/System.map/.config）：
+   `bash /home/zyi/zero3w-build/scripts/rc/make-kernel-ce-deb.sh <old.deb> <ver> <Image> <System.map> <.config> <outdir>`
+   Zero 实例：old=`/home/zyi/zero3w-build/output/debs/linux-image-current-sun60iw2_1.0.2_arm64.deb`(d1549944…)，
+   Image/System.map=`/home/zyi/zero3w-build/.tmp/ce-gcm-off-20261028T032816Z/artifacts/{Image,System.map}`，
+   config=树 `.config`(d18d9b85)，ver=1.0.2+ce3；A7Z：old=1.0.1(5300376c…)、
+   artifacts=`/home/zyi/a7z-build/.tmp/a7z-ce-r3-20261028T035614Z/artifacts/`、config=ff930a56，ver=1.0.1+ce3。
+2) 镜像组装（既有缓存流程；OUT 全新目录）：
+   Zero：`docker run -d --name <TAG> --privileged -w /root/orangepi -v /home/zyi/zero3w-build:/root/orangepi -v $OUT:/root/orangepi/output --entrypoint /bin/bash orangepi:latest -c 'git config --global --add safe.directory "*" || true; exec env IGNORE_UPDATES=yes KERNEL_IMAGE_DEB_VERSION=1.0.2+ce3 RC_EXTRA_DEBS=/root/orangepi/rc-extra-debs ./build.sh a733-noble-desktop CTHREADS=-j4 CLEAN_LEVEL=oldcache PROGRESS_LOG_TO_FILE=yes'`（OUT/debs 预 cp -a 旧 debs+新 kernel deb；rc-extra-debs 内容见 §manifest）
+   A7Z：同构，`-v /home/zyi/a7z-build:/root/orangepi`，env 加 `REVISION=1.0.1 KERNEL_IMAGE_DEB_VERSION=1.0.1+ce3`，`./build.sh a7z`。
+3) shim 装入（打包后；finalizer 绝对路径实参；特权容器内 rw bind 镜像目录）：
+   `bash /home/zyi/zero3w-build/scripts/rc/finalize-rc-image.sh /imgdir/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img /extras/cvabi-shim-pkg-v3-20261028T1235Z.tar.gz`
+4) 严格只读 QA（8 实参；board/期望值两板实测值如下）：
+   `bash /home/zyi/zero3w-build/scripts/rc/qa-rc-image.sh zero <img> bdf4a2b7… 66d30e8d… d18d9b85… 192ec1c1… <exact-deb> <packager>` →
+   实例 img=/imgdir/Orangepizero3w_…img、deb=kernel-debs/linux-image-current-sun60iw2_1.0.2+ce3_arm64.deb、
+   packager=/home/zyi/zero3w-build/scripts/rc/make-a733-mesa2507-deb.sh；A7Z：a7z <img> 74255c3b… 1b8f16b4… ff930a56…
+   071e1ef7… …1.0.1+ce3…deb <同 packager>。结果：Zero 51 OK / A7Z 45 OK，0 FAIL（qa-strict2-*.log）。
+- 旧 62 项 QA（qa/qa-rc3.log）保留为**历史**，范围有限（无全镜像 SHA、DTB glob 误中 .orig、相机/依赖/GLVND-md5 缺项）；
+  权威=qa-strict2-*.log。相机证据为静态 DT/dpkg/服务条件（Zero），不称 sensor 运行。
+- 硬件边界：**新 CE 内核与新 RC 镜像未上板未验收**（板仍待外部断电上电；上板/刷写需另行批准）；
+  历史 BT/YOLO/Wayland R3 板测记录仍有效（evidence 125/126 等，均为旧内核/旧镜像条件）。
