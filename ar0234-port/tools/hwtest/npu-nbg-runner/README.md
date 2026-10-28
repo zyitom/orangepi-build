@@ -46,8 +46,16 @@ v1（63a39a7…）`cd /opt/yolov5` 后 vendor app 固定向**cwd 相对** `resul
 普通用户对 root 属主 /opt/yolov5 无写权限 → permission denied。**且真板审计
 （exec lane INITIAL-AUDIT）：vendor rc=0 不代表成功——imwrite 失败仍 rc0**（检出
 3 目标但 result.png 写入失败）。
-v2.1（f1fae15f…；中间版 v2=17f87e49… 被 Codex 审核修正取代）修复方式（**不
-chmod/chown vendor 树、无 root-only 变通、仍仅 per-process LD_PRELOAD**）：
+v2.2（e691e95a…；v2=f1fae15f… 为 Codex 二审前版、v2 初=17f87e49… 均为历史）：
+- **相对 YOLO_OUT_DIR 修复（Codex 二审）**：relative override 在 mktemp/chdir
+  之前按 caller cwd canonicalize 为绝对 BASE（fail-closed）；否则 cd 进 run
+  目录后失败清理 `rm -rf $RUN` 会按错误 cwd 解析而泄漏真实目录。回归 T16
+  （relative 成功：locator 绝对+产物真实存在）与 T17（relative 失败：实测原始
+  run 目录已删、无泄漏）覆盖。
+- **rc0 输出契约收紧**：非空普通 result.png 检查现在**拒绝 symlink**（-L，
+  T18：rc0+符号链接输出 → rc65 + 清理），契约只认 workspace 内用户属主普通文件。
+- 其余同 v2.1：vendor 相对参数优先（v1 真实语义）、相对 SHIM_SO 预先规范化、
+  无递归 chmod、pin 不变。
 - 每次 run 在 `${YOLO_OUT_DIR:-$HOME/yolov5-runs}` 下 `mktemp -d` 建 0700 私有
   run 目录并 cd 进去：result.png 落在其中（用户属主）；并发 run 天然隔离；
   workspace 路径打到 **stderr**（stdout 保持 app 原样），结果可定位。
@@ -67,7 +75,7 @@ chmod/chown vendor 树、无 root-only 变通、仍仅 per-process LD_PRELOAD**�
   vendor/OpenCV/shim 三包 pin 均未改动。
 **Host fixture 回归**（`test-yolo-launch-fixture.sh`，host-only，模拟 launcher
 路径/workspace/清理/pin/输出契约行为，假 vendor 目录按真板观察语义建模 + 临时
-sed 副本，不触真板、不碰 /opt/yolov5、无任何 NPU 实测宣称）：17 项 PASS /
+sed 副本，不触真板、不碰 /opt/yolov5、无任何 NPU 实测宣称）：20 项 PASS /
 0 FAIL rc0（两个不同 cwd 各一轮）——vendor 相对参数+rc0+输出在 workspace、
 0700 私有、caller-cwd fallback、冲突 vendor 优先、字面/空参透传、失败 rc 透传
 +清理、YOLO_KEEP=1、**rc0 无输出 → rc65**、无参 rc1 不受输出检查、并发隔离、
@@ -77,7 +85,7 @@ pin 篡改 fail-closed rc1、shim 缺失 rc1、绝对参数不变、相对 SHIM_
 rc0 且 result.png 落 `$HOME/yolov5-runs/run-*/`；permission denied 场景（原
 INITIAL-AUDIT 复现条件）下现应 rc65 而非误导 rc0；真 NPU 输出与 v1 已验收基线
 （dog 6bdd685e… 逐字节一致）比对。
-**打包联动**：finalize-rc-image.sh LAUNCH_SHA 已同步 f1fae15f…（当前契约）；
+**打包联动**：finalize-rc-image.sh LAUNCH_SHA 已同步 e691e95a…（当前契约）；
 63a39a7/17f87e49 为历史记录不再用于任何新校验。旧 cvabi-shim-pkg-v3 tar
 （369061d9…，内含 63a39a7 launcher）对新 finalizer **故意 fail-closed**——需在
 Orin 用 make-cvabi-shim-pkg.sh 重打 v4 包（cvabi_wrap.so 不在本机源树，本机不可

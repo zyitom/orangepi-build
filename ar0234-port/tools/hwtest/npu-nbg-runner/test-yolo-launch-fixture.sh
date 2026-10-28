@@ -18,6 +18,7 @@ printf 'imgproc\n' > "$TMP/imgproc.so"; IMGPROC=$(sha256sum "$TMP/imgproc.so" | 
 printf 'shim\n' > "$V/cvabi_wrap.so"
 printf 'model-bytes\n' > "$V/model/yolov5.nb"
 printf 'jpg-bytes\n' > "$V/input_data/dog.jpg"
+printf 'sym-bytes\n' > "$V/input_data/symout.jpg"
 # fake vendor app mirroring BOARD OBSERVED semantics (exec lane):
 #   - no args: usage, rc1 (help/error semantics, no output written)
 #   - relative arg: reject rc9
@@ -30,6 +31,7 @@ if [ $# -eq 0 ]; then echo "usage: yolov5 model.nb image.jpg"; exit 1; fi
 for a in "$@"; do [ -n "$a" ] || continue; case "$a" in /*) ;; *) echo "NOT-ABSOLUTE: $a"; exit 9;; esac; done
 for a in "$@"; do case "$a" in */makefail.jpg) echo "FAKE-FAIL"; exit 3;; esac; done
 for a in "$@"; do case "$a" in */noout.jpg) echo "FAKE-RC0-NO-OUTPUT"; exit 0;; esac; done
+for a in "$@"; do case "$a" in */symout.jpg) ln -s "$V/input_data/dog.jpg" "$PWD/result.png"; echo "FAKE-RC0-SYMLINK-OUTPUT"; exit 0;; esac; done
 printf 'P6\n1 1\n255\n\0\0\0' > "$PWD/result.png" || exit 4
 echo "fake-vendor-ok args:$*"
 exit 0
@@ -115,5 +117,21 @@ echo "$OUT" | grep -qv "cannot be preloaded" && [ $rc -eq 0 ] && ok "T14 relativ
 # T15 relative SHIM_SO nonexistent: clear rejection, literal path shown
 OUT=$(SHIM_SO=nosuch.so "$L" "$V/model/yolov5.nb" "$V/input_data/dog.jpg" 2>&1); rc=$?
 [ $rc -eq 1 ] && echo "$OUT" | grep -q "missing nosuch.so" && ok "T15 unresolved SHIM_SO clearly rejected" || bad "T15 (rc=$rc out=$OUT)"
+# T16 RELATIVE YOLO_OUT_DIR success: locator is absolute, result in real dir
+mkdir -p "$TMP/user3/relout"; cd "$TMP/user3"
+OUT=$(YOLO_OUT_DIR=relout "$L" model/yolov5.nb input_data/dog.jpg 2> "$TMP/t16.err"); rc=$?
+WS16=$(wsp "$TMP/t16.err")
+[ $rc -eq 0 ] && case "$WS16" in "$TMP/user3/relout"/run-*) [ -f "$WS16/result.png" ] && ok "T16 relative YOLO_OUT_DIR: absolute locator + real result" || bad "T16 result missing";; *) bad "T16 locator not canonical absolute: $WS16";; esac
+# T17 RELATIVE YOLO_OUT_DIR failure: the ACTUAL original run dir must be gone
+# (pre-fix bug: rm -rf $RUN resolved against the wrong post-cd cwd and leaked)
+OUT=$(YOLO_OUT_DIR=relout2 "$L" model/yolov5.nb "$V/input_data/makefail.jpg" 2> "$TMP/t17.err"); rc=$?
+[ $rc -eq 3 ] || bad "T17 unexpected rc=$rc"
+N=$(find "$TMP/user3/relout2" -maxdepth 1 -name 'run-*' -type d 2>/dev/null | wc -l)
+[ "$N" -eq 0 ] && ok "T17 relative YOLO_OUT_DIR failure: real run dir removed (no leak)" || bad "T17 leaked $N run dirs under relout"
+# T18 rc0 with symlink result.png: contract claims REGULAR file -> reject rc65
+OUT=$("$L" model/yolov5.nb input_data/symout.jpg 2> "$TMP/t18.err"); rc=$?
+WS18=$(wsp "$TMP/t18.err")
+[ $rc -eq 65 ] && grep -q "not-regular" "$TMP/t18.err" && [ ! -d "$WS18" ] \
+  && ok "T18 symlink result.png rejected rc65 + cleanup" || bad "T18 (rc=$rc err=$(tr '\n' '|' < "$TMP/t18.err"))"
 echo "---- fixture summary: PASS=$pass FAIL=$failn ----"
 [ $failn -eq 0 ]

@@ -17,6 +17,9 @@
 #     sufficient — NO recursive chmod (symlink targets are never touched,
 #     rm removes the link only). Outputs inside are user-owned by
 #     construction; the workspace path is printed to STDERR (locator).
+#     A RELATIVE YOLO_OUT_DIR override is canonicalized (caller-cwd) to an
+#     absolute BASE BEFORE mktemp/chdir, fail-closed; otherwise the post-cd
+#     cleanup would resolve the relative RUN against the wrong cwd and leak.
 #
 # Pins unchanged: vendor exe AND OpenCV core/imgproc FULL SHA256 verified
 # before every run; any mismatch => exit 1 (no launch). The in-.so ctor path
@@ -73,6 +76,17 @@ for a in "$@"; do
 done
 # per-run private workspace (0700, unique => concurrency-safe)
 BASE="${YOLO_OUT_DIR:-${HOME:?HOME unset (set YOLO_OUT_DIR)}/yolov5-runs}"
+# A caller-relative YOLO_OUT_DIR override is canonicalized to an ABSOLUTE path
+# BEFORE mktemp/chdir (resolved against the caller cwd = documented override
+# semantics); fail closed if canonicalization fails. Otherwise a relative BASE
+# would make RUN relative too, and after `cd $RUN` the failure-cleanup
+# `rm -rf $RUN` would resolve against the WRONG cwd and leak the real dir.
+case "$BASE" in
+  /*) ;;
+  *)  RB=$(realpath -m -- "$BASE" 2>/dev/null) || RB=""
+      [ -n "$RB" ] || { echo "yolo-launch: cannot canonicalize YOLO_OUT_DIR '$BASE'"; exit 1; }
+      BASE="$RB" ;;
+esac
 mkdir -m 0700 -p -- "$BASE" || { echo "yolo-launch: cannot create $BASE"; exit 1; }
 RUN=$(mktemp -d "$BASE/run-XXXXXXXX") || { echo "yolo-launch: mktemp under $BASE failed"; exit 1; }
 echo "yolo-launch: workspace $RUN (result.png lands here)" >&2
@@ -80,10 +94,12 @@ cd -- "$RUN" || { echo "yolo-launch: cannot enter $RUN"; rm -rf -- "$RUN"; exit 
 LD_PRELOAD="$SHIM_SO" "$VENDOR_DIR/yolov5" "${ARGS[@]}"
 rc=$?
 # vendor rc0 is NOT proof of success (board: imwrite fail kept rc0): require
-# the documented inference form (>=2 args) to leave a nonempty regular result.png
+# the documented inference form (>=2 args) to leave a nonempty REGULAR
+# result.png; a symlink is rejected (-L) since the contract claims a regular
+# file owned by the workspace
 if [ "$rc" -eq 0 ] && [ "$#" -ge 2 ]; then
-  if [ ! -f result.png ] || [ ! -s result.png ]; then
-    echo "yolo-launch: vendor rc=0 but result.png missing/empty in $RUN — rejecting (rc65)" >&2
+  if [ ! -f result.png ] || [ -L result.png ] || [ ! -s result.png ]; then
+    echo "yolo-launch: vendor rc=0 but result.png missing/empty/not-regular in $RUN — rejecting (rc65)" >&2
     rc=65
   fi
 fi
