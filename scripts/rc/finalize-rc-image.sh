@@ -25,7 +25,7 @@ case "$IMG" in *.img) ;; *) fail "IMG must end in .img";; esac
 VENDOR_SHA=5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1
 CORE_SHA=89641cd004221797c3f02cc8fd8f31189de7fedfb518db2c2c99dc9d7ec8e375
 IMGPROC_SHA=686a8558599ca301bc669a2e3ffccfd50035cd3bacf0fe85b22d20d137adb7b6
-SHIM_SHA=edb9a65400ce9fc6d657bc9ef9880437eaae80c0460ea74952387ff81599b474
+SHIM_SHA=ce597494b08b82e2de7ea26633f386e055785f20effbc3c3dbb0f71c706e1780
 LAUNCH_SHA=e691e95a47219d3f06c091535fbdb2076693a15418dede5963ab002c0e8e7350
 # Known package only: exact member whitelist (no arbitrary tar accepted)
 PKG_MEMBERS="README.txt SHA256SUMS cvabi-wrap.c cvabi_wrap.so install-cvabi-shim.sh yolo-launch.sh"

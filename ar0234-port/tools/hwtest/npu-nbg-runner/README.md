@@ -147,3 +147,21 @@ INITIAL-AUDIT 复现条件）下现应 rc65 而非误导 rc0；真 NPU 输出与
 （369061d9…，内含 63a39a7 launcher）对新 finalizer **故意 fail-closed**——需在
 Orin 用 make-cvabi-shim-pkg.sh 重打 v4 包（cvabi_wrap.so 不在本机源树，本机不可
 重打），新包须真板验证后才算交付。
+
+## v4 shim 正式 pin ce597494…（2026-10-28T17:42:44Z，产品 pin 更新轮）
+exec 的 NPU-V4-CANDIDATE-RESULT 与 NPU-V4-NATIVE-RESULT 全文已过审：**A/B/C 全
+PASS**——旧 vendor 二进制 13 次确定性运行（文字正确、零垃圾 rect）；current-ABI
+distro 客户端 + exact-vendor 14 名 raw 逐字节 cmp 与 native 参考在**两输入图**
+（dog.jpg / dog_640_640.jpg）hash 完全一致。正式产品 pin 由 edb9a654… 更新为
+**ce597494b08b82e2de7ea26633f386e055785f20effbc3c3dbb0f71c706e1780**（源码
+cvabi-wrap.c 36249fc33492d2eeb046dbe59728aa60ae6a59bb395d1837db8cc06c69d268b3：
+getTextSize x8-sret 返回修复（asm 入口 trampoline）+ putText packed-Point 修复）。
+同步更新：install-cvabi-shim.sh / make-cvabi-shim-pkg.sh（新默认包名
+cvabi-shim-pkg-v5）/ finalize-rc-image.sh / qa-rc-image.sh /
+repair-private-payload-qa.sh 及 QA README。**不变**：yolo-launch.sh 仍
+e691e95a…；vendor 5cdd2677…/core 89641cd0…/imgproc 686a8558… immutable；
+scripts/rc/ce4_image_updater.py 的 LAUNCHER_PIN_TABLE[SHIM_REL] **保持
+edb9a654…**（那是 CE4 前置基线 pin，new-shim 声明参数负责写后 ce597）。
+历史记录保留：edb9a654… 为上一代产品 pin（117/120/122 证据）、v4 包
+369061d9… 等历史 tar/SHA 不覆盖。新 v5 包由 exec 在 Orin 用
+make-cvabi-shim-pkg.sh 生成（复用已验证二进制，不重编）；A7Z 仍未上板。

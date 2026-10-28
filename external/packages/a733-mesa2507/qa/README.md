@@ -35,8 +35,11 @@ Checks (all static):
   npu-nbg-runner/install-cvabi-shim.sh, verified against the local vendor
   payload): /opt/yolov5/yolov5 5cdd2677…, /lib/libopencv_core.so.4.5
   89641cd0…, /lib/libopencv_imgproc.so.4.5 686a8558…,
-  /opt/yolov5/cvabi_wrap.so edb9a654… (a.k.a. "newcvabi_wrap" in task
-  notes); /opt/yolov5/yolo-launch.sh presence+x-bit (its sha is recorded,
+  /opt/yolov5/cvabi_wrap.so ce597494… (v5 product pin since 2026-10-28,
+  source cvabi-wrap.c 36249fc3…, board A/B/C all PASS; the OLD edb9a654…
+  remains the CE4-predecessor baseline pin used by
+  scripts/rc/ce4_image_updater.py preflight — not a product pin);
+  /opt/yolov5/yolo-launch.sh presence+x-bit (its sha is recorded,
   not pinned — the installer computes its own LAUNCH_SHA). No NPU run.
 - D Zero3W only: ar0234-camera == 0.3.0 installed; service + udev rule
   present; reports (does NOT modify) that ar0234-3ad.service has NO

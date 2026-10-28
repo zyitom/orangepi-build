@@ -187,7 +187,7 @@ npupin() {  # relpath sha label
 npupin opt/yolov5/yolov5        5cdd267764dc351b0e28dd82e6e040934129967e5d192da813b2b155564ef2f1 yolov5
 npupin lib/libopencv_core.so.4.5    89641cd004221797c3f02cc8fd8f31189de7fedfb518db2c2c99dc9d7ec8e375 opencv-core
 npupin lib/libopencv_imgproc.so.4.5 686a8558599ca301bc669a2e3ffccfd50035cd3bacf0fe85b22d20d137adb7b6 opencv-imgproc
-npupin opt/yolov5/cvabi_wrap.so     edb9a65400ce9fc6d657bc9ef9880437eaae80c0460ea74952387ff81599b474 cvabi-shim
+npupin opt/yolov5/cvabi_wrap.so     ce597494b08b82e2de7ea26633f386e055785f20effbc3c3dbb0f71c706e1780 cvabi-shim
 YL="$ROOT/opt/yolov5/yolo-launch.sh"
 if [ -f "$YL" ] && [ -x "$YL" ]; then
    yh="$(sha256sum "$YL" | awk '{print $1}')"
