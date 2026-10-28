@@ -47,6 +47,17 @@
   guardrail `scripts/rc/test_ce_hash_kat_v8_mock.py`（guardrail 不是板测）。
   旧 sunxi-uart.c remove 候选为本 kernel 死代码（板上实际 uart-ng，
   CONFIG_AW_UART_NG=y），不入产品；uart-ng 封闭路径由 exec 受控测试中。
+- **UART-NG 命名修复入库（2026-10-29，源码级，待构建/待板验）**：Codex 源码
+  定位现板 ENODEV 真实 NG 原因——`sunxi-uart-ng-core.c:1972` 在**已注册**
+  平台设备 probe 期间改写 `pdev->dev.init_name`，使 dev_name()
+  （device.h:858）返回 `uart-ng<N>`，unbind 经 bus.c:242
+  `bus_find_device_by_name→device_match_name` 匹配 sysfs 名（2502000.uart）
+  失败返回 -ENODEV。补丁 = 仅删除该一行（Zero 0041 / A7Z 0042，同体
+  SHA256 `0e190168b77099dda9f586cfd877251b82f55f72b56097233869ebea2b8af8a6`；
+  PRE `29237c6c…` → POST `de9329ca…`；snprintf/IRQ 名/tty 编号/DT aliases/
+  console 参数/remove/DMA/clock/sysfs 全不动）。**Orin 正式构建会真实编译
+  NG 与 CE；补丁效果待板验，不提前写 PASS**。注意：exec 此前的"closed 非
+  DMA 恢复测试"与普通 UART data 6/6 是两件不同的事，不可混写。
 - 源码补丁 commit：Zero 0038 `957fa34`；A7Z 0039 `1ce8aea`。safe updater 与其
   测试已入 Zero 权威仓 commit `5a1924c`：`scripts/rc/ce4_image_updater.py`
   `76173f73a134328b2b7af57e37fb2af50e429026b8b3199db13c2160e0d1d0d1`、
