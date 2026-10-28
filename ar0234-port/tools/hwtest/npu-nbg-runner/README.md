@@ -21,10 +21,14 @@ yolov5.nb：in[640,640,3,1]uint8 quant(1/255,zp0)；vip_run_network 26.7-26.8ms�
 根因（gdb 实证）：vendor 二进制旧 OpenCV 头 ABI（Size/Rect 按隐藏指针传参）vs 系统
 libopencv 4.5 按值——resize/rectangle 两处断言崩溃。本 per-process LD_PRELOAD shim
 拦截两个 mangled 符号做指针→按值重组（无全局 .so/库改动、原二进制不动）。
-**v2 硬化**（CODEX-CVABI-SHIPPING-REVIEW）：入口首行捕获返回地址→dladdr 判 caller ABI
-（仅 vendor 主程序走转换；库内部现 ABI 调用原样转发）；指针对齐+维度校验后才解引用；
-rectangle 全 7 寄存槽捕获、无 NULL-color 假调用（垃圾 Rect 跳过——实测跳过后输出与 v1
-**逐字节一致**，证明无效果）；pthread_once 初始化。
+**v3 硬化**（CODEX-CVABI-SHIPPING-REVIEW-v2）：全部远端读经 **process_vm_readv**（含诊断，
+零裸解引用）；caller **钉扎**=ctor 验证 /proc/self/exe==vendor 路径，未匹配一律 CURRENT
+透传（fail-closed）；3 个"异常"Rect 已定性=同 exe old-ABI 标签背景填充（t=-1,h=132，
+w 为 vendor 未初始化值）→ **忠实转发**（Scalar 指针保留、无跳过/无 NULL）；无效指针=
+诊断 exit(92/93) 不假 PASS。**回归**：真 arm64 current-ABI 客户端（/root/nabi，板端
+libopencv-dev 4.6 构建，readelf AArch64）Size(0,0)+fx/fy→160x120、Size(64,48)、Rect+非
+NULL Scalar——plain 与 shim 结果一致 rc0；vendor 双输入 rc0，输出 6bdd685e 与 v1 已验收
+逐字节一致（三路径收敛=语义中性证明）。
 ```
 gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl -lpthread
 cd /opt/yolov5 && env LD_PRELOAD=$PWD/cvabi_wrap.so \
