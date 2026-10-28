@@ -1,0 +1,126 @@
+--- a/bsp/drivers/ce/v5/sunxi_ce_proc.c
++++ b/bsp/drivers/ce/v5/sunxi_ce_proc.c
+@@ -438,11 +438,33 @@
+ 	int align_size = 0;
+ 	u32 flow = ctx->comm.flow;
+ 	phys_addr_t phy_addr = 0;
++	dma_addr_t iv_dma = 0;
+ 	ce_task_desc_t *task = &ss_dev->flows[flow].task;
+ 	int more;
+ 
+ 	ss_task_desc_init(task, flow);
+ 
++	/* Map the IV FIRST, before the IRQ is enabled and before any other
++	 * mapping in this function, so a mapping failure needs no unwind
++	 * beyond the unmap itself. Keep handle/length/direction in the unmap
++	 * at the end of this function: the old code mapped
++	 * sizeof(ctx->iv_size) == 4 bytes with DMA_FROM_DEVICE while the
++	 * engine READS the IV through ce_sg[0] below and the unmap already
++	 * used ctx->iv_size/DMA_TO_DEVICE — a broken map/unmap pair that
++	 * violates the DMA API contract, so the CPU-written IV was never
++	 * guaranteed to reach DRAM for the device read. The observed
++	 * all-zero-IV GCM output (evidence 113) is consistent with a stale
++	 * zeroed buffer; final confirmation on patched runtime. For the
++	 * registered ivsize 16 the mapped length equals the descriptor source
++	 * span DIV_ROUND_UP(16, align)*align == 16.
++	 */
++	iv_dma = dma_map_single(&ss_dev->pdev->dev, ctx->iv, ctx->iv_size,
++				DMA_TO_DEVICE);
++	if (dma_mapping_error(&ss_dev->pdev->dev, iv_dma)) {
++		SS_ERR("Fail to dma_map_single(iv)\n");
++		return -ENOMEM;
++	}
++
+ 	ss_pending_clear(flow);
+ 	ss_irq_enable(flow);
+ 
+@@ -457,12 +479,35 @@
+ 	/* set iv_addr for task descriptor */
+ 	memset(ctx->task_iv, 0, sizeof(ctx->task_iv));
+ 	if (req_ctx->dir == SS_DIR_DECRYPT) {
+-		if (!ctx->assoclen) {
+-			strncpy(ctx->tag, ((char *)sg_dma_address(req_ctx->dma_src.sg) +
+-					(sg_dma_len(req_ctx->dma_src.sg) - ctx->tag_len)), ctx->tag_len);
+-		} else {
+-			strncpy(ctx->tag, ((char *)sg_dma_address(sg_next(req_ctx->dma_src.sg)) +
+-					(sg_dma_len(sg_next(req_ctx->dma_src.sg)) - ctx->tag_len)), ctx->tag_len);
++		/* On decrypt req->cryptlen INCLUDES the tag (aead API; assigned
++		 * verbatim to ctx->cryptlen in ss_aead_one_req) and src may be
++		 * prefixed with AAD (assoclen), so the expected tag sits at
++		 * offset assoclen + cryptlen - authsize. Copy it through the
++		 * CPU scatterlist API BEFORE any DMA mapping of src: the old
++		 * code cast sg_dma_address() — a device address, and not even
++		 * mapped at this point — to a CPU pointer and used strncpy(),
++		 * which also truncates a binary tag at the first NUL byte.
++		 */
++		int copied;
++		u32 tag_off = ctx->assoclen + ctx->cryptlen - ctx->tag_len;
++
++		if ((u32)(ctx->assoclen + ctx->cryptlen) < ctx->tag_len) {
++			SS_ERR("GCM decrypt: src too short for tag\n");
++			ss_irq_disable(flow);
++			dma_unmap_single(&ss_dev->pdev->dev, iv_dma,
++					 ctx->iv_size, DMA_TO_DEVICE);
++			return -EINVAL;
++		}
++		copied = sg_pcopy_to_buffer(req_ctx->dma_src.sg,
++					    sg_nents(req_ctx->dma_src.sg),
++					    ctx->tag, ctx->tag_len, tag_off);
++		if (copied != ctx->tag_len) {
++			SS_ERR("GCM decrypt: tag copy %d != %d\n",
++			       copied, ctx->tag_len);
++			ss_irq_disable(flow);
++			dma_unmap_single(&ss_dev->pdev->dev, iv_dma,
++					 ctx->iv_size, DMA_TO_DEVICE);
++			return -EINVAL;
+ 		}
+ 		for (i = TAG_START; i < ctx->tag_len + TAG_START; i++) {
+ 			ctx->task_iv[i] = ctx->tag[i-TAG_START];  /* only decrypt need */
+@@ -510,11 +555,8 @@
+ 	dma_map_sg(&ss_dev->pdev->dev,
+ 		req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
+ 
+-	phy_addr = virt_to_phys(ctx->iv);
+-	ss_gcm_src_config(&(task->ce_sg[0]), phy_addr,
++	ss_gcm_src_config(&(task->ce_sg[0]), iv_dma,
+ 			DIV_ROUND_UP(ctx->iv_size, align_size)*align_size);
+-	dma_map_single(&ss_dev->pdev->dev,
+-		ctx->iv, sizeof(ctx->iv_size), DMA_FROM_DEVICE);
+ 
+ 	ss_aead_sg_config(task->ce_sg, &req_ctx->dma_src,
+ 		req_ctx->type, req_ctx->mode, (in_len % align_size), SRC_FLAG);
+@@ -589,7 +631,7 @@
+ 
+ 	dma_unmap_single(&ss_dev->pdev->dev,
+ 		virt_to_phys(ctx->task_iv), sizeof(ctx->task_iv), DMA_TO_DEVICE);
+-	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->iv),
++	dma_unmap_single(&ss_dev->pdev->dev, iv_dma,
+ 			ctx->iv_size, DMA_TO_DEVICE);
+ 
+ 	dma_unmap_single(&ss_dev->pdev->dev,
+@@ -599,8 +641,25 @@
+ 
+ 	SS_DBG("After CE, TSR: 0x%08x, ERR: 0x%08x\n",
+ 		ss_reg_rd(CE_REG_TSR), ss_reg_rd(CE_REG_ERR));
++	if (ret == -ETIMEDOUT)
++		/* Preserve the timeout error: the old flow fell through to
++		 * `return 0` below and reported success after SS_WAIT_TIME
++		 * expiry.
++		 */
++		return ret;
++
+ 	if (ss_flow_err(flow)) {
+ 		SS_ERR("CE return error: %d\n", ss_flow_err(flow));
++		/* NOTE: ss_flow_err() returns the raw ESR channel bits; the
++		 * driver source has no tag-mismatch-vs-other-error distinction
++		 * (no CE error-code table in tree), so this stays -EINVAL for
++		 * BOTH directions. Mapping every decrypt error to -EBADMSG
++		 * would turn unrelated faults into fake auth failures. A true
++		 * -EBADMSG mapping needs the documented CE error semantics;
++		 * until then userspace must rely on the staged KAT argument
++		 * (golden enc + valid decrypt proven first; only then does a
++		 * tag/CT-flip-only failure indicate rejection).
++		 */
+ 		return -EINVAL;
+ 	}
+ 

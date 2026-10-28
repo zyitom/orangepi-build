@@ -1,0 +1,38 @@
+--- a/bsp/drivers/ce/sunxi_ce_proc_comm.c
++++ b/bsp/drivers/ce/sunxi_ce_proc_comm.c
+@@ -363,7 +363,7 @@
+ 	ss_aes_req_ctx_t *req_ctx = ahash_request_ctx(req);
+ 	ss_hash_ctx_t *ctx = req_ctx->ctx;
+ 	s32 padlen = ctx->tail_len;
+-	int err;
++	int err = 0;
+ 
+ 	if (ctx->tail_len) {
+ 		err = ss_hash_adjust_update_data(req);
+@@ -398,7 +398,25 @@
+ 
+ 	sg_cnt = ss_sg_cnt(req->src, req->nbytes - padlen);
+ 	sg_copy_to_buffer(req->src, sg_cnt, buf, req->nbytes - padlen); /* copy data from req->src to buf */
+-	memcpy(ctx->pad, buf + req->nbytes - padlen - taillen, taillen);
++	/* ctx->pad must hold the LAST 'taillen' bytes of the data this update
++	 * presents to the engine. Only the adjust path breaks: when a previous
++	 * tail existed (padlen > 0), ss_hash_adjust_update_data() rebased
++	 * req->nbytes onto ctx->update_buf (old tail || new data), and the old
++	 * expression (req->nbytes - padlen - taillen) underflows BELOW buf —
++	 * an out-of-bounds read that also copies from the ORIGINAL req->src —
++	 * exactly when the combined tail reaches back into the previous tail
++	 * (new chunk < taillen, e.g. streamed "ab"+"c"). First updates
++	 * (padlen == 0, incl. single-shot), exact-block updates (taillen == 0,
++	 * early return above), and adjust updates whose new chunk is at least
++	 * as long as the combined tail kept reading the correct bytes by
++	 * accident; once garbage entered ctx->pad it propagated. The HMAC
++	 * bookkeeping below keeps using buf exactly as before.
++	 */
++	if (ctx->update_buf)
++		memcpy(ctx->pad, ctx->update_buf + req->nbytes - taillen,
++		       taillen);
++	else
++		memcpy(ctx->pad, buf + req->nbytes - taillen, taillen);
+ 
+ #ifdef HMAC_DATA_RREPROCE_ENABLE
+ 	int i;

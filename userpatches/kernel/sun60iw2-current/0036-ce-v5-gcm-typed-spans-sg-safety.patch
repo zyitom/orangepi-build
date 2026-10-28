@@ -1,0 +1,462 @@
+From: GLM CE peer lane <zero3w-glm-ce-peer>
+Date: 2026-10-28T02:49:24Z
+Subject: [PATCH FINAL v2] ce: v5 ss_aead_start typed GCM span/SG safety (peer candidate v2)
+
+Supersedes candidate v1 (patch b741a86b8b0abd99a396a12ed8fc048450928dd69630e630639b7b6df6bb335f,
+kept historical, unapplied). One semantic delta vs v1 per Codex review:
+
+* pt bound tightened from U32_MAX>>3 to INT_MAX>>3 (268435455): pt_len is
+  int, so pt_len*8 in the four task_iv stores and inside
+  ss_gcm_reserve_set()'s int callee must stay within signed int;
+  U32_MAX>>3 allowed values above INT_MAX/8 whose *8 overflows.
+
+Everything else identical to v1 (see CE-PEER-RESULT.md v2):
+ 1. real ss_aes_req_ctx_t members dma_src.sg/dma_dst.sg; canonical
+    in-place (same SG) explicitly rejected -EOPNOTSUPP.
+ 2. descriptor length clipping AFTER ss_aead_sg_config/ss_sg_config;
+    tag excluded from the src DMA span by construction (legacy
+    "(src_len<<2)-tag_len" word-units 4x over-read deleted, not patched).
+ 3. dma_map_sg() return count checked; merged mappings unmapped with
+    ORIGINAL nents then rejected -EOPNOTSUPP; capacity src<=7 (IV@0)/dst<=8.
+ 4. key/task_iv/task_ctr dma_map_single() moved after ALL SG validation
+    and mapping; balanced err_unmap_src/err_irq_iv/err_iv labels. NOTE:
+    inherited unchecked map-error handling for these singles and the task
+    descriptor map is NOT a full DMA API audit/rewrite (baseline behavior
+    kept; recorded as inherited-not-audited).
+
+Bounded first-runtime scope enforced pre-IRQ fail-closed: AAD==0,
+out-of-place, non-empty 16B-aligned pt, u64 span math before int use,
+zero-length SG entries rejected, coverage+capacity validated. Auth errno
+stays -EINVAL both directions (no blanket -EBADMSG); -ETIMEDOUT preserved.
+
+Base: frozen v3 source dd8d87a22d2e8c78137ea5fad7b91219052c7e784d75fe77ed6ba7c20745ac2f
+(post 0001 aa22.. + 0002 e29b..). Proposal only - NOT applied to any tree.
+Typed ARM64 -fsyntax-only with the tree's own gcc 11.2.1 recipe: rc=0,
+zero diagnostics.
+
+Signed-off-by: GLM CE peer lane <zero3w-glm-ce-peer>
+---
+--- a/bsp/drivers/ce/v5/sunxi_ce_proc.c
++++ b/bsp/drivers/ce/v5/sunxi_ce_proc.c
+@@ -433,9 +433,16 @@
+ 	int ret = 0;
+ 	int gcm_iv_mode;
+ 	int i = 0;
+-	int in_len = ctx->cryptlen;
++	u64 cryptlen_u = ctx->cryptlen;	/* kept u64 until bounded */
++	u64 pt_len_u, src_span_u, dst_span_u, src_dma_span_u;
++	int pt_len;		/* payload: excludes the tag on decrypt */
++	int src_span, dst_span;	/* logical byte spans, AAD included */
++	int src_dma_span;	/* bytes the engine may read from src */
+ 	int data_len;
+ 	int align_size = 0;
++	int src_mapped, dst_mapped;
++	int idx;
++	u32 remain;
+ 	u32 flow = ctx->comm.flow;
+ 	phys_addr_t phy_addr = 0;
+ 	dma_addr_t iv_dma = 0;
+@@ -465,6 +472,169 @@
+ 		return -ENOMEM;
+ 	}
+ 
++	align_size = ss_aes_align_size(req_ctx->type, req_ctx->mode);
++
++	/* ---------------- pre-IRQ validation (only the IV map is held) ----
++	 * crypto_aead normative memory structure (include/crypto/aead.h):
++	 *   enc: in  AAD||PT (cryptlen == PT)   out AAD||CT||TAG
++	 *   dec: in  AAD||CT||TAG               out AAD||PT
++	 * (algif_aead sizes RX the same way). All sizes are computed in u64
++	 * and bounded BEFORE any int conversion, IRQ enable, SG mutation or
++	 * DMA beyond the IV already mapped above. Anything not runtime-
++	 * proven is rejected here fail-closed instead of attempted unsafely.
++	 */
++	{
++		struct scatterlist *cur;
++		u64 total;
++		int nents;
++
++		if (req_ctx->dma_src.sg == req_ctx->dma_dst.sg) {
++			/* canonical in-place AEAD (req->src == req->dst) is
++			 * NOT supported by this path: distinct chains only.
++			 * ss_aes_req_ctx_t has no src/dst members; the SG
++			 * pointers live in dma_src.sg/dma_dst.sg.
++			 */
++			SS_ERR("GCM: in-place src==dst sg not supported\n");
++			ret = -EOPNOTSUPP;
++			goto err_iv;
++		}
++		if (ctx->assoclen) {
++			/* Hardware AAD handling (AAD first in the ce_sg src
++			 * chain + ss_gcm_reserve_set aad bits) is not
++			 * runtime-proven; first-scope vectors use AAD==0.
++			 */
++			SS_ERR("GCM: assoclen %u unsupported\n",
++			       ctx->assoclen);
++			ret = -EOPNOTSUPP;
++			goto err_iv;
++		}
++		if (req_ctx->dir == SS_DIR_DECRYPT) {
++			if (cryptlen_u < ctx->tag_len) {
++				SS_ERR("GCM decrypt: cryptlen %llu < authsize %u\n",
++				       (unsigned long long)cryptlen_u,
++				       ctx->tag_len);
++				ret = -EINVAL;
++				goto err_iv;
++			}
++			pt_len_u = cryptlen_u - ctx->tag_len;
++		} else {
++			pt_len_u = cryptlen_u;
++		}
++		if (pt_len_u == 0) {
++			/* empty payload not runtime-proven; fail closed */
++			SS_ERR("GCM: empty payload unsupported\n");
++			ret = -EOPNOTSUPP;
++			goto err_iv;
++		}
++		src_span_u = (u64)ctx->assoclen + cryptlen_u;
++		dst_span_u = (u64)ctx->assoclen + pt_len_u +
++			((req_ctx->dir == SS_DIR_DECRYPT) ?
++				0 : (u64)ctx->tag_len);
++		/* The engine reads AAD||PT (decrypt: AAD||CT) but NEVER the
++		 * tag: on decrypt the expected tag travels in task_iv
++		 * (CPU-copied by the block below). Making the tag
++		 * DMA-invisible replaces the old "(src_len << 2) - tag"
++		 * trim entirely instead of repairing its word units.
++		 */
++		src_dma_span_u = (u64)ctx->assoclen + pt_len_u;
++		/* int consumers (sg walks, data_len) and the len*8 bit
++		 * encodings in task_iv/reserved must not overflow. pt is
++		 * capped at INT_MAX>>3 = 268435455 so every later pt_len*8
++		 * (max 2147483640) is safe as SIGNED int both in the four
++		 * task_iv stores here and in ss_gcm_reserve_set()'s int
++		 * callee multiply; the wider U32_MAX>>3 bound would overflow
++		 * int for pt above INT_MAX/8 (Codex v2 review).
++		 */
++		if (pt_len_u > (u64)(INT_MAX >> 3) ||
++		    src_span_u > (u64)INT_MAX ||
++		    dst_span_u > (u64)INT_MAX) {
++			SS_ERR("GCM: span out of range (pt %llu src %llu dst %llu)\n",
++			       (unsigned long long)pt_len_u,
++			       (unsigned long long)src_span_u,
++			       (unsigned long long)dst_span_u);
++			ret = -EINVAL;
++			goto err_iv;
++		}
++		pt_len = (int)pt_len_u;
++		src_span = (int)src_span_u;
++		dst_span = (int)dst_span_u;
++		src_dma_span = (int)src_dma_span_u;
++		if (pt_len % align_size || dst_span % align_size) {
++			/* tail != 0 needs the bounce-buffer padding path whose
++			 * interaction with exact spans is not proven; with
++			 * this gate the padding alloc/map calls below are
++			 * unreachable (has_padding stays 0).
++			 */
++			SS_ERR("GCM: unaligned pt %d or dst %d (align %d) unsupported\n",
++			       pt_len, dst_span, align_size);
++			ret = -EOPNOTSUPP;
++			goto err_iv;
++		}
++
++		/* src chain must COVER src_dma_span (bytes past it, the tag
++		 * on decrypt, are never programmed) and fit the descriptor
++		 * array: ce_sg[0] is the IV; ss_aead_sg_config writes real
++		 * src entries into ce_sg[1..7] (it rejects cnt >= 7).
++		 */
++		total = 0;
++		nents = 0;
++		for (cur = req_ctx->dma_src.sg; cur != NULL;
++		     cur = sg_next(cur)) {
++			if (cur->length == 0) {
++				SS_ERR("GCM: zero-length src sg entry\n");
++				ret = -EINVAL;
++				goto err_iv;
++			}
++			total += cur->length;
++			nents++;
++			if (total >= (u64)src_dma_span)
++				break;
++		}
++		if (total < (u64)src_dma_span) {
++			SS_ERR("GCM: src sg total %llu < %d\n",
++			       (unsigned long long)total, src_dma_span);
++			ret = -EINVAL;
++			goto err_iv;
++		}
++		if (nents > (int)ARRAY_SIZE(task->ce_sg) - 1) {
++			SS_ERR("GCM: src sg nents %d > %d\n", nents,
++			       (int)ARRAY_SIZE(task->ce_sg) - 1);
++			ret = -E2BIG;
++			goto err_iv;
++		}
++
++		/* dst chain must COVER dst_span and fit the array:
++		 * ss_sg_config writes dst entries into ce_sg[0..7]
++		 * (it rejects cnt >= 8).
++		 */
++		total = 0;
++		nents = 0;
++		for (cur = req_ctx->dma_dst.sg; cur != NULL;
++		     cur = sg_next(cur)) {
++			if (cur->length == 0) {
++				SS_ERR("GCM: zero-length dst sg entry\n");
++				ret = -EINVAL;
++				goto err_iv;
++			}
++			total += cur->length;
++			nents++;
++			if (total >= (u64)dst_span)
++				break;
++		}
++		if (total < (u64)dst_span) {
++			SS_ERR("GCM: dst sg total %llu < %d\n",
++			       (unsigned long long)total, dst_span);
++			ret = -EINVAL;
++			goto err_iv;
++		}
++		if (nents > (int)ARRAY_SIZE(task->ce_sg)) {
++			SS_ERR("GCM: dst sg nents %d > %d\n", nents,
++			       (int)ARRAY_SIZE(task->ce_sg));
++			ret = -E2BIG;
++			goto err_iv;
++		}
++	}
++
+ 	ss_pending_clear(flow);
+ 	ss_irq_enable(flow);
+ 
+@@ -473,7 +643,7 @@
+ 	ss_aead_mode_set(req_ctx->mode, task);
+ 
+ 	SS_DBG("Flow: %d, Dir: %d, Method: %d, Mode: %d, len: %d\n", flow,
+-		req_ctx->dir, req_ctx->type, req_ctx->mode, in_len);
++		req_ctx->dir, req_ctx->type, req_ctx->mode, src_span);
+ 
+ 	/* hardware gcm may be only support continus data, so maybe need software to fix it. */
+ 	/* set iv_addr for task descriptor */
+@@ -524,59 +694,141 @@
+ 	ctx->task_iv[AAD_SIZE_START+2] = ((ctx->assoclen * 8)>>16) & 0xff;
+ 	ctx->task_iv[AAD_SIZE_START+3] = ((ctx->assoclen * 8)>>24) & 0xff;
+ 
+-	ctx->task_iv[PT_SIZE_START] = (ctx->cryptlen * 8) & 0xff;
+-	ctx->task_iv[PT_SIZE_START+1] = ((ctx->cryptlen * 8)>>8) & 0xff;
+-	ctx->task_iv[PT_SIZE_START+2] = ((ctx->cryptlen * 8)>>16) & 0xff;
+-	ctx->task_iv[PT_SIZE_START+3] = ((ctx->cryptlen * 8)>>24) & 0xff;
+-
++	ctx->task_iv[PT_SIZE_START] = (pt_len * 8) & 0xff;
++	ctx->task_iv[PT_SIZE_START+1] = ((pt_len * 8)>>8) & 0xff;
++	ctx->task_iv[PT_SIZE_START+2] = ((pt_len * 8)>>16) & 0xff;
++	ctx->task_iv[PT_SIZE_START+3] = ((pt_len * 8)>>24) & 0xff;
++
++	/* Descriptor addresses only: the three dma_map_single() calls for
++	 * key/task_iv/task_ctr moved BELOW all SG validation+mapping, so no
++	 * error exit can leak them any more (every path from here to the
++	 * maps either fails with nothing new held or runs to the common
++	 * unmap sequence).
++	 */
+ 	phy_addr = virt_to_phys(ctx->key);
+ 	SS_DBG("ctx->key addr, vir = 0x%px, phy = %pa\n", ctx->key, &phy_addr);
+ 	ss_key_set(ctx->key, ctx->key_size, task);
+ 	ctx->comm.flags &= ~SS_FLAG_NEW_KEY;
+-	dma_map_single(&ss_dev->pdev->dev,
+-		ctx->key, ctx->key_size, DMA_TO_DEVICE);
+ 
+ 	phy_addr = virt_to_phys(ctx->task_iv);
+ 	SS_DBG("ctx->task_iv vir = 0x%px, phy = 0x%pa\n", ctx->task_iv, &phy_addr);
+ 	ss_iv_set(ctx->task_iv, sizeof(ctx->task_iv), task);
+-	dma_map_single(&ss_dev->pdev->dev,
+-		ctx->task_iv, sizeof(ctx->task_iv), DMA_TO_DEVICE);
+ 
+ 	phy_addr = virt_to_phys(ctx->task_ctr);
+ 	SS_DBG("ctx->task_ctr vir = 0x%px, phy = 0x%pa\n", ctx->task_ctr, &phy_addr);
+ 	ss_gcm_cnt_set(ctx->task_ctr, sizeof(ctx->task_ctr), task);
+-	dma_map_single(&ss_dev->pdev->dev,
+-		ctx->task_ctr, sizeof(ctx->task_ctr), DMA_FROM_DEVICE);
+-
+-	align_size = ss_aes_align_size(req_ctx->type, req_ctx->mode);
+ 
+ 	/* Prepare the src scatterlist */
+-	req_ctx->dma_src.nents = ss_sg_cnt(req_ctx->dma_src.sg, in_len);
+-	dma_map_sg(&ss_dev->pdev->dev,
++	req_ctx->dma_src.nents = ss_sg_cnt(req_ctx->dma_src.sg,
++					  src_dma_span);
++	src_mapped = dma_map_sg(&ss_dev->pdev->dev,
+ 		req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
++	if (src_mapped == 0) {
++		SS_ERR("Fail to dma_map_sg(src)\n");
++		ret = -ENOMEM;
++		goto err_irq_iv;
++	}
++	if (src_mapped != req_ctx->dma_src.nents) {
++		/* merged mapping: the config helpers walk the chain 1:1 via
++		 * sg_next()/sg_dma_len(); unmap (ORIGINAL nents per DMA API)
++		 * and fail closed rather than mis-walk descriptors.
++		 */
++		SS_ERR("GCM: src sg merged %d != %d unsupported\n",
++		       src_mapped, req_ctx->dma_src.nents);
++		dma_unmap_sg(&ss_dev->pdev->dev,
++			req_ctx->dma_src.sg, req_ctx->dma_src.nents,
++			DMA_TO_DEVICE);
++		ret = -EOPNOTSUPP;
++		goto err_irq_iv;
++	}
+ 
+ 	ss_gcm_src_config(&(task->ce_sg[0]), iv_dma,
+ 			DIV_ROUND_UP(ctx->iv_size, align_size)*align_size);
+ 
+-	ss_aead_sg_config(task->ce_sg, &req_ctx->dma_src,
+-		req_ctx->type, req_ctx->mode, (in_len % align_size), SRC_FLAG);
++	ret = ss_aead_sg_config(task->ce_sg, &req_ctx->dma_src,
++		req_ctx->type, req_ctx->mode, (src_dma_span % align_size),
++		SRC_FLAG);
++	if (ret != 0) {
++		SS_ERR("GCM: src sg config fail(%d)\n", ret);
++		dma_unmap_sg(&ss_dev->pdev->dev,
++			req_ctx->dma_src.sg, req_ctx->dma_src.nents,
++			DMA_TO_DEVICE);
++		goto err_irq_iv;
++	}
++	/* Bound the programmed src lengths AFTER the config helper filled
++	 * them (a v6 candidate clipped BEFORE ss_sg_config and was fully
++	 * overwritten by it): no src_len may exceed the remaining logical
++	 * read span, so the engine can never over-read past AAD||PT(AAD||CT)
++	 * — the tag on decrypt sits beyond src_dma_span and is never
++	 * programmed (replaces the "(src_len << 2) - tag_len" word-units
++	 * trim, which was a 4x over-read).
++	 */
++	remain = (u32)src_dma_span;
++	for (idx = 1; idx <= req_ctx->dma_src.nents && remain > 0; idx++) {
++		if (task->ce_sg[idx].src_len > remain)
++			task->ce_sg[idx].src_len = remain;
++		remain -= task->ce_sg[idx].src_len;
++	}
++	/* unreachable in the validated scope (tail == 0 so has_padding
++	 * stays 0); kept paired with the unmap path at the bottom */
+ 	ss_aead_map_padding(task->ce_sg,
+ 		&req_ctx->dma_src, req_ctx->mode, DMA_TO_DEVICE, SRC_FLAG);
+ 
+-	if (req_ctx->dir == SS_DIR_DECRYPT) {
+-		task->ce_sg[req_ctx->dma_src.nents].src_len =
+-			((task->ce_sg[req_ctx->dma_src.nents].src_len << 2) - ctx->tag_len);
+-	}
+-
+ 	/* Prepare the dst scatterlist */
+-	req_ctx->dma_dst.nents = ss_sg_cnt(req_ctx->dma_dst.sg, in_len);
+-	dma_map_sg(&ss_dev->pdev->dev,
+-		req_ctx->dma_dst.sg, req_ctx->dma_dst.nents, DMA_FROM_DEVICE);
+-	ss_sg_config(task->ce_sg,	&req_ctx->dma_dst,
+-		req_ctx->type, req_ctx->mode, in_len % align_size, 0, DST_FLAG);
++	req_ctx->dma_dst.nents = ss_sg_cnt(req_ctx->dma_dst.sg, dst_span);
++	dst_mapped = dma_map_sg(&ss_dev->pdev->dev,
++		req_ctx->dma_dst.sg, req_ctx->dma_dst.nents,
++		DMA_FROM_DEVICE);
++	if (dst_mapped == 0) {
++		SS_ERR("Fail to dma_map_sg(dst)\n");
++		ret = -ENOMEM;
++		goto err_unmap_src;
++	}
++	if (dst_mapped != req_ctx->dma_dst.nents) {
++		SS_ERR("GCM: dst sg merged %d != %d unsupported\n",
++		       dst_mapped, req_ctx->dma_dst.nents);
++		dma_unmap_sg(&ss_dev->pdev->dev,
++			req_ctx->dma_dst.sg, req_ctx->dma_dst.nents,
++			DMA_FROM_DEVICE);
++		ret = -EOPNOTSUPP;
++		goto err_unmap_src;
++	}
++	ret = ss_sg_config(task->ce_sg,	&req_ctx->dma_dst,
++		req_ctx->type, req_ctx->mode, dst_span % align_size, 0,
++		DST_FLAG);
++	if (ret != 0) {
++		SS_ERR("GCM: dst sg config fail(%d)\n", ret);
++		dma_unmap_sg(&ss_dev->pdev->dev,
++			req_ctx->dma_dst.sg, req_ctx->dma_dst.nents,
++			DMA_FROM_DEVICE);
++		goto err_unmap_src;
++	}
++	/* Bound the programmed dst lengths AFTER ss_sg_config filled them:
++	 * engine writes stay inside AAD||PT (enc: AAD||CT||TAG) bytes —
++	 * never past the logical request end.
++	 */
++	remain = (u32)dst_span;
++	for (idx = 0; idx < req_ctx->dma_dst.nents && remain > 0; idx++) {
++		if (task->ce_sg[idx].dst_len > remain)
++			task->ce_sg[idx].dst_len = remain;
++		remain -= task->ce_sg[idx].dst_len;
++	}
++	/* unreachable in the validated scope (see src side) */
+ 	ss_aes_map_padding(task->ce_sg,
+ 		&req_ctx->dma_dst, req_ctx->mode, DMA_FROM_DEVICE, DST_FLAG);
+ 
++	/* All SG validation and mapping succeeded: take the three single
++	 * maps only now. No failure exit remains between here and the
++	 * common unmap sequence at the bottom, so key/task_iv/task_ctr
++	 * mappings can no longer leak on SG error paths.
++	 */
++	dma_map_single(&ss_dev->pdev->dev,
++		ctx->key, ctx->key_size, DMA_TO_DEVICE);
++	dma_map_single(&ss_dev->pdev->dev,
++		ctx->task_iv, sizeof(ctx->task_iv), DMA_TO_DEVICE);
++	dma_map_single(&ss_dev->pdev->dev,
++		ctx->task_ctr, sizeof(ctx->task_ctr), DMA_FROM_DEVICE);
++
+ 	ss_tag_len_set((ctx->tag_len) * 8, task);
+ 	if (ctx->iv_size == 12)
+ 		gcm_iv_mode = 1;
+@@ -585,8 +837,8 @@
+ 	ss_gcm_iv_mode(task, gcm_iv_mode);
+ 	ss_cts_last(task);
+ 	more = (req_ctx->dir) ? 0 : DIV_ROUND_UP(ctx->tag_len, align_size) * align_size;
+-	ss_gcm_reserve_set(task, ctx->iv_size, ctx->assoclen, in_len);
+-	data_len = (DIV_ROUND_UP(in_len, align_size)*align_size +
++	ss_gcm_reserve_set(task, ctx->iv_size, ctx->assoclen, pt_len);
++	data_len = (DIV_ROUND_UP(pt_len, align_size)*align_size +
+ 			DIV_ROUND_UP(ctx->iv_size, align_size)*align_size +
+ 			DIV_ROUND_UP(ctx->assoclen, align_size)*align_size + more);
+ 	ss_data_len_set(data_len, task);
+@@ -615,7 +867,7 @@
+ 
+ 	/* Unpadding and unmap the dst sg. */
+ 	ss_aes_unpadding(task->ce_sg,
+-		&req_ctx->dma_dst, req_ctx->mode, in_len % align_size, DST_FLAG);
++		&req_ctx->dma_dst, req_ctx->mode, dst_span % align_size, DST_FLAG);
+ 	ss_aes_unmap_padding(task->ce_sg,
+ 		&req_ctx->dma_dst, req_ctx->mode, DMA_FROM_DEVICE, DST_FLAG);
+ 	dma_unmap_sg(&ss_dev->pdev->dev,
+@@ -623,7 +875,7 @@
+ 
+ 	/* Unpadding and unmap the src sg. */
+ 	ss_aes_unpadding(task->ce_sg,
+-		&req_ctx->dma_src, req_ctx->mode, in_len % align_size, SRC_FLAG);
++		&req_ctx->dma_src, req_ctx->mode, src_dma_span % align_size, SRC_FLAG);
+ 	ss_aead_unmap_padding(task->ce_sg,
+ 		&req_ctx->dma_src, req_ctx->mode, DMA_TO_DEVICE, SRC_FLAG);
+ 	dma_unmap_sg(&ss_dev->pdev->dev,
+@@ -649,7 +901,8 @@
+ 		return ret;
+ 
+ 	if (ss_flow_err(flow)) {
+-		SS_ERR("CE return error: %d\n", ss_flow_err(flow));
++		SS_ERR("CE return error: %d (dir=%d)\n",
++		       ss_flow_err(flow), req_ctx->dir);
+ 		/* NOTE: ss_flow_err() returns the raw ESR channel bits; the
+ 		 * driver source has no tag-mismatch-vs-other-error distinction
+ 		 * (no CE error-code table in tree), so this stays -EINVAL for
+@@ -664,6 +917,16 @@
+ 	}
+ 
+ 	return 0;
++
++err_unmap_src:
++	dma_unmap_sg(&ss_dev->pdev->dev,
++		req_ctx->dma_src.sg, req_ctx->dma_src.nents, DMA_TO_DEVICE);
++err_irq_iv:
++	ss_irq_disable(flow);
++err_iv:
++	dma_unmap_single(&ss_dev->pdev->dev, iv_dma,
++			 ctx->iv_size, DMA_TO_DEVICE);
++	return ret;
+ }
+ 
+ static int ss_aes_start(ss_aes_ctx_t *ctx, ss_aes_req_ctx_t *req_ctx, int len)

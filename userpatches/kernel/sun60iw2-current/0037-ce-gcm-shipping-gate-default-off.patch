@@ -1,0 +1,68 @@
+--- a/bsp/drivers/ce/sunxi_ce.c
++++ b/bsp/drivers/ce/sunxi_ce.c
+@@ -825,6 +825,26 @@
+ #endif
+ 
+ #ifdef SS_GCM_MODE_ENABLE
++/* SHIPPING CONTAINMENT v2 (ce-auth/CE-AUTH-STATUS-EVIDENCE.md): the
++ * hardware GCM path is not yet proven to report authentication failures
++ * with the crypto-API errno contract, and its generic "gcm(aes)"
++ * registration (cra_priority 260) CAN win the default allocation over
++ * CPU instances (no proof that every CPU instance is lower — allocation
++ * is priority-based and instance-dependent). Default OFF: the alg is not
++ * registered until the path is proven. BOOT-ONLY opt-in for diagnostics:
++ * sunxi_ce.ss_gcm_enable=1 (KBUILD_MODNAME per .sunxi_ce.o.cmd is
++ * "sunxi_ce"; the Makefile target sunxi-ce.o is dash-normalized).
++ * The parameter is READ-ONLY (0444): registration happens once at probe,
++ * so a runtime write could never take effect and must not be suggested.
++ */
++static bool ss_gcm_enable;
++module_param(ss_gcm_enable, bool, 0444);
++MODULE_PARM_DESC(ss_gcm_enable,
++		 "register the hardware GCM AEAD (default 0: not proven; boot-only diagnostics opt-in)");
++static bool gcm_registered;
++#endif /* SS_GCM_MODE_ENABLE gating */
++
++#ifdef SS_GCM_MODE_ENABLE
+ static struct aead_alg sunxi_aes_gcm_alg = {
+ 	.setkey		= sunxi_aes_gcm_setkey,
+ 	.setauthsize	= sunxi_aes_gcm_setauthsize,
+@@ -1318,11 +1338,16 @@
+ 	}
+ 
+ #ifdef SS_GCM_MODE_ENABLE
+-	ret = crypto_register_aead(&sunxi_aes_gcm_alg);
+-	if (ret != 0) {
+-		SS_ERR("crypto_register_aead(%s) failed! return %d\n",
+-			sunxi_aes_gcm_alg.base.cra_name, ret);
+-		return ret;
++	if (ss_gcm_enable) {
++		ret = crypto_register_aead(&sunxi_aes_gcm_alg);
++		if (ret != 0) {
++			SS_ERR("crypto_register_aead(%s) failed! return %d\n",
++				sunxi_aes_gcm_alg.base.cra_name, ret);
++			return ret;
++		}
++		gcm_registered = true;
++	} else {
++		pr_info("sunxi-ss: ss_gcm_enable=0, hardware GCM AEAD not registered\n");
+ 	}
+ #endif  /* SS_GCM_MODE_ENABLE */
+ 
+@@ -1346,6 +1371,16 @@
+ 
+ 	for (i = 0; i < ARRAY_SIZE(sunxi_ss_algs_hash); i++)
+ 		crypto_unregister_ahash(&sunxi_ss_algs_hash[i].alg.hash);
++
++#ifdef SS_GCM_MODE_ENABLE
++	/* Only unregister what this probe actually registered (the gate may
++	 * have skipped the AEAD registration entirely); clear the flag so a
++	 * balanced re-probe starts from a clean state. */
++	if (gcm_registered) {
++		crypto_unregister_aead(&sunxi_aes_gcm_alg);
++		gcm_registered = false;
++	}
++#endif
+ }
+ 
+ static ssize_t sunxi_ss_info_show(struct device *dev,
