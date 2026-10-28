@@ -47,11 +47,22 @@ g++ -O2 -Wall -o nabi-cvabi-test nabi-cvabi-test.cpp $(pkg-config --cflags --lib
 ./nabi-cvabi-test                                      > /tmp/nabi-plain.txt
 LD_PRELOAD=$PWD/cvabi_wrap.so ./nabi-cvabi-test        > /tmp/nabi-shim.txt
 diff /tmp/nabi-plain.txt /tmp/nabi-shim.txt            # 必须为空（rc0）
+# 可选字节级交叉核对（强于摘要）：两次运行分别 NABI_DUMP_DIR=<dir> 再逐文件 cmp
+#   for f in <plain-dir>/*.bin; do cmp $f <shim-dir>/$(basename $f); done
 ```
-覆盖：T1 getTextSize（font0/0.5/thick1，vendor 同参，Size+baseline）、T2 putText 渲染像素和
-（含 (0,0)/负坐标/(767,575)/越界 与 bottomLeftOrigin 两值）、T3 resize Size(0,0)+fx/fy→160x120
-断言、T4 Size(64,48)、T5/T6 rectangle 描边/填充。plain vs shim 全行逐字节一致=shim 对
-current-ABI 语义中性；每行 A* 为程序内断言。
+- **默认label非杜撰**：= vendor 实际绘制格式 `sprintf("%s %.1f%%", classname, prob*100)`
+  （提取自 pinned vendor .rodata 0xc340，sprintf callsite 0x40cc–0x40e0；观测 run 取
+  "dog"/0.87 → `dog 87.0%`）。argv[1] 可覆盖文本做附加用例（plain/shim 两次必须同参）。
+- **身份诚实（CODEX-NATIVE-HARNESS-REVIEW）**：程序打印 OpenCV 版本 + /proc/self/maps 中
+  实际加载的 libopencv 路径；exec 必须**逐 run** 对这些文件做 sha256sum 并记录。仅当加载的
+  core/imgproc SHA == 板 pin（89641cd0/686a8558）才可引用为 vendor 几何参考；对发行版
+  OpenCV 的运行只证 current-ABI passthrough 等价，报告须注明模式。钉扎库模式用
+  LD_LIBRARY_PATH 指向 pin 库的 staging 副本，**绝不替换系统库**。
+- 覆盖：T1 getTextSize（font0/0.5/thick1，vendor 同参，Size+baseline）、T2 putText 渲染
+  全字节 FNV（(0,0)/负坐标/(767,575)/越界 与 bottomLeftOrigin 两值）、T2g normal 点几何
+  bbox 断言（由 T1 extent 推导，抓静默平移）、T3 resize Size(0,0)+fx/fy→160x120 断言、
+  T4 Size(64,48)、T5/T6 rectangle 描边/填充。plain vs shim 全行逐字节一致=shim 对
+  current-ABI 语义中性；每行 A* 为程序内断言；pixel 求和仅诊断，oracle=字节级等价。
 **old vendor ABI 回归**：exec lane 真板 10×非方(dog.jpg)+3×方(dog_640_640) 串行，新 shim 下预期
 10/10+3/3 确定性、全输出含正确文字几何（与 native getTextSize 参考对拍），NPU 检出坐标/置信度
 与旧基线不变；旧 90cdd734/6bdd685e 缺文字属受损渲染，不再作金标（PNG hash 允许变化）。

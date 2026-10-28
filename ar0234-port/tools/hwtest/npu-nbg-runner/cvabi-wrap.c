@@ -27,9 +27,10 @@
  * v3 hardening (per CODEX-CVABI-SHIPPING-REVIEW-v2):
  *  - safe_read_self(): ALL remote-memory reads (incl. diagnostics) via
  *    process_vm_readv(self) — never raw deref of unvalidated pointers;
- *  - caller classification PINNED: old-ABI conversion only when RA module is
- *    the verified main executable path AND its build-id/size match the pinned
- *    launcher identity captured at ctor; UNKNOWN/current -> pass-through
+ *  - caller classification is a COARSE PATH GUARD only: ctor verifies
+ *    /proc/self/exe == /opt/yolov5/yolov5 (realpath compare; NO build-id/
+ *    size check here — the full vendor/OpenCV SHA-256 identity pin is
+ *    enforced by yolo-launch.sh before exec); UNKNOWN -> pass-through
  *    (fail-closed, no dereference);
  *  - rect: full RAW x0..x6 + RA + module+offset logged for any unexpected
  *    shape; old-ABI rect forwarded with the caller's ACTUAL 4 ints (vendor
