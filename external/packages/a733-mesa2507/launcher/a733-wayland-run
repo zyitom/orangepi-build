@@ -1,0 +1,102 @@
+#!/bin/bash
+# a733-wayland-run — per-app native-Wayland hardware GL launcher (Zero3W / A733).
+#
+# Wraps ONE command with the private Mesa 25.0.7 zink stack over the vendor
+# PowerVR Vulkan ICD (the board-validated R3 configuration, evidence
+# 123-126): stock EGL-Wayland apps then render with
+# "zink Vulkan 1.3 (PowerVR B-Series BXM-4-64 MC1 (IMAGINATION_PROPRIETARY))".
+#
+# Scope (honest): per-process native-Wayland hardware path ONLY. It does NOT
+# migrate the GNOME session, does NOT touch the vendor compositor/GBM stack,
+# does NOT change any global library/EGL/ICD/ldconfig state, and performs no
+# CPU/software fallback (missing prerequisites are hard errors).
+#
+# No sudo, no chmod, no global env writes, no hardcoded UID; caller args and
+# exit status are preserved via exec.
+set -euo pipefail
+
+PREFIX="/opt/a733-mesa2507"
+LIB="$PREFIX/lib/aarch64-linux-gnu"
+ICD_JSON="/usr/share/vulkan/icd.d/img_icd.json"
+
+fail() { printf 'a733-wayland-run: %s\n' "$*" >&2; exit 1; }
+
+[ $# -ge 1 ] || fail "usage: a733-wayland-run <command> [args...]"
+
+# --- private bundle integrity (fail early with precise cause) ---
+[ -d "$LIB" ] || fail "private Mesa prefix missing: $PREFIX (install a733-mesa2507 first)"
+for f in \
+   "$LIB/libEGL_mesa.so.0.0.0" \
+   "$LIB/libgallium-25.0.7.so" \
+   "$LIB/libgbm.so.1.0.0" \
+   "$LIB/dri/libdril_dri.so" \
+   "$LIB/dri/zink_dri.so" \
+   "$LIB/gbm/dri_gbm.so" \
+   "$PREFIX/share/glvnd/egl_vendor.d/50_mesa.json"
+do
+   [ -e "$f" ] || fail "missing bundle file: $f"
+done
+
+# --- canonical GLVND public loader aliases (mandatory: without them the
+# vendor /usr/local/lib GLVND wins and the private vendor library is never
+# selected — this exact failure was observed live, evidence 124 vs 125) ---
+for a in libEGL.so libEGL.so.1 libGLESv2.so libGLESv2.so.2 \
+         libGLdispatch.so.0 libOpenGL.so libOpenGL.so.0; do
+   t="$(readlink -f "$PREFIX/aliases/$a" 2>/dev/null || true)"
+   [ -n "$t" ] && [ -e "$t" ] || fail "broken GLVND alias: $PREFIX/aliases/$a"
+done
+
+# --- vendor Vulkan ICD presence (real hardware path, no lavapipe) ---
+[ -f "$ICD_JSON" ] || fail "vendor ICD json missing: $ICD_JSON"
+icd_lib="$(sed -n 's/.*"library_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$ICD_JSON" | head -n 1)"
+[ -n "$icd_lib" ] || fail "cannot parse library_path from $ICD_JSON"
+# Vulkan ICD manifest rule (KhronosGroup/Vulkan-Loader
+# docs/LoaderDriverInterface.md, "library_path"): full pathname -> as-is;
+# relative pathname (contains "/") -> relative to the JSON's directory;
+# bare FILENAME -> the system shared-object search path. The board's
+# img_icd.json uses an absolute /lib/libVK_IMG.so (evidence 82), so the
+# first branch is the live case; the others are spec-correct fallbacks.
+case "$icd_lib" in
+   /*) icd_path="$icd_lib" ;;
+   */*) icd_path="$(dirname "$ICD_JSON")/$icd_lib" ;;
+   *)  icd_path=""
+       if command -v ldconfig >/dev/null 2>&1; then
+          hit="$(ldconfig -p 2>/dev/null | awk -v L="$icd_lib" \
+                 '$1 == L && $(NF-1) == "=>" { print $NF; exit }')"
+          [ -n "$hit" ] && [ -e "$hit" ] && icd_path="$hit"
+       fi
+       if [ -z "$icd_path" ]; then
+          for d in /lib /usr/lib /usr/lib/aarch64-linux-gnu /usr/local/lib; do
+             [ -e "$d/$icd_lib" ] && icd_path="$d/$icd_lib" && break
+          done
+       fi
+       [ -n "$icd_path" ] || fail "ICD library '$icd_lib' not found in the shared-library search path (ldconfig -p / canonical dirs)" ;;
+esac
+[ -e "$icd_path" ] || fail "vendor ICD library missing: $icd_path"
+icd_real="$(readlink -f "$icd_path")" || fail "cannot resolve ICD library: $icd_path"
+[ -f "$icd_real" ] || fail "vendor ICD library not a regular file: $icd_real"
+
+# --- normal user + live Wayland session (no hardcoded UID) ---
+[ "$(id -u)" -ne 0 ] || fail "run as a normal desktop user, not root"
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+export XDG_RUNTIME_DIR
+[ -d "$XDG_RUNTIME_DIR" ] || fail "XDG_RUNTIME_DIR missing: $XDG_RUNTIME_DIR"
+: "${WAYLAND_DISPLAY:=wayland-0}"
+export WAYLAND_DISPLAY
+case "$WAYLAND_DISPLAY" in
+   /*) wl_socket="$WAYLAND_DISPLAY" ;;
+   *)  wl_socket="$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ;;
+esac
+[ -S "$wl_socket" ] \
+   || fail "no Wayland socket: $wl_socket (not in a Wayland session?)"
+
+# --- board-validated process environment (evidence 125/126) ---
+export LD_LIBRARY_PATH="$PREFIX/aliases:$LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export __EGL_VENDOR_LIBRARY_FILENAMES="$PREFIX/share/glvnd/egl_vendor.d/50_mesa.json"
+export LIBGL_DRIVERS_PATH="$LIB/dri"
+export GBM_BACKENDS_PATH="$LIB/gbm"
+export VK_DRIVER_FILES="$ICD_JSON"
+export MESA_LOADER_DRIVER_OVERRIDE=zink
+export LIBGL_KOPPER_DISABLE=1
+
+exec "$@"

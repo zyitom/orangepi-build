@@ -154,6 +154,14 @@ PRE_INSTALL_DISTRIBUTION_SPECIFIC
 		fi
 	fi
 
+	# RC extras late retry (repair RC builds): install the deferred private
+	# CVABI shim AFTER all dpkg configure queues are done (the vendor OpenCV
+	# overlay ownership settles during them), then drop the staging dir.
+	if [[ -d $SDCARD/opt/rc-extra-debs ]] && compgen -G "$SDCARD/opt/rc-extra-debs/*" > /dev/null; then
+		chroot $SDCARD /bin/bash -c 'shopt -s nullglob; for t in /opt/rc-extra-debs/cvabi-shim-pkg-*.tar.gz; do d=$(tar -tzf "$t" | head -1 | cut -d/ -f1); tar -xzf "$t" -C /tmp && bash "/tmp/$d/install-cvabi-shim.sh" || exit 1; done; rm -rf /opt/rc-extra-debs' \
+			|| display_alert "RC-EXTRA late shim retry FAILED (pins/staging kept)" "" "wrn"
+	fi
+
 	# stage: unmount tmpfs
 	umount $SDCARD 2>&1
 	if [[ $use_tmpfs = yes ]]; then
@@ -412,6 +420,8 @@ create_rootfs_cache()
 		install_docker
 		[[ ${BOARDFAMILY} == "starfive2" ]] && jh7110_install_libs
 		[[ ${BOARDFAMILY} == "cix" ]] && install_cix_debs
+
+
 
 		# Remove packages from packages.uninstall
 

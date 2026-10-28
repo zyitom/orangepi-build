@@ -467,3 +467,24 @@ InstallAdvancedDesktop()
 } # InstallAdvancedDesktop
 
 Main "$@"
+
+# ---- RC extras (repair RC builds; no-op when not staged) ----
+# Installs private payload staged by distributions.sh from RC_EXTRA_DEBS:
+#   *.deb  -> dpkg -i (deps must already exist in the image)
+#   cvabi-shim-pkg-*.tar.gz -> extract + run its installer (pin-verified,
+#     backup, atomic; touches ONLY /opt/yolov5/{cvabi_wrap.so,yolo-launch.sh})
+# Then removes the staging dir so it never ships.
+if [[ -d /opt/rc-extra-debs ]]; then
+	shopt -s nullglob
+	debs=(/opt/rc-extra-debs/*.deb)
+	[ ${#debs[@]} -gt 0 ] && dpkg -i "${debs[@]}" || echo "RC-EXTRA dpkg failed"
+	for t in /opt/rc-extra-debs/cvabi-shim-pkg-*.tar.gz; do
+		d=$(tar -tzf "$t" | head -1 | cut -d/ -f1)
+		tar -xzf "$t" -C /tmp && bash "/tmp/$d/install-cvabi-shim.sh" || echo "RC-EXTRA shim install failed: $t"
+	done
+	shopt -u nullglob
+	# keep the staging dir if the shim tar is still present (install failed):
+	# debootstrap.sh retries it after the desktop apt overlay; only clean up
+	# when nothing deferred remains.
+	compgen -G /opt/rc-extra-debs/cvabi-shim-pkg-*.tar.gz > /dev/null || rm -rf /opt/rc-extra-debs
+fi

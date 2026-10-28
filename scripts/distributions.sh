@@ -331,9 +331,13 @@ PRE_INSTALL_KERNEL_DEBS
 	# install kernel
 	[[ -n $KERNELSOURCE ]] && {
 		if [[ "${REPOSITORY_INSTALL}" != *kernel* ]]; then
-			VER=$(dpkg --info "${DEB_STORAGE}/${CHOSEN_KERNEL}_${REVISION}_${ARCH}.deb" | awk -F"-" '/Source:/{print $2}')
+			# RC repair override: allow the image to install a repaired kernel-image
+			# deb whose version differs from REVISION (dtb/headers/modules stay at
+			# REVISION; only linux-image uses KREV). Unset by default = stock behavior.
+			KREV="${KERNEL_IMAGE_DEB_VERSION:-$REVISION}"
+			VER=$(dpkg --info "${DEB_STORAGE}/${CHOSEN_KERNEL}_${KREV}_${ARCH}.deb" | awk -F"-" '/Source:/{print $2}')
 
-			install_deb_chroot "${DEB_STORAGE}/${CHOSEN_KERNEL}_${REVISION}_${ARCH}.deb"
+			install_deb_chroot "${DEB_STORAGE}/${CHOSEN_KERNEL}_${KREV}_${ARCH}.deb"
 			if [[ -f ${DEB_STORAGE}/${CHOSEN_KERNEL/image/dtb}_${REVISION}_${ARCH}.deb ]]; then
 				install_deb_chroot "${DEB_STORAGE}/${CHOSEN_KERNEL/image/dtb}_${REVISION}_${ARCH}.deb"
 			fi
@@ -341,6 +345,13 @@ PRE_INSTALL_KERNEL_DEBS
 				install_deb_chroot "${DEB_STORAGE}/${CHOSEN_KERNEL/image/headers}_${REVISION}_${ARCH}.deb"
 			else
 				cp "${DEB_STORAGE}/${CHOSEN_KERNEL/image/headers}_${REVISION}_${ARCH}.deb" "${SDCARD}"/opt/
+			fi
+			# RC extras (repair RC builds): stage optional private debs/packages from
+			# a host dir into the image; customize-image.sh installs them and removes
+			# the staging dir. Default unset = stock behavior, nothing staged.
+			if [[ -n $RC_EXTRA_DEBS && -d $RC_EXTRA_DEBS && -n "$(ls -A $RC_EXTRA_DEBS 2>/dev/null)" ]]; then
+				mkdir -p "${SDCARD}"/opt/rc-extra-debs
+				cp -a "${RC_EXTRA_DEBS}"/* "${SDCARD}"/opt/rc-extra-debs/
 			fi
 		else
 			VER=$(dpkg --info "${DEB_ORANGEPI}/${CHOSEN_KERNEL}_${REVISION}_${ARCH}.deb" | grep Descr | awk '{print $(NF)}')
