@@ -303,7 +303,7 @@ CODEX-DEPLOY-APPROVED.txt（15:42:30Z 部署+7 条必改）→ 已执行。
     （v1 fb7a43b5 WITHDRAWN；v2 bfbdd061 SUPERSEDED；说明文件在交付目录）
 
 ### 源码位置与 Orin 工具（真实路径，hash 实核一致）
-- 本机权威仓 commit：orangepi-build **最终 commit 见 git log（本文件随其后提交）**、a7z-build `424ffac`。
+- 本机权威仓 commit：orangepi-build `6bccb19`（docs+closure；前序 7e7b10f）、a7z-build `424ffac`。
 - Orin 持久工具目录 `/home/zyi/zero3w-build/scripts/rc/`（非 /tmp）：
   `finalize-rc-image.sh`=`f1cfb511f3981e315f993845e8b872db3945f9cfa592f737c7c8e656e0768cf1`、
   `qa-rc-image.sh`=`60ff0b0c34f36904d277d00d80c42f2df606a85d292d7623012e76619945d914`、
