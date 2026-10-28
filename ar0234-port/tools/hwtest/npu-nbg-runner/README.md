@@ -20,9 +20,13 @@ yolov5.nb：in[640,640,3,1]uint8 quant(1/255,zp0)；vip_run_network 26.7-26.8ms�
 ## cvabi-wrap.c — 修复原 vendor /opt/yolov5/yolov5（同目录）
 根因（gdb 实证）：vendor 二进制旧 OpenCV 头 ABI（Size/Rect 按隐藏指针传参）vs 系统
 libopencv 4.5 按值——resize/rectangle 两处断言崩溃。本 per-process LD_PRELOAD shim
-拦截两个 mangled 符号做指针→按值重组（无全局 .so/库改动、原二进制不动）：
+拦截两个 mangled 符号做指针→按值重组（无全局 .so/库改动、原二进制不动）。
+**v2 硬化**（CODEX-CVABI-SHIPPING-REVIEW）：入口首行捕获返回地址→dladdr 判 caller ABI
+（仅 vendor 主程序走转换；库内部现 ABI 调用原样转发）；指针对齐+维度校验后才解引用；
+rectangle 全 7 寄存槽捕获、无 NULL-color 假调用（垃圾 Rect 跳过——实测跳过后输出与 v1
+**逐字节一致**，证明无效果）；pthread_once 初始化。
 ```
-gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl
+gcc -O2 -fPIC -shared -o cvabi_wrap.so cvabi-wrap.c -ldl -lpthread
 cd /opt/yolov5 && env LD_PRELOAD=$PWD/cvabi_wrap.so \
     ./yolov5 model/yolov5.nb input_data/dog_640_640.jpg   # 或 dog.jpg（非方形同样通过）
 ```
