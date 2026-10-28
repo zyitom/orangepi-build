@@ -1,14 +1,77 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-> **当前推荐交付（RC-ce3，2026-10-28）**：见本文末"RC-ce3 软件交付"节 —— 两板新 RC 镜像/kernel deb/uImage、
-> 私有 Mesa deb、NPU shim v3 与完整可复现命令。旧 8311/3677 镜像与 Wayland R3 板测为**历史基线**
-> （R3 旧板已通过 evidence 125/126；新 CE 内核/新镜像/新包**均未上板**）。
+> **当前唯一交付（CE4，2026-10-28）**：Orin `/home/zyi/rc-delivery-20261028T140601Z/`。
+> 两镜像均 7,990,149,120 B，**均未刷盘**；Zero
+> `images/Orangepizero3w-RC-ce4/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+> SHA256 `8cd88d2f10dbc3432d2a917fb3bbbf6a20b69df35a231ff104acfb9b6d76ac75`（strict QA 51 OK / 0 FAIL，evidence 125）；
+> A7Z `images/Cubiea7z-RC-ce4/Cubiea7z_1.0.1_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+> SHA256 `4e48785a75f70bce09b4d433b0249d166efd8be10e0109d270420a38a700417e`（strict QA 45 OK / 0 FAIL，evidence 138）。
+> **旧 RC-ce3 两镜像（default GCM 失败）已 quarantine、不交付**；文末 RC-ce3 节仅作历史。
+> 细节见下方"当前 CE4 交付"节。
 
 本机（x86）上的 Docker/QEMU 构建流程已过时，仅作历史保留，**默认不再使用**。
 默认重型构建主机固定 Jetson Orin AGX；当前已验证的执行环境是 Orin 上的 arm64
 容器。规则总览见仓库根 `AGENTS.md`。
 
-## 当前权威状态（2026-10-27T19:53:03Z · Zero3W）
+## 当前 CE4 交付（2026-10-28，权威）
+
+- 交付根（唯一）：`/home/zyi/rc-delivery-20261028T140601Z/`
+- 镜像（各 7,990,149,120 B，**均未刷盘**；同目录 `.img.sha`）：
+  - Zero：`images/Orangepizero3w-RC-ce4/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+    = `8cd88d2f10dbc3432d2a917fb3bbbf6a20b69df35a231ff104acfb9b6d76ac75`
+    （sidecar 内容即该 SHA；strict QA **51 OK / 0 FAIL**，`QA_FAIL_FLAG=0`，evidence 125）。
+  - A7Z：`images/Cubiea7z-RC-ce4/Cubiea7z_1.0.1_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+    = `4e48785a75f70bce09b4d433b0249d166efd8be10e0109d270420a38a700417e`
+    （`.img.sha` 内容即该 SHA，sidecar 文件自身 SHA `d73e28676c68de4bb53574541dca0b87f4afb49e225dbc77bb86008ecb9be13d`，evidence 139；
+    strict QA **45 OK / 0 FAIL**，`QA_FAIL_FLAG=0`，evidence 138）。
+- kernel deb（`kernel-debs/`，full SHA）：
+  Zero `linux-image-current-sun60iw2_1.0.2+ce4_arm64.deb` =
+  `4b2636b16ecc6c752a8e4d61f846faedd079aaa068dfbc4efdeefab2a2e2eecc`；
+  A7Z `linux-image-current-sun60iw2_1.0.1+ce4_arm64.deb` =
+  `2b8a4837e8fa94e9f70c0c91707cbd836d7bc7e2326d4323c2f06995fa9d3950`。
+- uImage：Zero `4cfca19c…e972c215`、A7Z `cfe348eb…4ea0af`（各内核构建 artifacts，
+  非交付根内核 deb 的附带文件；SHA 见上）。两板 raw Image / config / P1 独立：
+  Zero Image `31643c6c…`、config `d18d9b85…`、P1 `192ec1c1…`；A7Z Image
+  `a545ca66…`、config `ff930a56…`、P1 `071e1ef7…`（明细见
+  `GCM-OPTION3-BUILD-RESULT` / `CE4-ZERO-IMAGE-QA` / `CE4-BOARD` 报告）。
+- 源码补丁 commit：Zero 0038 `957fa34`；A7Z 0039 `1ce8aea`。safe updater 与其
+  测试已入 Zero 权威仓 commit `5a1924c`：`scripts/rc/ce4_image_updater.py`
+  `76173f73a134328b2b7af57e37fb2af50e429026b8b3199db13c2160e0d1d0d1`、
+  `scripts/rc/test_ce4_image_updater.py`
+  `6f06f2e2b097effd7b0f66572d11065b10a2315ef77a186d65400da760e2a013`。
+- 构建实参：`make ARCH=arm64 LOCALVERSION=-sun60iw2 -j4 Image`（复用 Orin arm64
+  container；首次遗漏 `LOCALVERSION` 的隔离构建未部署、未用于任何结果）。
+  CLI 入口：`source /home/zyi/deepseek.sh`（模型由该脚本配置）。
+- A7Z 交付**复用 Zero `scripts/rc` 工具**（`qa-rc-image.sh` `60ff0b0c…`、
+  `make-a733-mesa2507-deb.sh` `bed732d9…`）；A7Z 仓根换路径**不假定**工具存在。
+- 镜像更新（A7Z 实测；Zero 已由 exec 完成）：隔离 container
+  `--rm --privileged --read-only --network none --tmpfs /tmp`，最小 bind：
+  新镜像目录 rw、`kernel-debs` ro、CE3 基底 ro、artifacts ro、rev3 工具 ro、
+  checkpoint rw；**先 dry-run、再 `--execute`**。
+  exec 实际命令见 `lanes/zero3w-deepseek-exec/deploy/a7z-rev3-run.sh`；
+  Orin 上 rev3 工具当前文件名为 `ce4_image_updater.rev3.py`（`76173f73…`），
+  交付 `scripts/rc` 的 canonical 以 `5a1924c` 为准（exec 终审同步，旧文件留
+  backup）。**不要使用旧 unsafe bash updater，也不要把旧 967 工具当最新入口。**
+- 验收（现有 strict QA 未改）：容器内先用 `sha256sum` 核对 QA/packager/deb/img，
+  再
+  `qa-rc-image.sh <board> <img> <imgSHA> <ImageSHA> <configSHA> <P1SHA> <deb> <packager>`；
+  `ro,noload` 只读挂载，全镜像 SHA 与 sidecar 双检。实际命令见
+  `deploy/run-qa-zero-ce4.sh`、`deploy/run-qa-a7z-ce4.sh`。
+- 验收边界（不得扩大）：Zero 仅做了 **uImage 文件级 test 部署**（GNU
+  `5266f8beaf7270f8f7ea141fe83d4a8a31c7c019`、uImage `4cfca19c…`），
+  **未在板上安装 ce4 kernel deb**；板上 KAT：V4 10 PASS / 1 预期 SS-GCM SKIP，
+  default GCM 25 PASS / 2 个冻结脚本旧 placeholder SKIP（edge 实际覆盖并含
+  EBADMSG）；新 GPU/NPU/AR0234/UART/SPI 短回归通过。A7Z **从未上板**。
+  **硬件 GCM 仍关闭**，默认软件 `ctr`+`ghash`；不称全 DMA/硬件 GCM 修复。
+  six generated module index 的 dpkg MD5 是 CE3 既有差异：保留原表、不隐藏，
+  modules old/new 全一致、其余 static 全 PASS；strict QA 未改。
+- 事故与清理：v2（unsafe）updater 曾把 5 个 A733 文件写到 Orin 宿主 `/boot`
+  与 dpkg info；已清理并有只读审计、host witness 保存（evidence 107/109/110/133）。
+  **不重述为"没有发生"，也不编造事故前 hash。**
+- manifest：由 exec 在交付根生成 `SHA256SUMS-DELIVERY.txt`；manifest 自身 SHA
+  以实际文件为准，本文**不预填**。
+
+## 历史权威状态（2026-10-27，现由上方 CE4 交付取代 · Zero3W）
 
 - **当前 Zero 新镜像（权威）**：Orin
   `/home/zyi/zero3w-ubuntu-desktop/output/images/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
