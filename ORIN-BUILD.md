@@ -1,6 +1,49 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-## 当前 Zero3W 交付与板验（2026-10-30，取代下方历史状态）
+## 当前 Zero3W 板上状态（2026-10-30T19:59Z，acl6 = 0045+0046，最新）
+
+- **板上正在运行**：`6.6.98-rt58-sun60iw2 #11`（acl6，含 CE 补丁 0045 RNG
+  长度/错误契约 + 0046 HMAC setkey 清块/RFC2104 长密钥折叠），普通 deb
+  更新安装并重启，**未刷 SD/boot0/SCP/DTS**。boot_id
+  `e6b50e20-f681-40c3-a652-7742f10ea309`，运行内核 GNU build-id
+  `99ae36d95b3fc8ba488f52faf9e3fbd31e643d0c`（已与 /boot/vmlinux 内嵌
+  note 比对一致）。
+- **包位置**：Orin
+  `/home/zyi/zero3w-build/output/ce45-20261029T193049Z/linux-image-current-sun60iw2_1.0.2+ce4.acl6_arm64.deb`
+  （SHA `c66d3565…`；Image `fc159cc6…`、System.map `8265164b…`、config
+  `706361e6…` 与 acl5 逐字节一致）。源补丁在 Zero 仓 commit `c4ca20a`
+  （0045/0046 + 复用工具）。回退：板
+  `/root/kernel-backup-pre-acl6-20261029T193554Z/`（含**已核实版本**
+  acl5 deb `33ed51d3…`、/boot 与模块索引备份、HASHES 24/24；初次脚本的
+  acl5-fallback 错标已更正留证），独立串口 ttyUSB2 可用。
+- **acl6 板验（全部实测）**：HMAC setkey 探针 16/16（65/128/131B key 修
+  复后与 RFC 软件 oracle 全 match；pre-fix 为 mismatch/ENOMEM，缺陷在
+  acl5 复现留证）；hash KAT v8 239/0/1 历史预期 skip，无回归；ce-rng-diag
+  v2（编译期 UTS 身份闸门 + trng dlen=1 安全契约闸门 + probes=1 显式
+  opt-in）PASS：超限/对齐超限全部 -EOVERFLOW 且零写入、8180/8192 rc==0、
+  dlen=0 rc=0；AF_ALG rng 功能 128/64B 精确；短功能回归：GPU
+  glmark2-es2-wayland validate Success（GL_RENDERER = zink/PowerVR BXM，
+  非 llvmpipe）、AR0234 H264/H265 各 30 帧 VE 编码 rc0、NPU 双图 golden
+  SHA `64d7acd8…`/`4148e358…` 精确一致；0 内核 WARN/BUG/Oops；诊断模块
+  全部卸载、ar0234 服务恢复 active。
+- **工具与报告**：`scripts/rc/ce-hmac-setkey-probe-v1.py`（pre/post 双模式）、
+  `scripts/rc/ce-rng-diag-board.c` + [README-ce-rng-diag.md](scripts/rc/README-ce-rng-diag.md)
+  （构建/身份重绑/装卸说明）、[README-ce-hash-kat.md](scripts/rc/README-ce-hash-kat.md)；
+  完整证据/报告在
+  `/home/zyi/.local/state/zcode-build-host/a733-codex-20261030T1740Z/ce-followup/`
+  （REPORT.md / results.json；含 pre-fix 复现、host ASAN/提取测试、逐步 hash）。
+- **未验证/未修边界（不得外推）**：0044 的 MMC DMA 停止条件与 DRDY 实板
+  问题仍按 [CONTINUE-20261030-PM-RT-MMC](e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md)
+  与审查 commit `cc33064` 的边界保留，本轮未触碰、未声称已修；同 tfm
+  rekey stale-tail 缺陷经 6.6 crypto 核心 AF_ALG 限制不可达，仅 host 提取
+  测试+审计定性；crypto_rng_generate 返回 0 的修正在板上以 rc==0 断言间接
+  实证（algif_rng 对正返回本就容忍）；既有未修：`ce_trng_get_random()` 的
+  map/unmap 方向不配对与 timeout 路径缺 unmap + `dma_pool_free` 双释放、
+  未检查的 `dma_map_single()` 返回值、CE ERR 寄存器未转请求错误；PRNG/TRNG
+  统计质量与熵强度未认证。诊断/测试用 af_alg/algif_hash/algif_rng/
+  ce-rng-diag 均临时加载卸载，未入 /lib/modules。
+
+## 当前 Zero3W 交付与板验（2026-10-30，acl5，被上方 acl6 状态接续）
 
 2026-10-30 续测（详见 [CONTINUE-20261030-PM-RT-MMC](e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md)）：
 
