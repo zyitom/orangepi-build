@@ -1,9 +1,9 @@
 # Zero3W 底层问题续测：异步 PM 验收、RT 节流根因与缓解、MMC 死等待修复
 
-2026-10-30（UTC 记录），当前 Codex 直接执行。连接路径：Zero3W 调试串口 = 本机
+2026-10-30（原始证据使用 UTC），由 zcode 执行并归档，Codex 续接独立复核。连接路径：Zero3W 调试串口 = 本机
 Helios FT232H（`/dev/ttyUSB2`，115200；官方 FTBUS9J4=ttyUSB1 属 A7Z，CH340=ttyUSB0
 属其他软件，两者未使用）。后续经 configfs 临时重建 gadget（ACM+NCM）恢复 USB 网口
-SSH。Orin SSH = `zyi@192.168.55.1`（空格密码）。板子全程仅重启一次（安装 acl5 后），
+SSH。Orin SSH = `zyi@192.168.55.1`（凭据不记录于仓库）。板子全程仅重启一次（安装 acl5 后），
 未操作 A7Z/OrangePi5/其他介质。
 
 板上证据目录：`/home/orangepi/e902-cont-20261030T1652Z/`；本地副本
