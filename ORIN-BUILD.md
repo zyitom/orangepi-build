@@ -1,6 +1,6 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-## 当前 Zero3W 板上状态（2026-10-30T19:59Z，acl6 = 0045+0046，最新）
+## 当前 Zero3W 板上状态（2026-10-29T19:59Z / 本地 10 月 30 日，acl6 = 0045+0046，最新）
 
 - **板上正在运行**：`6.6.98-rt58-sun60iw2 #11`（acl6，含 CE 补丁 0045 RNG
   长度/错误契约 + 0046 HMAC setkey 清块/RFC2104 长密钥折叠），普通 deb
@@ -10,8 +10,8 @@
   note 比对一致）。
 - **包位置**：Orin
   `/home/zyi/zero3w-build/output/ce45-20261029T193049Z/linux-image-current-sun60iw2_1.0.2+ce4.acl6_arm64.deb`
-  （SHA `c66d3565…`；Image `fc159cc6…`、System.map `8265164b…`、config
-  `706361e6…` 与 acl5 逐字节一致）。源补丁在 Zero 仓 commit `c4ca20a`
+  （SHA `c66d3565…`；新 Image `fc159cc6…`、新 System.map `8265164b…`；仅
+  config `706361e6…` 与 acl5 逐字节一致）。源补丁在 Zero 仓 commit `c4ca20a`
   （0045/0046 + 复用工具）。回退：板
   `/root/kernel-backup-pre-acl6-20261029T193554Z/`（含**已核实版本**
   acl5 deb `33ed51d3…`、/boot 与模块索引备份、HASHES 24/24；初次脚本的

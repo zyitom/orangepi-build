@@ -14,8 +14,8 @@ intermediate hash) lives in the session evidence tree
   the installed /boot/vmlinux embedded note (raw Image: the "GNU"+build-id byte
   pattern occurs exactly once).
 - deb on Orin `zero3w-build/output/ce45-20261029T193049Z/…acl6_arm64.deb`
-  (`c66d3565…`); Image `fc159cc6…`, System.map `8265164b…`, config `706361e6…`
-  byte-identical to acl5. Rollback backup on the board
+  (`c66d3565…`); new Image `fc159cc6…`, new System.map `8265164b…`.
+  Only config `706361e6…` is byte-identical to acl5. Rollback backup on the board
   `/root/kernel-backup-pre-acl6-20261029T193554Z/` with the version-verified
   acl5 deb (`33ed51d3…`, payload vmlinux `f9f25b52…` == backed-up vmlinux).
 
