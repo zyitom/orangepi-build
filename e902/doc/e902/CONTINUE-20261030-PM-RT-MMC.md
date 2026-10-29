@@ -130,6 +130,21 @@ WiFi iperf3 传输中触发 s2idle：每次恢复后 dmesg 3-4 条
 厂商/上游获取带 scanner 角色的 BT 固件或 patchram 并重新加载，属固件
 供应链工作。经典 BT（L2CAP/RFCOMM）不受影响。
 
+> **2026-10-30 独立复核更正（保留上文原始记录，结论已被实测推翻）**：
+> 上文位图解码使用了错误映射（按 raw OCF 而非 spec/BlueZ 顺序命令编号；
+> LE 块位于 Octet 25+）。用 btmon 5.72 对同一控制器 live 解码，LE Set
+> Scan Parameters/Enable、LE Create Connection、LE Set Random Address、
+> Extended Scan/Create Connection 位图**全部标记 SUPPORTED**；且
+> acl6 #11 上实测：legacy LE scan 命令确被固件以 0x0C 拒绝（含“关闭”
+> 方向，且 Command Complete 正常返回——上文“无 Command Complete”观察
+> 不成立），但 **extended scan 路径完全可用**：`LE Set Extended Scan
+> Enable` Success、收到 106 条 LE Advertising Report，`btmgmt find` 经
+> 内核/BlueZ 栈成功发现多台设备（内核 use_ext_scan() 门控满足、无
+> BROKEN_EXT_SCAN quirk）。`hcitool lescan` 只走 legacy 路径，其失败
+> 不代表固件缺角色。**撤回**“固件未实现 central/scanner”“修复需固件
+> 替换”结论；真实 central 连接建立仍未经 peer 实测。证据：
+> `ce-followup/bt-review/`（btmon raw+解码日志、bounded 测试记录）。
+
 ## 5. 环境与杂项
 
 - 主机侧 USB NCM 接口（enx860a…/enx1a80…）的 IPv6 link-local 会被

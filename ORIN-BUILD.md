@@ -60,6 +60,12 @@
   45 秒满载窗口未见节流采样点；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
 - **蓝牙 LE 扫描 I/O error 定性**：固件支持命令表中 LE scan/initiate 类命令
   全部 NOT-SUPPORTED（advertiser 正常），属 aic8800 BT 固件限制，非软件缺陷。
+  **（2026-10-30 独立复核更正：该位图解码映射错误、结论已被实测推翻**——
+  正确映射下 LE scan/central/extended 命令全部 SUPPORTED；legacy scan 命令
+  被固件 0x0C 拒绝属 vendor gating，extended scan 路径实测可用，btmgmt find
+  经内核栈成功发现设备，无需固件替换。详见下方 acl6 节与
+  `e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md` §4 更正注记；原始证据
+  `ce-followup/bt-review/`。**）**
 - **GPIO/UART/SPI 补测**：acl5 上 UART2 三档回环、PB0/PB1 与 PE2/PE3 双向
   GPIO 电平/边沿/时间戳通过；SPI3 从 187.5kHz 边界至 16MHz 的受测档位回显通过。
   PE1/PE3 未观测连通，数据与 19↔21 连线相符；用户所述 21↔23 的实物位置仍待核对。
