@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "item": "UART2 loopback 9600 512B",
+   "verdict": "PASS",
+   "evidence": "uart2-loop.log"
+  },
+  {
+   "item": "UART2 loopback 115200 4096B",
+   "verdict": "PASS"
+  },
+  {
+   "item": "UART2 loopback 1000000 16384B",
+   "verdict": "PASS"
+  },
+  {
+   "item": "GPIO ABI preflight (software-only: uapi sizes, ioctl constants, 16B event-frame parse, FIFO policy)",
+   "verdict": "PASS",
+   "evidence": "preflight.log"
+  },
+  {
+   "item": "GPIO loop PB0(32)->PB1(33) via known-good 11-13 wire, both directions, 10 pulses",
+   "verdict": "PASS",
+   "evidence": "gpio-pb-discriminator.log"
+  },
+  {
+   "item": "GPIO loop PE1(129)<->PE3(131) pins 21-23 as stated",
+   "verdict": "OPEN-CIRCUIT",
+   "detail": "levels stuck 1 with output handle held; no pulse response; bias probes show floating node",
+   "evidence": "gpio-pe13.log"
+  },
+  {
+   "item": "GPIO loop PE2(130)<->PE3(131) pins 19-21",
+   "verdict": "PASS",
+   "detail": "proves PE-bank GPIO drive OK and physical wire is 19-21 (MOSI-MISO), matching old doc",
+   "evidence": "gpio-pe2-pe3.log"
+  },
+  {
+   "item": "SPI3 spidev full-duplex discriminator @1MHz",
+   "verdict": "RX-ECHOES-TX",
+   "detail": "rx=tx(0xA5) => MISO reads MOSI over external wire; 100kHz rejected EINVAL by BSP (min speed), 1MHz ok",
+   "evidence": "spidev3-probe.log"
+  },
+  {
+   "item": "vendor-scp-check read-only on new boot e864bd4a",
+   "verdict": "PASS",
+   "detail": "scp sha b51ac23b, loaded_text matches boot payload, scp_tick 99.996Hz in bounds, shared 24MHz counter 24000008.8Hz in tolerance, DRDY NOT_DEPLOYED (no overclaim)",
+   "evidence": "vendor-scp-check.log"
+  }
+ ]
+}

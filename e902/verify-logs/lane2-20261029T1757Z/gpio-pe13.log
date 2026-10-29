@@ -1,0 +1,77 @@
+== state before ==
+../../../../bus/platform/drivers/sunxi-spi-ng
+crw------- 1 root root 153, 0 Oct 29 18:16 /dev/spidev3.0
+crw------- 1 root root 153, 1 Oct 29 18:16 /dev/spidev3.1
+pin 128 (PE0): device 2543000.spi function spi3 group PE0
+pin 129 (PE1): device 2543000.spi function spi3 group PE1
+pin 130 (PE2): device 2543000.spi function spi3 group PE2
+pin 131 (PE3): device 2543000.spi function spi3 group PE3
+no spidev holders
+== negative: gpio request while spi3 bound (expect EBUSY) ==
+gpioset: error setting the GPIO line values: Invalid argument
+rejected-as-expected rc=1
+== unbind 2543000.spi ==
+pin 128 (PE0): UNCLAIMED
+pin 129 (PE1): UNCLAIMED
+pin 130 (PE2): UNCLAIMED
+pin 131 (PE3): UNCLAIMED
+== gpio loop test ==
+chip gpiochip0 lines=352 out=129 in=131 pulses=10
+A levels (out handle held): low=1 high=1 low2=1
+A events: {'total': 1, 'rising': 1, 'falling': 0, 'first_ts_ns': 2214891669576, 'last_ts_ns': 2214891669576, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': []}
+B levels (out handle held): low=1 high=1 low2=1
+B events: {'total': 1, 'rising': 1, 'falling': 0, 'first_ts_ns': 2224501847897, 'last_ts_ns': 2224501847897, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': []}
+RESULT FAIL
+[
+ {
+  "phase": "A",
+  "out": 129,
+  "in": 131,
+  "levels": {
+   "low": 1,
+   "high": 1,
+   "low2": 1
+  },
+  "events": {
+   "total": 1,
+   "rising": 1,
+   "falling": 0,
+   "first_ts_ns": 2214891669576,
+   "last_ts_ns": 2214891669576,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": []
+  }
+ },
+ {
+  "phase": "B",
+  "out": 131,
+  "in": 129,
+  "levels": {
+   "low": 1,
+   "high": 1,
+   "low2": 1
+  },
+  "events": {
+   "total": 1,
+   "rising": 1,
+   "falling": 0,
+   "first_ts_ns": 2224501847897,
+   "last_ts_ns": 2224501847897,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": []
+  }
+ }
+]
+loop-rc=1
+== state after (rebind) ==
+../../../../bus/platform/drivers/sunxi-spi-ng
+crw------- 1 root root 153, 0 Oct 29 18:17 /dev/spidev3.0
+crw------- 1 root root 153, 1 Oct 29 18:17 /dev/spidev3.1
+pin 128 (PE0): device 2543000.spi function spi3 group PE0
+pin 129 (PE1): device 2543000.spi function spi3 group PE1
+pin 130 (PE2): device 2543000.spi function spi3 group PE2
+pin 131 (PE3): device 2543000.spi function spi3 group PE3

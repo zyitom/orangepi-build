@@ -1,0 +1,76 @@
+chip gpiochip0 lines=352 out=130 in=131 pulses=10
+A levels (out handle held): low=0 high=1 low2=0
+A events: {'total': 20, 'rising': 10, 'falling': 10, 'first_ts_ns': 2513774582698, 'last_ts_ns': 2514736246802, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': [50262.6, 50321.4, 50286.4, 50474.1, 50844.6, 50637.9, 50470.9, 50960.0, 50777.7, 50813.8]}
+B levels (out handle held): low=0 high=1 low2=0
+B events: {'total': 20, 'rising': 10, 'falling': 10, 'first_ts_ns': 2514831996756, 'last_ts_ns': 2515797959422, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': [50848.7, 50711.4, 50905.3, 50961.9, 50962.3, 50621.2, 50925.7, 50768.2, 51074.3, 50901.3]}
+RESULT PASS
+[
+ {
+  "phase": "A",
+  "out": 130,
+  "in": 131,
+  "levels": {
+   "low": 0,
+   "high": 1,
+   "low2": 0
+  },
+  "events": {
+   "total": 20,
+   "rising": 10,
+   "falling": 10,
+   "first_ts_ns": 2513774582698,
+   "last_ts_ns": 2514736246802,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": [
+    50262.6,
+    50321.4,
+    50286.4,
+    50474.1,
+    50844.6,
+    50637.9,
+    50470.9,
+    50960.0,
+    50777.7,
+    50813.8
+   ]
+  }
+ },
+ {
+  "phase": "B",
+  "out": 131,
+  "in": 130,
+  "levels": {
+   "low": 0,
+   "high": 1,
+   "low2": 0
+  },
+  "events": {
+   "total": 20,
+   "rising": 10,
+   "falling": 10,
+   "first_ts_ns": 2514831996756,
+   "last_ts_ns": 2515797959422,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": [
+    50848.7,
+    50711.4,
+    50905.3,
+    50961.9,
+    50962.3,
+    50621.2,
+    50925.7,
+    50768.2,
+    51074.3,
+    50901.3
+   ]
+  }
+ }
+]
+pe2-pe3-rc=0
+../../../../bus/platform/drivers/sunxi-spi-ng
+/dev/spidev3.0
+/dev/spidev3.1

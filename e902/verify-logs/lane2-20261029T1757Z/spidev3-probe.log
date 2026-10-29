@@ -1,0 +1,4 @@
+run 0: rx=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 uniform=True
+run 1: rx=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 uniform=True
+run 2: rx=a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 uniform=True
+SPI-LOOP-DISCRIMINATOR UNIFORM (uniform => wire likely connected, SCLK drives; mixed => floating MISO)

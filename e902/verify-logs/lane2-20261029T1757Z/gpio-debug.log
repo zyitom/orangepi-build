@@ -1,0 +1,16 @@
+== input bias sanity on PE3(131) ==
+as-is: 1
+pull-down: 0
+pull-up: 1
+== drive PE1(129) high 6s ==
+pinmux while held:
+pin 129 (PE1): GPIO 2000000.pinctrl:129
+pin 131 (PE3): UNCLAIMED
+PE3 as-is: 1
+PE3 pull-down: 0
+== drive PE1 low 6s ==
+PE3 as-is: 0
+PE3 pull-up: 1
+../../../../bus/platform/drivers/sunxi-spi-ng
+/dev/spidev3.0
+/dev/spidev3.1

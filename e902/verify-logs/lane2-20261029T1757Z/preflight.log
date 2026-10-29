@@ -1,0 +1,29 @@
+header gpiohandle_config has no consumer_label             OK 
+header declares struct gpiochip_info                       OK 
+header declares struct gpiohandle_request                  OK 
+header declares struct gpioevent_request                   OK 
+header declares struct gpiohandle_config                   OK 
+header declares struct gpioevent_data                      OK 
+ctypes sizeof chip_info == 68                              OK got 68
+ctypes sizeof handle_request == 364                        OK got 364
+ctypes sizeof event_request == 48                          OK got 48
+ctypes sizeof handle_config == 84                          OK got 84
+ctypes sizeof event_data == 16                             OK got 16
+ioctl GPIO_GET_CHIPINFO_IOCTL == 0x8044B401                OK got 0x8044B401
+ioctl GPIO_GET_LINEHANDLE_IOCTL == 0xC16CB403              OK got 0xC16CB403
+ioctl GPIO_GET_LINEEVENT_IOCTL == 0xC030B404               OK got 0xC030B404
+ioctl GPIOHANDLE_GET_LINE_VALUES_IOCTL == 0xC040B408       OK got 0xC040B408
+ioctl GPIOHANDLE_SET_LINE_VALUES_IOCTL == 0xC040B409       OK got 0xC040B409
+ioctl GPIOHANDLE_SET_CONFIG_IOCTL == 0xC054B40A            OK got 0xC054B40A
+header nr for GPIO_GET_LINEHANDLE_IOCTL                    OK header=0x03
+header nr for GPIO_GET_LINEEVENT_IOCTL                     OK header=0x04
+header nr for GPIOHANDLE_SET_CONFIG_IOCTL                  OK header=0x0A
+event frame stride 16                                      OK 
+synthetic parse count                                      OK 
+synthetic parse roundtrip                                  OK 
+synthetic timestamps strictly increasing                   OK 
+synthetic ids alternate                                    OK 
+short-read accumulation parses all frames                  OK 
+batch-drain loses events with 16-entry FIFO                OK lost=4
+per-edge drain loses no events                             OK 
+PREFLIGHT PASS

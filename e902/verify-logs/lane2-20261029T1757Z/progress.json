@@ -1,0 +1,52 @@
+{
+ "lane": "zero3w-lane2",
+ "started_utc": "2026-10-29T17:50Z",
+ "board": {
+  "host": "orangepizero3w",
+  "kernel": "6.6.98-rt58-sun60iw2 #10 SMP PREEMPT_RT Thu Oct 29 17:33:05 UTC 2026",
+  "pkg": "linux-image-current-sun60iw2 1.0.2+ce4.acl5",
+  "boot_id": "e864bd4a-9a6d-4b3a-a90e-2a15d30ad804",
+  "serial": "Helios /dev/serial/by-id/usb-SWJTU_Helios_FT232H_USB2Serial_Convert-if00-port0 = ttyUSB2 @115200 (verified by-id, not old doc ttyUSB0)",
+  "ssh": "orangepi@fe80::e88c:7eff:feb4:204e%enx1a80dd5836b3 (USB NCM link-local, rebuilt gadget)",
+  "console": "ttyS0 (uart0 0x02500000); UART2 = 0x02502000.uart -> /dev/ttyS2, no holders",
+  "spi3": "bound, spidev3.0/3.1 present, no holders",
+  "gpio": "/dev/gpiochip0, /dev/gpiochip1; gpiod tools present; no pyserial on board"
+ },
+ "tasks": {
+  "1_uart2_loopback_acl5": {
+   "status": "PASS",
+   "detail": "3/3 bauds (9600/512B, 115200/4KiB, 1000000/16KiB) deterministic binary sha256 match; termios saved+restored (stty -g), uart-ng binding unchanged, no holders",
+   "log": "uart2-loop.log"
+  },
+  "2_gpio_pe1_pe3_edge": {
+   "status": "DONE",
+   "detail": "framework fixed per review (16B event frames, per-edge drain with 16-entry FIFO, SET_CONFIG->input before close, input-first ordering, full finally cleanup, rc=1 on FAIL, arg validation); software preflight PASS; control: PB0/PB1 32<->33 via known-good 11-13 wire PASS both directions; PE1(129)<->PE3(131) 21-23 loop: levels stuck 1 with output handle held, no pulse response, bias probes show floating => open circuit; discriminator: PE2(130)<->PE3(131) PASS both directions => PE GPIO drive OK and physical wire is 19-21 (MOSI-MISO, old doc), corroborated by spidev3 RX echoing TX; user-stated 21-23 not electrically present",
+   "logs": [
+    "gpio-pe13.log",
+    "gpio-pb-discriminator.log",
+    "gpio-pe2-pe3.log",
+    "spidev3-probe.log",
+    "preflight.log"
+   ]
+  },
+  "3_scp_readonly": {
+   "status": "PASS",
+   "note": "read-only re-run on boot e864bd4a; no firmware/SCP changes"
+  },
+  "4_remaining_drivers": {
+   "status": "CLOSED-FOR-LANE",
+   "note": "no further safe on-board items without physical action; wiring discrepancy (19-21 vs stated 21-23) needs user-side check"
+  }
+ },
+ "constraints": [
+  "no heavy build (Orin reserved by A7Z helper)",
+  "no SCP/startup-area/deep-PM changes",
+  "no 0044 edits (audit in flight)",
+  "restore all device bindings"
+ ],
+ "updates": [
+  "2026-10-29T18:04Z uart2 loopback 3/3 PASS on kernel #10",
+  "2026-10-29T18:35Z GPIO 21-23 open; actual wire 19-21; PB control PASS; framework validated",
+  "2026-10-29T18:40Z scp readonly PASS; lane wrapped"
+ ]
+}

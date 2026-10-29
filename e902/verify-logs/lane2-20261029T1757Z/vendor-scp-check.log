@@ -1,0 +1,251 @@
+{
+  "model": "sun60iw2",
+  "compatible": [
+    "xunlong,orangepi-4-pro",
+    "arm,sun60iw2p1"
+  ],
+  "board_release": "orangepizero3w",
+  "boot_id": "e864bd4a-9a6d-4b3a-a90e-2a15d30ad804",
+  "kernel": "6.6.98-rt58-sun60iw2",
+  "boot_device": "/dev/mmcblk1",
+  "package": {
+    "checksum_ok": true,
+    "sha256": "9c9beeb3f110dee91c03d94034ef1705b69395e74024a5ab29979dd84b512034",
+    "size": 1409024,
+    "items": [
+      {
+        "name": "u-boot",
+        "offset": "0x1004800",
+        "size": 1196032,
+        "sha256": "f31de30e952bde93ee7ff66b448dadd2cba0d704b3796cb1103f49b01447f4da"
+      },
+      {
+        "name": "monitor",
+        "offset": "0x1128800",
+        "size": 78609,
+        "sha256": "8af16b86ae8e2eff634a3ebca76a8cdf3c10b3540387573d46c3d785545b2632"
+      },
+      {
+        "name": "scp",
+        "offset": "0x113bc00",
+        "size": 121104,
+        "sha256": "b51ac23bf400613dada82b83210f2c06379953f9d3c85162a0ccf0e4e3cd9656"
+      }
+    ]
+  },
+  "scp_sha256": "b51ac23bf400613dada82b83210f2c06379953f9d3c85162a0ccf0e4e3cd9656",
+  "tick_e902": "0x4002c7c0",
+  "tick_arm_phys": "0x6c7c0",
+  "access": "O_RDONLY; MAP_SHARED|PROT_READ; no MMIO/media writes",
+  "scope": "SCP timer ISR liveness, not arbitrary RPC/DRDY/deep standby",
+  "loaded_text": {
+    "e902_start": "0x40004128",
+    "bytes": 44760,
+    "sha256": "ad8ed318e5a7472d3281c3c071ed7bee65505bc9568e817cd786e9b0f91607bc",
+    "matches_boot_payload": true
+  },
+  "drdy": {
+    "status": "NOT_DEPLOYED",
+    "headers": []
+  },
+  "timestamp_freqid_hz": 24000000,
+  "samples": [
+    {
+      "tick": 256534,
+      "counter": 62528227867,
+      "before_raw_ns": 2548929931006,
+      "after_raw_ns": 2548929943548,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256585,
+      "counter": 62540240848,
+      "before_raw_ns": 2549430464756,
+      "after_raw_ns": 2549430484465,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256635,
+      "counter": 62552254809,
+      "before_raw_ns": 2549931040548,
+      "after_raw_ns": 2549931070465,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256685,
+      "counter": 62564280034,
+      "before_raw_ns": 2550432091882,
+      "after_raw_ns": 2550432121674,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256735,
+      "counter": 62576304307,
+      "before_raw_ns": 2550933109841,
+      "after_raw_ns": 2550933128007,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256785,
+      "counter": 62588316869,
+      "before_raw_ns": 2551433632716,
+      "after_raw_ns": 2551433652382,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256835,
+      "counter": 62600337876,
+      "before_raw_ns": 2551934502883,
+      "after_raw_ns": 2551934531049,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256885,
+      "counter": 62612373702,
+      "before_raw_ns": 2552435995925,
+      "after_raw_ns": 2552436023841,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256935,
+      "counter": 62624407188,
+      "before_raw_ns": 2552937389841,
+      "after_raw_ns": 2552937419383,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 256985,
+      "counter": 62636439811,
+      "before_raw_ns": 2553438750008,
+      "after_raw_ns": 2553438778258,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257035,
+      "counter": 62648477783,
+      "before_raw_ns": 2553940331759,
+      "after_raw_ns": 2553940360467,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257086,
+      "counter": 62660510563,
+      "before_raw_ns": 2554441695884,
+      "after_raw_ns": 2554441726926,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257136,
+      "counter": 62672546775,
+      "before_raw_ns": 2554943206301,
+      "after_raw_ns": 2554943235259,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257186,
+      "counter": 62684579465,
+      "before_raw_ns": 2555444568801,
+      "after_raw_ns": 2555444597676,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257236,
+      "counter": 62696609885,
+      "before_raw_ns": 2555945836301,
+      "after_raw_ns": 2555945864843,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257286,
+      "counter": 62708639063,
+      "before_raw_ns": 2556447052926,
+      "after_raw_ns": 2556447080551,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257336,
+      "counter": 62720676237,
+      "before_raw_ns": 2556948601135,
+      "after_raw_ns": 2556948629427,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257386,
+      "counter": 62732704031,
+      "before_raw_ns": 2557449759927,
+      "after_raw_ns": 2557449787177,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257437,
+      "counter": 62744732458,
+      "before_raw_ns": 2557950950927,
+      "after_raw_ns": 2557950967677,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257487,
+      "counter": 62756744753,
+      "before_raw_ns": 2558451456677,
+      "after_raw_ns": 2558451484552,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    },
+    {
+      "tick": 257534,
+      "counter": 62768236701,
+      "before_raw_ns": 2558930287261,
+      "after_raw_ns": 2558930316094,
+      "sysfs_counter_bracket_ok": true,
+      "sysfs_usec_bracket_ok": true
+    }
+  ],
+  "scp_tick": {
+    "delta": 1000,
+    "elapsed_s": 10.0003644005,
+    "hz": 99.99635612778287,
+    "hz_bounds": [
+      99.99614926828706,
+      99.99656298813457
+    ],
+    "expected_hz": 100,
+    "tolerance_hz": 0.29999312597626915,
+    "advancing_every_sample": true,
+    "passed": true
+  },
+  "shared_timestamp": {
+    "delta": 240008834,
+    "elapsed_s": 10.0003644005,
+    "hz": 24000008.838477924,
+    "hz_bounds": [
+      23999959.190371532,
+      24000058.486789733
+    ],
+    "expected_hz": 24000000.0,
+    "tolerance_hz": 24000.199993125978,
+    "advancing_every_sample": true,
+    "passed": true,
+    "is_scp_execution_proof": false
+  },
+  "sysfs_brackets_passed": true,
+  "passed": true
+}

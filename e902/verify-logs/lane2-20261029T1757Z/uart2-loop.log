@@ -1,0 +1,16 @@
+== identity ==
+#10 SMP PREEMPT_RT Thu Oct 29 17:33:05 UTC 2026
+2026-10-29T18:03:29Z
+== binding before ==
+../../../../bus/platform/drivers/uart-ng
+no holders
+termios_save=500:5:cbd:8a3b:3:1c:7f:15:4:0:1:0:11:13:1a:0:12:f:17:16:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0
+BAUD 9600: PASS (512 bytes, sha f5af11d9f1a64b520a5a57fa5dd8af20b5e20168e11d60706732b41bf3776aec)
+BAUD 115200: PASS (4096 bytes, sha 0eb4f3687376a75c705ddb51b2a5962166a1f0c0df2439255a41a7b9d39f1966)
+BAUD 1000000: PASS (16384 bytes, sha 8527541383be26e87d429bb8c2f8f4f955524cab0b38374df6c2b08577936ab8)
+== restore termios ==
+restored-ok
+speed 9600 baud; rows 0; columns 0; line = 0;
+== binding after ==
+../../../../bus/platform/drivers/uart-ng
+RESULT pass=3 fail=0

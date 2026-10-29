@@ -1,0 +1,21 @@
+=bt-uart=
+lrwxrwxrwx 1 root root 0 Oct 29 17:39 /sys/class/tty/ttyS1/device/driver -> ../../../../bus/platform/drivers/uart-ng
+root         230  0.0  0.0      0     0 ?        S    17:39   0:00 [irq/97-ehci_hcd:usb1]
+root         231  0.0  0.0      0     0 ?        S    17:39   0:00 [irq/99-ohci_hcd:usb2]
+root         233  0.0  0.0      0     0 ?        I<   17:39   0:00 [kworker/u17:0-hci0]
+root         431  0.0  0.0      0     0 ?        S    17:39   0:00 [aicwf_bustx_thread]
+root         432  0.0  0.0      0     0 ?        S    17:39   0:00 [aicwf_busrx_thread]
+root         639  0.0  0.0      0     0 ?        S    17:39   0:00 [aicwf_pwrctl]
+root         640  0.0  0.0      0     0 ?        S    17:39   0:00 [aicwf_bustx_thread]
+root         641  0.1  0.0      0     0 ?        S    17:39   0:02 [aicwf_busrx_thread]
+root        1307  0.0  0.0      0     0 ?        S    17:39   0:00 [irq/96-ehci_hcd:usb3]
+root        1317  0.0  0.0      0     0 ?        S    17:39   0:00 [irq/98-ohci_hcd:usb4]
+=uart-drvs=
+uart-ng
+2500000: ../../../../bus/platform/drivers/uart-ng
+2501000: ../../../../bus/platform/drivers/uart-ng
+2502000: ../../../../bus/platform/drivers/uart-ng
+=gpiochips=
+gpiodetect: unable to access GPIO chips: Permission denied
+=pe-lines=
+0

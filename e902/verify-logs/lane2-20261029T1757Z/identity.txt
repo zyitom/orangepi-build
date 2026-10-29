@@ -1,0 +1,24 @@
+=identity=
+Linux orangepizero3w 6.6.98-rt58-sun60iw2 #10 SMP PREEMPT_RT Thu Oct 29 17:33:05 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+Linux version 6.6.98-rt58-sun60iw2 (root@84866f34075a) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #10 SMP PREEMPT_RT Thu Oct 29 17:33:05 UTC 2026
+e864bd4a-9a6d-4b3a-a90e-2a15d30ad804
+ 17:58:22 up 19 min,  5 users,  load average: 2.31, 2.68, 2.18
+=dpkg=
+ii  a733-gpadc-pm-fix                       1.0.0+acl4.1                             arm64        A733 GPADC runtime/system suspend state fix
+ii  linux-image-current-sun60iw2            1.0.2+ce4.acl5                           arm64        Linux kernel, version 6.6.98-rt58-sun60iw2
+=uart=
+crw------- 1 orangepi tty     240, 0 Oct 29 17:57 /dev/ttyS0
+crw-rw---- 1 root     dialout 240, 1 Oct 29 17:39 /dev/ttyS1
+crw-rw---- 1 root     dialout 240, 2 Oct 29 17:39 /dev/ttyS2
+2500000.uart
+2501000.uart
+2502000.uart
+bind
+uevent
+unbind
+=gpio=
+/dev/gpiochip0
+/dev/gpiochip1
+=spi=
+crw------- 1 root root 153, 0 Oct 29 17:39 /dev/spidev3.0
+crw------- 1 root root 153, 1 Oct 29 17:39 /dev/spidev3.1

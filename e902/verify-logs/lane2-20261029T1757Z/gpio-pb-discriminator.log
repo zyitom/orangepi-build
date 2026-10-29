@@ -1,0 +1,83 @@
+== state before ==
+../../../../bus/platform/drivers/uart-ng
+no ttyS2 holders
+== unbind 2502000.uart ==
+pin 32 (PB0): UNCLAIMED
+pin 33 (PB1): UNCLAIMED
+== GPIO loop on PB0=32 -> PB1=33 (known-good wire) ==
+chip gpiochip0 lines=352 out=32 in=33 pulses=10
+A levels (out handle held): low=0 high=1 low2=0
+A events: {'total': 20, 'rising': 10, 'falling': 10, 'first_ts_ns': 2322400891061, 'last_ts_ns': 2323366977636, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': [50632.3, 50959.3, 50940.1, 50672.3, 51106.1, 50616.5, 50936.8, 50963.2, 50976.1, 50805.2]}
+B levels (out handle held): low=0 high=1 low2=0
+B events: {'total': 20, 'rising': 10, 'falling': 10, 'first_ts_ns': 2323460810913, 'last_ts_ns': 2324425061895, 'timestamps_strictly_increasing': True, 'alternating_rf': True, 'first_ts_rising': True, 'high_width_us': [50382.7, 50720.6, 50619.7, 50616.6, 50666.6, 50617.6, 50665.6, 50813.8, 50813.3, 50559.2]}
+RESULT PASS
+[
+ {
+  "phase": "A",
+  "out": 32,
+  "in": 33,
+  "levels": {
+   "low": 0,
+   "high": 1,
+   "low2": 0
+  },
+  "events": {
+   "total": 20,
+   "rising": 10,
+   "falling": 10,
+   "first_ts_ns": 2322400891061,
+   "last_ts_ns": 2323366977636,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": [
+    50632.3,
+    50959.3,
+    50940.1,
+    50672.3,
+    51106.1,
+    50616.5,
+    50936.8,
+    50963.2,
+    50976.1,
+    50805.2
+   ]
+  }
+ },
+ {
+  "phase": "B",
+  "out": 33,
+  "in": 32,
+  "levels": {
+   "low": 0,
+   "high": 1,
+   "low2": 0
+  },
+  "events": {
+   "total": 20,
+   "rising": 10,
+   "falling": 10,
+   "first_ts_ns": 2323460810913,
+   "last_ts_ns": 2324425061895,
+   "timestamps_strictly_increasing": true,
+   "alternating_rf": true,
+   "first_ts_rising": true,
+   "high_width_us": [
+    50382.7,
+    50720.6,
+    50619.7,
+    50616.6,
+    50666.6,
+    50617.6,
+    50665.6,
+    50813.8,
+    50813.3,
+    50559.2
+   ]
+  }
+ }
+]
+pb-loop-rc=0
+== state after (rebind) ==
+../../../../bus/platform/drivers/uart-ng
+crw-rw---- 1 root dialout 240, 2 Oct 29 18:18 /dev/ttyS2
