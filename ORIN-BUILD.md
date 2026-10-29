@@ -1,5 +1,8 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
+本次跨仓续作与剩余停点见 [A733 续作汇总](review-20261030/CONTINUED-RESULTS.md)。
+
+
 ## DWC3 gadget RT 项关闭与缓解正式化（2026-10-29 UTC 21xx / 本地 10-30 凌晨，最新）
 
 - **结论（无内核补丁，明确停点）**：acl6 上成对 pinned/unpinned 满载对照
