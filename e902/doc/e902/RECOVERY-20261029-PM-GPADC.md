@@ -25,6 +25,31 @@ begin/return/result 均 fsync 文件与目录，并复制到本机。没有改�
 异步路径、processors/core、真正deep或DRAM调频。** 当前Helios仍未枚举，后续高阶段需恢复
 Zero3W自己的调试串口/恢复通道后再推进；标准FTBUS9J4/CH340没有打开。
 
+## 用户已连接的另一根USB：USB3 Device实测通过
+
+2026-10-29 13:24 UTC起，确认用户已将另一个USB口连接本机。初始电脑端没有Zero3W
+设备、板端configfs为空，不能据此推断线缆未连接。USB3 Type-C的TCPM实际已处于
+device/sink；`6a00000.xhci2-controller`空闲。只创建临时ACM gadget并绑定该UDC，
+没有切换USB/供电角色，没有调整USB0的`usb_host`状态，没有暴露磁盘。
+
+- 本机唯一serial：`Zero3W-97b2db1e-usbdiag`，VID:PID `1d6b:0104`；
+  by-id为`usb-Linux_USB_Gadget_Zero3W_temporary_USB_diagnostic_ACM_Zero3W-97b2db1e-usbdiag-if00`。
+  本次节点`/dev/ttyACM1`，后续须按serial/by-id定位，不能固定tty编号。
+- 本机sysfs为`usb2/2-3`、speed=5000；板端UDC为configured/super-speed，`/dev/ttyGS0`。
+  这是5Gbps协商速率，不是应用层吞吐测试值。
+- 三轮每轮两个方向各4194304字节，包含全部256种字节，两个方向使用不同序列；
+  逐字节比较与两端SHA均一致，每个方向总12582912字节。临时登录服务清理后复测同样通过。
+- 测试标准serial-getty时发现它继承既有厂商全局autologin设置，已立即停止本轮新启动的
+  `serial-getty@ttyGS0`，恢复inactive/disabled，未改既有全局设置。隔离的非自动登录
+  transient agetty未取得login提示，随后退出并清理，**登录功能不计通过**。
+- 仅留下当前boot的临时ACM数据功能，没有开机自启配置、getty或免密shell。
+  重启后该临时gadget消失。桌面/相机/网络仍active、failed units=0、taint仍4096。
+
+USB数据链路已通过，不能继续列为“缺线/没有USB连接”。但USB ACM依赖Linux/USB驱动，
+会随设备休眠或系统卡死而失去传输，不能替代独立UART来捕获早期启动、deep或高层PM卡点。
+原理图V1.2第11页也区分Type-C DP/USB3口与USB0电源输入口；本次验证的是前者的device模式。
+证据：接管目录`usb-link-20261029T1324Z/`，含实际双端校验脚本、原始结果及失败记录。
+
 ## 真实发现并修复：GPADC在PM准备后读数全零
 
 对照证据：
