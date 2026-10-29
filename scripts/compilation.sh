@@ -495,7 +495,7 @@ CUSTOM_KERNEL_CONFIG
 	# only see the status of the last pipeline element, e.g. tee), so capture
 	# it inside the eval string - same pattern as the U-Boot build above -
 	# and fail on ANY pipeline element, not just make
-	local KMAKE_PIPESTATUS
+	local -a KMAKE_PIPESTATUS=(125)
 	eval CCACHE_BASEDIR="$(pwd)" env PATH="${toolchain}:${PATH}" \
 		'make $CTHREADS ARCH=$ARCHITECTURE \
 		CROSS_COMPILE="$CCACHE $KERNEL_COMPILER" \
@@ -509,7 +509,7 @@ CUSTOM_KERNEL_CONFIG
 		';KMAKE_PIPESTATUS=(${PIPESTATUS[@]})'
 
 	local kst
-	for kst in ${KMAKE_PIPESTATUS[@]+"${KMAKE_PIPESTATUS[@]}"}; do
+	for kst in "${KMAKE_PIPESTATUS[@]}"; do
 		[[ $kst -ne 0 ]] && break
 	done
 	if [[ ${kst:-0} -ne 0 || ! -f arch/$ARCHITECTURE/boot/$KERNEL_IMAGE_TYPE ]]; then
@@ -554,6 +554,7 @@ CUSTOM_KERNEL_CONFIG
 
 	# produce deb packages: image, headers, firmware, dtb
 	echo -e "\n\t== deb packages: image, headers, firmware, dtb ==\n" >> "${DEST}"/${LOG_SUBPATH}/compilation.log
+	local -a KPACK_PIPESTATUS=(125)
 	eval CCACHE_BASEDIR="$(pwd)" env PATH="${toolchain}:${PATH}" \
 		'make $CTHREADS $kernel_packing \
 		KDEB_PKGVERSION=$REVISION \
@@ -573,7 +574,7 @@ CUSTOM_KERNEL_CONFIG
 	# bail out BEFORE the rsync below could move stale .debs from a previous
 	# run and present them as a fresh package
 	local kpst
-	for kpst in ${KPACK_PIPESTATUS[@]+"${KPACK_PIPESTATUS[@]}"}; do
+	for kpst in "${KPACK_PIPESTATUS[@]}"; do
 		[[ $kpst -ne 0 ]] && break
 	done
 	[[ ${kpst:-0} -ne 0 ]] && exit_with_error "Kernel packaging failed" "@host"

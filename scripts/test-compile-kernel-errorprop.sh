@@ -16,6 +16,7 @@
 #   4. log-pipe member (tee) fails -> must error
 #   5. GPU modules make fails -> must error
 #   6. GPU modules build succeeds -> proceeds
+#   7/8. eval fails before publishing statuses -> fail despite old artifacts
 #
 # Usage: scripts/test-compile-kernel-errorprop.sh [path/to/compilation.sh]
 
@@ -66,6 +67,12 @@ grep -q 'make' "$WORK/block_kernel.sh" && grep -q 'make' "$WORK/block_pack.sh" \
 # stubs shared by every case
 cat > "$WORK/stubs.sh" << 'EOF'
 ERRLOG=""; # set per case
+EVAL_CALLS=0
+eval() {
+ EVAL_CALLS=$((EVAL_CALLS + 1))
+ if [[ $EVAL_CALLS == ${TEST_FAIL_EVAL_CALL:-0} ]]; then return 2; fi
+ builtin eval "$@"
+}
 exit_with_error() { echo "TEST_EXIT_WITH_ERROR: $*" >> "$ERRLOG"; exit 99; }
 display_alert() { :; }
 grab_version() { echo "6.6.98"; }
@@ -212,6 +219,16 @@ assert_err c5_gpufail "GPU modules build failed"
 rc=$(run_case c6_gpuok sun60iw2)
 [[ $rc == 0 ]] || fail "case 6: expected exit 0, got $rc: $(tail -5 "$WORK/out_c6_gpuok.txt")"
 grep -q "HARNESS_COMPLETED_RC0" "$WORK/out_c6_gpuok.txt" || fail "case 6: harness did not complete"
+
+# --- cases 7/8: eval itself cannot publish PIPESTATUS; old artifacts remain ---
+rc=$(run_case c7_evalfail testfam "TEST_FAIL_EVAL_CALL=1")
+[[ $rc == 99 ]] || fail "case 7: missing compile statuses accepted, rc=$rc"
+assert_err c7_evalfail "Kernel was not built"
+touch "$WORK/linux-image-OLD-STALE.deb"
+rc=$(run_case c8_packevalfail testfam "TEST_FAIL_EVAL_CALL=2")
+[[ $rc == 99 ]] || fail "case 8: missing package statuses accepted, rc=$rc"
+assert_err c8_packevalfail "Kernel packaging failed"
+[[ -f $WORK/linux-image-OLD-STALE.deb ]] || fail "case 8: stale deb moved"
 
 echo
 if [[ $FAILURES -eq 0 ]]; then
