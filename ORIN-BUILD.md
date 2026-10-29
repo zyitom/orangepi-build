@@ -6,16 +6,24 @@
 
 - **acl5 内核上板**：`output/mmc-pm1/linux-image-current-sun60iw2_1.0.2+ce4.acl5_arm64.deb`
   （SHA `33ed51d3…`），运行 build #10；含 0044 sunxi_mmc 死等待修复
-  （`wait dma hold bit clear timeout` 在传输中挂起场景 3-4 条 → 0 条）。
+  （`wait dma hold bit clear timeout` 在传输中挂起/恢复场景 3-4 条 → 0 条；
+  所审日志中的触发点为恢复后的 SDIO 重调谐）。
   模块 payload 与 acl4 一致；GPADC 0043 补充模块沿用（vermagic 不变）。
 - **异步 PM 分层验收补齐**（acl4 #9 上测）：pm_async=1 的 freezer/devices/platform
   全 PASS；s2idle 真挂起 PASS；deep 真挂起 + 5 连发 PASS（GNOME 全开，无需摘
   plymouth/停 gdm3）。
 - **RT 节流根因 = irq/78-s-dwc3**（dwc3 gadget 中断线程 FIFO50 在 CPU0 满载烧
   79% 单核）。缓解已持久化板上：`zero3w-usb-irq-pin` 服务把 IRQ78+线程钉 CPU6，
-  满载零节流；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
+  45 秒满载窗口未见节流采样点；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
 - **蓝牙 LE 扫描 I/O error 定性**：固件支持命令表中 LE scan/initiate 类命令
   全部 NOT-SUPPORTED（advertiser 正常），属 aic8800 BT 固件限制，非软件缺陷。
+- **GPIO/UART/SPI 补测**：acl5 上 UART2 三档回环、PB0/PB1 与 PE2/PE3 双向
+  GPIO 电平/边沿/时间戳通过；SPI3 从 187.5kHz 边界至 16MHz 的受测档位回显通过。
+  PE1/PE3 未观测连通，数据与 19↔21 连线相符；用户所述 21↔23 的实物位置仍待核对。
+  见 [lane2 实板记录](e902/verify-logs/lane2-20261029T1757Z/REPORT.md)。
+- **0044 与 DRDY 独立复核**：超时日志消失不证明异常路径 DMA 已停止。
+  0044 的复位完成/unmap 边界仍开放；DRDY 共享中断与跨核读取未实板验收，候选均未应用。
+  见 [审查报告](review-20261030/REPORT.md)，不据此扩大为整套底层已修复。
 
 ## 历史：Zero3W 交付与板验（2026-10-29）
 
