@@ -1,0 +1,14 @@
+    50645.8,
+    50566.0,
+    50742.2,
+    50783.6,
+    50637.8,
+    50598.9
+   ]
+  }
+ }
+]
+pb-loop-rc=1
+== state after (rebind) ==
+../../../../bus/platform/drivers/uart-ng
+crw-rw---- 1 root dialout 240, 2 Oct 29 18:31 /dev/ttyS2

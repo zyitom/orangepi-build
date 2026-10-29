@@ -111,7 +111,7 @@ def set_config_input(hfd):
     fcntl.ioctl(hfd, HANDLE_SET_CONFIG_IOCTL, c)
 
 def read_event_frame(efd, deadline):
-    """Accumulate one 16-byte event frame across short reads. None on timeout."""
+    """Accumulate one 16-byte event frame across short reads. None on timeout/EOF."""
     buf = bytearray()
     while len(buf) < EV.size:
         remain = deadline - time.monotonic()
@@ -121,8 +121,9 @@ def read_event_frame(efd, deadline):
         if not r:
             return None
         chunk = os.read(efd, EV.size - len(buf))
-        if chunk:
-            buf += chunk
+        if not chunk:
+            return None          # EOF: never spin on a closed/failed fd
+        buf += chunk
     ts, eid = EV.unpack_from(bytes(buf), 0)[:2]
     return (ts, eid)
 
@@ -138,23 +139,31 @@ def drain_events(efd, deadline):
 
 def phase(chip, out_off, in_off, tag, pulses, cleanup):
     res = {"phase": tag, "out": out_off, "in": in_off}
-    fds = []
+    # All handle/event fds are registered in the shared cleanup registry so
+    # main's finally converts any survivor to input and closes it even if an
+    # ioctl raises mid-phase.
     # Stage L: level passthrough; monitor requested as input FIRST, then the
     # driver pin as output which is held for the whole stage (never released).
-    ifd = chip.input(in_off); fds.append(("handle-in", ifd))
-    ofd = chip.output(out_off, 0); fds.append(("handle-out", ofd))
+    ifd = chip.input(in_off); cleanup.append(("handle-in", ifd))
+    ofd = chip.output(out_off, 0); cleanup.append(("handle-out", ofd))
     set_values(chip.fd, ofd, 0); time.sleep(SETTLE_S); lo = get_value(chip.fd, ifd)
     set_values(chip.fd, ofd, 1); time.sleep(SETTLE_S); hi = get_value(chip.fd, ifd)
     set_values(chip.fd, ofd, 0); time.sleep(SETTLE_S); lo2 = get_value(chip.fd, ifd)
     res["levels"] = {"low": lo, "high": hi, "low2": lo2}
     print("%s levels (out handle held): low=%d high=%d low2=%d" % (tag, lo, hi, lo2))
     set_config_input(ofd)      # explicitly back to input before close
-    os.close(ifd); fds.remove(("handle-in", ifd))
-    os.close(ofd); fds.remove(("handle-out", ofd))
+    os.close(ifd); cleanup.remove(("handle-in", ifd))
+    os.close(ofd); cleanup.remove(("handle-out", ofd))
     # Stage E: bounded pulses; every edge drained immediately (16-entry FIFO).
-    ofd = chip.output(out_off, 0); fds.append(("handle-out", ofd))
+    ofd = chip.output(out_off, 0); cleanup.append(("handle-out", ofd))
     time.sleep(SETTLE_S)                # settle baseline low before arming events
-    efd = chip.events(in_off); fds.append(("events", efd))
+    efd = chip.events(in_off); cleanup.append(("events", efd))
+    # Measurement window starts only after the driven baseline has been stable:
+    # drain (and record) any pre-pulse transients, e.g. float glitches between
+    # stage L's release and this stage's drive-low. Pulses themselves must be
+    # exact; pre-window events are reported but do not fail the phase.
+    time.sleep(0.03)
+    pre = drain_events(efd, time.monotonic() + 0.1)
     evs = []
     for i in range(pulses):
         set_values(chip.fd, ofd, 1)
@@ -162,11 +171,12 @@ def phase(chip, out_off, in_off, tag, pulses, cleanup):
         set_values(chip.fd, ofd, 0)
         evs += drain_events(efd, time.monotonic() + EDGE_WAIT_S)
     set_config_input(ofd)
-    os.close(efd); fds.remove(("events", efd))
-    os.close(ofd); fds.remove(("handle-out", ofd))
+    os.close(efd); cleanup.remove(("events", efd))
+    os.close(ofd); cleanup.remove(("handle-out", ofd))
     rising = [t for t, e in evs if e == GPIOEVENT_EVENT_RISING_EDGE]
     falling = [t for t, e in evs if e == GPIOEVENT_EVENT_FALLING_EDGE]
-    ev = {"total": len(evs), "rising": len(rising), "falling": len(falling)}
+    ev = {"total": len(evs), "rising": len(rising), "falling": len(falling),
+          "pre_pulse_events": len(pre)}
     if evs:
         ev["first_ts_ns"] = evs[0][0]
         ev["last_ts_ns"] = evs[-1][0]

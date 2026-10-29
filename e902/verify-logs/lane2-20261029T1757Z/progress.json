@@ -36,6 +36,11 @@
   "4_remaining_drivers": {
    "status": "CLOSED-FOR-LANE",
    "note": "no further safe on-board items without physical action; wiring discrepancy (19-21 vs stated 21-23) needs user-side check"
+  },
+  "5_spi_min_speed": {
+   "status": "DONE",
+   "verdict": "legitimate declared-limit rejection, no patch",
+   "detail": "EINVAL at <187.5kHz from mainline __spi_validate (spi.c:3992-3994) using ctlr->min_speed_hz=SUNXI_SPI_MIN_FREQUENCY=187500 (bsp spi-sunxi.h:40, spi-sunxi.c:2710); DT clock-frequency=100MHz; boundary 187500 exact OK; 200k-16MHz matrix all echo over observed 19-21 loop; no dmesg on EINVAL proves pre-driver rejection; probe ABI excluded"
   }
  },
  "constraints": [
@@ -47,6 +52,7 @@
  "updates": [
   "2026-10-29T18:04Z uart2 loopback 3/3 PASS on kernel #10",
   "2026-10-29T18:35Z GPIO 21-23 open; actual wire 19-21; PB control PASS; framework validated",
-  "2026-10-29T18:40Z scp readonly PASS; lane wrapped"
+  "2026-10-29T18:40Z scp readonly PASS; lane wrapped",
+  "2026-10-29T18:45Z spi min-speed root-caused (declared limit); tools hardened (cleanup registry, EOF guard, pre-pulse window); PB regression PASS after refactor"
  ]
 }

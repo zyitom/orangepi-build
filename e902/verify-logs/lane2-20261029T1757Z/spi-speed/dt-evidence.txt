@@ -1,0 +1,3 @@
+ctlr clock-frequency: 100000000
+dev spi-max-frequency: 500000
+ctlr min_speed_hz(declared): 187500 = SUNXI_SPI_MIN_FREQUENCY

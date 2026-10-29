@@ -31,7 +31,7 @@
 termios 以 `stty -g` 保存/恢复；uart-ng 绑定前后一致；无 unbind（无竞争者）。
 acl5 内核 #10 上的短回归，对应原 6 项 detach/rebind 测试无需重跑。
 
-## 2) GPIO 21↔23（PE1=129 SCLK / PE3=131 MISO）— 框架 PASS，物理 21↔23 开路
+## 2) GPIO 21↔23（PE1=129 SCLK / PE3=131 MISO）— 框架 PASS；21↔23 观测未连通
 
 ### 测试框架修正（按主 Codex 审查 5 点，全落实）
 
@@ -56,17 +56,44 @@ acl5 内核 #10 上的短回归，对应原 6 项 detach/rebind 测试无需重�
 | 判别组 PE2(130)↔PE3(131)（pin19 MOSI ↔ pin21 MISO） | PASS 双向（同上质量） |
 | spidev3 全双工 @1MHz（21↔23 视角） | RX 完全回显 TX(0xA5) ⇒ MISO 读到 MOSI，与 GPIO 判别组互证 |
 
-**结论：PE 库 GPIO 输出/输入/边沿/时间戳端到端全部正常（PB 对照 +
-PE2↔PE3 双 PASS 证明）；实际外部连线为 19↔21（MOSI↔MISO，即旧文档接法），
-用户所述 21↔23 之间当前为开路（浮空），21↔23 线不存在或未导通。**
-不能按"用户确认过接线"强行 PASS 21↔23，也未认定为硬件/驱动故障——
-需人工核对杜邦线实际位置（可能与旧文档 19↔21 一致）。uart2/SPI3 的
-unbind 均由外层 trap 保证 rebind，恢复后 pinmux/spidev/ttyS2 全部验证复原。
+**结论（观察级，非物理位置证明）：PE 库 GPIO 输出/输入/边沿/时间戳端到端
+全部正常（PB 对照 + PE2↔PE3 双 PASS 证明）。软件观测与"pin19(MOSI/PE2)↔
+pin21(MISO/PE3)"连通一致，且与"pin21↔pin23（PE3↔PE1）未连通"一致；这只是
+电气连通性数据，不能等同照片/万用表的物理位置核对——实际杜邦线插在哪两个
+针脚仍需人工实物确认，本轮不做任何改线要求。** uart2/SPI3 的 unbind 均由
+外层 trap 保证 rebind，恢复后 pinmux/spidev/ttyS2 全部验证复原。
 
-### SPI 附注
+补充（重构后回归）：清理注册表重构 + 基线窗口修正后，PB 对照复跑 PASS
+（`spi-speed/pb-regression-full.log`）。两相各记录到 1 个"窗口前事件"
+（基线浮空→驱动低电平的转换被 armed 窗口捕获），已在工具中定义为测量窗
+之外并计数上报（`pre_pulse_events`），窗内脉冲计数/交替/时间戳判定不变。
 
-BSP spi-ng 对 `speed_hz=100000` 的 SPI_IOC_MESSAGE 返回 EINVAL（速度下限），
-1 MHz 正常；`RD_MAX_SPEED` 报 500 kHz（与 1M 实测可用并存，记录为事实）。
+### SPI 速率下限（100kHz EINVAL）— 定性：符合声明范围的拒绝，非缺陷
+
+| 项 | 证据 |
+|---|---|
+| 100kHz EINVAL 但 dmesg 零新增 | 驱动内所有失败路径都会打 sunxi_err（如 `sunxi_spi_set_clk` 的 "set clk freq %d not support"，spi-sunxi.c:651）；无日志 ⇒ EINVAL 在进驱动前产生 |
+| 真实来源 | 主线性 core `__spi_validate`：`drivers/spi/spi.c:3992-3994`，`xfer->speed_hz < ctlr->min_speed_hz` 同步 `-EINVAL` |
+| `ctlr->min_speed_hz` | `bsp/drivers/spi-ng/spi-sunxi.c:2710` = `SUNXI_SPI_MIN_FREQUENCY` = **187500**（`spi-sunxi.h:40`，注释 "SPI Controller support min freq 187.5Khz(24M/8/16)"） |
+| 控制器范围 | min=187.5k（硬编码声明），max=DT `clock-frequency`=100MHz（DT 实测 BE 解码 100000000；probe 日志 `freq_100000000`；声明上限 `SUNXI_SPI_MAX_FREQUENCY`=150M） |
+| 设备级 max | spidev3.0 DT `spi-max-frequency`=500000（仅影响 speed_hz=0 的默认速率；显式速率不受其限制，1MHz 实测可用） |
+| 探针 ABI 排除 | 同一 transfer 结构/字段在 ≥187.5k 全部成功且 RX 回显 TX（word_delay/nbits 均合法；validate 对 nbits 自动补 single） |
+| 有界速率矩阵（19↔21 回环） | 100000/187499 → EINVAL（预期）；**187500 边界精确可用**；200k–16MHz 16 档全部 OK 且 RX==TX（`spi-speed/matrix.log`） |
+
+**结论：100kHz EINVAL 是 spi core 按 BSP 声明的控制器最小频率（187.5kHz，
+对应 24M/8/16 分频下限）的合法拒绝，硬件分频约束 + 软件声明一致，不是
+探针 ABI 错误也不是可修的源码缺陷 → 不打补丁。** 附注（仅记录）：BSP
+`sunxi_spi_bus_setup`（spi-sunxi.c:920-923）本有对越界速率的钳位+警告逻辑，
+但因 core 校验先行，低速率请求永远不会到达该路径；行为一致，无冲突。
+
+### 本轮工具短检修正
+
+- `pe13-gpio-loop.py`：phase 内全部 fd 进共享清理注册表（异常路径也保证
+  SET_CONFIG→input + close）；事件帧读取加 EOF 守卫防 select/read 自旋；
+  基线窗口 drain 并上报 `pre_pulse_events`。
+- `spidev3-loop-probe.py`：fd 关闭进 finally；删除错误的未用 RD_MODE 定义；
+  默认速率改 1MHz 并注明 187.5kHz 下限。
+- `gpio-abi-preflight.py`：清理遗留表达式；重跑 PREFLIGHT PASS。
 
 ## 3) 正式 SCP 只读复核 — PASS
 

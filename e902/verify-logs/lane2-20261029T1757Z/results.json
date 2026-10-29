@@ -46,6 +46,24 @@
    "verdict": "PASS",
    "detail": "scp sha b51ac23b, loaded_text matches boot payload, scp_tick 99.996Hz in bounds, shared 24MHz counter 24000008.8Hz in tolerance, DRDY NOT_DEPLOYED (no overclaim)",
    "evidence": "vendor-scp-check.log"
+  },
+  {
+   "item": "SPI3 100kHz EINVAL root cause",
+   "verdict": "DECLARED-LIMIT",
+   "detail": "spi core rejects speed_hz<ctlr->min_speed_hz(187500) before driver; dmesg zero-delta; boundary 187500 OK",
+   "evidence": "spi-speed/matrix.log, spi-speed/dt-evidence.txt"
+  },
+  {
+   "item": "SPI3 rate matrix 187500-16MHz over observed 19-21 loop",
+   "verdict": "PASS",
+   "detail": "all echo rx==tx; below-min EINVAL expected",
+   "evidence": "spi-speed/matrix.log"
+  },
+  {
+   "item": "PB control regression after cleanup-registry refactor",
+   "verdict": "PASS",
+   "detail": "pre_pulse_events=1 per phase recorded outside measurement window",
+   "evidence": "spi-speed/pb-regression-full.log"
   }
  ]
 }

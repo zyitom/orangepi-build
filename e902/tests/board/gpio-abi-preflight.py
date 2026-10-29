@@ -112,7 +112,7 @@ def read_events_accumulate(fd_read, nframes):
     out = []
     while len(out) < nframes:
         while len(buf) < EV.size:
-            chunk = fd_read(len(buf) - EV.size if False else 16)
+            chunk = fd_read(16)
             if not chunk:
                 break
             buf += chunk

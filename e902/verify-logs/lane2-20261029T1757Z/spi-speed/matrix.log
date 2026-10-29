@@ -1,0 +1,113 @@
+{'hz': 100000, 'result': 'EINVAL', 'expected': True}
+{'hz': 187499, 'result': 'EINVAL', 'expected': True}
+{'hz': 187500, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 200000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 250000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 300000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 400000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 500000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 600000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 750000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 1000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 2000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 4000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 8000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 12000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+{'hz': 16000000, 'result': 'OK', 'echo': True, 'rx_hex': 'echo'}
+MATRIX PASS
+[
+ {
+  "hz": 100000,
+  "result": "EINVAL",
+  "expected": true
+ },
+ {
+  "hz": 187499,
+  "result": "EINVAL",
+  "expected": true
+ },
+ {
+  "hz": 187500,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 200000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 250000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 300000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 400000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 500000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 600000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 750000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 1000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 2000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 4000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 8000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 12000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ },
+ {
+  "hz": 16000000,
+  "result": "OK",
+  "echo": true,
+  "rx_hex": "echo"
+ }
+]
