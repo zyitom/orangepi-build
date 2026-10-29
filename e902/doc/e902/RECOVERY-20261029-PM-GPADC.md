@@ -78,8 +78,23 @@ Orin产物：`/home/zyi/zero3w-build/output/gpadc-pm1/a733-gpadc-pm-fix_1.0.0+ac
 
 补充包已正常安装，路径为`updates/a733-gpadc-pm-fix/sunxi_gpadc.ko`，原内核包模块保留。
 只卸载/重载了无引用的GPADC，未重启整板。当前initramfs不含GPADC，depmod选中新updates模块；
-**新模块的整板重启后加载尚未实测，旧acl4完整镜像也尚未整合0043**。本轮交付为可安装补充包，
-不把旧完整镜像描述为已含修复。
+**新模块的整板重启后加载尚未实测**。补充包与下述新镜像均可交付，原acl4镜像保留。
+
+## 已整合修复的新镜像副本
+
+Orin目录 `/home/zyi/zero3w-acl4-gpadcpm1-delivery-20261029T1310Z/`：
+
+- `images/Orangepizero3w_1.0.2+ce4.acl4.gpadcpm1_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+- 大小7990149120B；SHA256 `87356d0b532a5824553f175d0e6aafb588c89a96a12c6336549bf6fbd91996e7`
+- 从原acl4镜像（8aea5c57…）复制后，只在其loop挂载的根分区内安装补充包；容器根只读、无网络，
+  基底与输入只读。使用已有`ce4_image_updater.py`的MBR解析、挂载身份检查和清理机制。
+- 更新前后核对内核、DTB、initramfs、原GPADC模块，且首32MiB启动区哈希相同；基底SHA相同。
+- 原严格只读QA **53 OK/0 FAIL**；新增addon只读QA **7/7**，包含dpkg文件校验、模块SHA、
+  srcversion、depmod选中新模块、保留旧模块与无安装暂存文件。清理完成，无遗留loop挂载。
+- 交付目录保存输入、更新/只读QA脚本、源补丁、README及SHA清单；重新执行应使用新输出目录。
+  rootfs日志/时间戳会变化，复现结果应重新计算镜像SHA，不承诺下一次生成相同整镜像字节。
+
+新镜像**未刷卡、未做整镜像启动验收**；当前板测来自现有acl4系统安装同一补充包。
 
 回退（使用中的GPADC先确认没有引用）：
 

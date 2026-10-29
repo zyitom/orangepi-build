@@ -6,7 +6,9 @@
 IRQ已测；之后Linux `pm_test` 准备流程曾失联。用户重新上电后已恢复，三个串行准备层通过，
 并修复/安装GPADC PM补充模块包；原失联根因及真正deep尚未锁定/通过。
 新补充包与复现见 [恢复及GPADC修复](e902/doc/e902/RECOVERY-20261029-PM-GPADC.md)，
-旧整镜像尚未含0043。原始事件见 [E902当前验收](e902/doc/e902/VALIDATION-20261029.md)。
+原acl4镜像保留；新整合副本在 `/home/zyi/zero3w-acl4-gpadcpm1-delivery-20261029T1310Z/`，
+SHA256为 `87356d0b532a5824553f175d0e6aafb588c89a96a12c6336549bf6fbd91996e7`，严格只读QA53/0、
+addon QA7/7通过，未刷卡/未整镜像启动。原始事件见 [E902当前验收](e902/doc/e902/VALIDATION-20261029.md)。
 下列acl4镜像QA/先前回归证据保留；本次未改内核Image/SCP/整镜像、未重刷介质。
 
 用户已改为当前 Codex 模型直接执行；旧外部 CLI 会话和自动重试服务已退役。
