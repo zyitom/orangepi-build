@@ -2,7 +2,8 @@
 
 2026-10-29修正：本页保留历史数值，当前结果见
 [VALIDATION-20261029.md](VALIDATION-20261029.md)。正式SCP软件tick/共享时间戳和RTC IRQ已测；
-后续Linux PM准备测试失联，须恢复板子取日志。不能再把本页历史“尚未休眠”或“无devfreq节点”
+后续Linux PM准备测试曾失联，用户重新上电后已恢复；三个串行准备层及GPADC修复见
+[恢复记录](RECOVERY-20261029-PM-GPADC.md)，原高层PM问题仍待定位。不能再把本页历史“尚未休眠”或“无devfreq节点”
 当成现状；旧一键脚本含系统修改/重启，现已默认拒绝。
 
 A733 的 CPUS 域里有一颗玄铁 E902（SCP），出厂固件（Tina arisc）负责电源、休眠、DRAM 调频、
@@ -96,8 +97,8 @@ E902 可用的中断：16 USB 待机、18 S_TWD、19 S_WDT、20–23 S_TIMER0–
 
 ## 7. 电源/休眠/DRAM 调频（厂商固件的主体功能）
 
-- 休眠：正式b51固件已在历史内核上用RTC自动唤醒50/50；当前acl4尚未通过本轮PM准备回归，
-  板子已失联，恢复前不继续尝试。RTC闹钟IRQ在失联前本轮已验证；不能称“没有RTC”。
+- 休眠：正式b51固件已在历史内核上用RTC自动唤醒50/50；当前acl4恢复后已通过前三层串行PM准备，
+  原失联卡点及更高阶段仍待定位。RTC清醒态闹钟IRQ已验证；不能称“没有RTC”，也不能代替deep验收。
 - poweroff 后上电：同样需要现场，还没回归（`tests/post-poweroff.sh` 类演练脚本在 `e902/tests/`）。
 - DRAM 调频：当前Linux已有 `/sys/class/devfreq/a020000.dmcfreq`，400/800/1200/2400MHz，
   governor=performance、当前2400MHz；实际调频经`ccu-ddr.c`的SIP调用进入BL31/SCP。

@@ -18,7 +18,9 @@ sudo python3 vendor-scp-check.py --boot-device /dev/mmcblk1 --seconds 10
 
 当前板验、休眠准备测试失联事件、覆盖范围和恢复步骤见
 [VALIDATION-20261029.md](../../doc/e902/VALIDATION-20261029.md)。
-**在取回卡点日志及具备恢复通道前，不要再次运行休眠/DRAM 调频或换 SCP 固件的测试。**
+重新上电后的前三层串行准备测试和GPADC修复见
+[恢复记录](../../doc/e902/RECOVERY-20261029-PM-GPADC.md)。当前缺少Helios恢复通道，
+不继续processors/core、真正deep、DRAM调频或换SCP固件测试。
 
 离线安全与测量回归：`python3 e902/tests/board/test_vendor_scp_check.py`，不算硬件验收。
 

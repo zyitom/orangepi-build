@@ -10,9 +10,11 @@ Orange Pi Zero 3W（全志 A733）CPUS 域里有一颗玄铁 E902 RISC-V 小核�
 24MHz共享计数器及其Linux接口、清醒态RTC闹钟IRQ均已实测；负载下tick仍正常。
 新增只读入口见 [tests/board/README.md](tests/board/README.md)，不需要换固件或占用串口。
 
-**后续 Linux `pm_test` 休眠准备测试发生失联，当前板子不可访问，阶段日志尚未取回。**
-没有把这轮测试算作深睡眠通过。先恢复 Zero3W 自己的访问通道、取日志定位，不能套用
-历史50/50结果宣称当前acl4休眠正常。完整结果、恢复步骤和逐功能边界见
+后续Linux `pm_test`曾发生失联；用户重新上电后现已恢复，freezer/devices/platform的串行准备
+检查通过。还发现并修复了GPADC的PM备份损坏，补充包已安装，见
+[恢复与GPADC修复](doc/e902/RECOVERY-20261029-PM-GPADC.md)。
+原失联阶段的RAM日志已丢，准确卡点仍未知；未算作深睡眠通过。不能套用
+历史50/50结果宣称当前acl4休眠正常。原始结果与逐功能边界见
 [VALIDATION-20261029.md](doc/e902/VALIDATION-20261029.md)。
 
 DRDY/GINTC实验服务未部署；Orin上的协议/GINTC mock通过仅证明软件逻辑。

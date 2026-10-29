@@ -3,7 +3,14 @@
 本轮由当前 Codex 直接执行，旧外部模型未调用。仅操作 Zero3W，不操作 A7Z 的卡/串口、
 Orange Pi 5/RK3588。未刷引导区、未替换/复位 SCP、未写 mailbox、未改 PMU/DRAM 电压。
 
-## 当前阻塞：休眠准备测试后无法访问板子
+## 重新上电后的更新
+
+用户重新上电后，板子已于新boot `97b2db1e…`恢复。单独的freezer/devices/platform串行准备检查
+已通过，并发现、复现、修复了GPADC的runtime/system PM备份覆盖问题。修复补充包已安装。
+原失联日志因RAM日志策略丢失，原挂起卡点仍未锁定；CPU下线/真正deep等高阶段尚未通过。
+详情、回退与当前交付边界见 [恢复与GPADC修复](RECOVERY-20261029-PM-GPADC.md)。
+
+## 先前阻塞记录：休眠准备测试后无法访问板子
 
 Zero3W 在执行 Linux `pm_test` 分阶段测试后，172.16.0.193 的 ARP、SSH 失联；本机和
 Orin 的已知地址访问均失败，既有蓝牙 SDP 连接也返回 No route to host。Helios 未枚举，

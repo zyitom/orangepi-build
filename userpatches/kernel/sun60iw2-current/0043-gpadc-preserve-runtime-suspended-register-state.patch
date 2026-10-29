@@ -1,0 +1,50 @@
+From: Codex
+Subject: [PATCH] gpadc: preserve runtime-suspended register state across system sleep
+
+On Zero3W the on-demand GPADC is normally runtime-suspended. System
+suspend nevertheless reads its clock-gated/reset register block and
+replaces regs_backup, then resume restores the disabled channel mask.
+After pm_test=devices/platform all four IIO channels return zero; a
+GPADC-only unbind/rebind restores about 1796/163/1796/1309 mV.
+
+Record whether runtime PM already suspended the device and skip BOTH
+system callbacks in that case. Active and runtime-PM-disabled devices
+keep their existing save/restore and clock/IRQ path. No register, voltage,
+channel selection or wakeup policy is changed.
+
+---
+--- a/bsp/drivers/gpadc/sunxi_gpadc.c
++++ b/bsp/drivers/gpadc/sunxi_gpadc.c
+@@ -308,6 +308,7 @@
+ 	u32 gpadc_clk_hosc;
+ 	bool clk_hosc_enable;
+ 	bool clk_bus_enable;
++	bool sleep_skips_runtime_suspended;
+ 	/* other data */
+ 	u32 key_vol[CHANNEL_MAX_NUM][VOL_NUM];
+ 	u8 filter_cnt;
+@@ -2141,6 +2142,14 @@
+ {
+ 	struct sunxi_gpadc *chip = dev_get_drvdata(dev);
+ 
++	/* Runtime suspend already saved the live registers and gated/reset the
++	 * block. Reading it again would replace that backup with reset values.
++	 * Keep the matching resume a no-op too: runtime PM still owns the state.
++	 */
++	chip->sleep_skips_runtime_suspended = pm_runtime_suspended(dev);
++	if (chip->sleep_skips_runtime_suspended)
++		return 0;
++
+ 	if (chip->wakeup_en) {
+ 		sunxi_gpadc_save_regs(chip);
+ 	} else {
+@@ -2157,6 +2166,9 @@
+ static int sunxi_gpadc_resume(struct device *dev)
+ {
+ 	struct sunxi_gpadc *chip = dev_get_drvdata(dev);
++
++	if (chip->sleep_skips_runtime_suspended)
++		return 0;
+ 
+ 	if (chip->wakeup_en) {
+ 		sunxi_gpadc_restore_regs(chip);
