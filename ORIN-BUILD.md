@@ -1,6 +1,28 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-## 当前 Zero3W 板上状态（2026-10-29T19:59Z / 本地 10 月 30 日，acl6 = 0045+0046，最新）
+## DWC3 gadget RT 项关闭与缓解正式化（2026-10-29 UTC 21xx / 本地 10-30 凌晨，最新）
+
+- **结论（无内核补丁，明确停点）**：acl6 上成对 pinned/unpinned 满载对照
+  （临时 ACM+NCM gadget，自检过的单进程采样器）：unpin 时硬件把 IRQ78 全部
+  投递单核，线程+softirq 跟随串行化——小核（A55）0.285→1.327 ms/int、吞吐
+  2194→755 Mbps；A733 异构（CPU0-5=A55、CPU6-7=A76）是实测混淆因素（未隔离
+  量化）。hardirq 均值 0.4µs 可忽略；forced-thread primary 链 1.6%。**无
+  单函数热点数据，不能排除/证实 gadget.c 的 DEPCMD 轮询等路径为热点；IMOD
+  本轮证据不足（未尝试，非"永远无收益"）；未找到可安全证明的最小驱动修复，
+  不等于"已证明无 driver bug"。** 详见
+  [CONTINUE-20261030-PM-DWC3-RT-CLOSE](e902/doc/e902/CONTINUE-20261030-PM-DWC3-RT-CLOSE.md)。
+- **缓解已正式化进镜像构建**：`userpatches/overlay/zero3w/zero3w-usb-irq-pin.sh`
+  + `.service`（守卫：IRQ78 精确为 dwc3 且 CPU6 在线，否则无副作用等待；
+  builtin read 无 fork 风暴），`Zero3wTweaks()`（仅 orangepizero3w）安装
+  enable、失败传播构建失败。板上正向验收：备份
+  `/root/usb-irq-pin-backup-20261029T220352Z/`，新文件 hash 与 Git 一致，
+  手动钉 CPU0 后守护首周期主动恢复 aff=40 + 线程 CPU6 并保持。
+  **不声称**：新完整镜像已组装/冷启动验证；Buildroot（tina-zero3w）侧未
+  集成未验证。
+- 测量/集成证据：`~/.local/state/zcode-build-host/a733-codex-20261030T1740Z/dwc3-rt/`
+  （REPORT.md v2、results.json v2、originals/ v1、fixture、logs）。
+
+## 当前 Zero3W 板上状态（2026-10-29T19:59Z / 本地 10 月 30 日，acl6 = 0045+0046）
 
 - **板上正在运行**：`6.6.98-rt58-sun60iw2 #11`（acl6，含 CE 补丁 0045 RNG
   长度/错误契约 + 0046 HMAC setkey 清块/RFC2104 长密钥折叠），普通 deb
@@ -60,7 +82,9 @@
   plymouth/停 gdm3）。
 - **RT 节流根因 = irq/78-s-dwc3**（dwc3 gadget 中断线程 FIFO50 在 CPU0 满载烧
   79% 单核）。缓解已持久化板上：`zero3w-usb-irq-pin` 服务把 IRQ78+线程钉 CPU6，
-  45 秒满载窗口未见节流采样点；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
+  45 秒满载窗口未见节流采样点；该项已于 2026-10-29 UTC 夜关闭（复核校准 +
+  缓解正式化进镜像构建，无可证明最小驱动修复），见顶部 DWC3-RT 状态块与
+  [DWC3-RT-CLOSE](e902/doc/e902/CONTINUE-20261030-PM-DWC3-RT-CLOSE.md)。
 - **蓝牙 LE（旧定性已撤回，acl6 上复核通过）**：`btmgmt find` 经内核扩展扫描
   路径成功发现多个 LE 设备；启用/关闭均成功，测试后已恢复。传统
   `hcitool lescan` 路径仍返回 0x0C，其具体状态原因未定；不能据此判断固件
