@@ -1,8 +1,23 @@
 # E902 小核（A733 CPUS 域 SCP）
 
 Orange Pi Zero 3W（全志 A733）CPUS 域里有一颗玄铁 E902 RISC-V 小核，负责电源、休眠和 DRAM 调频。
-它上面跑的固件是 SD 卡启动包里的 `scp` 条目，由 boot0 载入、bl31 放复位，还必须和 bl31 完成 mailbox 握手，
-否则板子起不来。本目录包含：怎么构建和替换这份固件、为此做过的全部逆向和实测记录，以及 Linux 侧的配套驱动。
+它上面跑的固件是 SD 卡启动包里的 `scp` 条目，由 boot0 载入、bl31 放复位；电源管理依赖它与 bl31
+完成 mailbox 握手。本目录包含固件构建与替换方法、逆向和实测记录，以及 Linux 侧的配套驱动。
+
+## 当前验收（2026-10-29）
+
+当前板上仍是正式 vendor SCP `b51ac23b…`，启动包校验和、运行代码匹配、100Hz软件tick、
+24MHz共享计数器及其Linux接口、清醒态RTC闹钟IRQ均已实测；负载下tick仍正常。
+新增只读入口见 [tests/board/README.md](tests/board/README.md)，不需要换固件或占用串口。
+
+**后续 Linux `pm_test` 休眠准备测试发生失联，当前板子不可访问，阶段日志尚未取回。**
+没有把这轮测试算作深睡眠通过。先恢复 Zero3W 自己的访问通道、取日志定位，不能套用
+历史50/50结果宣称当前acl4休眠正常。完整结果、恢复步骤和逐功能边界见
+[VALIDATION-20261029.md](doc/e902/VALIDATION-20261029.md)。
+
+DRDY/GINTC实验服务未部署；Orin上的协议/GINTC mock通过仅证明软件逻辑。
+旧 `mbping.py` / `mbw.py` / `rate.py` 不适用于正式固件，现在默认拒绝运行。
+下方日期较早的章节保留历史背景，以本节和上述验收文件为当前状态。
 
 ## 现状（2026-09-24）
 
@@ -65,11 +80,12 @@ e902/
 5. S_TIMER 寄存器布局是 `0x07091000 + 0x20*(n+1)`（不是手册写的 0x10 步长），每个定时器还要单独打开
    `R-CCU 0x100+4n` 的时钟。
 
-## 还没做的
+## 历史清单的当前修正
 
-- 厂商固件其余回归：`poweroff` 后上电、休眠/唤醒（`/sys/power/mem_sleep` = deep）、DRAM 调频。这几项都需要有人在板子旁边。
-- 厂商固件不往小核串口打印任何东西（boot0 报 `dtb not found for scp`，出厂固件也一样），所以小核运行时的状态目前看不到。
-- ~~GINTC 基址~~ → **已锁定 0x07090000**（手册 12.1 章 + 地址映射无名 4K 块，T38），还差 E902 侧路由一个真实 GIC 中断做闭环验证。
+- `poweroff`后上电、DRAM调频仍未完成；deep有历史50/50实测，但当前acl4在PM准备测试后失联，须先定位本次卡点。
+- 正式固件没有小核串口日志，但可匹配运行代码并只读其真实软件tick，已在本轮验证。
+- GINTC 的旧 `0x07090000` 结论作废（该地址是RTC）；RV_INTERRUPT_CTRL为
+  `0x02056000`，真实中断转发仍未验收，见 [GINTC-WAKE-AUDIT-20261025.md](doc/e902/GINTC-WAKE-AUDIT-20261025.md)。
 - ~~镜像打包出厂 scp.fex~~ → **已完成（2026-09-25）**：打包源已换 vendor-scp.bin 并经 boot_package 字节验证，出厂件备份在 `e902/backup/scp.fex.factory-20260925`。
 - 用 orangepi-build 重新编一版内核并装到板上：amp_timestamp、RT、AR0234 现在都在 `userpatches/kernel/sun60iw2-current/`
   （0014 是 amp_timestamp；2026-09-24 已在厂商最新基线上确认能打上、能编译），装好之后就不再需要树外模块和 overlay了。

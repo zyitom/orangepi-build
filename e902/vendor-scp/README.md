@@ -1,5 +1,13 @@
 # 厂商 SCP 固件（E902）—— 从公开源码构建
 
+2026-10-29：正式镜像与板上SCP仍为b51ac23b，见
+[当前验收](../doc/e902/VALIDATION-20261029.md)。不因重测而重编/换固件。
+`build.sh --plan`只读列出正式0001–0004及post-link工具哈希；不再通配包含实验0005。
+若缓存已含DRDY代码，构建会拒绝，保留现场；`--clean`也拒绝，不自动reset/clean。
+最多4 jobs。真正编译须在Orin AGX arm64容器内，显式提供可在aarch64宿主执行的`TC`；
+脚本保留的历史默认TC名称是x86_64版本，不可拿到Orin执行。本轮只验证清单/保护分支，
+没有重编正式SCP。下方旧的直接构建/刷写例子需按以上约束及明确介质授权执行。
+
 板子上 E902 小核跑的 SCP 固件（`scp.fex`），改为用全志公开的 Tina 5.0 源码自己编译，而不是用出厂二进制，
 也不是 `e902-fw/` 里的自研固件。
 
@@ -26,7 +34,7 @@ bash e902/tools/flash-scp.sh                 # 写进板子 SD 卡并重启（�
 | `0001-build-fix-for-gcc-14.patch` | 厂商按 2020 年的 GCC 写的；GCC 14 下需要 `-Wno-error=deprecated -fcommon`。另外 `rv32emc` 须写成 `rv32emc_zicsr_zifencei`，这一项由 `build.sh` 通过 `MARCH_FLAGS` 传入 |
 | `0002-timer-extended-clock-from-SYS_CLK24M.patch` | 厂商把 S_TIMER 的时钟源设成 mux 0（DCXO），并假设它是 24 MHz。**本板 DCXO 是 26 MHz**（原理图 Y1、datasheet 5.8.1、XO_CTRL 实测），不改的话所有毫秒定时都会快 8.3%。改成 mux 4 = SYS_CLK24M（手册 V1.00 4.2.5.4），字段宽度也从 2 位改成 3 位 |
 | `0003-add-orangepi-zero3w-defconfig.patch` | 在 `sun60iw2p1_defconfig` 基础上去掉 `AXP517`，和出厂 `scp.fex` 的配置对齐（出厂镜像里只有 AXP8191/AXP515 的字符串，没有 AXP517） |
-| `0004-dram-para-zero-fallback.patch` | deep 休眠修复（2026-09-30，待上板验证）：本板启动链没给 SCP 的 FDT 填 `/dram` 参数（boot0 报 "error: dtb not found for scp"，U-Boot 的 bootparam→FDT 修整发生在 SCP 解析之后），DRAM 库拿全零参数做 save 后整机假死。参数全零时改用内置表：sys_config 值 + boot0 运行时打印的 para1=0xa0fa/para2=0x10001001/tpr13=0x65（4 GiB LPDDR4）。根因链见 `tina-zero3w/docs/STATUS.md` 第六节 |
+| `0004-dram-para-zero-fallback.patch` | DRAM全零参数兜底。Zero3W为4GiB LPDDR5，旧“LPDDR4”注释作废；还必须由post-link工具修正闭源libdram与boot0的地址映射差异。b51正式固件有历史deep 50/50证据；当前acl4的PM准备失联另行定位，不能写成本轮通过 |
 
 调试版另有 `patches-debug/`（`build.sh --debug-uart`）：`0001` 打开 S_UART0 控制台
 （PL2/PL3，57600）；`0002-suspend-path-probes.patch` 在挂起/恢复路径打点

@@ -3,7 +3,7 @@
 # Zero 3W (A733 / sun60iw2p1) from the public Tina 5.0 source.
 #
 #   bash e902/vendor-scp/build.sh          # fetch (if needed), patch, build
-#   bash e902/vendor-scp/build.sh --clean  # also reset the vendor tree first
+#   bash e902/vendor-scp/build.sh --plan   # read-only production patch manifest
 #   bash e902/vendor-scp/build.sh --debug-uart
 #       debug variant: also applies patches-debug/ (console on S_UART0 = PL2/PL3,
 #       115200, the FT232H on the host = /dev/ttyUSB1); output vendor-scp-debug.bin.
@@ -22,6 +22,22 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 E=$(dirname "$HERE")
 REF=$E/vendor-ref
 OUT=$E/fw-out
+
+# Keep experimental/untracked patches out of the production SCP implicitly.
+PRODUCTION_PATCHES=(
+	"$HERE/patches/0001-build-fix-for-gcc-14.patch"
+	"$HERE/patches/0002-timer-extended-clock-from-SYS_CLK24M.patch"
+	"$HERE/patches/0003-add-orangepi-zero3w-defconfig.patch"
+	"$HERE/patches/0004-dram-para-zero-fallback.patch"
+)
+case "${1:-}" in
+	--plan) sha256sum "${PRODUCTION_PATCHES[@]}" "$E/tools/scp-addrmap-boot0.py"; exit 0 ;;
+	--clean) echo "REFUSED: --clean would discard the existing vendor tree. Preserve it and use a separate source checkout." >&2; exit 2 ;;
+	''|--debug-uart) ;;
+	*) echo "usage: $0 [--plan|--debug-uart]" >&2; exit 2 ;;
+esac
+JOBS=${JOBS:-4}
+case "$JOBS" in 1|2|3|4) ;; *) echo "JOBS must be 1..4" >&2; exit 2 ;; esac
 
 ARISC_URL=https://gitlab.com/tina5.0_aiot/lichee/arisc.git
 ARISC_REV=0170020e421772d892d569dad5ef8b0faffc120a	# "import Tina 1.5.0 snapshot"
@@ -43,6 +59,8 @@ fetch() {	# fetch <url> <dir> <rev>
 		git clone --depth 1 --branch "$BRANCH" "$1" "$2"
 	fi
 	if [ "$(git -C "$2" rev-parse HEAD)" != "$3" ]; then
+		[ -z "$(git -C "$2" status --porcelain)" ] || {
+			echo "REFUSED: dirty vendor cache at $2; no checkout/reset performed" >&2; exit 2; }
 		git -C "$2" fetch --depth 1 origin "$3"
 		git -C "$2" checkout -q "$3"
 	fi
@@ -55,20 +73,23 @@ fetch "$DRAMLIB_URL" "$REF/dramlib" "$DRAMLIB_REV"
 A=$REF/arisc
 DEBUG_UART=0
 [ "${1:-}" = "--debug-uart" ] && DEBUG_UART=1
-if [ "${1:-}" = "--clean" ]; then
-	git -C "$A" reset -q --hard "$ARISC_REV"
-	git -C "$A" clean -qfdx ar100s
+# A prior experiment may already be applied in this cache. Omitting its patch
+# from the list is insufficient: refuse instead of building the modified tree
+# or silently removing someone's work.
+if [ -e "$A/ar100s/driver/drdy/drdy.c" ]; then
+	echo "REFUSED: DRDY experiment exists in vendor cache; preserve it and use a separate production checkout" >&2
+	exit 2
 fi
 
 # apply our patches once (idempotent: skip a patch that is already in)
-for p in "$HERE"/patches/*.patch; do
+for p in "${PRODUCTION_PATCHES[@]}"; do
 	if git -C "$A" apply --check "$p" 2>/dev/null; then
 		git -C "$A" apply "$p"
 		echo "applied  $(basename "$p")"
 	elif git -C "$A" apply --reverse --check "$p" 2>/dev/null; then
 		echo "present  $(basename "$p")"
 	else
-		echo "ERROR: $(basename "$p") neither applies nor is present -- run with --clean"; exit 1
+		echo "ERROR: $(basename "$p") neither applies nor is present -- preserve this tree and use a separate checkout"; exit 1
 	fi
 done
 
@@ -86,7 +107,7 @@ fi
 cd "$A/ar100s"
 make clean >/dev/null 2>&1 || true
 make "$DEFCONFIG"
-make -j"$(nproc)" LICHEE_DRAMLIB_PATH="$REF/dramlib" MARCH_FLAGS="$MARCH"
+make -j"$JOBS" LICHEE_DRAMLIB_PATH="$REF/dramlib" MARCH_FLAGS="$MARCH"
 
 cp scp.bin "$OUT/$NAME.bin"
 # libdram must program boot0's LPDDR5 address map, or DRAM comes back from

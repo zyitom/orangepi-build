@@ -1,4 +1,9 @@
 #!/bin/sh
+# Historical state-changing diagnostic: changes the global ftrace tracer.
+if [ "${E902_CHANGE_GLOBAL_FTRACE:-}" != 1 ]; then
+    echo "REFUSED: changes the global ftrace tracer; see tests/board/README.md. Use vendor-scp-check.py for a read-only SCP check." >&2
+    exit 2
+fi
 # Full hardware inventory + osnoise errno diagnostic (run as root on board).
 echo ===OSNOISE-ERRNO===
 python3 - <<'PYEOF'

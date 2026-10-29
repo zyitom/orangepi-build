@@ -1,4 +1,9 @@
 #!/bin/sh
+# Historical state-changing diagnostic: changes services/PAM/boot arguments and reboots.
+if [ "${E902_APPLY_LEGACY_CARD_CHANGES:-}" != 1 ]; then
+    echo "REFUSED: changes services/PAM/boot arguments and reboots; see tests/board/README.md. Use vendor-scp-check.py for a read-only SCP check." >&2
+    exit 2
+fi
 # E902/SCP related feature check + noble card fixes, run as root on the board:
 #   tools/ssh_board.sh "cat > /tmp/e902t.sh" < e902/tests/board/e902-noble-check.sh
 #   tools/ssh_board.sh -s "sh /tmp/e902t.sh"

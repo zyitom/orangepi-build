@@ -1,5 +1,10 @@
 # E902/CPUS 域的 MCU 类功能：有什么、怎么测、怎么配（2026-09-25）
 
+2026-10-29修正：本页保留历史数值，当前结果见
+[VALIDATION-20261029.md](VALIDATION-20261029.md)。正式SCP软件tick/共享时间戳和RTC IRQ已测；
+后续Linux PM准备测试失联，须恢复板子取日志。不能再把本页历史“尚未休眠”或“无devfreq节点”
+当成现状；旧一键脚本含系统修改/重启，现已默认拒绝。
+
 A733 的 CPUS 域里有一颗玄铁 E902（SCP），出厂固件（Tina arisc）负责电源、休眠、DRAM 调频、
 定时器、时钟；Linux 侧能感知到的"MCU 类"功能是下面这几个。本文只讲**当前板上实际可用的东西**
 （厂商固件 + RT 内核 6.6.98-rt58），自研固件阶段的原始测量见 `FINDINGS-LEDGER.md` T31–T37。
@@ -91,10 +96,12 @@ E902 可用的中断：16 USB 待机、18 S_TWD、19 S_WDT、20–23 S_TIMER0–
 
 ## 7. 电源/休眠/DRAM 调频（厂商固件的主体功能）
 
-- 休眠：`echo deep > /sys/power/mem_sleep && echo mem > /sys/power/state`。
-  **还没回归过**，而且唤醒源要现场接（无 RTC 闹钟、无网口），需要有人在板边。
+- 休眠：正式b51固件已在历史内核上用RTC自动唤醒50/50；当前acl4尚未通过本轮PM准备回归，
+  板子已失联，恢复前不继续尝试。RTC闹钟IRQ在失联前本轮已验证；不能称“没有RTC”。
 - poweroff 后上电：同样需要现场，还没回归（`tests/post-poweroff.sh` 类演练脚本在 `e902/tests/`）。
-- DRAM 调频：在 E902 里跑，Linux 侧**没有 devfreq 节点**，改频走 bl31 RPC，应用层不可见。
+- DRAM 调频：当前Linux已有 `/sys/class/devfreq/a020000.dmcfreq`，400/800/1200/2400MHz，
+  governor=performance、当前2400MHz；实际调频经`ccu-ddr.c`的SIP调用进入BL31/SCP。
+  本轮只枚举，transition=0，未进行改频验收。
 - 换/重编固件：`e902/FLASHING.md`；构建 `bash e902/vendor-scp/build.sh`（arisc `0170020e`
   + dramlib `7142734a` + 3 补丁，Xuantie GCC V3.2.0，产物 `fw-out/vendor-scp.bin`，
   `tools/flash-scp.sh` 在线刷）。**改 scp 条目必须重算 add_sum（bootpkg.py 自动做）**。
@@ -113,8 +120,9 @@ E902 可用的中断：16 USB 待机、18 S_TWD、19 S_WDT、20–23 S_TIMER0–
 
 ## 9. 测试脚本
 
-`e902/tests/board/e902-noble-check.sh`：一键跑 §1–§4 的实测 + 顺手修 dnsmasq/pam_lastlog/
-RT 启动参数（改卡状态，结尾重启）。运行方式见文件头注释。
+`e902/tests/board/vendor-scp-check.py`：当前正式b51固件的只读身份、运行代码、软件tick、
+共享计数器/sysfs检查；显式指定根磁盘，不碰mailbox或引导区写入。
+`e902-noble-check.sh`是历史系统修改脚本，结尾重启，现默认拒绝，不当验收入口使用。
 `e902/tests/board/rtla-gpadc.sh`：rtla 构建 + GPADC 中断风暴处置。
 
 ## 10. 实测（2026-09-25，noble 卡，1.0.2 镜像 + RT 内核）
