@@ -120,9 +120,9 @@ here so that patches/ reproduces the deployed .ko.
 +
 +static void sunxi_isp_gate_d3d(struct isp_dev *isp);
 +
- static struct isp_pix_fmt sunxi_isp_formats[] = {
- 	{
- 		.fourcc = V4L2_PIX_FMT_SBGGR8,
+ #if defined CONFIG_ARCH_SUN65IW1
+ #define TDM_RDMA_FIFO_LOW_LIMIT		0x07
+ #define TDM_RDMA_FIFO_HIGH_LIMIT	0x07
 @@ -842,6 +870,21 @@
  			memcpy(&isp->save_size, &isp->isp_ob.ob_black, sizeof(struct isp_size));
  			isp->load_flag = 0;
