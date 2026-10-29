@@ -266,6 +266,15 @@ Zero3wTweaks() {
 	else
 		echo "customize-image: aic-btaddr build failed"
 	fi
+	# dwc3 gadget IRQ78 + RT 线程钉 CPU6（A76）：已实测的 RT 节流缓解（非驱动级
+	# 修复），见 e902/doc/e902/CONTINUE-20261030-PM-DWC3-RT-CLOSE.md。脚本自带
+	# 守卫：IRQ78 非 dwc3 或 CPU6 离线时无副作用，缺 /proc/irq/78 只等待。
+	install -D -m 755 $Z/zero3w-usb-irq-pin.sh /usr/local/sbin/zero3w-usb-irq-pin.sh \
+		|| { echo "customize-image: Zero3wTweaks FAILED: usb-irq-pin script install"; exit 1; }
+	install -m 644 $Z/zero3w-usb-irq-pin.service /etc/systemd/system/zero3w-usb-irq-pin.service \
+		|| { echo "customize-image: Zero3wTweaks FAILED: usb-irq-pin unit install"; exit 1; }
+	systemctl enable zero3w-usb-irq-pin.service \
+		|| { echo "customize-image: Zero3wTweaks FAILED: usb-irq-pin enable"; exit 1; }
 }
 
 InstallOpenMediaVault() {
