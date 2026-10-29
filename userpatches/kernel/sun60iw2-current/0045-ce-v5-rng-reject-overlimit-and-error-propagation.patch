@@ -1,0 +1,183 @@
+CE v5 RNG: reject over-limit/unaligned-overflowing lengths, keep real
+errors, honor the crypto_rng_generate contract.
+
+ss_rng_start() clamped the DMA buffer to SS_RNG_MAX_LEN (8 KiB) but still
+executed memcpy(rdata, buf, dlen) at the end, reading up to dlen - 8 KiB
+bytes past the kmalloc'ed buffer and copying kernel heap content into the
+caller's output on any request larger than 8 KiB. ss_rng_start() now:
+
+ - returns 0 for dlen == 0 without allocating or touching the engine;
+ - rejects any dlen > SS_RNG_MAX_LEN with -EOVERFLOW before any
+   allocation, DMA mapping, or task setup (no clamping, no copy);
+ - rejects the request with -EOVERFLOW when the aligned length exceeds
+   SS_RNG_MAX_LEN: the 20-byte PRNG round-up reaches 8200 > 8192 for
+   dlen 8181..8192 and the engine is programmed with the aligned length,
+   so the largest PRNG request is floor(8192/20)*20 = 8180 bytes
+   (TRNG stays exact at 8192);
+ - on the wait_for_completion_timeout() timeout, propagates -ETIMEDOUT:
+   the DMA mappings are torn down and the buffer freed, but nothing is
+   copied out (the old code overwrote the error with ret = dlen after
+   the memcpy, handing out stale or partial bytes as success);
+ - returns 0 on success per the crypto_rng_generate contract
+   (include/crypto/rng.h): 0, not the byte count; the byte count is dlen
+   by definition.
+
+ss_drbg_start() (same file, same defect class) gets the same treatment:
+dlen == 0 returns 0 before the entropy checks, dlen > SS_RNG_MAX_LEN
+(dlen tested unsigned - int rng_len would wrap negative for
+dlen >= 0x80000000) returns -EOVERFLOW before allocation, the timeout
+propagates without copying, success returns 0. The personality-buffer
+NULL check is corrected (it tested buf instead of person) and the unused
+err1/err0 labels are folded into direct cleanup.
+
+Scope limits (not claimed): the unchecked dma_map_single() return values,
+the CE ERR register not being translated into request errors, the
+mismatched map/unmap directions in ce_trng_get_random() and its missing
+unmap + double dma_pool_free on its timeout path are pre-existing issues
+left untouched. The independent hwrng byte-count contract
+(sunxi_hwrng.c sunxi_trng_read via ce_get_hardware_random) is unchanged.
+No request above SS_RNG_MAX_LEN is ever issued against the unfixed
+driver on the board.
+
+PRE  (post-0044) v5/sunxi_ce_proc.c SHA256 1a2c29ac5462ba22b907750e6ec2626934933526b1e2f22ea067926895e6dd82
+POST (0045)      v5/sunxi_ce_proc.c SHA256 de6784d6150c20254d835627acb138e6662a48ccb4fae70c9f4c88a2b842ad43
+---
+--- refroot2/bsp/drivers/ce/v5/sunxi_ce_proc.c	2026-10-30 02:52:54.856027885 +0800
++++ base/bsp/drivers/ce/v5/sunxi_ce_proc.c	2026-10-30 02:58:28.477250097 +0800
+@@ -1167,14 +1167,32 @@
+ 	phys_addr_t phy_addr = 0;
+ 	ce_new_task_desc_t *task = (ce_new_task_desc_t *)&ss_dev->flows[flow].task;
+ 
++	if (dlen == 0)
++		return 0;
++
++	/* Reject the whole request before any allocation or DMA: the old code
++	 * only truncated the allocation to SS_RNG_MAX_LEN but still copied
++	 * dlen bytes out of it at the end, reading past the buffer. Bounding
++	 * dlen first also keeps the round-up below free of overflow. */
++	if (dlen > SS_RNG_MAX_LEN) {
++		SS_ERR("The RNG length is too large: %u\n", dlen);
++		return -EOVERFLOW;
++	}
++
+ 	if (trng)
+ 		rng_len = DIV_ROUND_UP(dlen, 32)*32; /* align with 32 Bytes */
+ 	else
+ 		rng_len = DIV_ROUND_UP(dlen, 20)*20; /* align with 20 Bytes */
+ 
++	/* The 20-byte PRNG round-up can exceed the hardware limit even for
++	 * dlen <= SS_RNG_MAX_LEN (8192 rounds up to 8200), and the engine is
++	 * programmed with the aligned length: reject the whole request
++	 * instead of clamping, which is what made the old code read past the
++	 * buffer. The largest request a PRNG caller can pass is
++	 * floor(SS_RNG_MAX_LEN / 20) * 20 = 8180 bytes. */
+ 	if (rng_len > SS_RNG_MAX_LEN) {
+-		SS_ERR("The RNG length is too large: %d\n", rng_len);
+-		rng_len = SS_RNG_MAX_LEN;
++		SS_ERR("The aligned RNG length is too large: %d\n", rng_len);
++		return -EOVERFLOW;
+ 	}
+ 
+ 	buf = kmalloc(rng_len, GFP_KERNEL);
+@@ -1253,12 +1271,22 @@
+ 	if (trng == 0)
+ 		dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(ctx->key),
+ 			ctx->key_size, DMA_TO_DEVICE);
++
++	if (ret < 0) {
++		/* Keep the real error (e.g. -ETIMEDOUT): the buffer contents
++		 * are stale or partial, so never report them as fresh random
++		 * data by copying them out and returning dlen. */
++		kfree(buf);
++		ss_irq_disable(flow);
++		return ret;
++	}
++
+ 	memcpy(rdata, buf, dlen);
+ 	kfree(buf);
+ 	ss_irq_disable(flow);
+-	ret = dlen;
+ 
+-	return ret;
++	/* crypto_rng_generate contract: 0 on success, byte count is dlen. */
++	return 0;
+ }
+ 
+ int ss_rng_get_random(struct crypto_rng *tfm, u8 *rdata, u32 dlen, u32 trng)
+@@ -1296,9 +1324,16 @@
+ 	phys_addr_t phy_addr = 0;
+ 	ce_new_task_desc_t *task = (ce_new_task_desc_t *)&ss_dev->flows[flow].task;
+ 
+-	if (rng_len > SS_RNG_MAX_LEN) {
+-		SS_ERR("The RNG length is too large: %d\n", rng_len);
+-		rng_len = SS_RNG_MAX_LEN;
++	if (dlen == 0)
++		return 0;
++
++	/* Reject the whole request before any allocation or DMA; truncating
++	 * rng_len but still copying dlen bytes out of buf would read past the
++	 * allocation (same defect class as ss_rng_start). Test dlen in its
++	 * unsigned domain: int rng_len would wrap negative for huge dlen. */
++	if (dlen > SS_RNG_MAX_LEN) {
++		SS_ERR("The RNG length is too large: %u\n", dlen);
++		return -EOVERFLOW;
+ 	}
+ 
+ 	if (ctx->entropt_size < 80 / 8) {
+@@ -1315,17 +1350,18 @@
+ 	entropy = kmalloc(ctx->entropt_size, GFP_KERNEL);
+ 	if (entropy == NULL) {
+ 		SS_ERR("Failed to malloc(%d)\n", ctx->entropt_size);
+-		ret = -ENOMEM;
+-		goto err0;
++		kfree(buf);
++		return -ENOMEM;
+ 	}
+ 	memcpy(entropy, ctx->entropt, ctx->entropt_size);
+ 
+ 	if (ctx->person_size) {
+ 		person = kmalloc(ctx->person_size, GFP_KERNEL);
+-		if (buf == NULL) {
++		if (person == NULL) {
+ 			SS_ERR("Failed to malloc(%d)\n", ctx->person_size);
+-			ret = -ENOMEM;
+-			goto err1;
++			kfree(entropy);
++			kfree(buf);
++			return -ENOMEM;
+ 		}
+ 	}
+ 
+@@ -1412,17 +1448,28 @@
+ 	dma_unmap_single(&ss_dev->pdev->dev, virt_to_phys(buf),
+ 					rng_len, DMA_FROM_DEVICE);
+ 
++	if (ret < 0) {
++		/* Keep the real error (e.g. -ETIMEDOUT): the buffer contents
++		 * are stale or partial, so never report them as fresh random
++		 * data by copying them out and returning dlen. */
++		ss_irq_disable(flow);
++		if (ctx->person_size)
++			kfree(person);
++		kfree(entropy);
++		kfree(buf);
++		return ret;
++	}
++
+ 	memcpy(rdata, buf, dlen);
+ 	ss_irq_disable(flow);
+-	ret = dlen;
+ 
+ 	if (ctx->person_size)
+ 		kfree(person);
+-err1:
+ 	kfree(entropy);
+-err0:
+ 	kfree(buf);
+-	return ret;
++
++	/* crypto_rng_generate contract: 0 on success, byte count is dlen. */
++	return 0;
+ }
+ 
+ int ss_drbg_get_random(struct crypto_rng *tfm, const u8 *src, u32 slen, u8 *rdata, u32 dlen, u32 mode)

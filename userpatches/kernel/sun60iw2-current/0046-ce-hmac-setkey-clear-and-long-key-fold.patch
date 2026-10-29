@@ -1,0 +1,131 @@
+CE HMAC setkey: full key-block clear and RFC 2104 long-key folding.
+
+The CE v5 hardware HMAC consumes exactly one 64-byte key block for both
+supported methods (SHA1/SHA256); ss_rng_key_set() only programs the
+address (see 0042, which maps the full block for DMA). setkey copied the
+new key over the old one without clearing the rest of ctx->key[128], so
+after a rekey from a 64-byte key to a shorter one the stale tail of the
+old key stayed in the block the hardware reads, producing a wrong digest
+(a fresh transform worked only because the crypto layer zeroes the fresh
+ctx). Keys of 65..128 bytes were silently accepted and truncated to their
+first 64 bytes by the hardware instead of being folded per RFC 2104
+(K = H(K) when len(K) > block size); 129+ bytes returned -ENOMEM from the
+buffer-size test, which was the only visible symptom.
+
+sunxi_ss_hmac_hash_setkey() now:
+ - memzero_explicit()s the whole ctx->key before storing, on every
+   successful setkey, so the zero padding of short keys is real zeros;
+ - folds keys longer than SHA1_BLOCK_SIZE through the plain software
+   hash into a temporary first, keeping the previously stored key and
+   flags valid on any error; the temporary is scrubbed with
+   memzero_explicit() on both the error and success paths, and the
+   SHASH_DESC_ON_STACK descriptor is zeroed with shash_desc_zero();
+ - selects the software hash by an explicit whitelist of the registered
+   algorithm names ("hmac(sha1)" -> "sha1", "hmac(sha256)" -> "sha256";
+   anything else returns -EINVAL instead of defaulting);
+ - keeps the existing SS_FLAG_NEW_KEY/EBUSY and ss_aes_key_valid()
+   (<= SS_RSA_MAX_SIZE) behavior.
+
+Limitations (not claimed): the folding allocates a temporary sync shash
+per long-key setkey (setkey is not callable from atomic context); no
+authentication of arbitrary call contexts; export/import semantics and
+the 0042 DMA mapping length/direction/pairing are unchanged.
+
+PRE  (post-0044) sunxi_ce.c SHA256 3d568fb86199115447c0e7e4db738086d85e98a1e510806078f457f4eb7c6163
+POST (0046)      sunxi_ce.c SHA256 c1382fc7678727a274d72f91e281a888e9df2659003bd2790a03fcc4b7672459
+---
+--- refroot/bsp/drivers/ce/sunxi_ce.c	2026-10-30 02:52:53.904024412 +0800
++++ base/bsp/drivers/ce/sunxi_ce.c	2026-10-30 02:58:36.956281267 +0800
+@@ -709,10 +709,58 @@
+ 	return ret;
+ }
+ 
++/*
++ * RFC 2104: a key longer than the hash block size must first be hashed.
++ * The CE v5 hardware consumes exactly one 64-byte key block for both
++ * supported HMAC methods (SHA1/SHA256) and never normalizes long keys, so
++ * the folding is done here with the plain software algorithm instead of
++ * recursing into the CE. Only hmac(sha1)/hmac(sha256) register this
++ * callback, so the algorithm name decides which software hash to use.
++ */
++static int ss_hmac_fold_long_key(struct crypto_ahash *tfm,
++	const u8 *key, unsigned int keylen, u8 *out, unsigned int *outlen)
++{
++	const char *algname = crypto_ahash_alg(tfm)->halg.base.cra_name;
++	const char *hashname;
++	struct crypto_shash *shash;
++	SHASH_DESC_ON_STACK(desc, shash);
++	unsigned int digestsize;
++	int ret;
++
++	if (strcmp(algname, "hmac(sha256)") == 0)
++		hashname = "sha256";
++	else if (strcmp(algname, "hmac(sha1)") == 0)
++		hashname = "sha1";
++	else {
++		/* Explicit whitelist: only the algorithms that register this
++		 * setkey are foldable; anything else is a bug elsewhere. */
++		SS_ERR("Unsupported HMAC algorithm: %s\n", algname);
++		return -EINVAL;
++	}
++
++	shash = crypto_alloc_shash(hashname, 0, 0);
++	if (IS_ERR(shash)) {
++		SS_ERR("Failed to alloc %s for long key folding\n", hashname);
++		return PTR_ERR(shash);
++	}
++	digestsize = crypto_shash_digestsize(shash);
++
++	desc->tfm = shash;
++	ret = crypto_shash_digest(desc, key, keylen, out);
++	if (ret == 0)
++		*outlen = digestsize;
++	shash_desc_zero(desc);
++	crypto_free_shash(shash);
++
++	return ret;
++}
++
+ static int sunxi_ss_hmac_hash_setkey(struct crypto_ahash *tfm, const u8 *key, unsigned int keylen)
+ {
+ 	int ret = 0;
+ 	ss_hash_ctx_t *ctx = crypto_ahash_ctx(tfm);
++	u8 folded[SHA512_BLOCK_SIZE];
++	unsigned int stored_len = keylen;
+ 
+ 	SS_DBG("keylen = %d\n", keylen);
+ 	if (ctx->comm.flags & SS_FLAG_NEW_KEY) {
+@@ -724,11 +772,29 @@
+ 	if (ret != 0)
+ 		return ret;
+ 
+-	if (keylen > sizeof(ctx->key))
+-		return -ENOMEM;
++	if (keylen > SHA1_BLOCK_SIZE) {
++		/* Fold into a temporary first: on any error the previously
++		 * stored key must stay valid, and any partially derived key
++		 * material in the temporary must not be left behind. */
++		ret = ss_hmac_fold_long_key(tfm, key, keylen, folded, &stored_len);
++		if (ret != 0) {
++			memzero_explicit(folded, sizeof(folded));
++			return ret;
++		}
++	}
++
++	/* The hardware reads the whole 64-byte key block, so every stale
++	 * byte from an earlier, longer setkey has to be cleared before the
++	 * new key is stored (the short-key zero padding of RFC 2104 then
++	 * comes out of this cleared area). */
++	memzero_explicit(ctx->key, sizeof(ctx->key));
++	if (keylen > SHA1_BLOCK_SIZE)
++		memcpy(ctx->key, folded, stored_len);
++	else
++		memcpy(ctx->key, key, keylen);
+ 
+-	memcpy(ctx->key, key, keylen);
+-	ctx->key_size = keylen;
++	memzero_explicit(folded, sizeof(folded));
++	ctx->key_size = stored_len;
+ 	ctx->comm.flags |= SS_FLAG_NEW_KEY;
+ 
+ 	return 0;
