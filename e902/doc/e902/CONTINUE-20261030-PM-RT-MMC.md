@@ -110,7 +110,7 @@ WiFi iperf3 传输中触发 s2idle：每次恢复后 dmesg 3-4 条
 | dpkg | linux-image 1.0.2+ce4.acl5 + a733-gpadc-pm-fix 1.0.0+acl4.1 均 ii |
 | dmesg WARNING 计数 | 0 |
 
-## 4. 蓝牙 LE 扫描 I/O error：定性为固件限制（非软件缺陷）
+## 4. 蓝牙 LE 扫描（下列旧定性已被独立复核撤回）
 
 现场：hci0 UP RUNNING（UART），经典 BT 正常；`hcitool lescan` →
 `Set scan parameters failed: Input/output error`。
@@ -162,4 +162,4 @@ WiFi iperf3 传输中触发 s2idle：每次恢复后 dmesg 3-4 条
 2. 新整合整镜像（含 acl5 + pin 服务 + GPADC）的刷卡/整镜像启动验收仍未做。
 3. 按键/USB/GPIO 唤醒、USB host 外设、连接器长期可靠性等未测项。
 4. E902 GINTC 使能序列；原始失联根因（证据已灭失，无法归因）。
-5. BT LE 固件替换（需厂商资源）。
+5. BT LE 扫描已于 acl6 实测通过，无需固件替换；真实 LE 连接仍待受控对端测试。

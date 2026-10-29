@@ -26,6 +26,9 @@
   非 llvmpipe）、AR0234 H264/H265 各 30 帧 VE 编码 rc0、NPU 双图 golden
   SHA `64d7acd8…`/`4148e358…` 精确一致；0 内核 WARN/BUG/Oops；诊断模块
   全部卸载、ar0234 服务恢复 active。
+- **蓝牙 LE 复核**：BlueZ/内核扩展扫描实测发现多个设备，旧“固件不支持扫描”
+  结论撤回；传统 hcitool 路径被拒的具体原因仍未定，LE 连接未测。
+  见 [复核结果](review-20261030/BT-LE-RESULTS.md)。
 - **工具与报告**：`scripts/rc/ce-hmac-setkey-probe-v1.py`（pre/post 双模式）、
   `scripts/rc/ce-rng-diag-board.c` + [README-ce-rng-diag.md](scripts/rc/README-ce-rng-diag.md)
   （构建/身份重绑/装卸说明）、[README-ce-hash-kat.md](scripts/rc/README-ce-hash-kat.md)；
@@ -58,14 +61,11 @@
 - **RT 节流根因 = irq/78-s-dwc3**（dwc3 gadget 中断线程 FIFO50 在 CPU0 满载烧
   79% 单核）。缓解已持久化板上：`zero3w-usb-irq-pin` 服务把 IRQ78+线程钉 CPU6，
   45 秒满载窗口未见节流采样点；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
-- **蓝牙 LE 扫描 I/O error 定性**：固件支持命令表中 LE scan/initiate 类命令
-  全部 NOT-SUPPORTED（advertiser 正常），属 aic8800 BT 固件限制，非软件缺陷。
-  **（2026-10-30 独立复核更正：该位图解码映射错误、结论已被实测推翻**——
-  正确映射下 LE scan/central/extended 命令全部 SUPPORTED；legacy scan 命令
-  被固件 0x0C 拒绝属 vendor gating，extended scan 路径实测可用，btmgmt find
-  经内核栈成功发现设备，无需固件替换。详见下方 acl6 节与
-  `e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md` §4 更正注记；原始证据
-  `ce-followup/bt-review/`。**）**
+- **蓝牙 LE（旧定性已撤回，acl6 上复核通过）**：`btmgmt find` 经内核扩展扫描
+  路径成功发现多个 LE 设备；启用/关闭均成功，测试后已恢复。传统
+  `hcitool lescan` 路径仍返回 0x0C，其具体状态原因未定；不能据此判断固件
+  缺少 scanner，也无需为当前正常的 BlueZ 扫描更换固件。真实 LE central
+  连接仍未测。见 [蓝牙复核](review-20261030/BT-LE-RESULTS.md)。
 - **GPIO/UART/SPI 补测**：acl5 上 UART2 三档回环、PB0/PB1 与 PE2/PE3 双向
   GPIO 电平/边沿/时间戳通过；SPI3 从 187.5kHz 边界至 16MHz 的受测档位回显通过。
   PE1/PE3 未观测连通，数据与 19↔21 连线相符；用户所述 21↔23 的实物位置仍待核对。
