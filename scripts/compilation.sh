@@ -491,6 +491,11 @@ CUSTOM_KERNEL_CONFIG
 	fi
 
 	echo -e "\n\t== kernel ==\n" >> "${DEST}"/${LOG_SUBPATH}/compilation.log
+	# PIPESTATUS is already clobbered when eval returns (outside it we would
+	# only see the status of the last pipeline element, e.g. tee), so capture
+	# it inside the eval string - same pattern as the U-Boot build above -
+	# and fail on ANY pipeline element, not just make
+	local KMAKE_PIPESTATUS
 	eval CCACHE_BASEDIR="$(pwd)" env PATH="${toolchain}:${PATH}" \
 		'make $CTHREADS ARCH=$ARCHITECTURE \
 		CROSS_COMPILE="$CCACHE $KERNEL_COMPILER" \
@@ -500,9 +505,14 @@ CUSTOM_KERNEL_CONFIG
 		${PROGRESS_LOG_TO_FILE:+' | tee -a $DEST/${LOG_SUBPATH}/compilation.log'} \
 		${OUTPUT_DIALOG:+' | dialog --backtitle "$backtitle" \
 		--progressbox "Compiling kernel..." $TTY_Y $TTY_X'} \
-		${OUTPUT_VERYSILENT:+' >/dev/null 2>/dev/null'}
+		${OUTPUT_VERYSILENT:+' >/dev/null 2>/dev/null'} \
+		';KMAKE_PIPESTATUS=(${PIPESTATUS[@]})'
 
-	if [[ ${PIPESTATUS[0]} -ne 0 || ! -f arch/$ARCHITECTURE/boot/$KERNEL_IMAGE_TYPE ]]; then
+	local kst
+	for kst in ${KMAKE_PIPESTATUS[@]+"${KMAKE_PIPESTATUS[@]}"}; do
+		[[ $kst -ne 0 ]] && break
+	done
+	if [[ ${kst:-0} -ne 0 || ! -f arch/$ARCHITECTURE/boot/$KERNEL_IMAGE_TYPE ]]; then
 		grep -i error $DEST/${LOG_SUBPATH}/compilation.log
 		exit_with_error "Kernel was not built" "@host"
 	fi
@@ -534,8 +544,10 @@ CUSTOM_KERNEL_CONFIG
 			t=$(readlink "$l")
 			ln -sfn "${kerneldir}/${t#/root/orangepi/kernel/*/}" "$l"
 		done
-		make -C bsp/modules/gpu LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE
-		make -C bsp/modules/gpu modules_install LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE
+		make $CTHREADS -C bsp/modules/gpu LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE \
+			|| exit_with_error "GPU modules build failed" "@host"
+		make $CTHREADS -C bsp/modules/gpu modules_install LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE \
+			|| exit_with_error "GPU modules install failed" "@host"
 	fi
 
 	display_alert "Creating packages"
@@ -555,7 +567,16 @@ CUSTOM_KERNEL_CONFIG
 		CROSS_COMPILE="$CCACHE $KERNEL_COMPILER" 2>>$DEST/${LOG_SUBPATH}/compilation.log' \
 		${PROGRESS_LOG_TO_FILE:+' | tee -a $DEST/${LOG_SUBPATH}/compilation.log'} \
 		${OUTPUT_DIALOG:+' | dialog --backtitle "$backtitle" --progressbox "Creating kernel packages..." $TTY_Y $TTY_X'} \
-		${OUTPUT_VERYSILENT:+' >/dev/null 2>/dev/null'}
+		${OUTPUT_VERYSILENT:+' >/dev/null 2>/dev/null'} \
+		';KPACK_PIPESTATUS=(${PIPESTATUS[@]})'
+
+	# bail out BEFORE the rsync below could move stale .debs from a previous
+	# run and present them as a fresh package
+	local kpst
+	for kpst in ${KPACK_PIPESTATUS[@]+"${KPACK_PIPESTATUS[@]}"}; do
+		[[ $kpst -ne 0 ]] && break
+	done
+	[[ ${kpst:-0} -ne 0 ]] && exit_with_error "Kernel packaging failed" "@host"
 
 	cd .. || exit
 	# remove firmare image packages here - easier than patching ~40 packaging scripts at once
