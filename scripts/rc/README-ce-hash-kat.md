@@ -3,9 +3,27 @@
 Reproducible board-side KAT for the CE hash SG boundary / error-propagation
 patch (userpatches/kernel/sun60iw2-current/0040-ce-hash-sg-boundary-error-
 propagation.patch, SHA256 3ac6372ef41859e4715ba816ae73465cde41995579a271321
-b292fcfec79384d).  **Hardware status: patch is in-tree and passed a private
-AArch64 compile-only gate; the running board is still acl2 WITHOUT this
-patch — no board KAT has been run and nothing is deployed.**
+b292fcfec79384d), followed by 0042 (full HMAC key-block DMA mapping).
+**Zero3W board result, 2026-10-29: acl4, GNU build-ID
+6287ca929d5ddc6a332d614578ec62d2911c7c31; 224 small + 80 large cases passed,
+with no new kernel WARN/BUG/Oops.** A separate key-span experiment passed
+160 cases with the original 30-byte key and 160 with its equivalent zero-
+padded 64-byte key. This is the tested key/input matrix, not blanket crypto
+API, export/import, long-key, or DMA portability certification.
+
+The production config disables AF_ALG userspace modules. Board KATs temporarily
+load the previously reviewed af_alg/algif_hash diagnostic modules with exact
+hash/vermagic checks and unload them afterward; they are not installed into
+/lib/modules. Missing AF_ALG now returns INCOMPLETE (exit 2). Diagnostic
+module provenance is recorded in the handoff DIAG-BUILD-METADATA.md; hashes:
+- af_alg.ko: 83cf1031eb6f2c82ddaca75cd3a01ccc5604666529246e135fd008925084727d
+- algif_hash.ko: f2c3247b9df9e88afb6b3df318db2f42bc0ad1670a8293360578885027e132e8
+
+Each live AF_ALG parent reserves a CE transform flow (four available). The
+harness closes the reusable parent when changing algorithm, preserving
+successive accepts within that algorithm. Keeping all eight parents open
+caused a false EINVAL at the fifth algorithm; the mock suite now models the
+four-flow limit and uses the real parent cleanup path.
 
 ## Drivers (bind exact names, no alias fallback)
 ss-md5, ss-sha1, ss-sha224, ss-sha256, ss-sha384, ss-sha512,

@@ -6,7 +6,7 @@ mocked parents.  GUARDRAIL ONLY - this is NOT board evidence and never
 touches AF_ALG."""
 import os
 
-import importlib.util, hashlib, hmac as hm, socket, sys, time
+import importlib.util, hashlib, hmac as hm, socket, sys, time, errno
 
 KAT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    "ce-hash-kat-v8.py")
@@ -14,12 +14,17 @@ spec = importlib.util.spec_from_file_location("kat8", KAT)
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 
 ALL_DRIVERS = set(d for _, d, _, _ in m.ALGOS) | set(m.GENERIC_DRIVERS)
+REAL_REUSE = m.reused_parent
+REAL_CLOSE = m.close_reused_parents
+LIVE = set()
+HISTORY = []
 
 class MockConn:
     def __init__(self, parent, corrupt=False, trunc=False, short=False):
         self.p = parent; self.corrupt = corrupt; self.trunc = trunc
         self.short = short; self.sent = []; self.more = None
     def setblocking(self, v): pass
+    def close(self): pass
     def send(self, data, flags=0):
         if self.short and len(data) > 1:
             self.more = (flags & socket.MSG_MORE) != 0
@@ -45,24 +50,29 @@ class MockParent:
         self.driver = driver; self.keyed = keyed; self.algo = algo
         self.corrupt = corrupt; self.trunc = trunc; self.short = short
         self.accepts = 0
+        self.closed = False
     def accept(self):
         self.accepts += 1
         return MockConn(self, corrupt=(self.corrupt == self.accepts),
                         trunc=self.trunc, short=self.short), None
+    def close(self):
+        self.closed = True
+        LIVE.discard(self)
 
 MOCK = {}
 
 def make_mock(corrupt=None, trunc=False, short=False):
+    REAL_CLOSE()
+    MOCK.clear(); LIVE.clear(); HISTORY.clear()
     def open_parent(driver, keyed):
+        if driver.startswith('ss-') and sum(p.driver.startswith('ss-') for p in LIVE) >= 4:
+            raise OSError(errno.EINVAL, 'four CE transform flows exhausted')
         algo = next(a for a, d, b, k in m.ALGOS + [(g.replace("-generic",""), g, 0, False) for g in m.GENERIC_DRIVERS] if d == driver)
         p = MockParent(driver, keyed, algo, corrupt=corrupt, trunc=trunc, short=short)
         MOCK[driver] = p
+        LIVE.add(p); HISTORY.append(p)
         return p
-    def reused_parent(driver, keyed):
-        if driver not in MOCK:
-            open_parent(driver, keyed)
-        return MOCK[driver]
-    return open_parent, reused_parent
+    return open_parent, REAL_REUSE
 
 def run(argv, patch_open, patch_reuse, drivers=ALL_DRIVERS, fake_time=None):
     for a in ("open_parent", "reused_parent", "close_reused_parents",
@@ -72,7 +82,7 @@ def run(argv, patch_open, patch_reuse, drivers=ALL_DRIVERS, fake_time=None):
     m._orig_close = m.close_reused_parents; m._orig_read = m.read_proc_crypto_drivers
     m._orig_time = m.time
     m.open_parent, m.reused_parent = patch_open, patch_reuse
-    m.close_reused_parents = lambda: [p.close() for p in ()]
+    m.close_reused_parents = REAL_CLOSE
     m.read_proc_crypto_drivers = lambda: set(drivers)
     if fake_time is not None:
         m.time = type("T", (), {"monotonic": staticmethod(fake_time), "time": staticmethod(time.time)})
@@ -84,10 +94,12 @@ def run(argv, patch_open, patch_reuse, drivers=ALL_DRIVERS, fake_time=None):
 # 1. all-correct -> exit 0
 rc, rows = run(["--all", "--results", "/tmp/k8a.txt"], *make_mock())
 assert rc == 0 and rows.count("PASS") >= 304 and "SUMMARY complete" in rows, (rc, rows[-200:])
+assert not LIVE and all(p.closed for p in HISTORY), 'transform parents leaked'
 # reuse parents actually got >=2 accepts for large drivers
 for drv in ("ss-sha256", "ss-hmac-sha1"):
     assert MOCK[drv].accepts >= 2, (drv, MOCK[drv].accepts)
 print("mock1 all-pass rc=0, accepts(ss-sha256)=", MOCK["ss-sha256"].accepts)
+print('mock1 four-flow hardware limit and real parent cleanup OK')
 
 # 2. digest mismatch on 2nd accept -> exit 1, stopped early
 rc, rows = run(["--all", "--results", "/tmp/k8b.txt"], *make_mock(corrupt=2))
@@ -126,4 +138,12 @@ t0 = time.monotonic()
 rc, rows = run(["--all", "--results", "/tmp/k8g.txt"], *make_mock())
 assert rc == 0 and time.monotonic() - t0 < m.TOTAL_BUDGET
 print("mock7 --all elapsed=%.1fs within budget" % (time.monotonic() - t0))
+
+# 8. AF_ALG is an external prerequisite, not a failed hardware digest.
+def unavailable(driver, keyed):
+    raise OSError(errno.EAFNOSUPPORT, 'Address family not supported')
+rc, rows = run(["--small-only", "--results", "/tmp/k8h.txt"],
+               unavailable, REAL_REUSE)
+assert rc == 2 and 'AF_ALG unavailable' in rows and '\nFAIL ' not in rows
+print('mock8 missing AF_ALG prerequisite rc=2 OK')
 print("ALL MOCK CHECKS rc=0 (not board evidence)")

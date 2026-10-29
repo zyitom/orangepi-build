@@ -299,6 +299,11 @@ def run_case(res, item, data, budget):
         res.add(label, "PASS", "")
         return "pass"
     except (CaseTimeout, OSError, socket.timeout) as e:
+        if isinstance(e, OSError) and e.errno == errno.EAFNOSUPPORT:
+            res.add(label, "INCOMPLETE",
+                    "AF_ALG unavailable; load the reviewed diagnostic "
+                    "modules before running the KAT")
+            return "incomplete"
         res.add(label, "FAIL", "%s" % e)
         return "fail"
     finally:
@@ -452,7 +457,15 @@ def main():
     stopped_early = False
 
     if not incomplete and not oracle_failed:
+        active_driver = None
         for item in plan:
+            # CE reserves one of four hardware flows for each live transform
+            # (the AF_ALG parent), not for each accepted operation socket.
+            # Preserve successive accepts within an algorithm, then release
+            # its parent before testing the next algorithm.
+            if item[1] != active_driver:
+                close_reused_parents()
+                active_driver = item[1]
             outcome = run_case(res, item, case_payload(item, det), budget)
             if outcome == "incomplete":
                 incomplete = True
@@ -461,6 +474,7 @@ def main():
                 stopped_early = True
                 break
             executed += 1
+        close_reused_parents()
         if not stopped_early and not incomplete and do_sw:
             gdet = det_bytes(300)
             for gdrv in GENERIC_DRIVERS:

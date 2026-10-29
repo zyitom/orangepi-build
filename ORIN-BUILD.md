@@ -1,6 +1,68 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-> **当前唯一交付（CE4，2026-10-28）**：Orin `/home/zyi/rc-delivery-20261028T140601Z/`。
+## 当前 Zero3W 交付与板验（2026-10-29，取代下方历史状态）
+
+用户已改为当前 Codex 模型直接执行；旧外部 CLI 会话和自动重试服务已退役。
+重型构建仍只在 Orin `zyi@192.168.55.1` 的 arm64 容器中执行，最多 4 jobs。
+
+- Zero 板上已普通安装并正常重启到 `1.0.2+ce4.acl4`，内核仍为
+  `6.6.98-rt58-sun60iw2`，GNU build-ID
+  `6287ca929d5ddc6a332d614578ec62d2911c7c31`，boot-ID
+  `e86870d1-1a8a-4cf0-beca-0ca5668345d6`。运行内核与包、启动文件分别核验。
+- 新修复：0040 的 CE 大 SG/错误传播、0041 的 UART-NG 设备名、0042 的 HMAC
+  完整密钥块 DMA 映射。0042 SHA256
+  `7efa2591e4206ff2d6a36eab083c533e968f3600b3666048af865da832058061`。
+  原 30B 密钥在 acl3 复现错误，等价补零 64B 密钥 160 项通过；acl4 两组均
+  160 项通过。硬件读取完整 64B 密钥块，map/unmap 三处现统一覆盖该范围。
+- acl4 板验：哈希小输入 224/224、大输入 80/80；冻结硬件算法 10 PASS，
+  默认软件 GCM 25 PASS（3 个历史预期 SKIP 如实保留，硬件 GCM 仍关闭）；
+  没有新增内核 WARN/BUG/Oops。KAT 换算法时释放复用 parent，避免占满 4 个
+  硬件 flow；同算法的多次 accept 仍实际复用 parent。AF_ALG 诊断模块临时
+  加载、测试后卸载，未加入产品模块目录。
+- UART2 真正 detach（ttyS2 消失）/rebind 后 9600、115200、1M 共 6 项回环通过，
+  SPI3 3 项通过；GPU PowerVR/Zink validate、NPU 两图 golden、AR0234 的
+  H.264/H.265 各 30 帧真实 VE 编码均通过，相机服务已恢复。
+- 蓝牙：无延时 L2CAP 10/10；间隔 1s 的裸 echo 仍由对端以 0x13 断开，
+  板侧监控未见本地 disconnect 命令。随后基于现有配对、要求认证的 RFCOMM
+  直接通道，两端实际 19 帧 / 每方向 9,331B 校验一致，持续约 22.8s，含 8s
+  空闲后继续通信；自己的 socket 已关闭。临时自定义 BlueZ Profile/SDP 方案
+  未建成链路，不计 PASS；不扩大为所有蓝牙服务/音频/HID/长期稳定性验收。
+- Orin 新镜像目录：`/home/zyi/zero3w-acl4-delivery-20261029T0442Z/`；
+  `images/Orangepizero3w_1.0.2+ce4.acl4_ubuntu_noble_desktop_gnome_linux6.6.98.img`
+  共 7,990,149,120 B，SHA256
+  `8aea5c570b7cd3223e7d1224afb7ed2da4c2b05e3f0562ffbf2bba76f0320ffd`。
+  只读离线 QA 53 OK / 0 FAIL，sidecar 校验通过。**该完整镜像未刷卡启动**；
+  板验对应普通包更新，不能替代全镜像启动验收。
+- 内核包在该目录 `inputs/` 及 `/home/zyi/zero3w-build/output/acl4/`：
+  `linux-image-current-sun60iw2_1.0.2+ce4.acl4_arm64.deb`，SHA256
+  `c42d2b0428c514638d0026d37e7ceecc168e334a33ec6ce8df522a85826ede77`。
+  raw Image `3b833c57d6ebd14bde22bc36e13d68ebec177682d58c99226c2f0a6089ff1eb5`；
+  config `706361e65a699be7f6ed34d90cafdaf66917cf1db271b3de4ef5cc3cffbf0aad`。
+  322 个包内 .ko、DTB、配置与 Module.symvers 均复用并校验一致；完整 ELF
+  用 readelf 验证，`/boot/vmlinux-*` 是 raw Image，不能对它使用 readelf。
+- 实际增量命令（既有准备树，0042 应用在 acl3 后）：
+  `make ARCH=arm64 CROSS_COMPILE= LOCALVERSION=-sun60iw2 -j4 Image`，使用
+  `zero3w-gpu-fix` 容器原生 GCC 11.4。不要猜一个不存在的 toolchain 前缀。
+  包由 `scripts/rc/make-kernel-ce-deb.sh` 在 acl3 包上只替换 Image/map/config，
+  maintainer scripts 保持相同。现场和脚本保留在本机交接根
+  `direct-20261029T0419Z/`；原 acl2/acl3 包和板上 `/root/kernel-backup-pre-acl4-*`
+  回退备份均保留。
+- 镜像基底为下方 CE4 Zero 镜像（8cd88d2f…），仅更新内核和已验证 NPU
+  launcher/shim。实际运行入口为新交付目录 `run-image-updater-acl4.sh`，
+  dry-run 后 execute；固定容器 ID `ad1f0186…`、根只读/无网络、基底与输入只读，
+  只挂载新镜像目录和 checkpoint 为可写。Orin /boot 三个见证文件前后 SHA 一致。
+  六个历史 depmod 生成索引的 dpkg MD5 差异保留并明确列于 updater 结果；
+  实际内容与基底相同，没有伪造索引或修改表来隐藏差异。
+- 下方 A7Z CE4 的“从未刷写”等表述仅为历史。A7Z 最新 HW-r1 正确基线
+  来自 `508bacd` 的 LPDDR4/USB/boot0 适配，镜像 SHA `271b7b0b…`。
+  当前另一个聊天“检查 A7Z 底层与 FT232H”正处理它的 SD 卡；本轮不占用该卡、
+  标准 FTBUS9J4 串口或 A7Z 构建树，未把旧 SDIO 配置混回 HW-r1。
+
+下方保留历史构建过程，当前结果以上述及交付清单为准；附件缺失项、蓝牙完整
+数据通道与全镜像冷启动的状态见当前交接状态，不由离线 QA 推导硬件通过。
+
+
+> **历史交付（CE4，2026-10-28）**：Orin `/home/zyi/rc-delivery-20261028T140601Z/`。
 > 两镜像均 7,990,149,120 B，**均未刷盘**；Zero
 > `images/Orangepizero3w-RC-ce4/Orangepizero3w_1.0.2_ubuntu_noble_desktop_gnome_linux6.6.98.img`
 > SHA256 `8cd88d2f10dbc3432d2a917fb3bbbf6a20b69df35a231ff104acfb9b6d76ac75`（strict QA 51 OK / 0 FAIL，evidence 125）；

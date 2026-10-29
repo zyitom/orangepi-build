@@ -1,0 +1,50 @@
+CE v5 HMAC: map the complete SHA1/SHA256 key block.
+
+Both supported hardware HMAC methods read the implicit 64-byte key block;
+ss_rng_key_set() only writes an address and never programs key_size. The
+transform stores the zero-padded key in ctx->key[128], but the DMA mapping
+covered only the supplied short key. On this noncoherent arm64 device,
+the second cache line of the key padding could remain dirty/stale.
+
+Board acl3 evidence: the original 30-byte key reproduced a wrong SHA1
+HMAC; the equivalent zero-padded 64-byte key passed 160 large input cases.
+The only change here is the HMAC key mapping/unmapping length. Keep the
+saved DMA handle, DMA_TO_DEVICE direction, and success/error symmetry.
+Hardware GCM stays disabled. This does not claim long-key normalization
+or concurrent transform/export/import correctness.
+
+PRE SHA256 361073a62b922f8ccdcbdd9f7837481f1c69e498f0542f37707f6bae2fa215e8
+POST SHA256 1a2c29ac5462ba22b907750e6ec2626934933526b1e2f22ea067926895e6dd82
+
+--- a/bsp/drivers/ce/v5/sunxi_ce_proc.c
++++ b/bsp/drivers/ce/v5/sunxi_ce_proc.c
+@@ -1578,7 +1578,10 @@
+ 
+ #ifdef SS_HMAC_ENABLE
+ 	if (CE_METHOD_IS_HMAC(req_ctx->type)) {
+-		key_dma = dma_map_single(&ss_dev->pdev->dev, ctx->key, ctx->key_size, DMA_TO_DEVICE);
++		/* Both supported HMAC methods consume a full 64-byte key block.
++		 * Mapping only key_size leaves the zero padding outside the DMA
++		 * span, potentially dirty in a second cache line for short keys. */
++		key_dma = dma_map_single(&ss_dev->pdev->dev, ctx->key, SHA1_BLOCK_SIZE, DMA_TO_DEVICE);
+ 		if (dma_mapping_error(&ss_dev->pdev->dev, key_dma)) {
+ 			ret = -EIO;
+ 			goto err_unmap;
+@@ -1743,7 +1746,7 @@
+ 	 * map, now in the preflight phase); key_mapped==1 exactly when the
+ 	 * key was mapped. */
+ 	if (key_mapped)
+-		dma_unmap_single(&ss_dev->pdev->dev, key_dma, ctx->key_size, DMA_TO_DEVICE);
++		dma_unmap_single(&ss_dev->pdev->dev, key_dma, SHA1_BLOCK_SIZE, DMA_TO_DEVICE);
+ #endif
+ 	/* P1a: md unmap direction TO_DEVICE pairs the TO_DEVICE map above
+ 	 * (the engine READS ctx->md as the IV state input). */
+@@ -1796,7 +1799,7 @@
+ 	if (bounce_mapped)
+ 		dma_unmap_single(&ss_dev->pdev->dev, bounce_dma, len, DMA_TO_DEVICE);
+ 	if (key_mapped)
+-		dma_unmap_single(&ss_dev->pdev->dev, key_dma, ctx->key_size, DMA_TO_DEVICE);
++		dma_unmap_single(&ss_dev->pdev->dev, key_dma, SHA1_BLOCK_SIZE, DMA_TO_DEVICE);
+ 	if (md_mapped)
+ 		dma_unmap_single(&ss_dev->pdev->dev, md_dma, ctx->md_size, DMA_TO_DEVICE);
+ 	kfree(bounce);
