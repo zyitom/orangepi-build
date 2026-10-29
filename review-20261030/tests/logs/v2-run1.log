@@ -1,0 +1,27 @@
+== test 1: naive cmd_dump vs live writer (wrap overwrite) ==
+    full-range oracle: mislabeled = valid value, wrong seq;
+    torn = value the writer never wrote to that slot
+naive reader: correct for seq            : 2
+naive reader: valid value, WRONG seq     : 198
+naive reader: never-stored (torn) values : 0
+verdict: WRAP-OVERWRITE MISLABEL REPRODUCED
+
+== test 2: deterministic forced interleave between the two
+    32-bit half-stores (protocol-permitted tear; NOT a
+    hardware probability measurement) ==
+forced interleave: read value decodes to seq 13774906522905609192
+  (writer had fully written seq 744 and was mid-store of
+   seq 1000; hi half = seq 744's, lo half = seq 1000's)
+verdict: TEAR REPRODUCED deterministically -- value never stored
+
+== test 3: candidate reader (volatile+fence, mirrors patch)
+    under the same live writer ==
+candidate: wrong accepted values : 0 (must be 0)
+candidate: safely rejected reads : 198
+candidate: correct reads         : 2
+verdict: candidate accepts no wrong value
+
+== test 4: candidate reader on a calm ring (writer stopped) ==
+candidate: wrong accepted values : 0 (must be 0)
+candidate: safely rejected reads : 0 (must be 0)
+verdict: not over-conservative when idle

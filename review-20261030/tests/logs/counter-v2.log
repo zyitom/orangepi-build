@@ -1,0 +1,4 @@
+calls 10645609 (retried 3139, wraps exercised ~5322804500)
+future-value returns : 0 (must be 0)
+lag > one full wrap  : 0 (must be 0)
+verdict: read_counter tear logic is sound under stress

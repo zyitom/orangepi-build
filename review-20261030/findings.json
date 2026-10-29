@@ -1,0 +1,275 @@
+{
+ "report_version": 3,
+ "audit": "zcode read-only deep review 2026-10-30 (v2: corrected per main-Codex feedback)",
+ "retractions_from_v1": [
+  "v1 host experiment '156 torn' retracted: v1 encoding kept hi half constant for n_edges=4000 and its m=1..8 recognition window misclassified fully-valid rewrites beyond 8 wraps as torn; v2 full-range oracle shows 0 opportunistic tears and 198/200 deterministic MISLABELS",
+  "v1 MMC candidate (0044-ALTERNATIVE) retracted as a 'safety fix': it was a void helper that logged and continued to dma_unmap_sg, leaving the M2 hazard open; replaced by mmc-idmac-reset-poll-DIAGNOSTIC.patch, explicitly a diagnostic draft",
+  "v1 harness used C11 atomics while the tool uses volatile loads; v2 harness mirrors the candidate exactly (volatile + acquire fence)",
+  "'reset bits are the only reliable indicator' downgraded: vendor treats them as self-clearing reset-in-progress indicators (source evidence only); whether reset-bits-clear guarantees bus-master quiesce is unverified (TRM)",
+  "v3: retracted v2 claims that (a) the reader candidate's single acquire fence made the read safe on Device and Normal maps alike (weakly-ordered Normal map could satisfy the entry load early -> stale entry accepted with w1==w2); (b) cached-DTS status=disabled implied UART2/SPI3 untestable on the running system; (c) gpio-line-names comments justified downgrading the official PL4=pin28 mapping",
+  "v3 scope fixes: 0044 was untracked only at review-start snapshot; it is now committed as c07969f and deployed (acl5 kernel build #10). A1 evidence is scoped to the logs reviewed this round (post-resume re-tuning trigger), not generalized as the only root cause of all possible timeouts"
+ ],
+ "scope": [
+  "userpatches/kernel/sun60iw2-current/0044-sunxi-mmc-remove-dead-idmac-own-wait.patch",
+  "e902/vendor-scp/patches/0005-drdy-timestamp-service.patch",
+  "e902/tests/board/drdy-ring.c",
+  "kernel/orange-pi-6.6-sun60iw2 (incl. e902/verify-logs)",
+  "e902/vendor-ref/arisc (incl. scp.map, drdy.o, build.sh)"
+ ],
+ "constraints": "read-only lane: no edits to audited/in-use files, no serial/ssh/build/flash/git-state changes, no contention with Zero3W GPIO helper or A7Z CE helper; candidates written to review-20261030/candidates only",
+ "findings": [
+  {
+   "id": "M1",
+   "area": "mmc-0044",
+   "severity": "low",
+   "kind": "fact",
+   "title": "Patch root-cause narrative conflicts with the logs reviewed this round: post-resume SDIO re-tuning trigger (scoped to reviewed logs)",
+   "evidence": [
+    "e902/verify-logs/continue-20261030T0000Z: every 'wait dma hold bit clear timeout' follows 'start tuning ... opcode=19' on 4021000 (SDIO, speed mode 6)",
+    "sunxi-mmc.c:2484-2487 execute_tuning clears SUNXI_SC_EN_RETRY, 2623-2625 restores",
+    "sunxi-mmc.c:1088-1091 mrq_retry only set when EN_RETRY; 1181-1182 wait runs only when mrq_retry==NULL",
+    "finalize runs in hardirq via sunxi_mmc_irq (sunxi-mmc.c:1349) under spin_lock(&host->lock); timeout = 20000 iters + udelay(1) in second half (~10ms+) per failing phase, 3-4 per resume"
+   ],
+   "impact": "removal still eliminates the real harm (hardirq spin + spurious log); commit message must be rewritten",
+   "scope": "evidence limited to e902/verify-logs/continue-20261030T0000Z; not generalized to all possible timeout scenarios. Note: 0044 is now committed (c07969f) and deployed (acl5 kernel #10); this finding is about the commit message narrative."
+  },
+  {
+   "id": "M2",
+   "area": "mmc-0044",
+   "severity": "high",
+   "kind": "fact-open",
+   "title": "OPEN: finalize reset writes are unpolled before dma_unmap_sg; safety of immediate unmap not proven by source",
+   "evidence": [
+    "sunxi-mmc.c:1173/1176/1180 reset writes, none polled, before unmap at 1184",
+    "vendor helpers reset_dmaif/dmactl/fifo (652-699) poll with mmc_wbclr(250); start_dma atomic path treats set reset bits as failure (938-948) -> vendor semantics: set bit = reset in progress",
+    "removed OWN-wait was the only de-facto settle delay between reset writes and unmap on the non-retry abort path",
+    "retry path (mrq_retry!=NULL) already unmapped without wait pre-patch (latent vendor hazard) but is covered downstream by clk_gating_reset + polled resets (1642-1746, 932-934)",
+    "normal completion path unaffected by the removal (OWN already clear at DDONE)",
+    "whether reset-bits-clear guarantees bus-master quiesce requires TRM evidence, not present in tree"
+   ],
+   "impact": "abort-path window between unmap and IDMAC quiesce shrinks from ~10ms to ~us; stays OPEN/blocked until TRM evidence or a designed timeout recovery path exists"
+  },
+  {
+   "id": "M3",
+   "area": "mmc-0044",
+   "severity": "info",
+   "kind": "fact",
+   "title": "host->des_cnt becomes write-only after removal",
+   "evidence": [
+    "sunxi-mmc.c:807 only write; 833 only read (removed helper)"
+   ]
+  },
+  {
+   "id": "M4",
+   "area": "mmc-0044",
+   "severity": "diagnostic-draft",
+   "kind": "candidate-not-applied",
+   "title": "DIAGNOSTIC DRAFT ONLY: bounded hardirq-safe poll of reset bits replaces descriptor-OWN poll; does NOT close M2",
+   "artifact": "review-20261030/candidates/mmc-idmac-reset-poll-DIAGNOSTIC.patch",
+   "baseline": "vendor source BEFORE 0044 (pristine sunxi-mmc.c); NOT applicable to acl5 post-0044 without rebase; MUST NOT replace deployed 0044 in place",
+   "scope_and_limits": [
+    "timeout path only logs and returns; unmap flow UNCHANGED, so unmap-vs-active-IDMAC hazard NOT closed",
+    "production fix needs designed timeout recovery (e.g. hold mapping + controller-level recovery such as clk_gating_reset before buffer release; note finalize holds host->lock in hardirq so existing clk_gating_reset cannot be called inline); deliberately not invented in the candidate",
+    "value: removes 3-4 x 10ms hardirq spins + spurious log per resume; covers retry path's pre-existing zero-wait unmap with a bounded poll (flow unchanged)"
+   ],
+   "status_note": "candidate NOT APPLIED; A2/M2 remains OPEN. Baseline note unchanged: applies to pre-0044 vendor source; 0044 now committed as c07969f and deployed in acl5 #10, so the candidate must not replace it in place."
+  },
+  {
+   "id": "D1",
+   "area": "drdy-reader",
+   "severity": "medium",
+   "kind": "fact",
+   "title": "Reader comment claiming atomic 64-bit load is false: E902 writes each u64 entry as two 32-bit stores",
+   "evidence": [
+    "e902/vendor-scp/build.sh:51 -march=rv32emc -mabi=ilp32e (no 64-bit store in RV32)",
+    "drdy.o disassembly: sw lo; sw hi; fence rw,rw; sw widx"
+   ],
+   "impact": "entry reads are not atomic against the writer when a slot is rewritten"
+  },
+  {
+   "id": "D2",
+   "area": "drdy-reader",
+   "severity": "medium",
+   "kind": "fact+repro(v2)",
+   "title": "cmd_dump single widx snapshot without overwrite validation: wrap-overwrite MISLABELING deterministically reproduced; tearing proven protocol-possible via deterministic forced interleave (no hardware probability claimed)",
+   "evidence": [
+    "drdy-ring.c:299-324 single snapshot, no re-check",
+    "v2 harness review-20261030/tests/ring-wrap-test2.c: bijective seq<->value encoding + full-range oracle (no window truncation); 200-entry dump under live writer -> 198 mislabeled (valid value, wrong seq), 0 opportunistic torn",
+    "v2 test 2: forced interleave between the two half-stores yields a value that decodes to an invalid sequence -> never-stored value, deterministic; NOT a hardware probability measurement",
+    "v1 harness and its '156 torn' count retracted (encoding flaw + m=1..8 window); raw files kept in tests/logs/"
+   ],
+   "impact": "any dump outliving ring wrap (160ms at 1.6kHz) can print mislabeled data; blocks trusting dump output"
+  },
+  {
+   "id": "D3",
+   "area": "drdy-reader",
+   "severity": "fix-candidate-not-applied",
+   "kind": "candidate-not-applied",
+   "title": "Validated entry read (publish + overwrite-window check; NOT a standard seqlock - writer has no odd/even sequence)",
+   "artifact": "review-20261030/candidates/drdy-ring-candidate-validated-read.patch",
+   "ordering": "explicit two-barrier read order: w1=volatile widx; rmb; predicate; entry load; rmb; w2=volatile widx. aarch64 uses conservative full-system 'dmb sy' because the shareability-domain relationship to the E902 over SRAM A2 is undocumented in this tree (a compiler acquire fence lowers to dmb ishld / inner-shareable, whose E902 coverage is unproven); non-aarch64 hosts use an explicit seq_cst compiler+CPU fence (logic/harness only). The first barrier prevents the weakly-ordered failure mode: entry load satisfied early with a STALE value while w1/w2 both equal the new widx -> wrong value accepted. NOT a standard seqlock.",
+   "verified_limits": [
+    "candidate temp-applied to a /tmp copy and syntax-gated twice: x86_64 host gcc (#else branch) and aarch64 cross gcc toolchains/gcc-arm-11.2 (dmb sy branch) both clean",
+    "harness ring-wrap-test2.c::cand_read_entry mirrors the candidate statement-for-statement (#else branch); v3 run: 0 wrong accepted under live writer, 0 rejections on calm ring (tests/logs/v3-run1.log)",
+    "NOT validated on ARM64/RV32 hardware; on-board validation required",
+    "u32 widx wrap (2^32 edges ~31 days at 1.6kHz) and warm-restart widx reset fail closed as <unstable>; modular comparison NOT implemented (documented unsupported)",
+    "rejection rate scales with reader/writer speed ratio"
+   ]
+  },
+  {
+   "id": "D4",
+   "area": "drdy-scp",
+   "severity": "high",
+   "kind": "fact+unverified-hw",
+   "title": "Shared PL bank line: CLIC 25/26 enabled at boot; other PL eints (husb311/fusb302 PL9) cause E902 ISR re-entry until Linux clears their pending; GIC steering unknown",
+   "evidence": [
+    "drdy.c:143-144 interrupt_enable both lines at drdy_init; ISR checks/w1c only bit4",
+    "board dts:2584 interrupts = <PL 9 IRQ_TYPE_LEVEL_LOW>",
+    "patch marks routing 'to be measured'"
+   ],
+   "impact": "if CLIC enable steals/steers the line, USB-C interrupts are lost -> blocks DRDY production until measured on board"
+  },
+  {
+   "id": "D5",
+   "area": "drdy",
+   "severity": "low",
+   "kind": "fact",
+   "title": "PL_EINT_CTL word has three unsynchronized cross-core RMW writers",
+   "evidence": [
+    "drdy-ring.c:171-180; drdy.c:162-175 (E902-side irqs off only); kernel pinctrl PL9 eint enable"
+   ],
+   "impact": "narrow-window lost updates possible (standby boundary, selftest); documented"
+  },
+  {
+   "id": "D6",
+   "area": "drdy",
+   "severity": "info",
+   "kind": "fact-verified-ok(logic-on-x86)",
+   "title": "read_counter()/ISR lo-hi-lo2 tear logic is sound (initial audit clue refuted); x86 stress only",
+   "evidence": [
+    "tests/counter-wrap-test.c: single true 64-bit counter + 1-20000 count advance injected per register access (slow-MMIO model); 10.6M calls, 3139 retries, 0 future values, 0 lost wraps"
+   ],
+   "impact": "logic-level soundness only; not an ARM64/RV32 memory-model proof"
+  },
+  {
+   "id": "D7",
+   "area": "drdy",
+   "severity": "info",
+   "kind": "fact-verified-ok",
+   "title": "Interrupt framework verified: no ISR nesting (widx++ safe), shared handler on 25/26 safe, no prior handlers displaced",
+   "evidence": [
+    "crt0.S:172 -> e907_com.c:3647 hadle_trap -> interrupt_entry (no MIE re-enable)",
+    "intc_manager.c:127 install_isr",
+    "gpio_powerkey uses softtimer polling, no ISR on 25/26"
+   ]
+  },
+  {
+   "id": "D8",
+   "area": "drdy",
+   "severity": "info",
+   "kind": "fact-verified-ok",
+   "title": "Register math, pin ownership, ring placement verified",
+   "evidence": [
+    "PIN_REG_PULL(1,i)=R_PIO+0x24, INT_CTL=+0x210, INT_STAT=+0x214 (platform_regs.h:358/367/368); eint mux 0xe matches kernel pinctrl-sun60iw2-r.c; rising edge 0x0 (pin.h:83); INTC 25/26 (irqnum_config.h:34-35); PIN_GRP_PL=1 (pin.h:27); TS base 0x08010000",
+    "PL4 unowned by Linux: dts &s_irrx (3344) and &s_pwm0_2 (1518) both status=disabled",
+    "drdy_ring @ E902 0x40021b80 size 0x820 (scp.map:1474); ARM view 0x61B80 inside reader window; __bss_end 0x4002dc0c, stack 0x4002ec00, headroom 4084B >= 2KiB",
+    "E902 caches not enabled (crt0.S mhcr/mcor writes commented)",
+    "drdy_init order in daemon.c:203-207 verified; BL31 no-timeout-wait claim unverified (BL31 not in tree)"
+   ]
+  },
+  {
+   "id": "D9",
+   "area": "drdy",
+   "severity": "low",
+   "kind": "fact",
+   "title": "E902 warm restart re-runs clean_bss: ring/widx/resume_cnt reset mid-life",
+   "evidence": [
+    "crt0.S 'Zero bss' -> clean_bss before startup_entry"
+   ]
+  },
+  {
+   "id": "D10",
+   "area": "drdy",
+   "severity": "medium",
+   "kind": "fact",
+   "title": "DRDY path has no on-board validation AND is not deployed on the board's current SCP image",
+   "evidence": [
+    "e902/verify-logs/* contains no drdy-ring find/dump/selftest output or 'DRYS' hits",
+    "lane2 vendor-scp-check (13ae6f8, boot e864bd4a, image b51ac23b) reports DRDY NOT_DEPLOYED; fw-out drdy-rebuild artifacts exist but were not flashed"
+   ],
+   "impact": "blocks BMI088 integration and any production use"
+  },
+  {
+   "id": "W1",
+   "area": "wiring",
+   "severity": "medium",
+   "kind": "fact",
+   "title": "40-pin mapping CONFIRMED by official manual evidence: PL4=pin28, PL5=pin27 (v3 upgrade; gpio-line-names comments are non-authoritative)",
+   "impact": "mapping no longer a blocker; DRDY deployment/validation still pending",
+   "evidence": [
+    "e902/doc/e902/PINOUT-40PIN-ZERO3W.md: user manual v1.0 section 3.14 OCR full 40/40 table (pin28=PL4/356, pin27=PL5/357; pin19=SPI3-MOSI PE2, pin21=SPI3-MISO PE3, pin23=SPI3-CLK PE1, pin11/13=UART2-TX/RX PB0/PB1)",
+    "lane2 measurements are consistent with the manual (pins 19/21/23 functions match PE2/PE3/PE1)",
+    "v2 downgrading of the official mapping based on commented gpio-line-names is retracted; DRDY on-board validation remains a separate, still-open item"
+   ]
+  },
+  {
+   "id": "W2",
+   "area": "wiring",
+   "severity": "info",
+   "kind": "fact",
+   "title": "On-board lane2 facts (13ae6f8, acl5 kernel #10): UART2/SPI3 ARE enabled; measured external wire matches 19<->21; user-stated 21<->23 is OPEN-CIRCUIT and not hardware-confirmed",
+   "evidence": [
+    "running system: 2502000.uart->ttyS2 and 2543000.spi + spidev3.0/3.1 enabled, unowned (cached-DTS status=disabled does not reflect the running system; v2 C3 retracted)",
+    "UART2 11<->13 loopback PASS 3/3 (9600/512B, 115200/4096B, 1M/16384B, sha256 both ends)",
+    "PB0(32)<->PB1(33) GPIO bidirectional PASS via known-good 11-13 wire (control group)",
+    "PE2<->PE3 (pin19<->21, MOSI-MISO) bidirectional GPIO PASS + spidev3 @1MHz full-duplex RX echoes TX (100kHz rejected EINVAL by BSP)",
+    "PE1<->PE3 (pin23<->21) OPEN-CIRCUIT: level stuck 1 with output handle held, no pulse response, bias probes show floating node"
+   ],
+   "impact": "only 'measured wiring is consistent with 19<->21' may be stated; the user's 21<->23 statement must not be written as hardware-confirmed; physical position needs human verification; no DTS/dtbo change needed or proposed"
+  },
+  {
+   "id": "W3",
+   "area": "wiring",
+   "severity": "proposal",
+   "kind": "revised-by-lane2",
+   "title": "Verification already done on-board by lane2 (no DTS/dtbo needed); remaining actions are physical-only",
+   "notes": [
+    "done by lane2 (no persistent config change; temp unbind with guaranteed rebind + post-checks): UART2 loopback, GPIO edge/timestamp counting with PB control group, SPI full-duplex echo discriminator",
+    "remaining: human verification of the jumper's physical position (19<->21 vs 23<->21); optional re-test of 23<->21 view by reusing the corrected lane2 cdev framework (16B event frames, per-edge drain, explicit input re-config before close)",
+    "drdy-ring selftest remains the wiring-free edge validation for DRDY; blocked until 0005 is deployed on the board SCP (D10)"
+   ]
+  }
+ ],
+ "production_blockers": [
+  "M2 (OPEN): 0044 abort-path unmap-after-unpolled-reset has no closed fix; needs TRM quiesce evidence or a designed timeout recovery path; current candidate is diagnostic-only; both candidates NOT APPLIED",
+  "D4: measure CLIC/GIC shared PL-line routing with USB-C events before DRDY production",
+  "D2/D3: apply and on-board-validate the reader candidate before trusting dump data",
+  "D10: deploy 0005 to the board SCP and run on-board DRDY validation (mapping PL4=pin28 already confirmed by official doc, no longer a blocker)"
+ ],
+ "host_test_limits": "All host experiments ran on x86_64 TSO; they validate protocol logic, predicates and candidate-reader acceptance only. They do NOT validate ARM64-reader vs RV32-writer memory-model correctness over /dev/mem and provide no hardware tear probabilities. On-board validation remains mandatory for D2/D3/D6.",
+ "artifacts": {
+  "report": "review-20261030/REPORT.md (v2)",
+  "tests": [
+   "review-20261030/tests/ring-wrap-test2.c",
+   "review-20261030/tests/counter-wrap-test.c"
+  ],
+  "logs": [
+   "review-20261030/tests/logs/v2-run1.log",
+   "review-20261030/tests/logs/counter-v2.log",
+   "review-20261030/tests/logs/v1-run-pre-fix.log",
+   "review-20261030/tests/logs/ring-wrap-test-v1-FLAWED.c",
+   "review-20261030/tests/logs/v3-run1.log"
+  ],
+  "candidates": [
+   "review-20261030/candidates/mmc-idmac-reset-poll-DIAGNOSTIC.patch",
+   "review-20261030/candidates/drdy-ring-candidate-validated-read.patch"
+  ],
+  "scratch": "/tmp/zreview-20261030/",
+  "copies_for_main_codex": "/home/zyi/.local/state/zcode-build-host/a733-codex-20261030T1740Z/review/",
+  "external_evidence": [
+   "e902/verify-logs/lane2-20261029T1757Z/REPORT.md + results.json (commit 13ae6f8)",
+   "e902/doc/e902/PINOUT-40PIN-ZERO3W.md",
+   "commit c07969f (0044 committed and deployed, acl5 kernel #10)"
+  ]
+ }
+}

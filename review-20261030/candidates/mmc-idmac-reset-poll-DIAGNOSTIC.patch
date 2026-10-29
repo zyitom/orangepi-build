@@ -1,0 +1,112 @@
+From: zcode review (read-only audit) <zyi>
+Subject: [CANDIDATE, NOT APPLIED, DIAGNOSTIC DRAFT] mmc: poll IDMAC reset completion instead of descriptor OWN bits
+
+BASELINE: vendor source BEFORE patch 0044 (pristine
+bsp/drivers/mmc/sunxi-mmc.c in kernel/orange-pi-6.6-sun60iw2). It does NOT
+apply to the current acl5 post-0044 tree without rebasing, and MUST NOT be
+substituted in place of the already-deployed 0044 without rebase and
+review.
+
+STATUS: diagnostic draft only, NOT a production safety fix. It replaces
+the descriptor-OWN poll (which never clears after a reset and burned
+~10ms per timeout in hardirq during post-resume SDIO re-tuning) with a
+bounded poll of the reset bits, and keeps truthful logging. On timeout it
+only logs: the unmap flow is UNCHANGED, so the unmap-vs-active-IDMAC
+hazard identified in the review (report finding M2) is NOT closed by this
+candidate; a designed timeout recovery path is required for production
+and is not invented here. Whether reset-bits-clear guarantees bus-master
+quiesce is unverified against the TRM.
+
+Basis: review-20261030/REPORT.md (v2) findings M1/M2. The original files
+were NOT modified.
+
+--- a/bsp/drivers/mmc/sunxi-mmc.c
++++ b/bsp/drivers/mmc/sunxi-mmc.c
+@@ -87,8 +87,12 @@
+ #define SUNXI_TRANS_TIMEOUT  (5*HZ)
+ #define SUNXI_CMD11_TIMEOUT  (1*HZ)
+ 
+-/*use for wait dma des hold bit clear*/
+-#define SUNXI_DES_CLR_WAIT_CNT (20000)
++/*
++ * Bounded hardirq-safe wait for the IDMAC/DMAC/FIFO reset bits to
++ * self-clear. DIAGNOSTIC: on timeout this helper only logs; the unmap
++ * below proceeds exactly as before (see patch header).
++ */
++#define SUNXI_IDMAC_RESET_WAIT_CNT (20000)
+ 
+ /*use for cmdq recovert*/
+ #define SUNXI_SUB_FREQ (50000000)
+@@ -823,28 +827,42 @@
+ */
+ }
+ 
+-static void sunxi_mmc_wait_dma_done(struct sunxi_mmc_host *host,
+-				    struct mmc_data *data)
++/*
++ * Wait for the IDMAC soft reset and the DMA/FIFO interface resets to
++ * self-clear. The vendor driver treats these bits as self-clearing
++ * reset-in-progress indicators: sunxi_mmc_reset_dmactl()/reset_dmaif()/
++ * reset_fifo() poll them with mmc_wbclr(), and the atomic path of
++ * sunxi_mmc_start_dma() treats a still-set bit as failure. Whether
++ * reset-bits-clear fully guarantees the bus master has stopped touching
++ * memory is a hardware (TRM) question NOT proven by this source tree.
++ *
++ * Unlike the former sunxi_mmc_wait_dma_done(), this does not poll the
++ * descriptor OWN bits: after the reset the hardware never clears them,
++ * so that loop either passed instantly (normal completion) or burned
++ * ~10ms per timeout in hardirq (tuning/abort) on a bit that can never
++ * clear.
++ *
++ * SCOPE: diagnostic draft, NOT a safety fix. On timeout it only logs and
++ * returns; the following dma_unmap_sg proceeds as before, so the
++ * "IDMAC may still be active while the mapping is released" hazard is
++ * NOT closed by this candidate. A production fix needs a designed
++ * recovery path (e.g. hold the mapping and run a controller-level
++ * recovery such as sunxi_mmc_clk_gating_reset() before the buffer is
++ * released to upper layers) which is deliberately NOT invented here.
++ */
++static void sunxi_mmc_wait_idmac_reset(struct sunxi_mmc_host *host)
+ {
+-	struct sunxi_idma_des *pdes = (struct sunxi_idma_des *)host->sg_cpu;
+-	struct mmc_host *mmc = host->mmc;
+-	int i = 0, j = 0;
++	u32 tries;
+ 
+-	for (i = 0; i < host->des_cnt; i++) {
+-		for (j = 0; j < SUNXI_DES_CLR_WAIT_CNT; j++) {
+-			if (!(pdes[i].config & SDXC_IDMAC_DES0_OWN))
+-				break;
+-			if (j > (SUNXI_DES_CLR_WAIT_CNT/2))
+-				udelay(1);
+-			SM_DBG(mmc_dev(mmc), "wait dma hold bit clear d%d c%d\n", i, j);
+-		}
+-
+-		if (j >= SUNXI_DES_CLR_WAIT_CNT) {
+-			SM_ERR(mmc_dev(mmc), "wait dma hold bit clear timeout\n");
++	for (tries = 0; tries < SUNXI_IDMAC_RESET_WAIT_CNT; tries++) {
++		if (!(mmc_readl(host, REG_DMAC) & SDXC_IDMAC_SOFT_RESET) &&
++		    !(mmc_readl(host, REG_GCTRL) &
++		      (SDXC_DMA_RESET | SDXC_FIFO_RESET)))
+ 			return;
+-		}
+ 	}
+ 
++	SM_ERR(mmc_dev(host->mmc),
++	       "idmac reset bits not clear, quiesce not guaranteed\n");
+ }
+ 
+ static enum dma_data_direction sunxi_mmc_get_dma_dir(struct mmc_data *data)
+@@ -1178,8 +1196,10 @@
+ 		mmc_writel(host, REG_GCTRL, rval);
+ 		rval |= SDXC_FIFO_RESET;
+ 		mmc_writel(host, REG_GCTRL, rval);
+-		if (host->mrq_retry == NULL)
+-			sunxi_mmc_wait_dma_done(host, data);
++		/* bounded hardirq-safe diagnostic poll; runs also on the
++		 * retry path (mrq_retry != NULL), which previously unmapped
++		 * with no wait at all */
++		sunxi_mmc_wait_idmac_reset(host);
+ 		if (data->host_cookie != COOKIE_PRE_MAPPED) {
+ 			dma_unmap_sg(mmc_dev(host->mmc), data->sg, data->sg_len,
+ 				     sunxi_mmc_get_dma_dir(data));

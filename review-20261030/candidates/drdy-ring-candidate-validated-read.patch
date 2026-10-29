@@ -1,0 +1,155 @@
+From: zcode review (read-only audit) <zyi>
+Subject: [CANDIDATE, NOT APPLIED] drdy-ring: explicitly ordered, validated entry reads
+
+Applies to e902/tests/board/drdy-ring.c as currently in the tree.
+STATUS: candidate only -- NOT applied. Syntax-gated on x86_64 host and
+aarch64 cross (toolchains/gcc-arm-11.2, dmb sy branch); logic mirrored
+statement-for-statement in review-20261030/tests/ring-wrap-test2.c and
+run on the x86_64 host: 0 wrong values accepted under a live writer,
+0 false rejections on a calm ring. NOT validated on ARM64/RV32 hardware;
+on-board validation required before trusting dump data.
+
+Read order (explicit, not left to mapping attributes):
+  w1 = volatile widx; rmb; predicate; entry load; rmb; w2 = volatile widx;
+aarch64 uses conservative full-system "dmb sy" because the shareability
+domain relationship to the E902 is undocumented here (a compiler acquire
+fence lowers to dmb ishld / inner-shareable, whose E902 coverage is
+unproven). NOT a standard seqlock (no odd/even sequence). u32 widx wrap
+(2^32 edges) and warm-restart widx reset fail closed as <unstable>;
+modular comparison is NOT implemented (documented unsupported edge).
+
+Basis: review-20261030/REPORT.md (v3) findings D1/D2/D3. The original
+files were NOT modified.
+
+--- a/e902/tests/board/drdy-ring.c
++++ b/e902/tests/board/drdy-ring.c
+@@ -42,6 +42,7 @@
+  */
+ 
+ #include <fcntl.h>
++#include <stdatomic.h>
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -247,6 +248,79 @@
+ 	return NULL;
+ }
+ 
++/*
++ * Read ring entry k without racing the E902 writer. NOT a standard
++ * seqlock: the writer has no odd/even sequence -- it publishes a u32 widx
++ * after storing each entry (two 32-bit stores; -march=rv32emc has no
++ * 64-bit store) and rewrites slots as it wraps.
++ *
++ * Required read order (explicit barriers, NOT left to mapping attributes
++ * or compiler default):
++ *
++ *   w1 = volatile widx;  rmb;  predicate;  entry load;  rmb;  w2 = volatile widx;
++ *
++ * Without the FIRST barrier, a weakly-ordered (e.g. Normal) mapping could
++ * satisfy the entry load early with a STALE value while w1/w2 are both
++ * observed as the new widx -> a wrong value is accepted. Without the
++ * SECOND, a slot being rewritten could pass the re-check. The barriers
++ * make the order independent of how /dev/mem mapped SRAM A2.
++ *
++ * Barrier choice: on aarch64 use the conservative full-system "dmb sy"
++ * rather than relying on a compiler acquire fence, which lowers to
++ * dmb ishld (inner-shareable) -- whether the inner-shareable domain is
++ * the right scope for ordering against the E902 over SRAM A2 is NOT
++ * documented in this tree, so full-system is used until there is
++ * evidence for a narrower (e.g. outer-shareable) barrier. Other host
++ * architectures get an explicit compiler+CPU fence (harness/logic use
++ * only; see LIMITATIONS).
++ *
++ * LIMITATIONS (explicit):
++ *  - NOT validated on ARM64/RV32 hardware: the x86_64 host harness
++ *    (review-20261030/tests/ring-wrap-test2.c, statement-for-statement
++ *    mirror of this function) validates predicate logic and acceptance
++ *    only. On-board validation is required before trusting dump data.
++ *  - widx is u32 and this reader does not implement modular comparison:
++ *    after 2^32 edges (~31 days at a 1.6 kHz DRDY) or after an E902 warm
++ *    restart (clean_bss resets widx), k < w1 fails and reads report
++ *    <unstable> until a fresh dump re-bases k. This fails closed (reject,
++ *    never wrong data) but is UNSUPPORTED territory, not handled.
++ */
++#if defined(__aarch64__)
++static inline void drdy_rmb(void)
++{
++	__asm__ __volatile__("dmb sy" ::: "memory");
++}
++#else
++static inline void drdy_rmb(void)
++{
++	__atomic_thread_fence(memory_order_seq_cst);
++}
++#endif
++
++static int drdy_read_entry(volatile struct drdy_header *h, uint32_t k,
++			   uint64_t *out)
++{
++	volatile uint64_t *e = (volatile uint64_t *)
++		((volatile uint8_t *)h + sizeof(struct drdy_header));
++	volatile uint32_t *wp = &h->widx;
++	uint32_t w1, w2;
++	int tries;
++
++	for (tries = 0; tries < 100; tries++) {
++		w1 = *wp;
++		drdy_rmb();	/* w1 observed before the entry load */
++		if (!(k < w1) || w1 - k >= h->n_entries)
++			return -1;	/* not published, or about to be
++					 * rewritten (writer reached k+256) */
++		*out = e[k % h->n_entries];
++		drdy_rmb();	/* entry load observed before the re-check */
++		w2 = *wp;
++		if (w2 == w1)
++			return 0;
++	}
++	return -1;
++}
++
+ static const char *status_str(uint32_t st)
+ {
+ 	static char buf[80];
+@@ -310,14 +384,15 @@
+ 
+ 	printf("  seq            counter            us (counter/24)\n");
+ 	for (k = first; k < widx; k++) {
+-		/* entries[] sits right after the 32-byte header; the object is
+-		 * 64-byte aligned so each u64 is 8-byte aligned and a single
+-		 * load on aarch64 is atomic -- and the SCP publishes widx only
+-		 * after the entry (fence), so a taken entry is complete */
+-		volatile uint64_t *e = (volatile uint64_t *)
+-			((volatile uint8_t *)h + sizeof(struct drdy_header));
+-		uint64_t c = e[k % h->n_entries];
++		uint64_t c;
+ 
++		/* the writer rewrites slots as it wraps and stores each entry
++		 * as two 32-bit halves: only a validated, explicitly ordered
++		 * read is safe (see drdy_read_entry) */
++		if (drdy_read_entry(h, k, &c)) {
++			printf("  %-10u %18s\n", k, "<unstable>");
++			continue;
++		}
+ 		printf("  %-10u %18llu %18llu\n", k,
+ 		       (unsigned long long)c,
+ 		       (unsigned long long)(c / TS_COUNTS_PER_US));
+@@ -406,12 +481,12 @@
+ 		if (widx - w0 > 1)
+ 			extra += (int)(widx - w0 - 1);
+ 
+-		{
+-			volatile uint64_t *e = (volatile uint64_t *)
+-				((volatile uint8_t *)h +
+-				 sizeof(struct drdy_header));
+-
+-			ts = e[w0 % h->n_entries];
++		if (drdy_read_entry(h, w0, &ts)) {
++			missing++;	/* not published yet or slot already
++					 * rewritten: too many edges since the
++					 * snapshot */
++			printf("iter %3d: UNSTABLE (ring wrapped)\n", i);
++			continue;
+ 		}
+ 
+ 		if (ts < t1 || ts > t2) {

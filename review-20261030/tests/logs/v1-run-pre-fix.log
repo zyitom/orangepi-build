@@ -1,0 +1,21 @@
+# ring-wrap-test 2026-10-29T18:15Z host=x86_64
+== test 1: naive cmd_dump vs live writer (wrap overwrite) ==
+naive reader: mislabeled-valid entries : 42
+naive reader: torn (never-stored) values: 156
+verdict: RACE REPRODUCED -- reader output corrupt
+
+== test 2: candidate seqlock reader, same conditions ==
+seqlock reader: wrong accepted values : 0 (must be 0)
+seqlock reader: safely rejected reads : 199
+verdict: fix detects/handles the wrap race
+
+== test 3: seqlock reader on a calm ring (writer stopped) ==
+seqlock reader: wrong accepted values : 0 (must be 0)
+seqlock reader: safely rejected reads : 0 (must be 0)
+verdict: fix is correct and not over-conservative when idle
+
+# counter-wrap-test (max_advance=20000, writer step 10000)
+calls 10716356 (retried 3332, wraps exercised ~5358178000)
+future-value returns : 0 (must be 0)
+lag > one full wrap  : 0 (must be 0)
+verdict: read_counter tear logic is sound under stress
