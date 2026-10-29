@@ -1,6 +1,23 @@
 # Zero3W 在 Jetson Orin AGX 上的构建（默认入口）
 
-## 当前 Zero3W 交付与板验（2026-10-29，取代下方历史状态）
+## 当前 Zero3W 交付与板验（2026-10-30，取代下方历史状态）
+
+2026-10-30 续测（详见 [CONTINUE-20261030-PM-RT-MMC](e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md)）：
+
+- **acl5 内核上板**：`output/mmc-pm1/linux-image-current-sun60iw2_1.0.2+ce4.acl5_arm64.deb`
+  （SHA `33ed51d3…`），运行 build #10；含 0044 sunxi_mmc 死等待修复
+  （`wait dma hold bit clear timeout` 在传输中挂起场景 3-4 条 → 0 条）。
+  模块 payload 与 acl4 一致；GPADC 0043 补充模块沿用（vermagic 不变）。
+- **异步 PM 分层验收补齐**（acl4 #9 上测）：pm_async=1 的 freezer/devices/platform
+  全 PASS；s2idle 真挂起 PASS；deep 真挂起 + 5 连发 PASS（GNOME 全开，无需摘
+  plymouth/停 gdm3）。
+- **RT 节流根因 = irq/78-s-dwc3**（dwc3 gadget 中断线程 FIFO50 在 CPU0 满载烧
+  79% 单核）。缓解已持久化板上：`zero3w-usb-irq-pin` 服务把 IRQ78+线程钉 CPU6，
+  满载零节流；正式驱动级方案（降低线程单次 ~1ms 开销）仍挂账。
+- **蓝牙 LE 扫描 I/O error 定性**：固件支持命令表中 LE scan/initiate 类命令
+  全部 NOT-SUPPORTED（advertiser 正常），属 aic8800 BT 固件限制，非软件缺陷。
+
+## 历史：Zero3W 交付与板验（2026-10-29）
 
 后续E902续测更新：正式SCP身份、运行代码、100Hz软件tick、24MHz共享计数器与清醒态RTC
 IRQ已测；之后Linux `pm_test` 准备流程曾失联。用户重新上电后已恢复，三个串行准备层通过，

@@ -1,0 +1,1744 @@
+[    0.000000] 	No expedited grace period (rcu_normal_after_boot).
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000003460000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] AW BSP version: 7b992010f2-dirty, 2025-04-29 09:35:36
+[    0.000000] sunxi:ccu-ng:[INFO]: ccu will stop clk in init process
+[    0.000000] sunxi:ccu-ng:[INFO]: ccu: sunxi ccu init OK
+[    0.000000] sunxi:ccu-ng:[INFO]: sunxi ccu common driver version: 1.2.4
+[    0.000000] sunxi:ccu-ng:[INFO]: sunxi ccu driver version: 1.0.17
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000272] sunxi:timer_sun50i:[INFO]: sun50i timer init:0xffffff00000003, driver version: 1.1.3
+[    0.000281] clocksource: timer: mask: 0xffffffffffffff max_cycles: 0x1623fa770, max_idle_ns: 440795202238 ns
+[    0.001740] Console: colour dummy device 80x25
+[    0.002243] printk: legacy console [tty1] enabled
+[    0.002249] printk: legacy bootconsole [earlycon0] disabled
+[    0.002294] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.002307] pid_max: default: 32768 minimum: 301
+[    0.002413] LSM: initializing lsm=capability,integrity
+[    0.002527] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.002545] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.003914] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.004812] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.004898] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.005016] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.005420] rcu: Hierarchical SRCU implementation.
+[    0.005425] rcu: 	Max phase no-delay instances is 1000.
+[    0.007790] smp: Bringing up secondary CPUs ...
+[    0.008681] Detected VIPT I-cache on CPU1
+[    0.008751] GICv3: CPU1: found redistributor 100 region 0:0x0000000003480000
+[    0.008794] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.009849] Detected VIPT I-cache on CPU2
+[    0.009913] GICv3: CPU2: found redistributor 200 region 0:0x00000000034a0000
+[    0.009950] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.010920] Detected VIPT I-cache on CPU3
+[    0.010976] GICv3: CPU3: found redistributor 300 region 0:0x00000000034c0000
+[    0.011008] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.012056] Detected VIPT I-cache on CPU4
+[    0.012109] GICv3: CPU4: found redistributor 400 region 0:0x00000000034e0000
+[    0.012138] CPU4: Booted secondary processor 0x0000000400 [0x412fd050]
+[    0.013090] Detected VIPT I-cache on CPU5
+[    0.013142] GICv3: CPU5: found redistributor 500 region 0:0x0000000003500000
+[    0.013168] CPU5: Booted secondary processor 0x0000000500 [0x412fd050]
+[    0.014095] CPU features: detected: Spectre-v4
+[    0.014100] CPU features: detected: Spectre-BHB
+[    0.014104] CPU features: detected: SSBS not fully self-synchronizing
+[    0.014106] Detected PIPT I-cache on CPU6
+[    0.014139] GICv3: CPU6: found redistributor 600 region 0:0x0000000003520000
+[    0.014155] CPU6: Booted secondary processor 0x0000000600 [0x414fd0b1]
+[    0.015079] Detected PIPT I-cache on CPU7
+[    0.015118] GICv3: CPU7: found redistributor 700 region 0:0x0000000003540000
+[    0.015135] CPU7: Booted secondary processor 0x0000000700 [0x414fd0b1]
+[    0.015207] smp: Brought up 1 node, 8 CPUs
+[    0.015217] SMP: Total of 8 processors activated.
+[    0.015222] CPU features: detected: 32-bit EL0 Support
+[    0.015227] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.015232] CPU features: detected: Common not Private translations
+[    0.015235] CPU features: detected: CRC32 instructions
+[    0.015241] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.015245] CPU features: detected: LSE atomic instructions
+[    0.015249] CPU features: detected: Privileged Access Never
+[    0.015252] CPU features: detected: RAS Extension Support
+[    0.015257] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.015363] CPU: All CPU(s) started at EL1
+[    0.015367] alternatives: applying system-wide alternatives
+[    0.020233] devtmpfs: initialized
+[    0.039425] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.039437] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.039723] pinctrl core: initialized pinctrl subsystem
+[    0.040239] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.041268] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.041471] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.041673] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.041706] audit: initializing netlink subsys (disabled)
+[    0.041810] audit: type=2000 audit(0.036:1): state=initialized audit_enabled=0 res=1
+[    0.042038] thermal_sys: Registered thermal governor 'fair_share'
+[    0.042042] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.042044] thermal_sys: Registered thermal governor 'step_wise'
+[    0.042046] thermal_sys: Registered thermal governor 'user_space'
+[    0.042066] cpuidle: using governor menu
+[    0.042244] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.042363] ASID allocator initialised with 65536 entries
+[    0.052154] /soc@3000000/twi@7084000/husb311@22: Fixed dependency cycle(s) with /soc@3000000/usbc2@12/xhci2-controller@6a00000
+[    0.052215] /soc@3000000/usbc2@12/xhci2-controller@6a00000: Fixed dependency cycle(s) with /soc@3000000/twi@7084000/husb311@22
+[    0.052300] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon4@5731000
+[    0.052309] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon3@5730000
+[    0.052330] /soc@3000000/tcon3@5730000: Fixed dependency cycle(s) with /soc@3000000/hdmi0@5520000
+[    0.052341] /soc@3000000/tcon3@5730000: Fixed dependency cycle(s) with /soc@3000000/de@5000000
+[    0.052352] /soc@3000000/tcon4@5731000: Fixed dependency cycle(s) with /soc@3000000/edp0@5720000
+[    0.052361] /soc@3000000/tcon4@5731000: Fixed dependency cycle(s) with /soc@3000000/de@5000000
+[    0.052374] /soc@3000000/edp0@5720000: Fixed dependency cycle(s) with /soc@3000000/tcon4@5731000
+[    0.052393] /soc@3000000/hdmi0@5520000: Fixed dependency cycle(s) with /soc@3000000/tcon3@5730000
+[    0.052844] sunxi:ccu-ng:[INFO]: sunxi rtc-ccu version: 0.5.5
+[    0.065742] sunxi:ccu-ng:[INFO]: rtc_ccu: sunxi ccu init OK
+[    0.067612] sunxi:ccu-ng:[INFO]: cpupll_ccu: sunxi ccu init OK
+[    0.067616] sunxi:ccu-ng:[INFO]: sunxi pll_cpu driver version: 0.0.5
+[    0.068237] sunxi:ccu-ng:[INFO]: r_ccu: sunxi ccu init OK
+[    0.068240] sunxi:ccu-ng:[INFO]: sunxi ccu driver version: 0.5.6
+[    0.069014] sunxi:pin:[INFO]: sunxi pinctrl version: 0.6.8
+[    0.070845] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.071314] sunxi:pin-2000000.pinctrl:[INFO]: pinctrl withstand voltage config mode=auto_hard
+[    0.071319] sunxi:pin:[INFO]: sunxi pinctrl core driver version: 1.4.27
+[    0.071619] sunxi:pin:[INFO]: sunxi r-pinctrl version: 0.0.2
+[    0.071817] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.071983] sunxi:pin-7025000.pinctrl:[INFO]: pinctrl withstand voltage config mode=auto_hard
+[    0.073295] sunxi:pin-7025000.pinctrl:[INFO]: Auto power withstand voltage configuration detected, automatically exit!
+[    0.073420] sunxi-twi 7083000.twi: supply twi not found, using dummy regulator
+[    0.074043] sunxi:twi-7083000.twi:[INFO]: v2.8.12 probe success
+[    0.074212] /soc@3000000/twi@7084000/husb311@22: Fixed dependency cycle(s) with /soc@3000000/usbc2@12/xhci2-controller@6a00000
+[    0.074343] sunxi-twi 7084000.twi: supply twi not found, using dummy regulator
+[    0.074714] /soc@3000000/twi@7084000/husb311@22: Fixed dependency cycle(s) with /soc@3000000/usbc2@12/xhci2-controller@6a00000
+[    0.074764] sunxi:twi-7084000.twi:[INFO]: v2.8.12 probe success
+[    0.075046] sunxi-twi 7085000.twi: supply twi not found, using dummy regulator
+[    0.075484] sunxi:twi-7085000.twi:[INFO]: v2.8.12 probe success
+[    0.076097] sunxi hwspinlock vbase:0x(____ptrval____)
+[    0.076662] /soc@3000000/usbc2@12/xhci2-controller@6a00000: Fixed dependency cycle(s) with /soc@3000000/twi@7084000/husb311@22
+[    0.079333] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon4@5731000
+[    0.079344] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon3@5730000
+[    0.079610] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon3@5730000
+[    0.079644] /soc@3000000/tcon3@5730000: Fixed dependency cycle(s) with /soc@3000000/hdmi0@5520000
+[    0.079656] /soc@3000000/tcon3@5730000: Fixed dependency cycle(s) with /soc@3000000/de@5000000
+[    0.079751] /soc@3000000/de@5000000: Fixed dependency cycle(s) with /soc@3000000/tcon4@5731000
+[    0.079785] /soc@3000000/tcon4@5731000: Fixed dependency cycle(s) with /soc@3000000/edp0@5720000
+[    0.079793] /soc@3000000/tcon4@5731000: Fixed dependency cycle(s) with /soc@3000000/de@5000000
+[    0.079893] /soc@3000000/tcon4@5731000: Fixed dependency cycle(s) with /soc@3000000/edp0@5720000
+[    0.079928] /soc@3000000/edp0@5720000: Fixed dependency cycle(s) with /soc@3000000/tcon4@5731000
+[    0.080078] /soc@3000000/tcon3@5730000: Fixed dependency cycle(s) with /soc@3000000/hdmi0@5520000
+[    0.080113] /soc@3000000/hdmi0@5520000: Fixed dependency cycle(s) with /soc@3000000/tcon3@5730000
+[    0.081513] /soc@3000000/twi@7084000/husb311@22/connector: Fixed dependency cycle(s) with /phy_switcher@10
+[    0.081557] /phy_switcher@10: Fixed dependency cycle(s) with /soc@3000000/twi@7084000/husb311@22/connector
+[    0.081995] Modules: 24320 pages in range for non-PLT usage
+[    0.081997] Modules: 515840 pages in range for PLT usage
+[    0.082515] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.082519] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.082523] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.082525] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.082527] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.082529] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.082532] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.082533] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.150783] raid6: neonx8   gen()  4692 MB/s
+[    0.218884] raid6: neonx4   gen()  4622 MB/s
+[    0.286960] raid6: neonx2   gen()  4412 MB/s
+[    0.355029] raid6: neonx1   gen()  3564 MB/s
+[    0.423107] raid6: int64x8  gen()  2154 MB/s
+[    0.491176] raid6: int64x4  gen()  2406 MB/s
+[    0.559251] raid6: int64x2  gen()  2092 MB/s
+[    0.627334] raid6: int64x1  gen()  1718 MB/s
+[    0.627354] raid6: using algorithm neonx8 gen() 4692 MB/s
+[    0.695393] raid6: .... xor() 3701 MB/s, rmw enabled
+[    0.695396] raid6: using neon recovery algorithm
+[    0.695726] iommu: Default domain type: Translated
+[    0.695729] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.696306] SCSI subsystem initialized
+[    0.696538] usbcore: registered new interface driver usbfs
+[    0.696589] usbcore: registered new interface driver hub
+[    0.696641] usbcore: registered new device driver usb
+[    0.696844] mc: Linux media interface: v0.10
+[    0.696899] videodev: Linux video capture interface: v2.00
+[    0.697718] Advanced Linux Sound Architecture Driver Initialized.
+[    0.698059] Bluetooth: Core ver 2.22
+[    0.698075] NET: Registered PF_BLUETOOTH protocol family
+[    0.698077] Bluetooth: HCI device and connection manager initialized
+[    0.698082] Bluetooth: HCI socket layer initialized
+[    0.698085] Bluetooth: L2CAP socket layer initialized
+[    0.698092] Bluetooth: SCO socket layer initialized
+[    0.700751] sun6i-dma 4601000.dma-controller: sunxi dma probed, driver version: 1.2.8
+[    0.701623] sunxi iommu: irq = 31
+[    0.701770] sunxi iommu: irq = 32
+[    0.702257] sunxi:axp2101-13-0036:[INFO]: AXP20x variant AXP8191 found
+[    0.705011] axp8191-temp-ctrl: Failed to locate of_node [id: 0]
+[    0.707079] sunxi:axp2101-13-0036:[INFO]: AXP20X driver loaded
+[    0.780139] vgaarb: loaded
+[    0.780398] sunxi:pwm-2527000.pwm:[INFO]: start probe
+[    0.781059] sunxi:pwm-2527000.pwm:[INFO]: pwmchip probe success
+[    0.781111] sunxi:pwm-2528000.pwm:[INFO]: start probe
+[    0.781684] sunxi:pwm-2528000.pwm:[INFO]: pwmchip probe success
+[    0.781727] sunxi:pwm-7023000.pwm:[INFO]: start probe
+[    0.782287] sunxi:pwm-7023000.pwm:[INFO]: pwmchip probe success
+[    0.782619] clocksource: Switched to clocksource arch_sys_counter
+[    0.789880] NET: Registered PF_INET protocol family
+[    0.790026] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.792111] tcp_listen_portaddr_hash hash table entries: 2048 (order: 4, 81920 bytes, linear)
+[    0.792153] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.792164] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.792434] TCP bind hash table entries: 32768 (order: 9, 2621440 bytes, linear)
+[    0.793424] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.793501] UDP hash table entries: 2048 (order: 5, 196608 bytes, linear)
+[    0.793599] UDP-Lite hash table entries: 2048 (order: 5, 196608 bytes, linear)
+[    0.793771] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.794656] sunxi_usb_udc 4100000.udc-controller: sunxi:sunxi_usb_udc UDC Inner DMA Feature - wordaddr: 1, extend: enabled
+[    0.795579] sunxi-spi-ng 2543000.spi: supply spi not found, using dummy regulator
+[    0.795676] sunxi:spi-2543000.spi:[INFO]: bus num_3 mode_1 freq_100000000
+[    0.795680] sunxi:spi-2543000.spi:[INFO]: cs num_2 mode_0
+[    0.796393] sunxi:spi-2543000.spi:[INFO]: probe success (Version 2.5.4)
+[    0.796601] Unpacking initramfs...
+[    0.799401] Initialise system trusted keyrings
+[    0.799540] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    0.799716] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.799731] ntfs: driver 2.1.32 [Flags: R/W].
+[    0.799856] fuse: init (API version 7.39)
+[    0.817242] xor: measuring software checksum speed
+[    0.817740]    8regs           :  6670 MB/sec
+[    0.818241]    32regs          :  6614 MB/sec
+[    0.818583]    arm64_neon      :  9656 MB/sec
+[    0.818585] xor: using function: arm64_neon (9656 MB/sec)
+[    0.818592] Key type asymmetric registered
+[    0.818595] Asymmetric key parser 'x509' registered
+[    0.818659] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.818820] io scheduler mq-deadline registered
+[    0.818824] io scheduler kyber registered
+[    0.820748] reg-virt-consumer reg-virt-consumer.0.auto: DMA mask not set
+[    0.820825] **********************************************************
+[    0.820829] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.820832] **                                                      **
+[    0.820835] ** regulator-virtual-consumer is only for testing and   **
+[    0.820838] ** debugging.  Do not use it in a production kernel.    **
+[    0.820842] **                                                      **
+[    0.820844] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.820847] **********************************************************
+[    0.820901] reg-virt-consumer reg-virt-consumer.1.auto: DMA mask not set
+[    0.821005] reg-virt-consumer reg-virt-consumer.2.auto: DMA mask not set
+[    0.821201] reg-virt-consumer reg-virt-consumer.3.auto: DMA mask not set
+[    0.821387] reg-virt-consumer reg-virt-consumer.4.auto: DMA mask not set
+[    0.822015] reg-virt-consumer reg-virt-consumer.5.auto: DMA mask not set
+[    0.822556] reg-virt-consumer reg-virt-consumer.6.auto: DMA mask not set
+[    0.823189] reg-virt-consumer reg-virt-consumer.7.auto: DMA mask not set
+[    0.823205] reg-virt-consumer reg-virt-consumer.8.auto: DMA mask not set
+[    0.823353] reg-virt-consumer reg-virt-consumer.9.auto: DMA mask not set
+[    0.823750] reg-virt-consumer reg-virt-consumer.10.auto: DMA mask not set
+[    0.823773] reg-virt-consumer reg-virt-consumer.11.auto: DMA mask not set
+[    0.823776] reg-virt-consumer reg-virt-consumer.12.auto: DMA mask not set
+[    0.823823] reg-virt-consumer reg-virt-consumer.13.auto: DMA mask not set
+[    0.823879] reg-virt-consumer reg-virt-consumer.14.auto: DMA mask not set
+[    0.823901] reg-virt-consumer reg-virt-consumer.15.auto: DMA mask not set
+[    0.824567] reg-virt-consumer reg-virt-consumer.16.auto: DMA mask not set
+[    0.824581] reg-virt-consumer reg-virt-consumer.17.auto: DMA mask not set
+[    0.824593] reg-virt-consumer reg-virt-consumer.18.auto: DMA mask not set
+[    0.824610] reg-virt-consumer reg-virt-consumer.19.auto: DMA mask not set
+[    0.824638] reg-virt-consumer reg-virt-consumer.20.auto: DMA mask not set
+[    0.825137] reg-virt-consumer reg-virt-consumer.21.auto: DMA mask not set
+[    0.825166] reg-virt-consumer reg-virt-consumer.23.auto: DMA mask not set
+[    0.825172] reg-virt-consumer reg-virt-consumer.22.auto: DMA mask not set
+[    0.825193] reg-virt-consumer reg-virt-consumer.24.auto: DMA mask not set
+[    0.825215] reg-virt-consumer reg-virt-consumer.25.auto: DMA mask not set
+[    0.825962] reg-virt-consumer reg-virt-consumer.26.auto: DMA mask not set
+[    0.825969] reg-virt-consumer reg-virt-consumer.28.auto: DMA mask not set
+[    0.825977] reg-virt-consumer reg-virt-consumer.27.auto: DMA mask not set
+[    0.826501] reg-virt-consumer reg-virt-consumer.29.auto: DMA mask not set
+[    0.826527] reg-virt-consumer reg-virt-consumer.30.auto: DMA mask not set
+[    0.826540] reg-virt-consumer reg-virt-consumer.31.auto: DMA mask not set
+[    0.826564] reg-virt-consumer reg-virt-consumer.32.auto: DMA mask not set
+[    0.827461] reg-virt-consumer reg-virt-consumer.33.auto: DMA mask not set
+[    0.827477] reg-virt-consumer reg-virt-consumer.34.auto: DMA mask not set
+[    0.827489] reg-virt-consumer reg-virt-consumer.35.auto: DMA mask not set
+[    0.827835] reg-virt-consumer reg-virt-consumer.36.auto: DMA mask not set
+[    0.828060] reg-virt-consumer reg-virt-consumer.37.auto: DMA mask not set
+[    0.829562] reg-virt-consumer reg-virt-consumer.38.auto: DMA mask not set
+[    0.829573] reg-virt-consumer reg-virt-consumer.39.auto: DMA mask not set
+[    0.829742] reg-virt-consumer reg-virt-consumer.39.auto: supply dc1sw2 not found, using dummy regulator
+[    0.829778] reg-virt-consumer reg-virt-consumer.38.auto: supply dc1sw1 not found, using dummy regulator
+[    0.838396] loop: module loaded
+[    0.838773] zram: Added device: zram0
+[    0.840929] usbcore: registered new interface driver asix
+[    0.840960] usbcore: registered new interface driver ax88179_178a
+[    0.840982] usbcore: registered new interface driver cdc_ether
+[    0.841007] usbcore: registered new interface driver net1080
+[    0.841028] usbcore: registered new interface driver cdc_subset
+[    0.841052] usbcore: registered new interface driver zaurus
+[    0.841075] usbcore: registered new interface driver cdc_ncm
+[    0.841696] usbcore: registered new interface driver cdc_acm
+[    0.841699] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    0.841828] usbcore: registered new interface driver uas
+[    0.841853] usbcore: registered new interface driver usb-storage
+[    0.841875] usbcore: registered new interface driver ums-alauda
+[    0.841895] usbcore: registered new interface driver ums-cypress
+[    0.841915] usbcore: registered new interface driver ums-datafab
+[    0.841936] usbcore: registered new interface driver ums_eneub6250
+[    0.841957] usbcore: registered new interface driver ums-freecom
+[    0.841977] usbcore: registered new interface driver ums-isd200
+[    0.842000] usbcore: registered new interface driver ums-jumpshot
+[    0.842021] usbcore: registered new interface driver ums-karma
+[    0.842048] usbcore: registered new interface driver ums-onetouch
+[    0.842069] usbcore: registered new interface driver ums-realtek
+[    0.842089] usbcore: registered new interface driver ums-sddr09
+[    0.842109] usbcore: registered new interface driver ums-sddr55
+[    0.842130] usbcore: registered new interface driver ums-usbat
+[    0.842179] usbcore: registered new interface driver option
+[    0.842191] usbserial: USB Serial support registered for GSM modem (1-port)
+[    0.842994] sunxi:pin-7025000.pinctrl:[INFO]: Auto power withstand voltage configuration detected, automatically exit!
+[    0.843101] i2c_dev: i2c /dev entries driver
+[    0.843460] IR NEC protocol handler initialized
+[    0.843463] IR RC5(x/sz) protocol handler initialized
+[    0.845093] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.845181] usbcore: registered new interface driver usbhid
+[    0.845183] usbhid: USB HID core driver
+[    0.845737] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    0.846279] usbcore: registered new interface driver snd-usb-audio
+[    0.846488] netem: version 1.3
+[    0.846491] u32 classifier
+[    0.846493]     input device check on
+[    0.846494]     Actions configured
+[    0.846594] gre: GRE over IPv4 demultiplexor driver
+[    0.846596] IPv4 over IPsec tunneling driver
+[    0.846972] Initializing XFRM netlink socket
+[    0.846985] IPsec XFRM device driver
+[    0.847023] NET: Registered PF_INET6 protocol family
+[    0.847765] Segment Routing with IPv6
+[    0.847784] In-situ OAM (IOAM) with IPv6
+[    0.847829] mip6: Mobile IPv6
+[    0.848158] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.848670] NET: Registered PF_PACKET protocol family
+[    0.848677] NET: Registered PF_KEY protocol family
+[    0.848690] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    0.848713] l2tp_core: L2TP core driver, V2.0
+[    0.848715] 8021q: 802.1Q VLAN Support v1.8
+[    0.849477] uart-ng 2500000.uart: supply uart not found, using dummy regulator
+[    0.849577] sunxi:uart-ng-2500000.uart:[INFO]: cannot get the TX DMA channel!
+[    0.849580] sunxi:uart-ng-2500000.uart:[INFO]: cannot get the RX DMA channel!
+[    0.849642] sunxi:uart-ng:[INFO]: sunxi uart-ng driver version: 1.1.28
+[    0.849757] 2500000.uart: ttyS0 at MMIO 0x2500000 (irq = 64, base_baud = 1500000) is a SUNXI
+[    0.849769] sunxi:uart-ng-2500000.uart:[INFO]: console setup baud 115200 parity n bits 8, flow n
+[    0.849783] printk: legacy console [ttyS0] enabled
+[    0.850325] uart-ng 2501000.uart: supply uart not found, using dummy regulator
+[    0.850423] sunxi:uart-ng-2501000.uart:[INFO]: cannot get the TX DMA channel!
+[    0.850426] sunxi:uart-ng-2501000.uart:[INFO]: cannot get the RX DMA channel!
+[    0.850595] 2501000.uart: ttyS1 at MMIO 0x2501000 (irq = 65, base_baud = 1500000) is a SUNXI
+[    0.851124] uart-ng 2502000.uart: supply uart not found, using dummy regulator
+[    0.851214] sunxi:uart-ng-2502000.uart:[INFO]: cannot get the TX DMA channel!
+[    0.851218] sunxi:uart-ng-2502000.uart:[INFO]: cannot get the RX DMA channel!
+[    0.851406] 2502000.uart: ttyS2 at MMIO 0x2502000 (irq = 66, base_baud = 1500000) is a SUNXI
+[    0.851829]  Saving SoC boot-reason: OTHERS
+[    0.852460] sunxi-rtc 7090000.rtc: registered as rtc0
+[    0.852500] sunxi-rtc 7090000.rtc: setting system clock to 2026-10-29T13:50:31 UTC (1793281831)
+[    0.852516] sunxi-rtc 7090000.rtc: sunxi rtc probed
+[    0.853451] NSI_PMU 2020000.nsi-controller: Get support-ecc failed
+[    0.854130] sunxi-wdt 2050000.watchdog: Watchdog enabled (timeout=16 sec, nowayout=0)
+[    0.854767] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: SD/MMC/SDIO Host Controller Driver(v5.59 2025-01-21 15:50  -- v5.67 2026-01-06 16:04)
+[    0.854960] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: ctl-spec-caps 328
+[    0.855030] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vmmc regulator found
+[    0.855032] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vqmmc regulator found
+[    0.855034] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vdmmc regulator found
+[    0.855036] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vd33sw regulator found
+[    0.855038] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vd18sw regulator found
+[    0.855040] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vq33sw regulator found
+[    0.855041] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: No vq18sw regulator found
+[    0.855042] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: manual set ocr
+[    0.855052] sunxi:sunxi_mmc_host-4022000.sdmmc:[WARN]: Cann't get uart0 pinstate,check if needed
+[    0.855054] sunxi:sunxi_mmc_host-4022000.sdmmc:[WARN]: Cann't get pin bias hs pinstate,check if needed
+[    0.855454] sunxi-mmc 4022000.sdmmc: sunxi:sunxi_mmc_host***ctl-cmdq-md*** 20
+[    0.857754] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: cq_host:ffffff80c22fc880, mmc:ffffff80c227a000, host:ffffff80c227a600
+[    0.857761] mmc0: CQHCI version 0.00
+[    0.857846] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.870385] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.883119] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: detmode:alway in(non removable)
+[    0.883595] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: SD/MMC/SDIO Host Controller Driver(v5.59 2025-01-21 15:50  -- v5.67 2026-01-06 16:04)
+[    0.883823] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: ctl-spec-caps 428
+[    0.883905] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.884961] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: No vqmmc regulator found
+[    0.884966] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: No vdmmc regulator found
+[    0.885684] sunxi-mmc 4020000.sdmmc: Got CD GPIO
+[    0.885725] sunxi-mmc 4020000.sdmmc: sunxi:sunxi_mmc_hostcd-set-debounce is 0x1
+[    0.885735] sunxi-mmc 4020000.sdmmc: sunxi:sunxi_mmc_hostexecute tuning in kernel, retune_period=3600
+[    0.885986] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.886012] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: no vqmmc,Check if there is regulator
+[    0.887044] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.888371] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm OD pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.889245] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.889273] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.889304] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000080
+[    0.889327] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.890137] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.890154] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.890175] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000282
+[    0.890198] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.891010] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.891028] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.891049] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000484
+[    0.891072] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.891883] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.891899] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.891919] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000686
+[    0.891942] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.892752] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.892768] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.892789] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000888
+[    0.892812] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.893621] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.893637] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.893657] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000a8a
+[    0.893681] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.894491] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.894507] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.894527] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000c8c
+[    0.894550] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.895363] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.895382] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.895403] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00000e8e
+[    0.895427] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.896237] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.896253] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.896274] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001090
+[    0.896297] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.897107] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.897123] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.897143] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001292
+[    0.897166] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.897976] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.897992] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.898012] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001494
+[    0.898036] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.898570] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.898847] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.898865] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.898886] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001696
+[    0.898909] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.899719] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.899735] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.899755] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001898
+[    0.899778] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.900588] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.900604] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.900624] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001a9a
+[    0.900648] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.901457] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.901473] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.901493] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001c9c
+[    0.901517] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.902326] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.902342] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.902362] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00001e9e
+[    0.902386] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.903198] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.903216] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.903237] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000020a0
+[    0.903260] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.904070] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.904086] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.904106] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000022a2
+[    0.904129] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.904938] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.904955] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.904975] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000024a4
+[    0.904998] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.905807] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.905823] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.905844] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000026a6
+[    0.905868] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.906698] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.906719] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.906742] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000028a8
+[    0.906764] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.907573] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.907590] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.907610] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00002aaa
+[    0.907634] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.908443] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.908459] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.908479] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00002cac
+[    0.908503] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.909313] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.909329] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.909349] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00002eae
+[    0.909372] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.910182] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.910197] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.910218] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000030b0
+[    0.910241] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.911052] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.911070] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.911091] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000032b2
+[    0.911115] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.911678] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.911758] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: detmode:gpio irq
+[    0.911926] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.911944] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.911965] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000034b4
+[    0.911988] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.912104] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: SD/MMC/SDIO Host Controller Driver(v5.59 2025-01-21 15:50  -- v5.67 2026-01-06 16:04)
+[    0.912325] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: ctl-spec-caps 428
+[    0.912398] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vmmc regulator found
+[    0.912401] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vqmmc regulator found
+[    0.912402] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vdmmc regulator found
+[    0.912404] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vd33sw regulator found
+[    0.912406] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vd18sw regulator found
+[    0.912407] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vq33sw regulator found
+[    0.912409] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: No vq18sw regulator found
+[    0.912411] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: manual set ocr
+[    0.912421] sunxi:sunxi_mmc_host-4021000.sdmmc:[WARN]: Cann't get uart0 pinstate,check if needed
+[    0.912424] sunxi:sunxi_mmc_host-4021000.sdmmc:[WARN]: Cann't get pin bias hs pinstate,check if needed
+[    0.912798] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.912815] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.912837] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000036b6
+[    0.912860] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.912979] sunxi-mmc 4021000.sdmmc: sunxi:sunxi_mmc_hostexecute tuning in kernel, retune_period=3600
+[    0.913387] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.913670] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.913690] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.913712] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x000038b8
+[    0.913736] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.914546] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.914563] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.914583] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00003aba
+[    0.914607] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.914669] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.915419] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.915437] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.915459] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00003cbc
+[    0.915482] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.916293] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.916328] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.916349] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: RETRY: REG_SAMP_DL: 0x00003ebe
+[    0.916373] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: *****retry:re-send cmd*****
+[    0.916958] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.917181] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: smc 0 p2 err, cmd 1, RTO !!
+[    0.917199] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: retry:start
+[    0.917220] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sunxi v4p5x/v4p6x retry give up!
+[    0.917224] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: retry:set phase failed or over retry times
+[    0.917243] sunxi:sunxi_mmc_host-4022000.sdmmc:[ERR]: retry:give up
+[    0.917261] sunxi:sunxi_mmc_host-4022000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    0.918564] mmc0: Failed to initialize a non-removable card
+[    0.919909] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.925967] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.938747] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: detmode:manually by software
+[    0.939131] sunxi-ufs-pltfm 4520000.ufs: Sunxi ufs driver version 0.0.18 2025.5.16 15:16
+[    0.939715] sunxi-ufs-pltfm 4520000.ufs: freq-table-hz property not specified
+[    0.939722] sunxi-ufs-pltfm 4520000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.939729] sunxi-ufs-pltfm 4520000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+[    0.939807] sunxi-ufs-pltfm 4520000.ufs: ufshcd_populate_vreg: unable to find vccq-max-microamp
+[    0.939812] sunxi-ufs-pltfm 4520000.ufs: ufshcd_populate_vreg: unable to find vccq2-max-microamp
+[    0.940064] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 52, RTO !!
+[    0.940571] sunxi-ufs-pltfm 4520000.ufs: fore use int ref 26m
+[    0.940913] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 52, RTO !!
+[    0.940934] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.941214] scsi host0: ufshcd
+[    0.944272] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.946414] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 5, RTO !!
+[    0.947247] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 5, RTO !!
+[    0.947811] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.947830] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: no vqmmc,Check if there is regulator
+[    0.948076] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 5, RTO !!
+[    0.948904] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 5, RTO !!
+[    0.948921] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm OFF vdd 0 width 1 timing LEGACY(SDR12) dt B
+[    0.956468] sunxi-ufs-pltfm 4520000.ufs: [ufs]err:evt num 12,UFS_EVT_DEV_RESET
+[    0.958066] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x817e0000, addr 0x64 value 0x4f23a162
+[    0.958605] [drm] [DSI-PANEL] panel_dsi_init start
+[    0.959004] [drm] [DSI-PANEL] dsi driver regsiter finsh
+[    0.959507] [drm] [TCON_TOP]sunxi_tcon_top_probe start
+[    0.959639] [drm] [TCON_TOP]sunxi_tcon_top_probe start
+[    0.960130] sunxi-display-engine 5000000.de: Adding to iommu group 0
+[    0.960488] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    0.961466] [drm] [SUNXI-DE] offline_mode not found, used def val
+[    0.961690] [drm] de use no display sys
+[    0.962275] sunxi-display-engine 5000000.de: register iommu fault callback for sunxi-drm, master=8
+[    0.963423] [drm] [TCON] sunxi_tcon_probe start
+[    0.963526] [drm] [SUNXI-TCON] sunxi_tcon_of_get_id 4
+[    0.963731] [drm] [TCON] sunxi_tcon_probe ret = 0
+[    0.963891] [drm] [TCON] sunxi_tcon_probe start
+[    0.963941] [drm] [SUNXI-TCON] sunxi_tcon_of_get_id 5
+[    0.964055] [drm] [TCON] sunxi_tcon_probe ret = 0
+[    0.964293] [drm] sunxi_drm_platform_probe start
+[    0.964296] [drm] sunxi_drm_match_add start
+[    0.965204] [drm] sunxi_drm_match_add finish
+[    0.965356] [Awinic] aw87xxx_pa_init:driver version: v2.14.0
+[    0.966202] sunxi-ss: ss_gcm_enable=0, hardware GCM AEAD not registered
+[    0.966707] random: crng init done
+[    0.967031] sunxi-cadence-combophy 6c00000.serdes: get usb-mode : 0
+[    0.968178] sunxi-cadence-combophy 6c00000.serdes: Sub System Version v2.0.0
+[    0.968567] sunxi:phy_sunxi_plat-6b00000.phy:[INFO]: phy provider register success
+[    0.968717] sunxi:dwc3_sunxi_plat-12.usbc2:[ERR]: couldn't get drvvbus supply
+[    0.968798] /soc@3000000/twi@7084000/husb311@22: Fixed dependency cycle(s) with /soc@3000000/usbc2@12/xhci2-controller@6a00000
+[    0.968900] /soc@3000000/usbc2@12/xhci2-controller@6a00000: Fixed dependency cycle(s) with /soc@3000000/twi@7084000/husb311@22
+[    0.969432] sunxi-cadence-combophy 6c00000.serdes: combophy0 set power ON
+[    0.969468] mmc1: host does not support reading read-only switch, assuming write-enable
+[    0.970119] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 4 timing LEGACY(SDR12) dt B
+[    0.971077] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    0.971137] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 150000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    0.971365] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: sdc set ios:clk 150000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    0.971493] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: used kernel tuning, delay = 0
+[    0.971538] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: change sample method
+[    0.971540] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: start tuning, tuning clk = 150000000  opcode=19
+[    0.971543] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: ----speed mode = 6
+[    1.011176] xhci-hcd xhci-hcd.41.auto: xHCI Host Controller
+[    1.011194] xhci-hcd xhci-hcd.41.auto: new USB bus registered, assigned bus number 1
+[    1.011382] xhci-hcd xhci-hcd.41.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0000008000000010
+[    1.011657] sunxi:dwc3_sunxi_plat-12.usbc2:[INFO]: DesignWare USB3 Allwinner Glue Layer Driver(v1.0.23 2024-11-25 14:00)
+[    1.011697] debugfs: File 'port' in directory '/' already present!
+[    1.012280] get hotplug pin for phy mux failed, hotplug may be useless!
+[    1.012286] aux_p pull external up/down pin for phy mux not found, may be useless!
+[    1.012291] aux_n pull external up/down pin for phy mux not found, may be useless!
+[    1.012623] switcher 10.phy_switcher: probe success
+[    1.014735] xhci-hcd xhci-hcd.41.auto: irq 78, io mem 0x06a00000
+[    1.014838] xhci-hcd xhci-hcd.41.auto: xHCI Host Controller
+[    1.014847] xhci-hcd xhci-hcd.41.auto: new USB bus registered, assigned bus number 2
+[    1.014856] xhci-hcd xhci-hcd.41.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[    1.014978] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    1.014984] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.014987] usb usb1: Product: xHCI Host Controller
+[    1.014990] usb usb1: Manufacturer: Linux 6.6.98-rt58-sun60iw2 xhci-hcd
+[    1.014993] usb usb1: SerialNumber: xhci-hcd.41.auto
+[    1.015690] hub 1-0:1.0: USB hub found
+[    1.015714] hub 1-0:1.0: 1 port detected
+[    1.016071] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.016144] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.06
+[    1.016158] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.016161] usb usb2: Product: xHCI Host Controller
+[    1.016164] usb usb2: Manufacturer: Linux 6.6.98-rt58-sun60iw2 xhci-hcd
+[    1.016166] usb usb2: SerialNumber: xhci-hcd.41.auto
+[    1.016921] sunxi:axp8191_temp_ctrl:[ERR]: axp8191-temp-ctrl device is not configed
+[    1.017093] axp2101-pek axp2101-pek.0: DMA mask not set
+[    1.017374] hub 2-0:1.0: USB hub found
+[    1.017395] hub 2-0:1.0: 1 port detected
+[    1.017470] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning section: 
+[    1.017472] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [0-9|10] 
+[    1.017475] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [19-63|45] 
+[    1.017478] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: 
+[    1.017480] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning result: 19 - 63,  best: 41
+[    1.017683] mmc1: new ultra high speed SDR104 SDHC card at address b36b
+[    1.018239] mmcblk1: mmc1:b36b EZSD1 29.1 GiB
+[    1.020136]  mmcblk1: p1
+[    1.021059] input: axp8191-pek as /devices/platform/soc@3000000/7083000.twi/i2c-13/13-0036/axp2101-pek.0/input/input0
+[    1.022006] sunxi:sunxi_sid:[WARN]: Fail to read 'dvfs2_ori' in dts
+[    1.023111] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023120] cpu cpu0: _opp_add: OPP not supported by regulators (408000000)
+[    1.023190] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023193] cpu cpu0: _opp_add: OPP not supported by regulators (720000000)
+[    1.023258] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023261] cpu cpu0: _opp_add: OPP not supported by regulators (792000000)
+[    1.023318] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023321] cpu cpu0: _opp_add: OPP not supported by regulators (1008000000)
+[    1.023385] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023388] cpu cpu0: _opp_add: OPP not supported by regulators (1104000000)
+[    1.023447] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023450] cpu cpu0: _opp_add: OPP not supported by regulators (1200000000)
+[    1.023506] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023508] cpu cpu0: _opp_add: OPP not supported by regulators (1296000000)
+[    1.023569] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023571] cpu cpu0: _opp_add: OPP not supported by regulators (1392000000)
+[    1.023639] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023641] cpu cpu0: _opp_add: OPP not supported by regulators (1416000000)
+[    1.023697] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023699] cpu cpu0: _opp_add: OPP not supported by regulators (1512000000)
+[    1.023761] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023763] cpu cpu0: _opp_add: OPP not supported by regulators (1608000000)
+[    1.023828] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023830] cpu cpu0: _opp_add: OPP not supported by regulators (1704000000)
+[    1.023884] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023886] cpu cpu0: _opp_add: OPP not supported by regulators (1800000000)
+[    1.023996] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.023998] cpu cpu0: _opp_add: OPP not supported by regulators (728000000)
+[    1.024152] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.024154] cpu cpu0: _opp_add: OPP not supported by regulators (1092000000)
+[    1.024258] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.024260] cpu cpu0: _opp_add: OPP not supported by regulators (1300000000)
+[    1.024413] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.024416] cpu cpu0: _opp_add: OPP not supported by regulators (1586000000)
+[    1.024917] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.024921] cpu cpu6: _opp_add: OPP not supported by regulators (408000000)
+[    1.024984] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.024986] cpu cpu6: _opp_add: OPP not supported by regulators (720000000)
+[    1.025048] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025051] cpu cpu6: _opp_add: OPP not supported by regulators (792000000)
+[    1.025105] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025108] cpu cpu6: _opp_add: OPP not supported by regulators (1008000000)
+[    1.025170] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025173] cpu cpu6: _opp_add: OPP not supported by regulators (1200000000)
+[    1.025235] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025237] cpu cpu6: _opp_add: OPP not supported by regulators (1296000000)
+[    1.025291] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025294] cpu cpu6: _opp_add: OPP not supported by regulators (1392000000)
+[    1.025355] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025357] cpu cpu6: _opp_add: OPP not supported by regulators (1512000000)
+[    1.025418] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025420] cpu cpu6: _opp_add: OPP not supported by regulators (1608000000)
+[    1.025475] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025478] cpu cpu6: _opp_add: OPP not supported by regulators (1704000000)
+[    1.025537] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025540] cpu cpu6: _opp_add: OPP not supported by regulators (1800000000)
+[    1.025600] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025603] cpu cpu6: _opp_add: OPP not supported by regulators (1896000000)
+[    1.025657] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025659] cpu cpu6: _opp_add: OPP not supported by regulators (1920000000)
+[    1.025719] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025721] cpu cpu6: _opp_add: OPP not supported by regulators (1944000000)
+[    1.025784] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025786] cpu cpu6: _opp_add: OPP not supported by regulators (1992000000)
+[    1.025889] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.025891] cpu cpu6: _opp_add: OPP not supported by regulators (728000000)
+[    1.026094] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.026097] cpu cpu6: _opp_add: OPP not supported by regulators (1300000000)
+[    1.026253] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.026256] cpu cpu6: _opp_add: OPP not supported by regulators (1586000000)
+[    1.026360] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.026363] cpu cpu6: _opp_add: OPP not supported by regulators (1690000000)
+[    1.026658] core: _opp_supported_by_regulators: OPP minuV: 0 maxuV: 0, not supported by regulator
+[    1.026663] cpu cpu6: _opp_add: OPP not supported by regulators (1976000000)
+[    1.028808] sunxi-msgbox 3004000.msgbox: sunxi:sunxi_msgboxsunxi_msgbox_probe(): sunxi msgbox start probe
+[    1.029383] sunxi-msgbox 3004000.msgbox: sunxi:sunxi_msgboxsunxi_msgbox_probe(): sunxi msgbox probe success
+[    1.029698] sunxi-rfkill soc@3000000:rfkill: module version: v1.1.12
+[    1.029709] sunxi-rfkill soc@3000000:rfkill: pinctrl_lookup_state(default) failed! return -19
+[    1.029718] sunxi-rfkill soc@3000000:rfkill: get gpio chip_en failed
+[    1.029723] sunxi-rfkill soc@3000000:rfkill: get gpio power_en failed
+[    1.029855] sunxi-rfkill soc@3000000:rfkill: wlan_busnum (1)
+[    1.031146] sunxi-rfkill soc@3000000:rfkill: wlan power[0] (axp8191-bldo5) voltage: 1800mV
+[    1.031351] sunxi-rfkill soc@3000000:rfkill: wlan power[1] (axp8191-cldo1) voltage: 1800mV
+[    1.031414] sunxi-rfkill soc@3000000:rfkill: wlan_regon gpio=385 assert=1
+[    1.031443] sunxi-rfkill soc@3000000:rfkill: wlan_hostwake gpio=384 assert=1
+[    1.031453] sunxi-rfkill soc@3000000:rfkill: wakeup source is enabled
+[    1.031477] sunxi-rfkill soc@3000000:rfkill: bt power[0] (axp8191-bldo5) voltage: 1800mV
+[    1.031622] sunxi-rfkill soc@3000000:rfkill: bt power[1] (axp8191-cldo1) voltage: 1800mV
+[    1.031631] sunxi-rfkill soc@3000000:rfkill: bt_rst gpio=386 assert=0
+[    1.031996] [ADDR_MGT] addr_mgt_probe: module version: v1.0.13
+[    1.032320] [ADDR_MGT] addr_mgt_probe: success.
+[    1.032446] amp-timestamp 8010000.amp-timestamp: A733 AMP timestamp ready: counter=350156932 freqid=24000000 (24.000 MHz)
+[    1.036595] Loading compiled-in X.509 certificates
+[    1.046203] Btrfs loaded, zoned=no, fsverity=no
+[    1.055881] sunxi:twi-2519000.twi:[INFO]: v2.8.12 probe success
+[    1.057324] sunxi:twi-251b000.twi:[INFO]: v2.8.12 probe success
+[    1.058819] sunxi:twi-251c000.twi:[INFO]: v2.8.12 probe success
+[    1.061702] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x817e0000, addr 0x64 value 0x4f23a162
+[    1.064363] switcher 10.phy_switcher: orientation:0, set sw conf UNKNOW -> UNKNOW
+[    1.064383] switcher 10.phy_switcher: orientation:0, set sw conf UNKNOW -> UNKNOW
+[    1.064448] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:0, set mux state STATE_USB -> STATE_SAFE
+[    1.064461] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:0, set mux state STATE_SAFE -> STATE_SAFE
+[    1.065804] Freeing initrd memory: 9332K
+[    1.065816] [drm] sunxi_drm_bind start
+[    1.066112] [drm] [TCON_TOP]sunxi_tcon_top_bind start
+[    1.066505] sunxi-drm soc@3000000:sunxi-drm: bound 5500000.vo0 (ops sunxi_tcon_top_component_ops)
+[    1.066516] switcher 10.phy_switcher: orientation:0, set sw conf UNKNOW -> UNKNOW
+[    1.066522] [drm] [TCON_TOP]sunxi_tcon_top_bind start
+[    1.066524] switcher 10.phy_switcher: orientation:0, set sw conf UNKNOW -> UNKNOW
+[    1.066557] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:0, set mux state STATE_SAFE -> STATE_SAFE
+[    1.066563] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:0, set mux state STATE_SAFE -> STATE_SAFE
+[    1.066564] sunxi-drm soc@3000000:sunxi-drm: bound 5510000.vo1 (ops sunxi_tcon_top_component_ops)
+[    1.066574] [drm] [SUNXI-DE] sunxi_de_bind start
+[    1.066747] sunxi-drm soc@3000000:sunxi-drm: Adding to iommu group 0
+[    1.067365] [drm] sunxi_de_bind crtc init for de 0 ok
+[    1.067392] [drm] sunxi_de_bind crtc init for de 1 ok
+[    1.067630] sunxi-drm soc@3000000:sunxi-drm: bound 5000000.de (ops sunxi_de_component_ops)
+[    1.067687] [drm] [SUNXI-TCON] sunxi_tcon_of_get_id 4
+[    1.068169] [drm] sunxi-hdmi: hdmi drv init dts done
+[    1.068855] [drm] sunxi-hdmi: hdmi drv enable resource done
+[    1.068859] [drm] sunxi-hdmi: hdmi drv init resource done
+[    1.069106] [drm] sunxi-hdmi: hdmi drv init i2c adapter finish
+[    1.069482] [drm] sunxi-hdmi: hdmi drv init cec adapter finish
+[    1.070446] [drm] sunxi-hdmi: drm hdmi connector create finish
+[    1.070490] [drm] sunxi-hdmi: hdmi devices bind done <<<<<<<<<<
+
+[    1.070498] sunxi-drm soc@3000000:sunxi-drm: bound 5520000.hdmi0 (ops sunxi_hdmi_compoent_ops)
+[    1.070994] drm_edp 5740000.edp0: supply vcc-edp not found, using dummy regulator
+[    1.071264] [drm] edp's combo-phy not setting, maybe not used!
+[    1.071311] sunxi:sunxidrm:[ERR]: [EDP_ERR]: edp_lane_rate not set manaually, set to default: 2.7G!
+[    1.071314] sunxi:sunxidrm:[ERR]: [EDP_ERR]: edp_lane_cnt not set manaually, set to default: 2!
+[    1.071416] [drm] [SUNXI-TCON] sunxi_tcon_of_get_id 5
+[    1.071449] [drm:sunxi_drm_edp_bind] *ERROR* edp's bridge driver maybe not registered yet or registered failed!
+[    1.071523] sunxi:sunxidrm:[ERR]: [EDP_ERR]: HDCP is not support for sunxi edp!
+[    1.116433] sunxi-drm soc@3000000:sunxi-drm: bound 5740000.edp0 (ops sunxi_drm_edp_component_ops)
+[    1.116450] sunxi-drm soc@3000000:sunxi-drm: bound 5730000.tcon3 (ops sunxi_tcon_component_ops)
+[    1.116459] sunxi-drm soc@3000000:sunxi-drm: bound 5731000.tcon4 (ops sunxi_tcon_component_ops)
+[    1.116534] [drm] HDMI-A-1 Not connected, start hot-plug monitoring
+[    1.116537] [drm] start HDMI-A-1 monitor monitoring, interval: 100ms
+[    1.116547] [drm:commit_init_connecting.isra.0] *ERROR* offline mode: init connecting not found sunxi_drm_offline_mode_pre_init
+[    1.116942] [drm] Initialized sunxi-drm 3.0.0 20230901 for soc@3000000:sunxi-drm on minor 0
+[    1.116950] [drm] sunxi_drm_bind ok
+[    1.117227] sunxi:pcie-6000000.pcie:[WARN]: Failed to get "power-gpios"
+[    1.117235] sunxi:pcie-6000000.pcie:[WARN]: Failed to get "reset-gpios"
+[    1.118933] sunxi-cadence-combophy 6c00000.serdes: pcie refclk INT 100M
+[    1.121121] sunxi-pcie 6000000.pcie: host bridge /soc@3000000/pcie@6000000 ranges:
+[    1.121160] sunxi-pcie 6000000.pcie:      err 0x0020000000..0x0020ffffff -> 0x0020000000
+[    1.121183] sunxi-pcie 6000000.pcie:       IO 0x0021000000..0x0021ffffff -> 0x0021000000
+[    1.121200] sunxi-pcie 6000000.pcie:      MEM 0x0022000000..0x0027ffffff -> 0x0022000000
+[    1.165306] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x817e0000, addr 0x64 value 0x4f23a162
+[    1.269446] sunxi-ufs-pltfm 4520000.ufs: Cal words efuse addr 0x60 value 0x817e0000, addr 0x64 value 0x4f23a162
+[    1.277043] switcher 10.phy_switcher: orientation:1, set sw conf UNKNOW -> NORMAL
+[    1.277168] switcher 10.phy_switcher: orientation:1, set sw conf NORMAL -> NORMAL
+[    1.277322] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:1, set mux state STATE_SAFE -> STATE_USB
+[    1.277391] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:1, set mux state STATE_USB -> STATE_USB
+[    1.278097] xhci-hcd xhci-hcd.41.auto: remove, state 1
+[    1.278125] usb usb2: USB disconnect, device number 1
+[    1.373355] sunxi-ufs-pltfm 4520000.ufs: [ufs]err:evt num 7,UFS_EVT_LINK_STARTUP_FAIL
+[    1.373379] sunxi-ufs-pltfm 4520000.ufs: link startup failed 1
+[    1.373393] sunxi-ufs-pltfm 4520000.ufs: UFS Host state=0
+[    1.373410] sunxi-ufs-pltfm 4520000.ufs: 0 outstanding reqs, tasks=0x0
+[    1.373425] sunxi-ufs-pltfm 4520000.ufs: saved_err=0x0, saved_uic_err=0x0
+[    1.373440] sunxi-ufs-pltfm 4520000.ufs: Device power mode=1, UIC link state=0
+[    1.373455] sunxi-ufs-pltfm 4520000.ufs: PM in progress=0, sys. suspended=0
+[    1.373469] sunxi-ufs-pltfm 4520000.ufs: Auto BKOPS=0, Host self-block=0
+[    1.373483] sunxi-ufs-pltfm 4520000.ufs: Clk gate=1
+[    1.373495] sunxi-ufs-pltfm 4520000.ufs: last_hibern8_exit_tstamp at 0 us, hibern8_exit_cnt=0
+[    1.373510] sunxi-ufs-pltfm 4520000.ufs: last intr at 1373250 us, last intr status=0x404
+[    1.373526] sunxi-ufs-pltfm 4520000.ufs: error handling flags=0x0, req. abort count=0
+[    1.373541] sunxi-ufs-pltfm 4520000.ufs: hba->ufs_version=0x300, Host capabilities=0x11870f1f, caps=0x80
+[    1.373559] sunxi-ufs-pltfm 4520000.ufs: quirks=0x0, dev. quirks=0x0
+[    1.373594] host_regs: 00000000: 11870f1f 00000000 00000300 00000000
+[    1.373612] host_regs: 00000010: 00000000 00000926 00000000 00000000
+[    1.373629] host_regs: 00000020: 00000000 e0000470 00000000 00000000
+[    1.373645] host_regs: 00000030: 00000008 00000001 00000000 00000000
+[    1.373662] host_regs: 00000040: 00000000 00000000 00000000 00000000
+[    1.373678] host_regs: 00000050: 00000000 00000000 00000000 00000000
+[    1.373693] host_regs: 00000060: 00000000 00000000 00000000 00000000
+[    1.373709] host_regs: 00000070: 00000000 00000000 00000000 00000000
+[    1.373725] host_regs: 00000080: 00000000 00000000 00000000 00000000
+[    1.373740] host_regs: 00000090: 00000016 00000000 00000001 00000000
+[    1.373756] sunxi-ufs-pltfm 4520000.ufs: No record of pa_err
+[    1.373770] sunxi-ufs-pltfm 4520000.ufs: No record of dl_err
+[    1.373782] sunxi-ufs-pltfm 4520000.ufs: No record of nl_err
+[    1.373795] sunxi-ufs-pltfm 4520000.ufs: No record of tl_err
+[    1.373807] sunxi-ufs-pltfm 4520000.ufs: No record of dme_err
+[    1.373819] sunxi-ufs-pltfm 4520000.ufs: No record of auto_hibern8_err
+[    1.373832] sunxi-ufs-pltfm 4520000.ufs: No record of fatal_err
+[    1.373844] sunxi-ufs-pltfm 4520000.ufs: link_startup_fail[0] = 0x1 at 1373345 us
+[    1.373862] sunxi-ufs-pltfm 4520000.ufs: link_startup_fail: total cnt=1
+[    1.373877] sunxi-ufs-pltfm 4520000.ufs: No record of resume_fail
+[    1.373889] sunxi-ufs-pltfm 4520000.ufs: No record of suspend_fail
+[    1.373901] sunxi-ufs-pltfm 4520000.ufs: No record of wlun resume_fail
+[    1.373914] sunxi-ufs-pltfm 4520000.ufs: No record of wlun suspend_fail
+[    1.373926] sunxi-ufs-pltfm 4520000.ufs: dev_reset[0] = 0x0 at 956465 us
+[    1.373944] sunxi-ufs-pltfm 4520000.ufs: dev_reset: total cnt=1
+[    1.373958] sunxi-ufs-pltfm 4520000.ufs: No record of host_reset
+[    1.373970] sunxi-ufs-pltfm 4520000.ufs: No record of task_abort
+[    1.374014] sunxi-ufs-pltfm 4520000.ufs: ufshcd_async_scan failed: 1
+[    1.374703] hub 2-0:1.0: activate --> -19
+[    1.377098] xhci-hcd xhci-hcd.41.auto: USB bus 2 deregistered
+[    1.377115] xhci-hcd xhci-hcd.41.auto: remove, state 84
+[    1.377122] usb usb1: USB disconnect, device number 1
+[    1.393577] xhci-hcd xhci-hcd.41.auto: USB bus 1 deregistered
+[    1.596118] switcher 10.phy_switcher: orientation:1, set sw conf NORMAL -> NORMAL
+[    1.596133] switcher 10.phy_switcher: orientation:1, set sw conf NORMAL -> NORMAL
+[    1.596179] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:1, set mux state STATE_USB -> STATE_USB
+[    1.596185] switcher 10.phy_switcher: conf:0x0 status:0x0 mode:1, set mux state STATE_USB -> STATE_USB
+[    3.145999] sunxi:pcie-rc-6000000.pcie:[ERR]: Speed change timeout
+[    3.146023] sunxi:pcie-rc-6000000.pcie:[INFO]: PCIe speed of Gen1
+[    3.147236] sunxi-pcie 6000000.pcie: PCI host bridge to bus 0000:00
+[    3.147267] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    3.147289] pci_bus 0000:00: root bus resource [??? 0x20000000-0x20ffffff flags 0x0]
+[    3.147313] pci_bus 0000:00: root bus resource [io  0x0000-0xffffff] (bus address [0x21000000-0x21ffffff])
+[    3.147332] pci_bus 0000:00: root bus resource [mem 0x22000000-0x27ffffff]
+[    3.147393] pci 0000:00:00.0: [1f6d:abcd] type 01 class 0x060400
+[    3.147429] pci 0000:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    3.147458] pci 0000:00:00.0: reg 0x38: [mem 0x22100000-0x2210ffff pref]
+[    3.147580] pci 0000:00:00.0: supports D1
+[    3.147593] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    3.153628] pci 0000:00:00.0: BAR 0: assigned [mem 0x22000000-0x220fffff]
+[    3.153648] pci 0000:00:00.0: BAR 6: assigned [mem 0x22100000-0x2210ffff pref]
+[    3.153654] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    3.153706] sunxi:pcie-6000000.pcie:[INFO]: driver version: 1.2.5
+[    3.154399] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.174548] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.175819] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.176714] sunxi:sound-i2s:[WARN]: 2396 snd_sunxi_dts_params_init(): clk-en-post-delay missing
+[    3.177299] sunxi:sound-mach:[WARN]: 372 asoc_simple_parse_ucfmt(): set data late to default
+[    3.177428] sunxi:sound-mach:[ERR]: 513 simple_parse_of(): simple_dai_link_of failed
+[    3.177900] sunxi:ehci_sunxi:[INFO]: sunxi-ehci: EHCI SUNXI driver
+[    3.178105] sunxi:sound-mach:[WARN]: 372 asoc_simple_parse_ucfmt(): set data late to default
+[    3.178596] sunxi:sunxi_hci:[INFO]: sunxi ehci0-controller don't init wakeup source
+[    3.178604] sunxi:ehci_sunxi:[INFO]: [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xffffffc0820f6fe0, 0x:ffffffc08270d000, irq_no:60
+[    3.178807] debugfs: Directory '2535000.i2s3_plat' with parent 'allwinner-hdmi' already present!
+[    3.179376] sunxi:ehci_sunxi:[INFO]: [sunxi-ehci0]: Not init ehci0
+[    3.180291] sunxi:ehci_sunxi:[INFO]: [sunxi-ehci1]: probe, pdev->name: 4200000.ehci1-controller, sunxi_ehci: 0xffffffc0820f7420, 0x:ffffffc08272d000, irq_no:61
+[    3.180348] sunxi-ehci 4200000.ehci1-controller: supply drvvbus not found, using dummy regulator
+[    3.182072] sunxi-ehci 4200000.ehci1-controller: supply hci not found, using dummy regulator
+[    3.182765] sunxi-ehci 4200000.ehci1-controller: EHCI Host Controller
+[    3.182822] sunxi-ehci 4200000.ehci1-controller: new USB bus registered, assigned bus number 1
+[    3.183388] sunxi-ehci 4200000.ehci1-controller: irq 97, io mem 0x04200000
+[    3.202670] sunxi-ehci 4200000.ehci1-controller: USB 2.0 started, EHCI 1.00
+[    3.203071] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    3.203083] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    3.203089] usb usb1: Product: EHCI Host Controller
+[    3.203094] usb usb1: Manufacturer: Linux 6.6.98-rt58-sun60iw2 ehci_hcd
+[    3.203099] usb usb1: SerialNumber: sunxi-ehci
+[    3.203888] hub 1-0:1.0: USB hub found
+[    3.203946] hub 1-0:1.0: 1 port detected
+[    3.205231] sunxi:ohci_sunxi:[INFO]: sunxi-ohci: OHCI SUNXI driver
+[    3.206052] sunxi:sunxi_hci:[INFO]: sunxi ohci0-controller don't init wakeup source
+[    3.206062] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xffffffc0820f7ca0
+[    3.206072] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: Not init ohci0
+[    3.206888] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci1]: probe, pdev->name: 4200400.ohci1-controller, sunxi_ohci: 0xffffffc0820f80e0
+[    3.206952] sunxi-ohci 4200400.ohci1-controller: supply drvvbus not found, using dummy regulator
+[    3.208719] sunxi-ohci 4200400.ohci1-controller: supply hci not found, using dummy regulator
+[    3.209457] sunxi-ohci 4200400.ohci1-controller: OHCI Host Controller
+[    3.209486] sunxi-ohci 4200400.ohci1-controller: new USB bus registered, assigned bus number 2
+[    3.209832] sunxi-ohci 4200400.ohci1-controller: irq 99, io mem 0x04200400
+[    3.275637] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.06
+[    3.275664] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    3.275683] usb usb2: Product: OHCI Host Controller
+[    3.275696] usb usb2: Manufacturer: Linux 6.6.98-rt58-sun60iw2 ohci_hcd
+[    3.275710] usb usb2: SerialNumber: sunxi-ohci
+[    3.276576] hub 2-0:1.0: USB hub found
+[    3.276611] hub 2-0:1.0: 1 port detected
+[    3.277532] sunxi:sunxi_usbc:[INFO]: OTG can't find bcten-gpio, use default mode.
+[    3.277720] sunxi:sunxi_usbc:[INFO]: get id is fail, -61
+[    3.278495] clk: Not disabling unused clocks
+[    3.278520] ALSA device list:
+[    3.278523]   #0: allwinner-hdmi
+[    3.282430] Freeing unused kernel memory: 5632K
+[    3.282585] Run /init as init process
+[    3.282588]   with arguments:
+[    3.282590]     /init
+[    3.282592]     splash
+[    3.282594]   with environment:
+[    3.282596]     HOME=/
+[    3.282598]     TERM=linux
+[    3.282600]     cgroup_enable=memory
+[    3.282602]     cgroup_memory=1
+[    4.290759] sunxi:sunxi_usbc:[INFO]: insmod_device_driver
+
+[    4.291158] sunxi_usb_udc 4100000.udc-controller: supply udc not found, using dummy regulator
+[    4.292068] sunxi:sunxi_usbc:[INFO]: device_chose finished 340!
+[    4.901311] EXT4-fs (mmcblk1p1): mounted filesystem 7d0b74dc-10cd-4f99-a122-888aa8b00ae8 ro with writeback data mode. Quota mode: disabled.
+[    5.365624] systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    5.365683] systemd[1]: Detected architecture arm64.
+[    5.372998] systemd[1]: Hostname set to <orangepizero3w>.
+[    6.038399] systemd[1]: Queued start job for default target graphical.target.
+[    6.083729] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    6.084561] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    6.085027] systemd[1]: Created slice user.slice - User and Session Slice.
+[    6.085145] systemd[1]: bootsplash-ask-password-console.path - Dispatch Password Requests to Console Directory Watch when bootsplash is active was skipped because of an unmet condition check (ConditionPathExists=/sys/devices/platform/bootsplash.0/enabled).
+[    6.085263] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    6.085443] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/binfmt_misc).
+[    6.085476] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+[    6.085530] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[    6.085598] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[    6.085668] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    6.085720] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    6.085761] systemd[1]: Reached target slices.target - Slice Units.
+[    6.085808] systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+[    6.085852] systemd[1]: Reached target snapd.mounts.target - Mounted snaps.
+[    6.085907] systemd[1]: Reached target swap.target - Swaps.
+[    6.085955] systemd[1]: Reached target time-set.target - System Time Set.
+[    6.086049] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[    6.087275] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[    6.087643] systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+[    6.087877] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    6.088190] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    6.088564] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[    6.088714] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    6.090448] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    6.090847] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    6.093584] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    6.095444] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    6.097363] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    6.099344] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    6.102173] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[    6.104596] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[    6.104853] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.6.98-rt58-sun60iw2/modules.devname).
+[    6.107388] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    6.111040] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[    6.111248] (-hwclock)[384]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    6.113669] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    6.122256] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    6.124659] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    6.127027] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+[    6.127365] systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+[    6.133170] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    6.133369] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    6.135537] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    6.139130] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    6.139342] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    6.141774] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    6.145908] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    6.146415] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    6.147226] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    6.147665] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    6.148271] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    6.148553] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    6.149414] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    6.149709] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    6.150771] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[    6.151067] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[    6.151841] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    6.152114] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    6.152929] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    6.153166] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    6.153782] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    6.154025] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    6.154712] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[    6.154943] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[    6.157008] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    6.158575] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    6.159309] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[    6.177476] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    6.180734] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    6.192838] EXT4-fs (mmcblk1p1): re-mounted 7d0b74dc-10cd-4f99-a122-888aa8b00ae8 r/w.
+[    6.195056] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    6.200527] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+[    6.200617] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[    6.200876] sunxi:vin:[WARN]: sensor_helper_probe: cannot get sensor0_cameravdd supply, setting it to NULL!
+[    6.200895] sunxi:vin:[WARN]: sensor_helper_probe: cannot get sensor0_iovdd supply, setting it to NULL!
+[    6.200908] sunxi:vin:[WARN]: sensor_helper_probe: cannot get sensor0_avdd supply, setting it to NULL!
+[    6.200920] sunxi:vin:[WARN]: sensor_helper_probe: cannot get sensor0_dvdd supply, setting it to NULL!
+[    6.202375] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    6.202472] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    6.223110] vin_tdm 5908000.tdm: Adding to iommu group 0
+[    6.226012] vin_scaler 5910000.scaler: Adding to iommu group 0
+[    6.226910] vin_scaler 5910800.scaler: Adding to iommu group 0
+[    6.227396] vin_scaler 5800800.vind:scaler@16: Adding to iommu group 0
+[    6.227548] sunxi:vin:[ERR]: failed to get vipp16 IRQ resource
+[    6.228058] vin_isp 5900000.isp: Adding to iommu group 0
+[    6.229436] sunxi-vin-core 5830000.vinc: Adding to iommu group 0
+[    6.230260] sunxi-vin-core 5832000.vinc: Adding to iommu group 0
+[    6.254169] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    6.261673] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[    6.269881] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    6.270303] systemd[1]: systemd-sysusers.service - Create System Users was skipped because no trigger condition checks were met.
+[    6.307074] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    6.307303] sunxi:vin:[INFO]: [ar0234_mipi]V4L2_IDENT_SENSOR = 0xa56
+[    6.307316] sunxi:vin:[INFO]: [ar0234_mipi]find the onsemi AR0234 ***********
+[    6.319821] sunxi:vin:[INFO]: vinc1 is null
+[    6.319832] sunxi:vin:[INFO]: vinc2 is null
+[    6.319835] sunxi:vin:[INFO]: vinc3 is null
+[    6.319837] sunxi:vin:[INFO]: vinc4 is null
+[    6.319839] sunxi:vin:[INFO]: vinc5 is null
+[    6.319841] sunxi:vin:[INFO]: vinc6 is null
+[    6.319842] sunxi:vin:[INFO]: vinc7 is null
+[    6.319844] sunxi:vin:[ERR]: vinc8 (device_id 8) needs sensor2 (vinc8_rear_sensor_sel = 2) but no sensor is bound to that slot, so no /dev/video8 will be created
+[    6.319849] sunxi:vin:[INFO]: vinc9 is null
+[    6.319851] sunxi:vin:[INFO]: vinc10 is null
+[    6.319853] sunxi:vin:[INFO]: vinc11 is null
+[    6.319855] sunxi:vin:[INFO]: vinc12 is null
+[    6.319857] sunxi:vin:[INFO]: vinc13 is null
+[    6.319859] sunxi:vin:[INFO]: vinc14 is null
+[    6.319861] sunxi:vin:[INFO]: vinc15 is null
+[    6.319863] sunxi:vin:[INFO]: vinc16 is null
+[    6.319865] sunxi:vin:[INFO]: vinc17 is null
+[    6.331918] g2d 5440000.g2d: Adding to iommu group 0
+[    6.333445] sunxi:g2d_sunxi:[INFO]: [G2D]: rcq version initialized.major:236
+[    6.333456] sunxi:g2d_sunxi:[INFO]: [G2D]: g2d_module_init
+[    6.341814] aicbsp_init
+[    6.341827] aicbsp_init, Driver Release Tag: aic-bsp-compatible(sdio)-20250923-003
+[    6.342509] -->aicbt_rfkill_init
+[    6.343086] <--aicbt_rfkill_init
+[    6.358764] >>> rwnx_mod_init()
+[    6.358776] rwnx 20250923-019-6.4.3.0 - - 241c091M (master)
+[    6.358778] Driver Release Tag: aic-rwnx-compatible(sdio)-20250923-019
+[    6.358781] aicbsp: aicbsp_set_subsys, subsys: AIC_WIFI, state to: 1
+[    6.358785] aicbsp: aicbsp_set_subsys, power state change to 1 dure to AIC_WIFI
+[    6.358788] aicbsp: aicbsp_platform_power_on
+[    6.358795] sunxi-rfkill soc@3000000:rfkill: bus_index: 1
+[    6.359139] aicbsp: aicbsp_platform_power_on disable MMC_CAP_UHS_DDR50 for host 00000000be9a4423
+[    6.370448] sunxi-rfkill soc@3000000:rfkill: wlan power on success
+[    6.400377] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    6.401231] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    6.420480] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 0Hz bm PP pm UP vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    6.433069] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    6.442954] systemd[1]: Mounting tmp.mount - /tmp...
+[    6.447217] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 52, RTO !!
+[    6.448084] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: smc 2 p1 err, cmd 52, RTO !!
+[    6.448127] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    6.451122] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 1 timing LEGACY(SDR12) dt B
+[    6.452008] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    6.458999] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    6.459951] systemd[1]: Mounted tmp.mount - /tmp.
+[    6.460678] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    6.463775] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 4 timing LEGACY(SDR12) dt B
+[    6.464505] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 400000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    6.464849] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 208000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    6.464867] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management (Varlink).
+[    6.464987] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 200000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    6.465028] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: used kernel tuning, delay = 0
+[    6.465035] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: change sample method
+[    6.465038] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: start tuning, tuning clk = 200000000  opcode=19
+[    6.465041] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: ----speed mode = 6
+[    6.478586] systemd[1]: Starting console-setup.service - Set console font and keymap...
+[    6.489254] systemd[1]: Starting ifupdown-pre.service - Helper to synchronize boot up for ifupdown...
+[    6.489459] systemd[1]: ldconfig.service - Rebuild Dynamic Linker Cache was skipped because no trigger condition checks were met.
+[    6.489569] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning section: 
+[    6.489573] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [0-14|15] 
+[    6.489577] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [20-61|42] 
+[    6.489579] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: 
+[    6.489581] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning result: 20 - 61,  best: 41
+[    6.491030] mmc2: new ultra high speed SDR104 SDIO card at address 390b
+[    6.491449] systemd[1]: Starting orangepi-zram-config.service - Orange Pi ZRAM config...
+[    6.492773] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats was skipped because of an unmet condition check (ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc).
+[    6.503737] systemd[1]: Finished console-setup.service - Set console font and keymap.
+[    6.506512] aicbsp: aicbsp_sdio_probe:2
+[    6.506520] aicbsp: aicbsp_sdio_probe:2, matched chip: aic8800d80
+[    6.506522] aicbsp: aicbsp_sdio_probe after replace:1
+[    6.506525] aicbsp: aicbsp_sdio_probe host max clock frequecy: 208000000
+[    6.506527] aicbsp: aicwf_sdio_reg_init
+[    6.517865] systemd[1]: Finished ifupdown-pre.service - Helper to synchronize boot up for ifupdown.
+[    6.518633] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 208000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    6.518715] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: used kernel tuning, delay = 41
+[    6.518720] aicbsp: Set SDIO Clock 200 MHz
+[    6.519334] aicbsp:sdio_f1_flag 0
+[    6.519583] aicbsp: aicbsp_8800d80_fw_init, rev id: 0x7, subrev id: 0x82, is_chip_id_h: 0
+[    6.531870] rwnx_request_firmware, name: aic8800d80/fw_patch_table_8800d80_u02.bin
+[    6.531909] rwnx_request_firmware, name: aic8800d80/aichw.conf
+[    6.531947] (NULL device *): Direct firmware load for aic8800d80/aichw.conf failed with error -2
+[    6.531953] Load aic8800d80/aichw.conf fail
+[    6.531954] aicbt_patch_info_unpack head->len:4 base_len:4 
+[    6.531956] aicbt_patch_info_unpack memcpy_len:4 
+[    6.531957] aicbt_patch_info_unpack adid_addrinf:1e602c addr_adid:201940 
+[    6.534503] rwnx_request_firmware, name: aic8800d80/fw_adid_8800d80_u02.bin
+[    6.538004] rwnx_request_firmware, name: aic8800d80/fw_patch_8800d80_u02.bin
+[    6.543790] aicbt_patch_table_load bt uart baud: 1500000, flowctrl: 1, lpm_enable: 1, tx_pwr: 28463, bt mode:5.
+[    6.654576] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    6.687087] sunxi:vin:[INFO]: camera is on, close dfs
+[    6.687199] sunxi:vin:[INFO]: camera is off, open dfs
+[    6.814419] systemd[1]: Found device dev-ttyS0.device - /dev/ttyS0.
+[    6.898530] zram0: detected capacity change from 0 to 3934656
+[    6.913753] sunxi:sun55iw3_devfreq:[INFO]: F0:400000000, F1:800000000, F2:1200000000, F3:2400000000, up:50, down:30
+[    6.927396] Adding 1967324k swap on /dev/zram0.  Priority:5 extents:1 across:1967324k SS
+[    6.947850] sunxi:VE:[INFO]: 2336 sunxi_cedar_init(): sunxi cedar version 1.1
+[    6.947966] sunxi-cedar 1c0e000.ve: Adding to iommu group 0
+[    6.948178] sunxi:VE:[INFO]: 2244 sunxi_cedar_probe(): probe ve
+[    6.948368] sunxi-cedar 1c0e000.ve: supply ve not found, using dummy regulator
+[    6.949256] sunxi-cedar soc@3000000:ve1@1c0e000: Adding to iommu group 0
+[    6.949681] sunxi:VE:[INFO]: 2247 sunxi_cedar_probe(): probe ve1
+[    6.949853] sunxi-cedar 1c10000.ve2: Adding to iommu group 0
+[    6.950290] sunxi:VE:[INFO]: 2250 sunxi_cedar_probe(): probe ve2
+[    6.950589] sunxi-cedar 1c10000.ve2: supply ve not found, using dummy regulator
+[    6.971673] sunxi-lradc 2524000.lradc: get key_debounce failed, please check whether to enable key debounce
+[    6.971856] sunxi-lradc 2524000.lradc: warn: filter_cnt not set, default value is 3
+[    6.972651] input: sunxi-keyboard as /devices/platform/soc@3000000/2524000.lradc/input/input1
+[    6.980505] zram: Added device: zram1
+[    6.997420] sunxi_gpadc: loading out-of-tree module taints kernel.
+[    6.998352] sunxi:gpadc:[INFO]: sunxi_gpadc_init(): 2325: gpadc class register success
+[    7.001433] sunxi:gpadc-2521000.gpadc:[WARN]: warn: sample rate not set
+[    7.001906] input: sunxi-gpadc0/channel0/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input2
+[    7.002473] input: sunxi-gpadc0/channel1/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input3
+[    7.003064] input: sunxi-gpadc0/channel2/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input4
+[    7.003197] input: sunxi-gpadc0/channel3/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input5
+[    7.003595] input: sunxi-gpadc0/channel4/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input6
+[    7.003864] input: sunxi-gpadc0/channel5/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input7
+[    7.004904] systemd[1]: Reached target usb-gadget.target - Hardware activated USB gadget.
+[    7.005637] input: sunxi-gpadc0/channel6/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input8
+[    7.005837] input: sunxi-gpadc0/channel7/input0 as /devices/platform/soc@3000000/2521000.gpadc/input/input9
+[    7.006537] sunxi:gpadc-2521000.gpadc:[INFO]: sunxi_gpadc probe success
+[    7.019593] sunxi:vin:[INFO]: camera is on, close dfs
+[    7.019648] sunxi:vin:[INFO]: camera is off, open dfs
+[    7.134303] deinterlace 5400000.deinterlace: Adding to iommu group 0
+[    7.134491] sunxi:deinterlace:[INFO]: DI probe
+[    7.183652] platform 2527015.pwm0: supply pwm not found, using dummy regulator
+[    7.217995] aicbsp: bt patch version: - Jul 11 2024 10:38:54 - git 73d2ce5
+[    7.234572] rwnx_request_firmware, name: aic8800d80/fmacfw_8800d80_u02.bin
+[    7.235158] systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[    7.241262] npu[1ce][1ce] vipcore, platform driver init
+[    7.241278] npu[1ce][1ce] vipcore, insmod param cpu_physical=0x0
+[    7.241282] npu[1ce][1ce] vipcore, insmod param cpu_physical=0x0
+[    7.241285] npu[1ce][1ce] vipcore, insmod param cpu_physical=0x0
+[    7.241288] npu[1ce][1ce] vipcore, insmod param cpu_physical=0x0
+[    7.241291] npu[1ce][1ce] vipcore, platform device compatible=allwinner,npu
+[    7.241562] npu[1ce][1ce] vipcore, platform driver device=0xffffff80c0de8010
+[    7.241615] npu[1ce][1ce] clock_rate: 26000000
+[    7.241714] npu[1ce][1ce] vipcore irq number is 114.
+[    7.241720] npu[1ce][1ce] npu power domains status: 0
+[    7.241740] NPU AXI CLK NULL
+[    7.241743] NPU AHB CLK NULL
+[    7.241745] NPU TZMA CLK NULL
+[    7.241778] npu[1ce][1ce] npu set_vf: 0
+[    7.241783] npu[1ce][1ce] EXTRA: 0x, SID: 0x0, max_freq: 1008000000, default_freq: 1008000000
+[    7.241937] sunxi:sunxi_sid:[WARN]: Fail to read 'dvfs2_ori' in dts
+[    7.242371] npu[1ce][1ce] current dvfs: 5, vf index: 500
+[    7.242878] npu[1ce][1ce] successed to set opp regulator
+[    7.242907] npu[1ce][1ce] Supported vf list: 
+[    7.242916] npu[1ce][1ce]     freq: 492000000, vol: 800000
+[    7.243074] npu[1ce][1ce]     freq: 852000000, vol: 800000
+[    7.243193] npu[1ce][1ce] get freq list and add opp successfully
+[    7.243394] npu[1ce][1ce] target rate: 852000000, vol: 800000, target_fscale: 100
+[    7.243401] npu[1ce][1ce] npu devfreq added
+[    7.243703] npu[1ce][1ce] successed to register cooling device
+[    7.243709] npu[1ce][1ce] enable aw vip devfreq
+[    7.243742] npu[1ce][1ce] NPU Use VF0500, use freq 852 MHz
+[    7.243878] npu[1ce][1ce] Want set pclk rate(852000000) support(852000000) real(852000000)
+[    7.243885] npu[1ce][1ce] Want set mclk rate(852000000) support(852000000) real(852000000)
+[    7.244083] npu[1ce][1ce] Get NPU Regulator Control FAIL!
+[    7.244234] npu[1ce][1ce] Want set npu vol(800000) now vol(800000)
+[    7.244257] npu[1ce][1ce] Want set pclk rate(852000000) support(852000000) real(852000000)
+[    7.244265] npu[1ce][1ce] Want set mclk rate(852000000) support(852000000) real(852000000)
+[    7.244315] npu[1ce][1ce] vipcore, device_cnt=1, core_cnt=1
+[    7.244582] npu[1ce][1ce] core_0, request irqline=114, name=vipcore_0
+[    7.244824] npu[1ce][1ce] vipcore, allocate page for video memory, size: 0x400000 bytes
+[    7.244875] npu[1ce][1ce] vipcore, heap_cnt=0, reserved video memory cpu_phy=0x42800000, vip_phy=0x42800000, size=0x400000
+[    7.244987] npu[1ce][1ce] VIPLite driver version 2.0.3.5-AW-2026-03-17
+[    7.267226] systemd[1]: Starting systemd-rfkill.service - Load/Save RF Kill Switch Status...
+[    7.290496] rd_version_val=06090101
+[    7.305308] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: sdc set ios:clk 208000000Hz bm PP pm ON vdd 21 width 4 timing UHS-SDR104 dt B
+[    7.305440] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: used kernel tuning, delay = 41
+[    7.310519] aicbsp: aicbsp_resv_mem_alloc_skb, alloc resv_mem_txdata succuss, id: 0, size: 98304
+[    7.310942] >>> rwnx_platform_init()
+[    7.310945] >>> rwnx_cfg80211_init()
+[    7.310948] rwnx_cfg80211_init sizeof(struct rwnx_hw):19736 
+[    7.311130] >>> rwnx_init_aic()
+[    7.311132] >>> rwnx_cmd_mgr_init()
+[    7.311270] tcp_ack_init 
+[    7.311274] aicwf_prealloc_txq_alloc, enter
+[    7.311275] aicwf_prealloc_txq_alloc size is diff will to be kzalloc 
+[    7.311283] aicwf_prealloc_txq_alloc txq kzalloc successful 
+[    7.311346] >>> rwnx_send_set_stack_start_req()
+[    7.311739] is 5g support = 1, vendor_info = 0x21
+[    7.311883] Firmware Version: la Jul 03 2024 15:25:18 - g21266be
+[    7.311885] >>> rwnx_platform_on()
+[    7.311888] >>> rwnx_plat_fmac_load()
+[    7.338621] aicbsp: err:<aicwf_sdio_bus_pwrctl,1267>: bus down
+[    7.369170] userconfig file path:aic8800d80/aic_userconfig_8800d80.txt 
+[    7.369256] rwnx_plat_userconfig_parsing, enable = 1
+[    7.369262] rwnx_plat_userconfig_parsing, lvl_11b_11ag_1m_2g4 = 18
+[    7.369267] rwnx_plat_userconfig_parsing, lvl_11b_11ag_2m_2g4 = 18
+[    7.369271] rwnx_plat_userconfig_parsing, lvl_11b_11ag_5m5_2g4 = 18
+[    7.369275] rwnx_plat_userconfig_parsing, lvl_11b_11ag_11m_2g4 = 18
+[    7.369280] rwnx_plat_userconfig_parsing, lvl_11b_11ag_6m_2g4 = 18
+[    7.369285] rwnx_plat_userconfig_parsing, lvl_11b_11ag_9m_2g4 = 18
+[    7.369290] rwnx_plat_userconfig_parsing, lvl_11b_11ag_12m_2g4 = 18
+[    7.369296] rwnx_plat_userconfig_parsing, lvl_11b_11ag_18m_2g4 = 18
+[    7.369301] rwnx_plat_userconfig_parsing, lvl_11b_11ag_24m_2g4 = 16
+[    7.369307] rwnx_plat_userconfig_parsing, lvl_11b_11ag_36m_2g4 = 16
+[    7.369313] rwnx_plat_userconfig_parsing, lvl_11b_11ag_48m_2g4 = 15
+[    7.369319] rwnx_plat_userconfig_parsing, lvl_11b_11ag_54m_2g4 = 15
+[    7.369326] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs0_2g4 = 18
+[    7.369333] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs1_2g4 = 18
+[    7.369340] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs2_2g4 = 18
+[    7.369348] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs3_2g4 = 18
+[    7.369356] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs4_2g4 = 16
+[    7.369363] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs5_2g4 = 16
+[    7.369371] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs6_2g4 = 15
+[    7.369380] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs7_2g4 = 15
+[    7.369390] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs8_2g4 = 14
+[    7.369399] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs9_2g4 = 14
+[    7.369408] rwnx_plat_userconfig_parsing, lvl_11ax_mcs0_2g4 = 18
+[    7.369418] rwnx_plat_userconfig_parsing, lvl_11ax_mcs1_2g4 = 18
+[    7.369427] rwnx_plat_userconfig_parsing, lvl_11ax_mcs2_2g4 = 18
+[    7.369437] rwnx_plat_userconfig_parsing, lvl_11ax_mcs3_2g4 = 18
+[    7.369447] rwnx_plat_userconfig_parsing, lvl_11ax_mcs4_2g4 = 16
+[    7.369457] rwnx_plat_userconfig_parsing, lvl_11ax_mcs5_2g4 = 16
+[    7.369468] rwnx_plat_userconfig_parsing, lvl_11ax_mcs6_2g4 = 15
+[    7.369480] rwnx_plat_userconfig_parsing, lvl_11ax_mcs7_2g4 = 15
+[    7.369492] rwnx_plat_userconfig_parsing, lvl_11ax_mcs8_2g4 = 14
+[    7.369504] rwnx_plat_userconfig_parsing, lvl_11ax_mcs9_2g4 = 14
+[    7.369517] rwnx_plat_userconfig_parsing, lvl_11ax_mcs10_2g4 = 13
+[    7.369531] rwnx_plat_userconfig_parsing, lvl_11ax_mcs11_2g4 = 13
+[    7.369554] rwnx_plat_userconfig_parsing, lvl_11a_6m_5g = 18
+[    7.369578] rwnx_plat_userconfig_parsing, lvl_11a_9m_5g = 18
+[    7.369603] rwnx_plat_userconfig_parsing, lvl_11a_12m_5g = 18
+[    7.369629] rwnx_plat_userconfig_parsing, lvl_11a_18m_5g = 18
+[    7.369656] rwnx_plat_userconfig_parsing, lvl_11a_24m_5g = 16
+[    7.369683] rwnx_plat_userconfig_parsing, lvl_11a_36m_5g = 16
+[    7.369711] rwnx_plat_userconfig_parsing, lvl_11a_48m_5g = 15
+[    7.369739] rwnx_plat_userconfig_parsing, lvl_11a_54m_5g = 15
+[    7.369769] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs0_5g = 18
+[    7.369800] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs1_5g = 18
+[    7.369830] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs2_5g = 18
+[    7.369861] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs3_5g = 18
+[    7.369892] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs4_5g = 16
+[    7.369924] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs5_5g = 16
+[    7.369957] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs6_5g = 15
+[    7.369989] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs7_5g = 15
+[    7.370022] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs8_5g = 14
+[    7.370054] rwnx_plat_userconfig_parsing, lvl_11n_11ac_mcs9_5g = 14
+[    7.370086] rwnx_plat_userconfig_parsing, lvl_11ax_mcs0_5g = 18
+[    7.370118] rwnx_plat_userconfig_parsing, lvl_11ax_mcs1_5g = 18
+[    7.370151] rwnx_plat_userconfig_parsing, lvl_11ax_mcs2_5g = 18
+[    7.370183] rwnx_plat_userconfig_parsing, lvl_11ax_mcs3_5g = 18
+[    7.370216] rwnx_plat_userconfig_parsing, lvl_11ax_mcs4_5g = 16
+[    7.370249] rwnx_plat_userconfig_parsing, lvl_11ax_mcs5_5g = 16
+[    7.370282] rwnx_plat_userconfig_parsing, lvl_11ax_mcs6_5g = 14
+[    7.370316] rwnx_plat_userconfig_parsing, lvl_11ax_mcs7_5g = 14
+[    7.370350] rwnx_plat_userconfig_parsing, lvl_11ax_mcs8_5g = 13
+[    7.370384] rwnx_plat_userconfig_parsing, lvl_11ax_mcs9_5g = 13
+[    7.370419] rwnx_plat_userconfig_parsing, lvl_11ax_mcs10_5g = 12
+[    7.370455] rwnx_plat_userconfig_parsing, lvl_11ax_mcs11_5g = 12
+[    7.370536] rwnx_plat_userconfig_parsing, lvl_adj_enable = 0
+[    7.370575] rwnx_plat_userconfig_parsing, lvl_adj_2g4_chan_1_4 = 0
+[    7.370662] rwnx_plat_userconfig_parsing, lvl_adj_2g4_chan_5_9 = 0
+[    7.370705] rwnx_plat_userconfig_parsing, lvl_adj_2g4_chan_10_13 = 0
+[    7.371381] rwnx_plat_userconfig_parsing, ofst_enable = 0
+[    7.371426] rwnx_plat_userconfig_parsing, ofst_2g4_11b_chan_1_4 = 0
+[    7.371469] rwnx_plat_userconfig_parsing, ofst_2g4_11b_chan_5_9 = 0
+[    7.371513] rwnx_plat_userconfig_parsing, ofst_2g4_11b_chan_10_13 = 0
+[    7.371558] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_highrate_chan_1_4 = 0
+[    7.371603] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_highrate_chan_5_9 = 0
+[    7.371648] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_highrate_chan_10_13 = 0
+[    7.371694] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_lowrate_chan_1_4 = 0
+[    7.371739] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_lowrate_chan_5_9 = 0
+[    7.371785] rwnx_plat_userconfig_parsing, ofst_2g4_ofdm_lowrate_chan_10_13 = 0
+[    7.371832] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_42 = 0
+[    7.371879] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_58 = 0
+[    7.371926] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_106 = 0
+[    7.371972] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_122 = 0
+[    7.372018] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_138 = 0
+[    7.372064] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_lowrate_chan_155 = 0
+[    7.372112] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_42 = 0
+[    7.372159] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_58 = 0
+[    7.372207] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_106 = 0
+[    7.372256] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_122 = 0
+[    7.372306] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_138 = 0
+[    7.372355] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_highrate_chan_155 = 0
+[    7.372405] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_42 = 0
+[    7.372454] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_58 = 0
+[    7.372505] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_106 = 0
+[    7.372556] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_122 = 0
+[    7.372607] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_138 = 0
+[    7.372659] rwnx_plat_userconfig_parsing, ofst_5g_ofdm_midrate_chan_155 = 0
+[    7.372754] rwnx_plat_userconfig_parsing, xtal_enable = 0
+[    7.372803] rwnx_plat_userconfig_parsing, xtal_cap = 24
+[    7.372855] rwnx_plat_userconfig_parsing, xtal_cap_fine = 31
+[    7.372870] >>> rwnx_send_txpwr_lvl_v3_req()
+[    7.373183] >>> rwnx_send_txpwr_lvl_adj_req()
+[    7.373187] >>> rwnx_msg_free()
+[    7.373189] >>> rwnx_send_txpwr_ofst2x_req()
+[    7.373192] rwnx_send_txpwr_ofst2x_req:Do not use txpwr_ofst2x
+[    7.373194] >>> rwnx_msg_free()
+[    7.373196] >>> rwnx_send_rf_calib_req()
+[    7.418519] zram1: detected capacity change from 0 to 102400
+[    7.519721] sunxi-rfkill soc@3000000:rfkill: block state already is 1
+[    7.563183] aicbt_set_power: start_block=1
+[    7.563216] aicbsp: aicbsp_set_subsys, subsys: AIC_BLUETOOTH, state to: 0
+[    7.563229] aicbsp: aicbsp_set_subsys, power state no need to change, current: 1
+[    7.563239] aicbt_set_power: end_block=1
+[    7.564195] systemd[1]: Started systemd-rfkill.service - Load/Save RF Kill Switch Status.
+[    7.666489] [sunxi bxm]SysDevInit start!
+[    7.666507] pvrsrvkm 1800000.gpu: sunxi_platform_init start
+[    7.666682] pvrsrvkm 1800000.gpu: warning: default clk_rate is NOT set in DTS, set it to default:600000000
+[    7.666690] pvrsrvkm 1800000.gpu: sunxi_parse_dts clk_rate:600000000
+[    7.667720] pvrsrvkm 1800000.gpu: succeed to get gpu regulator, default volt value:800000
+[    7.668121] sunxi:sunxi_sid:[WARN]: Fail to read 'dvfs2_ori' in dts
+[    7.668559] pvrsrvkm 1800000.gpu: get dvfs_code:0x5
+[    7.668579] pvrsrvkm 1800000.gpu: get dvfs_value:0x0500
+[    7.668588] pvrsrvkm 1800000.gpu: get opp:(400000000 hz, 800000 uv)
+[    7.668597] pvrsrvkm 1800000.gpu: get opp:(600000000 hz, 800000 uv)
+[    7.668603] pvrsrvkm 1800000.gpu: get opp:(800000000 hz, 800000 uv)
+[    7.668609] pvrsrvkm 1800000.gpu: get opp:(1008000000 hz, 880000 uv)
+[    7.668613] pvrsrvkm 1800000.gpu: opp count:4
+[    7.668616] pvrsrvkm 1800000.gpu: change default clk_rate to max opp freq:1008000000 volt:880000
+[    7.668621] pvrsrvkm 1800000.gpu: sunxi_parse_dts finished
+[    7.671910] pvrsrvkm 1800000.gpu: sunxiSetVoltage:880000
+[    7.672065] pvrsrvkm 1800000.gpu: sunxi_set_device_clk_rate:1008000000
+[    7.672111] pvrsrvkm 1800000.gpu: sunxi_platform_init end
+[    7.672118] [sunxi bxm]SysDevInit end!
+[    7.672170] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:1 1
+[    7.672174] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[    7.672178] PVR_K:  467: Read BVNC 36.56.104.183 from HW device registers
+[    7.672181] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:1 1
+[    7.672183] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[    7.672204] PVR_K:  467: RGX Device registered BVNC 36.56.104.183 with 1 core in the system
+[    7.677099] [drm] Initialized pvr 24.2.6603887 20170530 for 1800000.gpu on minor 1
+[    7.680380] systemd[1]: Finished orangepi-zram-config.service - Orange Pi ZRAM config.
+[    7.703574] systemd[1]: Starting orangepi-ramlog.service - Orange Pi memory supported logging...
+[    7.722051] systemd[1]: bootsplash-ask-password-console.path - Dispatch Password Requests to Console Directory Watch when bootsplash is active was skipped because of an unmet condition check (ConditionPathExists=/sys/devices/platform/bootsplash.0/enabled).
+[    7.722194] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/binfmt_misc).
+[    7.726264] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[    7.726715] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.6.98-rt58-sun60iw2/modules.devname).
+[    7.727038] systemd[1]: ldconfig.service - Rebuild Dynamic Linker Cache was skipped because no trigger condition checks were met.
+[    7.730888] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[    7.733022] (-hwclock)[688]: fake-hwclock-load.service: Referenced but unset environment variable evaluates to an empty string: FORCE
+[    7.735613] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    7.740290] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+[    7.740998] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats was skipped because of an unmet condition check (ConditionPathIsMountPoint=/proc/sys/fs/binfmt_misc).
+[    7.741511] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+[    7.741720] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.742068] systemd[1]: systemd-sysusers.service - Create System Users was skipped because no trigger condition checks were met.
+[    7.742194] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.742248] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    7.743889] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[    7.744660] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[    7.746222] EXT4-fs (zram1): mounted filesystem 3b85231e-1a38-49ee-ae87-698bc8600d3e r/w without journal. Quota mode: disabled.
+[    7.746776] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    7.747424] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    7.758550] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    7.759241] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    7.759988] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[    7.763000] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[    7.763540] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[    7.764397] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[    8.311186] get macaddr: 24:f8:e3:17:ff:b6
+[    8.311197] >>> rwnx_send_reset()
+[    8.311887] >>> rwnx_send_version_req()
+[    8.312035] >>> rwnx_set_vers()
+[    8.312042] >>> rwnx_send_me_config_req()
+[    8.312046] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[    8.312363] >>> rwnx_send_me_chan_config_req()
+[    8.312660] >>> rwnx_send_me_chan_config_req()
+[    8.312825] >>> rwnx_dbgfs_register()
+[    8.312883] rwnx_interface_add: wlan%d, 2, 10
+[    8.312923] interface add:24 f8 e3 17 ff b6
+[    8.316780] ieee80211 phy0: New interface create wlan0
+[    8.316786] aic_ipc_setting, enter
+[    8.316789] set_channel_access_req:edca[]= 0 138542 0 0
+               vif_idx: 0, retry_cnt: 1e, rts_en: 0, long_nav_en: 0, cfe_en: 0, rc_retry_cnt: 2:2:7, ccademod_th = 0 remove_1m2m = 1
+[    8.327137] [BT_LPM] bluesleep_init: BlueSleep Mode Driver Ver 1.3.3
+[    8.327152] [BT_LPM] bluesleep_init: Driver Release Tag: aic-btlpm-20220429-012
+[    8.327462] [BT_LPM] bluesleep_probe: bt_hostwake gpio=388 assert=1
+
+[    8.327501] [BT_LPM] bluesleep_probe: wakeup source is disabled!
+
+[    8.327516] [BT_LPM] bluesleep_probe: bt_wake gpio=387 assert=1
+
+[    8.327590] [BT_LPM] bluesleep_probe: uart_index (1)
+
+[    8.331475] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    8.371487] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    8.426218] systemd[1]: Finished orangepi-ramlog.service - Orange Pi memory supported logging.
+[    8.438785] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    8.505280] systemd-journald[753]: Collecting audit messages is disabled.
+[    8.536570] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    8.537734] systemd[1]: apparmor.service - Load AppArmor profiles was skipped because of an unmet condition check (ConditionSecurity=apparmor).
+[    8.587692] systemd[1]: Starting networking.service - Raise network interfaces...
+[    8.587978] systemd[1]: snapd.apparmor.service - Load AppArmor profiles managed internally by snapd was skipped because of an unmet condition check (ConditionSecurity=apparmor).
+[    8.730157] systemd[1]: Started systemd-journald.service - Journal Service.
+[    8.787675] systemd-journald[753]: Received client request to flush runtime journal.
+[   10.387158] sunxi:sunxi_usbc:[INFO]: rmmod_device_driver
+
+[   10.387430] sunxi:sunxi_usbc:[INFO]: insmod_host_driver
+
+[   10.387435] sunxi:ehci_sunxi:[INFO]: [ehci0-controller]: sunxi_usb_enable_ehci
+[   10.387439] sunxi:ehci_sunxi:[INFO]: [sunxi-ehci0]: probe, pdev->name: 4101000.ehci0-controller, sunxi_ehci: 0xffffffc0820f6fe0, 0x:ffffffc08270d000, irq_no:60
+[   10.387503] sunxi-ehci 4101000.ehci0-controller: supply drvvbus not found, using dummy regulator
+[   10.387724] sunxi-ehci 4101000.ehci0-controller: supply hci not found, using dummy regulator
+[   10.387813] sunxi-ehci 4101000.ehci0-controller: EHCI Host Controller
+[   10.387831] sunxi-ehci 4101000.ehci0-controller: new USB bus registered, assigned bus number 3
+[   10.388167] sunxi-ehci 4101000.ehci0-controller: irq 96, io mem 0x04101000
+[   10.402657] sunxi-ehci 4101000.ehci0-controller: USB 2.0 started, EHCI 1.00
+[   10.402837] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[   10.402847] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   10.402852] usb usb3: Product: EHCI Host Controller
+[   10.402855] usb usb3: Manufacturer: Linux 6.6.98-rt58-sun60iw2 ehci_hcd
+[   10.402859] usb usb3: SerialNumber: sunxi-ehci
+[   10.403395] hub 3-0:1.0: USB hub found
+[   10.403418] hub 3-0:1.0: 1 port detected
+[   10.403665] sunxi:ohci_sunxi:[INFO]: [ohci0-controller]: sunxi_usb_enable_ohci
+[   10.403668] sunxi:ohci_sunxi:[INFO]: [sunxi-ohci0]: probe, pdev->name: 4101400.ohci0-controller, sunxi_ohci: 0xffffffc0820f7ca0
+[   10.403705] sunxi-ohci 4101400.ohci0-controller: supply drvvbus not found, using dummy regulator
+[   10.403802] sunxi-ohci 4101400.ohci0-controller: supply hci not found, using dummy regulator
+[   10.403864] sunxi-ohci 4101400.ohci0-controller: OHCI Host Controller
+[   10.403873] sunxi-ohci 4101400.ohci0-controller: new USB bus registered, assigned bus number 4
+[   10.403912] debugfs: Directory 'sunxi-ohci' with parent 'ohci' already present!
+[   10.404088] sunxi-ohci 4101400.ohci0-controller: irq 98, io mem 0x04101400
+[   10.466873] usb usb4: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.06
+[   10.466890] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   10.466895] usb usb4: Product: OHCI Host Controller
+[   10.466899] usb usb4: Manufacturer: Linux 6.6.98-rt58-sun60iw2 ohci_hcd
+[   10.466902] usb usb4: SerialNumber: sunxi-ohci
+[   10.467466] hub 4-0:1.0: USB hub found
+[   10.467495] hub 4-0:1.0: 1 port detected
+[   10.468929] [BT_LPM] bluesleep_write_proc_btwrite: lpm disabled, direct set ext_wake to 1
+
+[   10.535098] Bluetooth: HCI UART driver ver 2.3
+[   10.535116] Bluetooth: HCI UART protocol H4 registered
+[   10.535119] Bluetooth: HCI UART protocol BCSP registered
+[   11.557791] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   11.557806] Bluetooth: BNEP filters: protocol multicast
+[   11.557854] Bluetooth: BNEP socket layer initialized
+[   11.562140] Bluetooth: MGMT ver 1.22
+[   11.732924] loop0: detected capacity change from 0 to 8
+[   12.060122] sunxi:gpadc-2521000.gpadc:[INFO]: runtime suspend finish
+[   16.268088] >>> rwnx_open()
+[   16.268099] >>> rwnx_send_start()
+[   16.268909] >>> rwnx_send_coex_req()
+[   16.269026] rwnx_open rwnx_vif->drv_flags:4
+[   16.269029] >>> rwnx_send_add_if()
+[   16.505947] rwnx_virtual_interface_add: 10, p2p-dev-wlan0
+[   16.505967] rwnx_virtual_interface_add, ifname=p2p-dev-wlan0, wdev=0000000081ef709d, vif_idx=1
+[   16.505975] p2p dev addr=24 f8 e3 17 ff b7
+[   16.518241] P2P interface started
+[   16.545338] >>> rwnx_cfg80211_scan()
+[   16.545358] >>> rwnx_send_scanu_req()
+[   17.730393] pipewire[1648]: memfd_create() called without MFD_EXEC or MFD_NOEXEC_SEAL set
+[   18.091706] >>> rwnx_rx_scanu_start_cfm()
+[   18.109779] [drm] sunxi-hdmi: hdmi drv audio set info done
+[   18.109798] [drm] sunxi-hdmi: dw audio unset when hdmi_on(0) audio_on(0)
+[   18.109802] [drm] sunxi-hdmi: hdmi drv audio set enable done
+[   18.135074] >>> rwnx_cfg80211_connect()
+[   18.135094] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_DISCONNECTED --> RWNX_DRV_STATUS_CONNECTING 
+[   18.135105] >>> rwnx_send_sm_connect_req()
+[   18.135110] rwnx_send_sm_connect_req drv_vif_index:0 connect to OpenWrt(7) channel:5180 auth_type:0
+[   18.156139] [drm] sunxi-hdmi: hdmi drv audio set disable done
+[   18.213945] [drm] sunxi-hdmi: hdmi drv audio set info done
+[   18.213960] [drm] sunxi-hdmi: dw audio unset when hdmi_on(0) audio_on(0)
+[   18.213964] [drm] sunxi-hdmi: hdmi drv audio set enable done
+[   18.214961] [drm] sunxi-hdmi: hdmi drv audio set disable done
+[   18.256163] sunxi:vin:[INFO]: camera is on, close dfs
+[   18.256257] sunxi:vin:[INFO]: camera is off, open dfs
+[   18.261145] Bluetooth: RFCOMM TTY layer initialized
+[   18.261178] Bluetooth: RFCOMM socket layer initialized
+[   18.261207] Bluetooth: RFCOMM ver 1.11
+[   18.276450] sunxi:vin:[INFO]: camera is on, close dfs
+[   18.276544] sunxi:vin:[INFO]: camera is off, open dfs
+[   18.344060] [drm] sunxi-hdmi: hdmi drv audio set disable done
+[   18.432104] [drm] sunxi-hdmi: hdmi drv audio set disable done
+[   18.459463] [drm] sunxi-hdmi: hdmi drv audio set disable done
+[   18.535516] >>> rwnx_rx_sm_connect_ind()
+[   18.535546] rwnx_rx_sm_connect_ind ind->roamed:0 ind->status_code:0 rwnx_vif->drv_conn_state:2
+[   18.535564] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTING --> RWNX_DRV_STATUS_CONNECTED 
+[   18.535572] rwnx_rx_sm_connect_ind cfg80211_connect_result pass, rwnx_vif->drv_conn_state:3
+[   18.535625] >>> rwnx_send_me_chan_config_req()
+[   18.557243] need cfm ethertype:    8e88,user_idx=1, skb=000000005957c28b
+[   18.557786] sdio_host_tx_cfm_handler:used_idx=0, 0x000000008db76fef, status=9
+[   18.565619] need cfm ethertype:    8e88,user_idx=2, skb=00000000b55a0b46
+[   18.565824] >>> rwnx_cfg80211_add_key()
+[   18.565837] >>> rwnx_send_key_add()
+[   18.565842] rwnx_send_key_add: sta_idx:0 key_idx:0 inst_nbr:0 cipher:2 key_len:16
+[   18.566106] sdio_host_tx_cfm_handler:used_idx=1, 0x000000008db76fef, status=9
+[   18.566349] >>> rwnx_cfg80211_add_key()
+[   18.566355] >>> rwnx_send_key_add()
+[   18.566358] rwnx_send_key_add: sta_idx:255 key_idx:2 inst_nbr:0 cipher:2 key_len:16
+[   18.567075] >>> rwnx_send_cfg_rssi_req()
+[   18.567936] >>> rwnx_send_me_set_control_port_req()
+[   19.048783] reord_init_sta:24:f8:e3:17:ff:b6
+[   19.778654] PVR_K:  1240: RGX Firmware image 'rgx.fw.36.56.104.183' loaded
+[   19.784786] PVR_K:  1240: Shader binary image 'rgx.sh.36.56.104.183' loaded
+[   19.785222] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:0 1
+[   19.785290] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[   19.785735] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:1 1
+[   19.785737] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[   19.785766] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:0 1
+[   19.785839] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[   19.785842] pvrsrvkm 1800000.gpu: sunxiPrePowerState ePwrFlags:1 current power status:1 1
+[   19.785844] pvrsrvkm 1800000.gpu: sunxiPostPowerState ePwrFlags:1 current power status:1 1
+[   20.591960] paired=fac04, should=fac04
+[   20.591979] >>> rwnx_send_arpoffload_en_req()
+[   20.592002] >>> cmd_mgr_task_process()
+[   20.617750] >>> rwnx_rx_me_tx_credits_update_ind()
+[   20.826435] >>> rwnx_rx_me_tx_credits_update_ind()
+[   22.391395] sunxi:vin:[INFO]: camera is on, close dfs
+[   22.391453] sunxi:vin:[INFO]: camera is off, open dfs
+[   25.097732] sunxi:gpadc-2521000.gpadc:[INFO]: runtime resume finish
+[   30.880479] sunxi:gpadc-2521000.gpadc:[INFO]: runtime suspend finish
+[   33.544704] axp8191-bldo2: disabling
+[   33.545494] axp8191-dldo2: disabling
+[   33.546264] axp8191-eldo2: disabling
+[  149.292799] configfs-gadget.codex_zero3w_usbdiag gadget.1: HOST MAC 02:73:33:97:b2:02
+[  149.292808] configfs-gadget.codex_zero3w_usbdiag gadget.1: MAC 02:73:33:97:b2:01
+[  343.744140] sched: RT throttling activated
+[  343.750624] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.754604] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.758602] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.758729] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.762602] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.766602] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.770604] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.774602] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.778603] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[  343.782602] NOHZ tick-stop error: local softirq work is pending, handler #80!!!
+[ 1073.266382] sunxi:gpadc-2521000.gpadc:[INFO]: runtime resume finish
+[ 1079.516655] sunxi:gpadc-2521000.gpadc:[INFO]: runtime suspend finish
+[ 3709.588444] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: start tuning, tuning clk = 200000000  opcode=19
+[ 3709.588462] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: ----speed mode = 6
+[ 3709.606661] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[ 3709.638155] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[ 3709.652476] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[ 3709.653156] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning section: 
+[ 3709.653163] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [0-9|10] 
+[ 3709.653167] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [15-57|43] 
+[ 3709.653170] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: 
+[ 3709.653173] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning result: 15 - 57,  best: 36
+[ 3709.703664] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: start tuning, tuning clk = 150000000  opcode=19
+[ 3709.703675] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: ----speed mode = 6
+[ 3709.734709] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning section: 
+[ 3709.734716] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [0-9|10] 
+[ 3709.734721] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [19-63|45] 
+[ 3709.734725] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: 
+[ 3709.734727] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning result: 19 - 63,  best: 41
+[ 3918.876950] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 3918.876969] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 3918.877490] rwnx_rx_sm_disconnect_ind reason code:34 
+[ 3918.877497] >>> rwnx_cfg80211_unlink_bss()
+[ 3918.877505] rwnx_cfg80211_unlink_bss(): cfg80211_unlink OpenWrt!!
+[ 3918.877553] deinit:macaddr:24,f8,e3,17,ff,b6
+[ 3918.877558] reord_mac:24,f8,e3,17,ff,b6
+[ 3918.877561] reord_deinit_sta
+[ 3918.877582] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTED --> RWNX_DRV_STATUS_DISCONNECTED 
+[ 3918.877693] >>> rwnx_cfg80211_del_key()
+[ 3918.877704] >>> rwnx_send_key_del()
+[ 3918.877965] >>> rwnx_cfg80211_del_key()
+[ 3918.877970] >>> rwnx_send_key_del()
+[ 3918.878148] >>> rwnx_cfg80211_del_key()
+[ 3918.878152] >>> rwnx_send_key_del()
+[ 3918.878300] >>> rwnx_cfg80211_del_key()
+[ 3918.878304] >>> rwnx_send_key_del()
+[ 3918.878449] >>> rwnx_cfg80211_del_key()
+[ 3918.878452] >>> rwnx_send_key_del()
+[ 3918.878596] >>> rwnx_cfg80211_del_key()
+[ 3918.878600] >>> rwnx_send_key_del()
+[ 3918.892010] >>> rwnx_send_me_chan_config_req()
+[ 3918.892930] >>> rwnx_send_cfg_rssi_req()
+[ 3918.978655] >>> rwnx_cfg80211_scan()
+[ 3918.978670] >>> rwnx_send_scanu_req()
+[ 3920.526422] >>> rwnx_rx_scanu_start_cfm()
+[ 3920.529068] >>> rwnx_cfg80211_connect()
+[ 3920.529080] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_DISCONNECTED --> RWNX_DRV_STATUS_CONNECTING 
+[ 3920.529088] >>> rwnx_send_sm_connect_req()
+[ 3920.529094] rwnx_send_sm_connect_req drv_vif_index:0 connect to OpenWrt(7) channel:5180 auth_type:0
+[ 3920.916034] >>> rwnx_rx_sm_connect_ind()
+[ 3920.916064] rwnx_rx_sm_connect_ind ind->roamed:0 ind->status_code:0 rwnx_vif->drv_conn_state:2
+[ 3920.916083] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTING --> RWNX_DRV_STATUS_CONNECTED 
+[ 3920.916089] rwnx_rx_sm_connect_ind cfg80211_connect_result pass, rwnx_vif->drv_conn_state:3
+[ 3920.916383] >>> rwnx_send_me_chan_config_req()
+[ 3920.923389] need cfm ethertype:    8e88,user_idx=3, skb=00000000aca9ebd1
+[ 3920.923956] sdio_host_tx_cfm_handler:used_idx=2, 0x000000008db76fef, status=9
+[ 3920.930675] need cfm ethertype:    8e88,user_idx=4, skb=00000000169e2e92
+[ 3920.930853] >>> rwnx_cfg80211_add_key()
+[ 3920.930858] >>> rwnx_send_key_add()
+[ 3920.930863] rwnx_send_key_add: sta_idx:1 key_idx:0 inst_nbr:0 cipher:2 key_len:16
+[ 3920.931133] sdio_host_tx_cfm_handler:used_idx=3, 0x000000008db76fef, status=9
+[ 3920.931390] >>> rwnx_cfg80211_add_key()
+[ 3920.931396] >>> rwnx_send_key_add()
+[ 3920.931399] rwnx_send_key_add: sta_idx:255 key_idx:2 inst_nbr:0 cipher:2 key_len:16
+[ 3920.931858] >>> rwnx_send_cfg_rssi_req()
+[ 3920.932854] >>> rwnx_send_me_set_control_port_req()
+[ 3921.963275] reord_init_sta:24:f8:e3:17:ff:b6
+[ 3922.956337] paired=fac04, should=fac04
+[ 3922.956352] >>> rwnx_send_arpoffload_en_req()
+[ 3922.956378] >>> cmd_mgr_task_process()
+[ 3922.962214] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 3927.186260] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 4943.864830] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 4943.864847] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 4943.865513] rwnx_rx_sm_disconnect_ind reason code:4 
+[ 4943.865520] >>> rwnx_cfg80211_unlink_bss()
+[ 4943.865527] rwnx_cfg80211_unlink_bss(): cfg80211_unlink OpenWrt!!
+[ 4943.865570] deinit:macaddr:24,f8,e3,17,ff,b6
+[ 4943.865575] reord_mac:24,f8,e3,17,ff,b6
+[ 4943.865579] reord_deinit_sta
+[ 4943.865597] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTED --> RWNX_DRV_STATUS_DISCONNECTED 
+[ 4943.865649] >>> rwnx_cfg80211_del_key()
+[ 4943.865656] >>> rwnx_send_key_del()
+[ 4943.865932] >>> rwnx_cfg80211_del_key()
+[ 4943.865935] >>> rwnx_send_key_del()
+[ 4943.866221] >>> rwnx_cfg80211_del_key()
+[ 4943.866223] >>> rwnx_send_key_del()
+[ 4943.866362] >>> rwnx_cfg80211_del_key()
+[ 4943.866365] >>> rwnx_send_key_del()
+[ 4943.866505] >>> rwnx_cfg80211_del_key()
+[ 4943.866507] >>> rwnx_send_key_del()
+[ 4943.866643] >>> rwnx_cfg80211_del_key()
+[ 4943.866646] >>> rwnx_send_key_del()
+[ 4943.888538] >>> rwnx_send_me_chan_config_req()
+[ 4943.889292] >>> rwnx_send_cfg_rssi_req()
+[ 4943.890801] >>> rwnx_cfg80211_connect()
+[ 4943.890813] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_DISCONNECTED --> RWNX_DRV_STATUS_CONNECTING 
+[ 4943.890822] >>> rwnx_send_sm_connect_req()
+[ 4943.890827] rwnx_send_sm_connect_req drv_vif_index:0 connect to OpenWrt(7) channel:5180 auth_type:0
+[ 4944.368173] >>> rwnx_rx_sm_connect_ind()
+[ 4944.368204] rwnx_rx_sm_connect_ind ind->roamed:0 ind->status_code:0 rwnx_vif->drv_conn_state:2
+[ 4944.368223] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTING --> RWNX_DRV_STATUS_CONNECTED 
+[ 4944.368229] rwnx_rx_sm_connect_ind cfg80211_connect_result pass, rwnx_vif->drv_conn_state:3
+[ 4944.368586] >>> rwnx_send_me_chan_config_req()
+[ 4944.374579] need cfm ethertype:    8e88,user_idx=5, skb=00000000855f66eb
+[ 4944.375102] sdio_host_tx_cfm_handler:used_idx=4, 0x000000008db76fef, status=9
+[ 4944.380997] need cfm ethertype:    8e88,user_idx=6, skb=0000000036192245
+[ 4944.381089] >>> rwnx_cfg80211_add_key()
+[ 4944.381092] >>> rwnx_send_key_add()
+[ 4944.381095] rwnx_send_key_add: sta_idx:2 key_idx:0 inst_nbr:0 cipher:2 key_len:16
+[ 4944.381340] >>> rwnx_cfg80211_add_key()
+[ 4944.381343] >>> rwnx_send_key_add()
+[ 4944.381344] rwnx_send_key_add: sta_idx:255 key_idx:2 inst_nbr:0 cipher:2 key_len:16
+[ 4944.381469] sdio_host_tx_cfm_handler:used_idx=5, 0x000000008db76fef, status=9
+[ 4944.381671] >>> rwnx_send_cfg_rssi_req()
+[ 4944.382163] >>> rwnx_send_me_set_control_port_req()
+[ 4950.077367] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 4950.080645] reord_init_sta:24:f8:e3:17:ff:b6
+[ 7377.759804] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: start tuning, tuning clk = 200000000  opcode=19
+[ 7377.759823] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: ----speed mode = 6
+[ 7377.779405] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[ 7377.811477] sunxi:sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout
+[ 7377.811982] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning section: 
+[ 7377.811988] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [0-9|10] 
+[ 7377.811993] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: [15-57|43] 
+[ 7377.811997] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: 
+[ 7377.811999] sunxi:sunxi_mmc_host-4021000.sdmmc:[INFO]: tuning result: 15 - 57,  best: 36
+[ 7672.551800] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: start tuning, tuning clk = 150000000  opcode=19
+[ 7672.551820] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: ----speed mode = 6
+[ 7672.581079] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning section: 
+[ 7672.581085] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [0-9|10] 
+[ 7672.581089] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: [19-63|45] 
+[ 7672.581093] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: 
+[ 7672.581096] sunxi:sunxi_mmc_host-4020000.sdmmc:[INFO]: tuning result: 19 - 63,  best: 41
+[ 8845.005225] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 8845.005938] rwnx_rx_sm_disconnect_ind reason code:34 
+[ 8845.005945] >>> rwnx_cfg80211_unlink_bss()
+[ 8845.005951] rwnx_cfg80211_unlink_bss(): cfg80211_unlink OpenWrt!!
+[ 8845.005990] deinit:macaddr:24,f8,e3,17,ff,b6
+[ 8845.005996] reord_mac:24,f8,e3,17,ff,b6
+[ 8845.005999] reord_deinit_sta
+[ 8845.006018] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTED --> RWNX_DRV_STATUS_DISCONNECTED 
+[ 8845.006072] >>> rwnx_cfg80211_del_key()
+[ 8845.006124] >>> rwnx_send_key_del()
+[ 8845.006349] >>> rwnx_cfg80211_del_key()
+[ 8845.006354] >>> rwnx_send_key_del()
+[ 8845.006594] >>> rwnx_cfg80211_del_key()
+[ 8845.006598] >>> rwnx_send_key_del()
+[ 8845.006737] >>> rwnx_cfg80211_del_key()
+[ 8845.006740] >>> rwnx_send_key_del()
+[ 8845.006869] >>> rwnx_cfg80211_del_key()
+[ 8845.006873] >>> rwnx_send_key_del()
+[ 8845.007001] >>> rwnx_cfg80211_del_key()
+[ 8845.007004] >>> rwnx_send_key_del()
+[ 8845.039237] >>> rwnx_send_me_chan_config_req()
+[ 8845.040896] >>> rwnx_send_cfg_rssi_req()
+[ 8845.107066] >>> rwnx_cfg80211_scan()
+[ 8845.107082] >>> rwnx_send_scanu_req()
+[ 8846.659227] >>> rwnx_rx_scanu_start_cfm()
+[ 8846.664792] >>> rwnx_cfg80211_connect()
+[ 8846.664805] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_DISCONNECTED --> RWNX_DRV_STATUS_CONNECTING 
+[ 8846.664818] >>> rwnx_send_sm_connect_req()
+[ 8846.664824] rwnx_send_sm_connect_req drv_vif_index:0 connect to OpenWrt(7) channel:5180 auth_type:0
+[ 8847.046504] >>> rwnx_rx_sm_connect_ind()
+[ 8847.046538] rwnx_rx_sm_connect_ind ind->roamed:0 ind->status_code:0 rwnx_vif->drv_conn_state:2
+[ 8847.046560] rwnx_set_conn_state drv_conn_state:000000005af6a16c RWNX_DRV_STATUS_CONNECTING --> RWNX_DRV_STATUS_CONNECTED 
+[ 8847.046566] rwnx_rx_sm_connect_ind cfg80211_connect_result pass, rwnx_vif->drv_conn_state:3
+[ 8847.046944] >>> rwnx_send_me_chan_config_req()
+[ 8847.051048] need cfm ethertype:    8e88,user_idx=7, skb=000000009fe8a83a
+[ 8847.051526] sdio_host_tx_cfm_handler:used_idx=6, 0x000000008db76fef, status=9
+[ 8847.054785] need cfm ethertype:    8e88,user_idx=8, skb=0000000097ec0d81
+[ 8847.054909] >>> rwnx_cfg80211_add_key()
+[ 8847.054913] >>> rwnx_send_key_add()
+[ 8847.054917] rwnx_send_key_add: sta_idx:3 key_idx:0 inst_nbr:0 cipher:2 key_len:16
+[ 8847.055204] >>> rwnx_cfg80211_add_key()
+[ 8847.055209] >>> rwnx_send_key_add()
+[ 8847.055211] rwnx_send_key_add: sta_idx:255 key_idx:2 inst_nbr:0 cipher:2 key_len:16
+[ 8847.055240] sdio_host_tx_cfm_handler:used_idx=7, 0x000000008db76fef, status=9
+[ 8847.055553] >>> rwnx_send_cfg_rssi_req()
+[ 8847.056202] >>> rwnx_send_me_set_control_port_req()
+[ 8848.121130] reord_init_sta:24:f8:e3:17:ff:b6
+[ 8849.084940] paired=fac04, should=fac04
+[ 8849.084956] >>> rwnx_send_arpoffload_en_req()
+[ 8849.085015] >>> cmd_mgr_task_process()
+[ 8849.088720] >>> rwnx_rx_me_tx_credits_update_ind()
+[ 8853.369434] >>> rwnx_rx_me_tx_credits_update_ind()
+[10878.190371] sunxi:gpadc-2521000.gpadc:[INFO]: runtime resume finish
+[10883.746168] sunxi:gpadc-2521000.gpadc:[INFO]: runtime suspend finish
+[10970.390592] PM: suspend entry (s2idle)
+[10970.390780] Filesystems sync: 0.000 seconds
+[10970.393802] Freezing user space processes
+[10970.399893] Freezing user space processes completed (elapsed 0.006 seconds)
+[10970.399912] OOM killer disabled.
+[10970.399916] Freezing remaining freezable tasks
+[10970.401677] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[10970.401690] PM: suspend debug: Waiting for 5 second(s).
+[10975.402359] OOM killer enabled.
+[10975.402364] Restarting tasks ... done.
+[10975.408322] random: crng reseeded on system resumption
+[10975.409055] PM: suspend exit
+[10975.441697] [drm] sunxi_de_atomic_flush de 0 not enable, skip
+[10975.441715] [drm] sunxi_de_atomic_flush de 1 not enable, skip

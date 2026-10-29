@@ -48,7 +48,9 @@ AR0234 工业相机、E902 小核（SCP）固件、Buildroot 镜像，以及 NPU
 
 - Vulkan：compute 可用（noble 镜像已在板上跑通）；Buildroot 镜像之前的 -9 是 rootfs 缺 libxshmfence，2026-09-29 修复并上板通过（枚举 + compute）。上屏只能经支持 DRI3 的 X11（驱动没有 VK_KHR_display）。见 `tina-zero3w/docs/VULKAN-HANDOFF.md`。
 - E902 侧接收 GIC 外设中断（GINTC）：基址和路由表已找到（09-29 更正过基址），使能序列未找到（`e902/tests/board/GINTC-TEST.md`）。
-- 休眠：s2idle 和 **deep** 都能被 RTC 闹钟唤醒并恢复（deep 于 2026-10-10 板上通过，调试版与正式版 SCP 各一次）。deep 的根因链：SCP 读到的 FDT 没有 DRAM 参数 → 兜底表（`e902/vendor-scp/patches/0004`）；以及 SCP 的 libdram 为 LPDDR5 算出的地址映射和 boot0 不同，恢复后 DRAM 内容按 64 字节块错位 → 构建时用 `e902/tools/scp-addrmap-boot0.py` 改成 boot0 的映射。详见 `e902/doc/deep-suspend-HANDOFF.md`。连续挂起曾在十几次内卡死，根因是 AIC8800 WiFi 驱动在 SDIO 已挂起后还发命令（内核补丁 0031 修复，50/50 通过）。2026-10-26 的 Orin 最终 Ubuntu 桌面镜像（sha `30e89ed4…`）已同时包含 0031 和该 SCP 固件，待上板验收。按键/USB/GPIO 唤醒尚未测试。
+- 休眠：s2idle 和 **deep** 都能被 RTC 闹钟唤醒并恢复（deep 于 2026-10-10 板上通过，调试版与正式版 SCP 各一次）。2026-10-30：默认异步 pm_test 三层、s2idle/deep 真挂起 + deep 5 连发在 GNOME 桌面全 PASS（无需摘 plymouth/停 gdm3）。deep 的根因链：SCP 读到的 FDT 没有 DRAM 参数 → 兜底表（`e902/vendor-scp/patches/0004`）；以及 SCP 的 libdram 为 LPDDR5 算出的地址映射和 boot0 不同，恢复后 DRAM 内容按 64 字节块错位 → 构建时用 `e902/tools/scp-addrmap-boot0.py` 改成 boot0 的映射。详见 `e902/doc/deep-suspend-HANDOFF.md`。连续挂起曾在十几次内卡死，根因是 AIC8800 WiFi 驱动在 SDIO 已挂起后还发命令（内核补丁 0031 修复，50/50 通过）。按键/USB/GPIO 唤醒尚未测试。
+- 满载 RT 节流（2026-10-30 根因定位）：USB gadget 满载时 `irq/78-s-dwc3`（FIFO50）烧满 CPU0 的 950ms RT 预算。缓解已板上持久化（`zero3w-usb-irq-pin` 钉 CPU6，满载零节流）；驱动级方案（中断线程单次 ~1ms 开销）待做。SDIO `wait dma hold bit clear timeout` 死等待已由内核补丁 0044 修复（acl5）。详见 `e902/doc/e902/CONTINUE-20261030-PM-RT-MMC.md`。
+- 蓝牙 LE 扫描 I/O error（2026-10-30 定性）：aic8800 BT 固件支持命令表未实现 LE scan/initiate（advertiser 正常），需换固件，非软件缺陷。
 - Buildroot 内核 tarball 取自"厂家提交 + userpatches 补丁"（`tina-zero3w/prepare-kernel.sh`，09-29 起为确定性导出；当日发现 Tina 内核一直停在 9 月 25 日旧源码，缓存的旧 tarball 已删除重建）。
 
 ## 2026-09-29/30 整机检查（Tina 镜像 64/65，提交 978b108）

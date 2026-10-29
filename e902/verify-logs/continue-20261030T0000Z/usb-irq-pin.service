@@ -1,0 +1,11 @@
+[Unit]
+Description=Pin Zero3W dwc3 gadget IRQ threads to CPU6 (RT throttling mitigation)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/zero3w-usb-irq-pin.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

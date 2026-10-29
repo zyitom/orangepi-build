@@ -1,0 +1,87 @@
+From: Codex
+Subject: [PATCH] mmc: drop dead IDMAC OWN-bit wait after controller reset
+
+sunxi_mmc_wait_dma_done() polled the IDMAC descriptor OWN bits at the
+end of every data request, AFTER the driver had already soft-reset the
+IDMAC, cleared the DMA enable bit and reset the FIFO in the same path.
+Once the controller is reset, hardware never owns the descriptor
+memory again, so the wait can only pass instantly (normal completion,
+OWN already clear) or spin out for the full 20000-iteration timeout
+(aborted transfer: the reset cleared the IDMAC state and the OWN bits
+in descriptor RAM will never be cleared by hardware). Every system
+suspend that interrupted an in-flight SDIO command therefore burned
+the full spin and logged a spurious
+"sunxi_mmc_host-4021000.sdmmc:[ERR]: wait dma hold bit clear timeout"
+on Zero3W (reproduced 2026-10-30: s2idle entered during an active WiFi
+iperf3 transfer; 3-4 timeout lines per resume; none without in-flight
+traffic).
+
+Remove the wait and the unused helper: after the reset sequence the
+descriptors are software-owned and dma_unmap_sg is safe. No functional
+change on the normal completion path. sunxi_mmc_host is built-in, so
+this requires a kernel Image rebuild (acl5).
+
+Evidence: e902/verify-logs/continue-20261030T0000Z/ (board dir
+/home/orangepi/e902-cont-20261030T1652Z/), Orin build output
+output/mmc-pm1/ (pre-image backup sunxi-mmc.c.orig + this patch).
+--- a/bsp/drivers/mmc/sunxi-mmc.c
++++ b/bsp/drivers/mmc/sunxi-mmc.c
+@@ -87,9 +87,6 @@
+ #define SUNXI_TRANS_TIMEOUT  (5*HZ)
+ #define SUNXI_CMD11_TIMEOUT  (1*HZ)
+ 
+-/*use for wait dma des hold bit clear*/
+-#define SUNXI_DES_CLR_WAIT_CNT (20000)
+-
+ /*use for cmdq recovert*/
+ #define SUNXI_SUB_FREQ (50000000)
+ #define SUNXI_SUB_FREQ_MAX (100000000)
+@@ -823,30 +820,6 @@
+ */
+ }
+ 
+-static void sunxi_mmc_wait_dma_done(struct sunxi_mmc_host *host,
+-				    struct mmc_data *data)
+-{
+-	struct sunxi_idma_des *pdes = (struct sunxi_idma_des *)host->sg_cpu;
+-	struct mmc_host *mmc = host->mmc;
+-	int i = 0, j = 0;
+-
+-	for (i = 0; i < host->des_cnt; i++) {
+-		for (j = 0; j < SUNXI_DES_CLR_WAIT_CNT; j++) {
+-			if (!(pdes[i].config & SDXC_IDMAC_DES0_OWN))
+-				break;
+-			if (j > (SUNXI_DES_CLR_WAIT_CNT/2))
+-				udelay(1);
+-			SM_DBG(mmc_dev(mmc), "wait dma hold bit clear d%d c%d\n", i, j);
+-		}
+-
+-		if (j >= SUNXI_DES_CLR_WAIT_CNT) {
+-			SM_ERR(mmc_dev(mmc), "wait dma hold bit clear timeout\n");
+-			return;
+-		}
+-	}
+-
+-}
+-
+ static enum dma_data_direction sunxi_mmc_get_dma_dir(struct mmc_data *data)
+ {
+ 	if (data->flags & MMC_DATA_WRITE)
+@@ -1178,8 +1151,15 @@
+ 		mmc_writel(host, REG_GCTRL, rval);
+ 		rval |= SDXC_FIFO_RESET;
+ 		mmc_writel(host, REG_GCTRL, rval);
+-		if (host->mrq_retry == NULL)
+-			sunxi_mmc_wait_dma_done(host, data);
++		/*
++		 * No wait for the IDMAC descriptors to be released here: the
++		 * IDMAC was soft-reset and disabled above, so hardware no
++		 * longer owns the descriptor memory. Waiting for the OWN bits
++		 * to clear would spin for the full timeout and only produce a
++		 * spurious "wait dma hold bit clear timeout" on aborted
++		 * transfers (e.g. system suspend with an in-flight SDIO
++		 * command).
++		 */
+ 		if (data->host_cookie != COOKIE_PRE_MAPPED) {
+ 			dma_unmap_sg(mmc_dev(host->mmc), data->sg, data->sg_len,
+ 				     sunxi_mmc_get_dma_dir(data));

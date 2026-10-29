@@ -1,0 +1,74 @@
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:    1480136      50840      42100      43865      40195      42567    1762368      57304     GICv3  27 Level     arch_timer
+ 13:     941741          0          0          0          0          0          0          0     GICv3 121 Level     timer@3009000
+ 27:    1581207          0          0          0          0          0          0          0  wakeupgen 203 Level     7083000.twi
+ 28:       2357          0          0          0          0          0          0          0  wakeupgen 204 Level     7084000.twi
+ 29:          0          0          0          0          0          0          0          0  wakeupgen 205 Level     7085000.twi
+ 30:          0          0          0          0          0          0          0          0  wakeupgen 111 Level     4601000.dma-controller
+ 31:          0          0          0          0          0          0          0          0  wakeupgen 170 Level     3900000.iommu
+ 32:          0          0          0          0          0          0          0          0  wakeupgen 171 Level     3900000.iommu
+ 33:          0          0          0          0          0          0          0          0  sunxi-8i-nmi   0 Level     axp8191_irq_chip
+ 43:          0          0          0          0          0          0          0          0  axp8191_irq_chip   9 Edge      axp20x-pek-dbr
+ 44:          0          0          0          0          0          0          0          0  axp8191_irq_chip  10 Edge      axp20x-pek-dbf
+ 58:          0          0          0          0          0          0          0          0  wakeupgen  35 Level     pwm
+ 59:          0          0          0          0          0          0          0          0  wakeupgen  36 Level     pwm
+ 60:          0          0          0          0          0          0          0          0  wakeupgen 207 Level     pwm
+ 61:          0          0          0          0          0          0          0          0  wakeupgen  27 Level     2543000.spi
+ 62:         51          0          0          0          0          0          0          0  sunxi_pio_level   9 Level     fsc_interrupt_int_n
+ 63:          0          0          0          0          0          0          0          0     GICv3  23 Level     arm-pmu
+ 64:        723          0          0          0          0          0          0          0  wakeupgen   2 Level     uart-ng0
+ 65:        296          0          0          0          0          0          0          0  wakeupgen   3 Level     uart-ng1
+ 67:          2          0          0          0          0          0          0          0  wakeupgen 196 Level     7090000.rtc
+ 68:         66          0          0          0          0          0          0          0  wakeupgen 163 Level     mmc2
+ 69:      19504          0          0          0          0          0          0          0  wakeupgen 161 Level     mmc0
+ 70:          0          0          0          0          0          0          0          0  sunxi_pio_edge 134 Edge      4020000.sdmmc cd
+ 71:      95224          0          0          0          0          0          0          0  wakeupgen 162 Level     mmc1
+ 72:        348          0          0          0          0          0          0          0  wakeupgen 165 Edge      ufshcd
+ 74:          0          0          0          0          0          0          0          0  wakeupgen  34 Level     5000000.de
+ 77:        382          0          0          0          0          0          0          0  wakeupgen 168 Edge      ce
+ 78:     278830          0          0          0          0          0     125511          0  wakeupgen 155 Level     dwc3
+ 79:          0          0          0          0          0          0          0          0  wakeupgen   0 Level     3004000.msgbox
+ 80:          0          0          0          0          0          0          0          0  wakeupgen 211 Level     3004000.msgbox
+ 81:          0          0          0          0          0          0          0          0  wakeupgen  20 Level     2519000.twi
+ 82:          1          0          0          0          0          0          0          0  wakeupgen  22 Level     251b000.twi
+ 83:          0          0          0          0          0          0          0          0  wakeupgen  23 Level     251c000.twi
+ 84:          0          0          0          0          0          0          0          0  wakeupgen  61 Level     sunxi-cec
+ 85:          0          0          0          0          0          0          0          0  wakeupgen  62 Level     edp_irq
+ 86:          0          0          0          0          0          0          0          0  wakeupgen 152 Level     pcie-sii
+ 87:          0          0          0          0          0          0          0          0  wakeupgen 139 Level     pcie-dma-w3
+ 88:          0          0          0          0          0          0          0          0  wakeupgen 143 Level     pcie-dma-r3
+ 89:          0          0          0          0          0          0          0          0  wakeupgen 138 Level     pcie-dma-w2
+ 90:          0          0          0          0          0          0          0          0  wakeupgen 142 Level     pcie-dma-r2
+ 91:          0          0          0          0          0          0          0          0  wakeupgen 137 Level     pcie-dma-w1
+ 92:          0          0          0          0          0          0          0          0  wakeupgen 141 Level     pcie-dma-r1
+ 93:          0          0          0          0          0          0          0          0  wakeupgen 136 Level     pcie-dma-w0
+ 94:          0          0          0          0          0          0          0          0  wakeupgen 140 Level     pcie-dma-r0
+ 95:          0          0          0          0          0          0          0          0  wakeupgen 153 Level     pcie-msi
+ 96:          0          0          0          0          0          0          0          0  wakeupgen 157 Level     ehci_hcd:usb3
+ 97:          0          0          0          0          0          0          0          0  wakeupgen 159 Level     ehci_hcd:usb1
+ 98:          0          0          0          0          0          0          0          0  wakeupgen 158 Level     ohci_hcd:usb4
+ 99:          0          0          0          0          0          0          0          0  wakeupgen 160 Level     ohci_hcd:usb2
+101:          0          0          0          0          0          0          0          0  wakeupgen 134 Level     5908000.tdm
+102:          0          0          0          0          0          0          0          0  wakeupgen 121 Level     5910000.scaler
+103:          0          0          0          0          0          0          0          0  wakeupgen 123 Level     5910800.scaler
+104:          0          0          0          0          0          0          0          0  wakeupgen 129 Level     5900000.isp
+105:          0          0          0          0          0          0          0          0  wakeupgen 117 Level     5830000.vinc
+106:          0          0          0          0          0          0          0          0  wakeupgen 119 Level     5832000.vinc
+107:          0          0          0          0          0          0          0          0  wakeupgen  51 Level     5440000.g2d
+108:          0          0          0          0          0          0          0          0  wakeupgen 183 Level     sun55iw3-devfreq
+109:          0          0          0          0          0          0          0          0  wakeupgen  49 Level     cedar_dev
+110:          0          0          0          0          0          0          0          0  wakeupgen  48 Level     cedar_dev_ve2
+111:          0          0          0          0          0          0          0          0  wakeupgen  37 Level     sunxikbd
+112:          0          0          0          0          0          0          0          0  wakeupgen  38 Level     sunxi-gpadc
+113:          0          0          0          0          0          0          0          0  wakeupgen  52 Level     5400000.deinterlace
+114:          0          0          0          0          0          0          0          0  wakeupgen  65 Level     vipcore_0
+115:         14          0          0          0          0          0          0          0  wakeupgen  63 Level     pvrsrvkm
+116:          0          0          0          0          0          0          0          0  sunxi_pio_level  32 Level     rwnx_hostwake_irq
+IPI0:     34495     213187     236826     209788     259254     277366    1896268     218244       Rescheduling interrupts
+IPI1:    643034      94939      25132       8215       3466       2023       1165       1050       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop (for crash dump) interrupts
+IPI4:         0      93430     117632     124075     125608     159083      44403     260927       Timer broadcast interrupts
+IPI5:      8384       1502        697        481        565        622     112593     213315       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU wake-up interrupts
+Err:          0

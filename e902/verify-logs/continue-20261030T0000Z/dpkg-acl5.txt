@@ -1,0 +1,2 @@
+ii  a733-gpadc-pm-fix            1.0.0+acl4.1   arm64        A733 GPADC runtime/system suspend state fix
+ii  linux-image-current-sun60iw2 1.0.2+ce4.acl5 arm64        Linux kernel, version 6.6.98-rt58-sun60iw2
