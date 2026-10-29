@@ -405,6 +405,12 @@ else
 
 fi
 
+# An explicit job limit takes precedence over the automatic defaults.
+if [[ -n ${BUILD_JOBS} ]]; then
+	[[ ${BUILD_JOBS} =~ ^[1-9][0-9]*$ ]] || exit_with_error "BUILD_JOBS must be a positive integer" "${BUILD_JOBS}"
+	CTHREADS="-j${BUILD_JOBS}"
+fi
+
 call_extension_method "post_determine_cthreads" "config_post_determine_cthreads" << 'POST_DETERMINE_CTHREADS'
 *give config a chance modify CTHREADS programatically. A build server may work better with hyperthreads-1 for example.*
 Called early, before any compilation work starts.

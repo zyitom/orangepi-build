@@ -544,6 +544,12 @@ CUSTOM_KERNEL_CONFIG
 			t=$(readlink "$l")
 			ln -sfn "${kerneldir}/${t#/root/orangepi/kernel/*/}" "$l"
 		done
+		# Vendor snapshots also contain absolute links from their /src build
+		# host. Resolve those against the current container's kernel tree.
+		find bsp/modules/gpu -xtype l -lname '/src/kernel/*' | while read -r l; do
+			t=$(readlink "$l")
+			ln -sfn "${kerneldir}/${t#/src/kernel/*/}" "$l"
+		done
 		make $CTHREADS -C bsp/modules/gpu LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE \
 			|| exit_with_error "GPU modules build failed" "@host"
 		make $CTHREADS -C bsp/modules/gpu modules_install LICHEE_TOOLCHAIN_PATH=$toolchain LICHEE_CROSS_COMPILER=$KERNEL_COMPILER LICHEE_PLATFORM=linux LICHEE_MOD_DIR=${SRC}/.tmp/gpu_modules_${LINUXFAMILY} LICHEE_KERN_DIR=${kerneldir} CROSS_COMPILE=$toolchain/$KERNEL_COMPILER ARCH=$ARCHITECTURE \
