@@ -1,0 +1,16 @@
+[Unit]
+Description=Pin Zero3W dwc3 gadget IRQ78 and its RT threads to CPU6 (RT throttling mitigation)
+# Measured mitigation only, not a dwc3 driver fix: unpin, the dwc3 gadget
+# IRQ+thread+softirq pipeline collapses onto one (little) core. See
+# e902/doc/e902/CONTINUE-20261030-PM-DWC3-RT-CLOSE.md. The script itself
+# waits without side effects while IRQ78 is absent/not dwc3 or cpu6 is
+# offline, so no early-boot ordering beyond local filesystems is needed.
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/zero3w-usb-irq-pin.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
