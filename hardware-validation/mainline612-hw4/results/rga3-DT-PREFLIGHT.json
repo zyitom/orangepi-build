@@ -1,0 +1,36 @@
+{
+  "0": {
+    "result": "PASS_static_only",
+    "dtb_sha256": "bc6ce4086bf9d4792efbb1c60e7712d3de644af9850c4fd81daa155730b417f2",
+    "changed_existing_properties": [],
+    "added_properties": 21,
+    "master": "fdb60000",
+    "mmu": "fdb60f00",
+    "shared_irq_spi": 114,
+    "clocks": [
+      427,
+      426,
+      428
+    ],
+    "power_domain": 22,
+    "core_clock_request_hz": 200000000,
+    "source": "localvendorcommit470f9dcc rk3588s.dtsi:4656..4700; Linux612bindingschecked"
+  },
+  "1": {
+    "result": "PASS_static_only",
+    "dtb_sha256": "9a91fe0acbe50f872bc339ef694cb37ddcfbf74c726ce6600a904b38df2959a9",
+    "changed_existing_properties": [],
+    "added_properties": 21,
+    "master": "fdb70000",
+    "mmu": "fdb70f00",
+    "shared_irq_spi": 115,
+    "clocks": [
+      379,
+      378,
+      380
+    ],
+    "power_domain": 30,
+    "core_clock_request_hz": 200000000,
+    "source": "localvendorcommit470f9dcc rk3588s.dtsi:4656..4700; Linux612bindingschecked"
+  }
+}

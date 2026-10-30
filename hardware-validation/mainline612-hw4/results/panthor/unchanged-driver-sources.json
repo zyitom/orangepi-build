@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "files": {
+    "extra/rga3/": 26,
+    "extra/rkvdec7/": 23
+  },
+  "against": "accepted-before/hardware-validation-hw4-sources.tar.gz"
+}

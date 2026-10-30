@@ -1,0 +1,36 @@
+{
+  "status": "pass_for_GLES_render",
+  "kernel": "6.12.114-hw1",
+  "boot_id": "f3e47fff-e471-4944-9b8d-55b194c1e51d",
+  "renderer": "Mali-G610 (Panfrost)",
+  "test": "GLES triangle + FBO + pixel readback; actual process library maps",
+  "center_rgba": [
+    255,
+    0,
+    0,
+    255
+  ],
+  "corner_rgba": [
+    0,
+    0,
+    255,
+    255
+  ],
+  "red_pixels": 1352,
+  "system_mesa_replaced": false,
+  "persistent_wrapper": "/usr/local/bin/with-panthor",
+  "files": {
+    "dmesg-before.txt": "efa567ed2c21598b6a3487e2dd3075eceb5293660fb38597749e27c25e7661dd",
+    "boot-id.txt": "4491bab9dfb352c94b67df56c58423119a39e105c8cf5fb03d1b23e92cb0fad0",
+    "process-maps.txt": "9eb586e1b42a745ee17820ec98d2c9023c14cdc23ce5f6c7b93c499e4261d125",
+    "render.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "uname.txt": "31387f99f35df4e9314a2604311275fa3a672d413fd0ce6d1050245e6f8730e1",
+    "render.log": "d9030983c6769733e0ea9eb879b2daa0c5db3b5195f6cd5cbc03c49268a7c7be",
+    "cmdline.txt": "8876a4393a68320e64e8d38a6a8eaa612908a8d942fa67ce6f9fbf51373a515b",
+    "dmesg-after.txt": "efa567ed2c21598b6a3487e2dd3075eceb5293660fb38597749e27c25e7661dd",
+    "probe.sha256": "d352465d332f259be6624c41edf3992a6f23e5fa74cdf0f1a8fb186a3faad233",
+    "readback-64x64.rgba": "f446e388ce868f3d0bac178eaf867d45082f427c2356cf6d93f3ec1f7005c190"
+  },
+  "limits": "GLES smoke test; no Vulkan/OpenCL claim; final kernel promotion remains pending",
+  "at": "2026-10-27T21:24:04.681330+08:00"
+}

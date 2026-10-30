@@ -1,0 +1,98 @@
+[
+  {
+    "file": "Makefile",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-bitwriter.h",
+    "source": "new official7.3"
+  },
+  {
+    "file": "rkvdec-cabac.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-cabac.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-compat.h",
+    "source": "local compatibility"
+  },
+  {
+    "file": "rkvdec-h264-common.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-h264-common.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-h264.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-hevc-common.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-hevc-common.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-hevc.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-rcb.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-rcb.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-regs.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu381-h264.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu381-hevc.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu381-regs.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu383-h264.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu383-hevc.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vdpu383-regs.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec-vp9.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec.c",
+    "conflicts": 0
+  },
+  {
+    "file": "rkvdec.h",
+    "conflicts": 0
+  },
+  {
+    "file": "rockchip-vdec7.mod.c",
+    "source": "local compatibility"
+  }
+]

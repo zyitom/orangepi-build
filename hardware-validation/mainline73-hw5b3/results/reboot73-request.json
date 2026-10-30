@@ -1,0 +1,5 @@
+{
+  "requested_at": "2026-10-29T14:09:09.562481+08:00",
+  "old_boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925",
+  "operation": "ordinary systemctl reboot; no forced reset or hot unload"
+}

@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "all_five_published_components_built_in_clean_directory": true,
+  "actual_kernel_Module_symvers_used": true,
+  "components": [
+    {
+      "component": "rknpu",
+      "result": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 3.563
+    },
+    {
+      "component": "rga3",
+      "result": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 5.812
+    },
+    {
+      "component": "mpp",
+      "result": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 3.621
+    },
+    {
+      "component": "crypto2",
+      "result": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 1.894
+    },
+    {
+      "component": "rkvdec7",
+      "result": "PASS",
+      "returncode": 0,
+      "elapsed_seconds": 4.905
+    }
+  ],
+  "hardware_validated": false
+}

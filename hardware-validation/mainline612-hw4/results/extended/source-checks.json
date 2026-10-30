@@ -1,0 +1,19 @@
+{
+  "shell_syntax": "PASS",
+  "python_ast": "PASS",
+  "RGA_patch_roundtrip": "PASS",
+  "GStreamer_patch_roundtrip": "PASS",
+  "standalone_RGA_build": "PASS",
+  "GStreamer_crossbuild": "PASS",
+  "final_syntax_check": "PASS",
+  "shell_files_checked": 51,
+  "python_files_checked": 23,
+  "selected_source_manifests_exact": {
+    "rga3-source-manifest.json": 26,
+    "rkvdec-source-manifest.json": 23,
+    "mpp-source-manifest.json": 30
+  },
+  "kernel_fault_regex": "fault word boundary prevents matching iommu Default domain",
+  "final_GStreamer_three_file_patch_and_complete_build": "PASS; plugin/base hashes match deployed v3",
+  "updated_at": "2026-10-28T20:02:54.974421+08:00"
+}

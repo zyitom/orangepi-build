@@ -1,0 +1,40 @@
+rknn_matmul_dmaheap_bind_after 0
+8 offset=0 flags=0x2 virt=0x7fb1295000 phys=0xffffffffffffffff} src dma-buf fd=8 map_len=4096
+import B: rknn_tensor_mem{fd=9 size=4096 offset=0 flags=0x2 virt=0x7fb1294000 phys=0xffffffffffffffff} src dma-buf fd=9 map_len=4096
+import C: rknn_tensor_mem{fd=10 size=2048 offset=0 flags=0x2 virt=0x7fb1293000 phys=0xffffffffffffffff} src dma-buf fd=10 map_len=4096
+matmul_set_core_mask core0 OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter0/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.99593e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter1/core0] non_nan=512/512 max_abs_err=1.43051e-06 max_rel_err=2.16025e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter2/core0] non_nan=512/512 max_abs_err=2.14577e-06 max_rel_err=0.000200682 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter0/core0] non_nan=512/512 max_abs_err=1.66893e-06 max_rel_err=1.17027e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter1/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.26842e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter2/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.23034e-05 (atol=0.02 rtol=0.02) OK
+matmul_destroy OK
+RESULT: PASS (core=core0 repeat=3 variants=2)
+
+rknn_matmul_dmaheap_native 0
+048 offset=0 flags=0x2 virt=0x7f9d0c6000 phys=0xffffffffffffffff} src dma-buf fd=7 map_len=4096
+import B: rknn_tensor_mem{fd=8 size=4096 offset=0 flags=0x2 virt=0x7f9d09a000 phys=0xffffffffffffffff} src dma-buf fd=8 map_len=4096
+import C: rknn_tensor_mem{fd=9 size=2048 offset=0 flags=0x2 virt=0x7f9d099000 phys=0xffffffffffffffff} src dma-buf fd=9 map_len=4096
+matmul_set_core_mask core0 OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter0/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.99593e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter1/core0] non_nan=512/512 max_abs_err=1.43051e-06 max_rel_err=2.16025e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter2/core0] non_nan=512/512 max_abs_err=2.14577e-06 max_rel_err=0.000200682 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter0/core0] non_nan=512/512 max_abs_err=1.66893e-06 max_rel_err=1.17027e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter1/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.26842e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter2/core0] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.23034e-05 (atol=0.02 rtol=0.02) OK
+matmul_destroy OK
+RESULT: PASS (core=core0 repeat=3 variants=2)
+

@@ -1,0 +1,6 @@
+{
+  "max_abs_error": 0.019023984670639038,
+  "mean_abs_error": 0.004626432433724403,
+  "top1": 446,
+  "original_contract_pass": false
+}

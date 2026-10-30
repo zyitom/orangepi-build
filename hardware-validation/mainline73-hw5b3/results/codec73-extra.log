@@ -1,0 +1,4 @@
+vp8 0 3
+mpeg2 0 3
+h264 0 3
+{"status": "KNOWN_STRICT_ORACLE_FAILURE", "bad_elements": [149, 774], "out_of": 1000, "all_three_cores_bitwise_equal": true, "max_abs_error": 0.019023984670639038, "top1_npu": 446, "top1_ref": 446, "atol": 0.01, "rtol": 0.02, "tolerance_changed": false, "interpretation": "same pre-existing FP16 conversion/simulator limitation; does not qualify model FP32 numerical accuracy"}

@@ -1,0 +1,27 @@
+{
+  "retrieved_at": "2026-10-28T22:06:01.414603+08:00",
+  "sources": [
+    {
+      "title": "drm/panthor: fix queue_reset_timeout_locked",
+      "sha": "ac5b392a8c355001c4c3f230a0e4b1f904e359ca",
+      "html_url": "https://github.com/torvalds/linux/commit/ac5b392a8c355001c4c3f230a0e4b1f904e359ca",
+      "snapshot": "gpu-ac5b392a8c35.json",
+      "sha256": "3f7ef154aad4c4e5a3f3b29a5306408030b4e785ecd7756a7f30cb073163265a"
+    },
+    {
+      "title": "drm/panthor: Reset queue slots if termination fails",
+      "sha": "6f53bcb4fe66967fd4a82547062e2ae98058eea6",
+      "html_url": "https://github.com/torvalds/linux/commit/6f53bcb4fe66967fd4a82547062e2ae98058eea6",
+      "snapshot": "gpu-6f53bcb4fe66.json",
+      "sha256": "3908d30968bb75721c8d7b6a8bc5e6417687e09998dad8b9c8092a11b15065bf"
+    },
+    {
+      "title": "drm/panthor: Make the timeout per-queue instead of per-job",
+      "sha": "345c5b7cc0f85cc20e166f97ac2ff219add55707",
+      "html_url": "https://github.com/torvalds/linux/commit/345c5b7cc0f85cc20e166f97ac2ff219add55707",
+      "snapshot": "gpu-perqueue-345c5b7cc0f85.json",
+      "sha256": "f101d193c87c02a61008c0d9211ec493508a60ddfafd6660cb03eab31eefaa15"
+    }
+  ],
+  "correction": "GitHub search matched a commit whose Fixes body mentions the searched title. Snapshot ac5b392a actually fixes queue_reset_timeout_locked after the per-queue refactor; it is not the refactor itself. Subject verified for 345c5b7cc0f85."
+}

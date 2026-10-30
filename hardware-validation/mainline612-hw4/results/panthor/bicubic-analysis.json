@@ -1,0 +1,3001 @@
+{
+  "scope": "Filter/geometry characterization; standard kernels and fitted phases are hypotheses, not normative acceptance",
+  "modes": {
+    "0": {
+      "integrity_cases": 210,
+      "integrity_failures": 0,
+      "ramps": [
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 0.4983813794576125,
+          "fitted_intercept_including_quantization": -1.4721973094170442,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 0.4983813794576125,
+          "fitted_intercept_including_quantization": -1.4721973094170442,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.4983813794576125,
+          "fitted_intercept_including_quantization": -1.4721973094170442,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.4983813794576125,
+          "fitted_intercept_including_quantization": -1.4721973094170442,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.6644702918082739,
+          "fitted_intercept_including_quantization": -1.3819128676901538,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.6644702918082739,
+          "fitted_intercept_including_quantization": -1.3819128676901538,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.33150666613839413,
+          "fitted_intercept_including_quantization": -1.3982992927752107,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.33150666613839413,
+          "fitted_intercept_including_quantization": -1.3982992927752107,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        }
+      ],
+      "interpolation_pairs": [
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        }
+      ],
+      "kernel_comparisons": [
+        {
+          "size": [
+            256,
+            128
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.3575520833333333,
+              "max_abs": 3.0,
+              "rmse": 0.6136165721515738
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.46715029761904764,
+              "max_abs": 3.0,
+              "rmse": 0.7143563953124585
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 2.6884300595238093,
+              "max_abs": 13.0,
+              "rmse": 3.5263305914897134
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 2.705580357142857,
+              "max_abs": 14.0,
+              "rmse": 3.543826372318889
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 7.606584821428571,
+              "max_abs": 28.0,
+              "rmse": 9.294465599151438
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            128,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.3572544642857143,
+              "max_abs": 2.0,
+              "rmse": 0.613919637598091
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4704985119047619,
+              "max_abs": 3.0,
+              "rmse": 0.7158130991097766
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 2.6732142857142858,
+              "max_abs": 13.0,
+              "rmse": 3.510538979782368
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 2.6896577380952382,
+              "max_abs": 13.0,
+              "rmse": 3.524024687768234
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 7.468415178571429,
+              "max_abs": 27.0,
+              "rmse": 9.166841854386567
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7360243055555555,
+              "max_abs": 4.0,
+              "rmse": 0.9875527412076109
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.6680902777777777,
+              "max_abs": 33.0,
+              "rmse": 1.2988643543923712
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 3.8800347222222222,
+              "max_abs": 27.0,
+              "rmse": 4.9402506402903175
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.904375,
+              "max_abs": 25.0,
+              "rmse": 4.969465794004199
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 11.839809027777777,
+              "max_abs": 47.0,
+              "rmse": 14.391853043572178
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            192,
+            192
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.735989152892562,
+              "max_abs": 4.0,
+              "rmse": 0.9900068870283865
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.6732631714876033,
+              "max_abs": 23.0,
+              "rmse": 1.2875180533116053
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 3.8948863636363638,
+              "max_abs": 22.0,
+              "rmse": 4.9520622947489645
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.92135847107438,
+              "max_abs": 23.0,
+              "rmse": 4.989063452415834
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 11.85705061983471,
+              "max_abs": 46.0,
+              "rmse": 14.40931943466616
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            384,
+            384
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7426527055765595,
+              "max_abs": 4.0,
+              "rmse": 0.9988437017612937
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.6805809900756143,
+              "max_abs": 29.0,
+              "rmse": 1.3047638602813951
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 3.866663220699433,
+              "max_abs": 23.0,
+              "rmse": 4.932439499512549
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.8925596644612477,
+              "max_abs": 21.0,
+              "rmse": 4.96442031312505
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 11.84211070415879,
+              "max_abs": 46.0,
+              "rmse": 14.402881955524169
+            }
+          ],
+          "not_acceptance": true
+        }
+      ],
+      "binary_files_sha256": {
+        "sample-checker-128x256-cubic.bin": "84a6e12b37a841f3b2be9e7241fe764b57317ba2fcb04bbd98b9edd0dbed18a6",
+        "sample-checker-128x256-linear.bin": "84a6e12b37a841f3b2be9e7241fe764b57317ba2fcb04bbd98b9edd0dbed18a6",
+        "sample-checker-192x192-cubic.bin": "064e307b8e284b94f777cfc3181b7d0c166836612ec944b24ba47c8eba363c6d",
+        "sample-checker-192x192-linear.bin": "064e307b8e284b94f777cfc3181b7d0c166836612ec944b24ba47c8eba363c6d",
+        "sample-checker-256x128-cubic.bin": "b37e3f524adb81ecfc7dc97e7116e6792a854a7a30e5a4c1418b43dbf6bdc69c",
+        "sample-checker-256x128-linear.bin": "b37e3f524adb81ecfc7dc97e7116e6792a854a7a30e5a4c1418b43dbf6bdc69c",
+        "sample-checker-256x256-cubic.bin": "0d3aa3bcee0d9cf1faf44919940e5b7def4d27b659a8a2b73425744ded82f787",
+        "sample-checker-256x256-linear.bin": "0d3aa3bcee0d9cf1faf44919940e5b7def4d27b659a8a2b73425744ded82f787",
+        "sample-checker-384x384-cubic.bin": "0b07cc7880b26d2e512b505876493f28a228da05ce4d79d217ae1058aa1f5c3c",
+        "sample-checker-384x384-linear.bin": "0b07cc7880b26d2e512b505876493f28a228da05ce4d79d217ae1058aa1f5c3c",
+        "sample-checker-input.bin": "aee6b261c1b02ce1a6b47f61a0a27609648712965a0936c60429fa1202365e84",
+        "sample-constant-128x256-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-128x256-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-192x192-cubic.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-192x192-linear.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-256x128-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x128-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x256-cubic.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-256x256-linear.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-384x384-cubic.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-384x384-linear.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-input.bin": "0e7e803cc89e5ae2ed3e05e8c5bbee2ae40a0dd66b40efe18bd1d85fd56d81b1",
+        "sample-impulse-128x256-cubic.bin": "b65639a424bd3de887a33aa113eb6da4914fd61fad82ebf3847cd98f364e5fcc",
+        "sample-impulse-128x256-linear.bin": "b65639a424bd3de887a33aa113eb6da4914fd61fad82ebf3847cd98f364e5fcc",
+        "sample-impulse-192x192-cubic.bin": "7e5ceb0568aa7df111ef674c07653c314f5bf50165f25e682cb6495295728f4f",
+        "sample-impulse-192x192-linear.bin": "7e5ceb0568aa7df111ef674c07653c314f5bf50165f25e682cb6495295728f4f",
+        "sample-impulse-256x128-cubic.bin": "cd770530e9de4b3c9eeeb536f634f1614b203b164f20e6d53632ad5372e538f0",
+        "sample-impulse-256x128-linear.bin": "cd770530e9de4b3c9eeeb536f634f1614b203b164f20e6d53632ad5372e538f0",
+        "sample-impulse-256x256-cubic.bin": "adfb9cdedd86f8cad5ef7cabfcbfb90e3b1389b957e367eba880a69542f0119c",
+        "sample-impulse-256x256-linear.bin": "adfb9cdedd86f8cad5ef7cabfcbfb90e3b1389b957e367eba880a69542f0119c",
+        "sample-impulse-384x384-cubic.bin": "b73c6f59aced5ed3fcd7519b0974299c3ad5c9d29ffe027edec861b52a923882",
+        "sample-impulse-384x384-linear.bin": "b73c6f59aced5ed3fcd7519b0974299c3ad5c9d29ffe027edec861b52a923882",
+        "sample-impulse-input.bin": "605e8efc4a1ca3f1228c1a20d17984da30f5afdd52c30a17982f8bce55895e54",
+        "sample-random-128x256-cubic.bin": "a5e2a19156e67495be3298f84c1febeab8e2938bfc9e46567de723f3ef02249f",
+        "sample-random-128x256-linear.bin": "a5e2a19156e67495be3298f84c1febeab8e2938bfc9e46567de723f3ef02249f",
+        "sample-random-192x192-cubic.bin": "29d9db06d145ca0044ffe04d386ff730e4386c54304a334b81e51ff67526c4a1",
+        "sample-random-192x192-linear.bin": "29d9db06d145ca0044ffe04d386ff730e4386c54304a334b81e51ff67526c4a1",
+        "sample-random-256x128-cubic.bin": "fd8060b8fe97090864a1b5d45bdc8f123986736f3e9e753dd1106af64a70c745",
+        "sample-random-256x128-linear.bin": "fd8060b8fe97090864a1b5d45bdc8f123986736f3e9e753dd1106af64a70c745",
+        "sample-random-256x256-cubic.bin": "8c805d31d9c725fec8a802a46a9c62668a0111268fc9cbe6d14c0e7c40643582",
+        "sample-random-256x256-linear.bin": "8c805d31d9c725fec8a802a46a9c62668a0111268fc9cbe6d14c0e7c40643582",
+        "sample-random-384x384-cubic.bin": "134157850f69f56f4384abf6a04e1f9468808e7eb7c72e1528ab29fd19067160",
+        "sample-random-384x384-linear.bin": "134157850f69f56f4384abf6a04e1f9468808e7eb7c72e1528ab29fd19067160",
+        "sample-random-input.bin": "00b0a6f06d337302f2f27620d11dfcca9d206421334c31cfde51470f459ad2d3",
+        "sample-step-128x256-cubic.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-128x256-linear.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-192x192-cubic.bin": "2bdbe2b739962032957be51d74f2cac8debc68f19cf01454569097ef1b26f4bd",
+        "sample-step-192x192-linear.bin": "2bdbe2b739962032957be51d74f2cac8debc68f19cf01454569097ef1b26f4bd",
+        "sample-step-256x128-cubic.bin": "9a3cb9338b5573ed24215607a0dad32738c79243bfbb25a23a8e0d22085c9242",
+        "sample-step-256x128-linear.bin": "9a3cb9338b5573ed24215607a0dad32738c79243bfbb25a23a8e0d22085c9242",
+        "sample-step-256x256-cubic.bin": "544b91afef8ff0149427c459e59768cdf55f43ab406c74ce29c1dda7d4508bbe",
+        "sample-step-256x256-linear.bin": "544b91afef8ff0149427c459e59768cdf55f43ab406c74ce29c1dda7d4508bbe",
+        "sample-step-384x384-cubic.bin": "a476be0a0fdc7a99f350cc6faf2dd1557838c30a83be9cfee8de8aead8d405c4",
+        "sample-step-384x384-linear.bin": "a476be0a0fdc7a99f350cc6faf2dd1557838c30a83be9cfee8de8aead8d405c4",
+        "sample-step-input.bin": "e7ce78b893d72bc6c7595136cb2dc9201685f7192011ef9c70b42b6d904d264b",
+        "sample-x-ramp-128x256-cubic.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-128x256-linear.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-192x192-cubic.bin": "9621103c7687b586e952cc33c4366ed0006ef11c060d2f0d2f236defebefab73",
+        "sample-x-ramp-192x192-linear.bin": "9621103c7687b586e952cc33c4366ed0006ef11c060d2f0d2f236defebefab73",
+        "sample-x-ramp-256x128-cubic.bin": "3e707c8dc4097ac16abc65fd66bd0186a097bf7f7116bed9116da18c4659ad12",
+        "sample-x-ramp-256x128-linear.bin": "3e707c8dc4097ac16abc65fd66bd0186a097bf7f7116bed9116da18c4659ad12",
+        "sample-x-ramp-256x256-cubic.bin": "7cc0fe7a350f4d72203e31e80d5ac0483de14776928749dc05128fb243ad8106",
+        "sample-x-ramp-256x256-linear.bin": "7cc0fe7a350f4d72203e31e80d5ac0483de14776928749dc05128fb243ad8106",
+        "sample-x-ramp-384x384-cubic.bin": "4f430bbe93628929d92e9e594e3767fd6c3d0721ff78c814b972a4767f41ec55",
+        "sample-x-ramp-384x384-linear.bin": "4f430bbe93628929d92e9e594e3767fd6c3d0721ff78c814b972a4767f41ec55",
+        "sample-x-ramp-input.bin": "3431d224f0269a250530d4cb743de267e669c68432f440faec9016e43aa453ed",
+        "sample-y-ramp-128x256-cubic.bin": "08dcf1380f22426bb63b58918ab7e1dd835e01ec1806315df43b97e23d5eed2b",
+        "sample-y-ramp-128x256-linear.bin": "08dcf1380f22426bb63b58918ab7e1dd835e01ec1806315df43b97e23d5eed2b",
+        "sample-y-ramp-192x192-cubic.bin": "f270f8e3a402751eaa8a864f8a02103569bfb4781a4e3b49545cb496af1f0dff",
+        "sample-y-ramp-192x192-linear.bin": "f270f8e3a402751eaa8a864f8a02103569bfb4781a4e3b49545cb496af1f0dff",
+        "sample-y-ramp-256x128-cubic.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x128-linear.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x256-cubic.bin": "46cf4e23cc9eea8fe3d99440ea5a46407b362ee0f91ed6659eda03e58bd8a1ee",
+        "sample-y-ramp-256x256-linear.bin": "46cf4e23cc9eea8fe3d99440ea5a46407b362ee0f91ed6659eda03e58bd8a1ee",
+        "sample-y-ramp-384x384-cubic.bin": "9736fce6b63899661479a18159b096e9c13bf0bfc52c008d0ee7da3a786ab2dc",
+        "sample-y-ramp-384x384-linear.bin": "9736fce6b63899661479a18159b096e9c13bf0bfc52c008d0ee7da3a786ab2dc",
+        "sample-y-ramp-input.bin": "ecc42b34ca09e954d02a3fd2fb20901a7653770ff50e458f9a75567569cf1a40"
+      }
+    },
+    "1": {
+      "integrity_cases": 210,
+      "integrity_failures": 0,
+      "ramps": [
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 0.4977621183002349,
+          "fitted_intercept_including_quantization": -1.3575272261370959,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 0.4977621183002349,
+          "fitted_intercept_including_quantization": -1.3575272261370959,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.4977621183002349,
+          "fitted_intercept_including_quantization": -1.3575272261370959,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.4977621183002349,
+          "fitted_intercept_including_quantization": -1.3575272261370959,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.6638726122114146,
+          "fitted_intercept_including_quantization": -1.2873344661900854,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.6638726122114146,
+          "fitted_intercept_including_quantization": -1.2873344661900854,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313960590872771,
+          "fitted_intercept_including_quantization": -1.3430271333954058,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313960590872771,
+          "fitted_intercept_including_quantization": -1.3430271333954058,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        }
+      ],
+      "interpolation_pairs": [
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        }
+      ],
+      "kernel_comparisons": [
+        {
+          "size": [
+            256,
+            128
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.3410342261904762,
+              "max_abs": 2.0,
+              "rmse": 0.595150291143018
+            },
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4531622023809524,
+              "max_abs": 3.0,
+              "rmse": 0.6969587420322942
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 12.26908482142857,
+              "max_abs": 56.0,
+              "rmse": 15.416107213143754
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 12.27235863095238,
+              "max_abs": 55.0,
+              "rmse": 15.418131767577451
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 18.35405505952381,
+              "max_abs": 83.0,
+              "rmse": 23.059759160917615
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            128,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.33247767857142857,
+              "max_abs": 2.0,
+              "rmse": 0.5881075885535619
+            },
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4543526785714286,
+              "max_abs": 3.0,
+              "rmse": 0.695676486457264
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 12.050446428571428,
+              "max_abs": 53.0,
+              "rmse": 15.169403043313082
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 12.057403273809523,
+              "max_abs": 54.0,
+              "rmse": 15.176803993736156
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 18.021540178571428,
+              "max_abs": 80.0,
+              "rmse": 22.68246533406262
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4523784722222222,
+              "max_abs": 3.0,
+              "rmse": 0.6923064310292404
+            },
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.66578125,
+              "max_abs": 3.0,
+              "rmse": 0.8802520945729128
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 15.872708333333334,
+              "max_abs": 71.0,
+              "rmse": 19.445121317583894
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 15.871944444444445,
+              "max_abs": 72.0,
+              "rmse": 19.448072776556092
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 25.18706597222222,
+              "max_abs": 118.0,
+              "rmse": 30.902451527616165
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            192,
+            192
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.44821797520661155,
+              "max_abs": 2.0,
+              "rmse": 0.6885088390773232
+            },
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.6710356404958677,
+              "max_abs": 3.0,
+              "rmse": 0.8822017675552946
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 15.806172520661157,
+              "max_abs": 68.0,
+              "rmse": 19.418351593678143
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 15.807528409090908,
+              "max_abs": 69.0,
+              "rmse": 19.42081027920376
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 25.077931301652892,
+              "max_abs": 115.0,
+              "rmse": 30.864933364098615
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            384,
+            384
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.45286655245746693,
+              "max_abs": 3.0,
+              "rmse": 0.6916334754526632
+            },
+            {
+              "kernel": "Spline",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.6706787570888468,
+              "max_abs": 3.0,
+              "rmse": 0.8843929411133465
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 15.785318702741021,
+              "max_abs": 72.0,
+              "rmse": 19.405326249516886
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 15.787386283081286,
+              "max_abs": 71.0,
+              "rmse": 19.405453725037574
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 25.038493915406427,
+              "max_abs": 116.0,
+              "rmse": 30.831499824676644
+            }
+          ],
+          "not_acceptance": true
+        }
+      ],
+      "binary_files_sha256": {
+        "sample-checker-128x256-cubic.bin": "fc690422fc1dec469a52677eaafcafa9a98319f820d0f094cac515c105e4994d",
+        "sample-checker-128x256-linear.bin": "fc690422fc1dec469a52677eaafcafa9a98319f820d0f094cac515c105e4994d",
+        "sample-checker-192x192-cubic.bin": "d8d1072cee19363b53eeb9d4fb913480e129d0e5202f78bffd6aeabf276af0cf",
+        "sample-checker-192x192-linear.bin": "d8d1072cee19363b53eeb9d4fb913480e129d0e5202f78bffd6aeabf276af0cf",
+        "sample-checker-256x128-cubic.bin": "475220b2bee91277b9c5cc48ab86d06e79d6800ff01a8ca27fd4185d3024eeda",
+        "sample-checker-256x128-linear.bin": "475220b2bee91277b9c5cc48ab86d06e79d6800ff01a8ca27fd4185d3024eeda",
+        "sample-checker-256x256-cubic.bin": "7620d058e798506882af7f731d9cbd68c6132a93f33eb11ee35879ef0b75fcb0",
+        "sample-checker-256x256-linear.bin": "7620d058e798506882af7f731d9cbd68c6132a93f33eb11ee35879ef0b75fcb0",
+        "sample-checker-384x384-cubic.bin": "5997b54047abfd3e3e324cef9f3b7dba981f585f15496f5cf8e536790168a223",
+        "sample-checker-384x384-linear.bin": "5997b54047abfd3e3e324cef9f3b7dba981f585f15496f5cf8e536790168a223",
+        "sample-checker-input.bin": "aee6b261c1b02ce1a6b47f61a0a27609648712965a0936c60429fa1202365e84",
+        "sample-constant-128x256-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-128x256-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-192x192-cubic.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-192x192-linear.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-256x128-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x128-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x256-cubic.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-256x256-linear.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-384x384-cubic.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-384x384-linear.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-input.bin": "0e7e803cc89e5ae2ed3e05e8c5bbee2ae40a0dd66b40efe18bd1d85fd56d81b1",
+        "sample-impulse-128x256-cubic.bin": "5141e111d24dc837f23f3883c173237ce71c23c580b1544ef3d4416167b588c4",
+        "sample-impulse-128x256-linear.bin": "5141e111d24dc837f23f3883c173237ce71c23c580b1544ef3d4416167b588c4",
+        "sample-impulse-192x192-cubic.bin": "e7883d9bb174d148ccda6bbbaa769a064c161293347332fcc7b2cc740ed841f7",
+        "sample-impulse-192x192-linear.bin": "e7883d9bb174d148ccda6bbbaa769a064c161293347332fcc7b2cc740ed841f7",
+        "sample-impulse-256x128-cubic.bin": "63817590c7373ed00895e05e879198857869dd41f4b78d8c0cc9bbbe5fe2eb1d",
+        "sample-impulse-256x128-linear.bin": "63817590c7373ed00895e05e879198857869dd41f4b78d8c0cc9bbbe5fe2eb1d",
+        "sample-impulse-256x256-cubic.bin": "54bd964bff6bcf79d3598be52e0525355f7dc9bb0f23054d4815c7c8fb41df98",
+        "sample-impulse-256x256-linear.bin": "54bd964bff6bcf79d3598be52e0525355f7dc9bb0f23054d4815c7c8fb41df98",
+        "sample-impulse-384x384-cubic.bin": "d01a53854b89cc620a2f5aca0d1ef56845ad5f4bdfcd69ed91a035bf751b47f1",
+        "sample-impulse-384x384-linear.bin": "d01a53854b89cc620a2f5aca0d1ef56845ad5f4bdfcd69ed91a035bf751b47f1",
+        "sample-impulse-input.bin": "605e8efc4a1ca3f1228c1a20d17984da30f5afdd52c30a17982f8bce55895e54",
+        "sample-random-128x256-cubic.bin": "1c4327dd2f001d516037cec1be9ef93786d591101f7ed85628624e2cb9699672",
+        "sample-random-128x256-linear.bin": "1c4327dd2f001d516037cec1be9ef93786d591101f7ed85628624e2cb9699672",
+        "sample-random-192x192-cubic.bin": "7025b21ed9b2abecda5c26ef293cfdd25517086b2ff773143209bc3c02182e13",
+        "sample-random-192x192-linear.bin": "7025b21ed9b2abecda5c26ef293cfdd25517086b2ff773143209bc3c02182e13",
+        "sample-random-256x128-cubic.bin": "55457dc28f284fe3ced7ea7180568eb23397251da68b2fa642d5b65fff409871",
+        "sample-random-256x128-linear.bin": "55457dc28f284fe3ced7ea7180568eb23397251da68b2fa642d5b65fff409871",
+        "sample-random-256x256-cubic.bin": "0b8972d9d4ac2b95d986f00c4547e43fadb70428acf0490c46dc81c6f0a689a5",
+        "sample-random-256x256-linear.bin": "0b8972d9d4ac2b95d986f00c4547e43fadb70428acf0490c46dc81c6f0a689a5",
+        "sample-random-384x384-cubic.bin": "382e1ed13c54c1ed2b2a3b04437908605d464a5778a7d0b3a76e5df29fae6f2e",
+        "sample-random-384x384-linear.bin": "382e1ed13c54c1ed2b2a3b04437908605d464a5778a7d0b3a76e5df29fae6f2e",
+        "sample-random-input.bin": "00b0a6f06d337302f2f27620d11dfcca9d206421334c31cfde51470f459ad2d3",
+        "sample-step-128x256-cubic.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-128x256-linear.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-192x192-cubic.bin": "129c220a044aa80b3999f1a31c16908ae83f8e3cf0d3dd7134977a5d4313b9de",
+        "sample-step-192x192-linear.bin": "129c220a044aa80b3999f1a31c16908ae83f8e3cf0d3dd7134977a5d4313b9de",
+        "sample-step-256x128-cubic.bin": "142bac61afdee3ef4bb1596141764518dc7c4b5eb342b6a7c38583fa675f3b18",
+        "sample-step-256x128-linear.bin": "142bac61afdee3ef4bb1596141764518dc7c4b5eb342b6a7c38583fa675f3b18",
+        "sample-step-256x256-cubic.bin": "b2cb7d33e69c59550c0049ccf18155427a15e6178287207f6e381b10d20f07d7",
+        "sample-step-256x256-linear.bin": "b2cb7d33e69c59550c0049ccf18155427a15e6178287207f6e381b10d20f07d7",
+        "sample-step-384x384-cubic.bin": "8a83894115479db8c0f693f239c81e4469092a327ab0d7c1b9cc98bc7068cdc3",
+        "sample-step-384x384-linear.bin": "8a83894115479db8c0f693f239c81e4469092a327ab0d7c1b9cc98bc7068cdc3",
+        "sample-step-input.bin": "e7ce78b893d72bc6c7595136cb2dc9201685f7192011ef9c70b42b6d904d264b",
+        "sample-x-ramp-128x256-cubic.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-128x256-linear.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-192x192-cubic.bin": "265cda74d6abdee09edc2f392ab82e8428ece766856a43c5424e1777b7e51eb1",
+        "sample-x-ramp-192x192-linear.bin": "265cda74d6abdee09edc2f392ab82e8428ece766856a43c5424e1777b7e51eb1",
+        "sample-x-ramp-256x128-cubic.bin": "ff0a036b4a2aa7891a10fa19c8238034da320c2768eef19d55656648e2028aa8",
+        "sample-x-ramp-256x128-linear.bin": "ff0a036b4a2aa7891a10fa19c8238034da320c2768eef19d55656648e2028aa8",
+        "sample-x-ramp-256x256-cubic.bin": "ebd8989319d5252f5a3d942082d7cabb7463998b7549e7812cef50d6c44dc641",
+        "sample-x-ramp-256x256-linear.bin": "ebd8989319d5252f5a3d942082d7cabb7463998b7549e7812cef50d6c44dc641",
+        "sample-x-ramp-384x384-cubic.bin": "dac598793ff2af4066456539307ff3f3b2ce29ccfc47c92408a47176e468decb",
+        "sample-x-ramp-384x384-linear.bin": "dac598793ff2af4066456539307ff3f3b2ce29ccfc47c92408a47176e468decb",
+        "sample-x-ramp-input.bin": "3431d224f0269a250530d4cb743de267e669c68432f440faec9016e43aa453ed",
+        "sample-y-ramp-128x256-cubic.bin": "d0b688b6d52a9ccf4d25b027d929316de09157904ad6338e53bad3bad5dd9be1",
+        "sample-y-ramp-128x256-linear.bin": "d0b688b6d52a9ccf4d25b027d929316de09157904ad6338e53bad3bad5dd9be1",
+        "sample-y-ramp-192x192-cubic.bin": "3a29ba261a3e155d4a32e3a0aa9b68564f243255211772f194d9dc759ec6a903",
+        "sample-y-ramp-192x192-linear.bin": "3a29ba261a3e155d4a32e3a0aa9b68564f243255211772f194d9dc759ec6a903",
+        "sample-y-ramp-256x128-cubic.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x128-linear.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x256-cubic.bin": "c7d5126398f88110c4759a2b04df22a655f79dc8504abdb19f643c8a70aa40dd",
+        "sample-y-ramp-256x256-linear.bin": "c7d5126398f88110c4759a2b04df22a655f79dc8504abdb19f643c8a70aa40dd",
+        "sample-y-ramp-384x384-cubic.bin": "ca571a358a2033c52a36e0de071a560c5edcde6544ed5a4f565276a2972b778f",
+        "sample-y-ramp-384x384-linear.bin": "ca571a358a2033c52a36e0de071a560c5edcde6544ed5a4f565276a2972b778f",
+        "sample-y-ramp-input.bin": "ecc42b34ca09e954d02a3fd2fb20901a7653770ff50e458f9a75567569cf1a40"
+      }
+    },
+    "2": {
+      "integrity_cases": 210,
+      "integrity_failures": 0,
+      "ramps": [
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.663803761865698,
+          "fitted_intercept_including_quantization": -1.2745092581741593,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.663803761865698,
+          "fitted_intercept_including_quantization": -1.2745092581741593,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313631796280521,
+          "fitted_intercept_including_quantization": -1.3338898078628951,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313631796280521,
+          "fitted_intercept_including_quantization": -1.3338898078628951,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        }
+      ],
+      "interpolation_pairs": [
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        }
+      ],
+      "kernel_comparisons": [
+        {
+          "size": [
+            256,
+            128
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.37083333333333335,
+              "max_abs": 3.0,
+              "rmse": 0.6300392089083859
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4837425595238095,
+              "max_abs": 3.0,
+              "rmse": 0.7305768676353019
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 2.707440476190476,
+              "max_abs": 14.0,
+              "rmse": 3.5742652425092243
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 2.721056547619048,
+              "max_abs": 14.0,
+              "rmse": 3.5893878805644364
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 6.008110119047619,
+              "max_abs": 27.0,
+              "rmse": 7.589936946848956
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            128,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.3712425595238095,
+              "max_abs": 3.0,
+              "rmse": 0.6305999127814719
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.4803199404761905,
+              "max_abs": 3.0,
+              "rmse": 0.7290476093278591
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 2.689583333333333,
+              "max_abs": 14.0,
+              "rmse": 3.553366529148969
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 2.709375,
+              "max_abs": 14.0,
+              "rmse": 3.569640921650777
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 5.895610119047619,
+              "max_abs": 27.0,
+              "rmse": 7.465371446440782
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.6061284722222222,
+              "max_abs": 23.0,
+              "rmse": 0.9725307050279812
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7462326388888889,
+              "max_abs": 4.0,
+              "rmse": 0.9996614010086948
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.9800694444444447,
+              "max_abs": 25.0,
+              "rmse": 5.072994951483569
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 4.065677083333333,
+              "max_abs": 29.0,
+              "rmse": 5.216325534639622
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.228090277777778,
+              "max_abs": 45.0,
+              "rmse": 11.416961675020588
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            192,
+            192
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.609504132231405,
+              "max_abs": 18.0,
+              "rmse": 0.9725042225152122
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7569731404958677,
+              "max_abs": 4.0,
+              "rmse": 1.0140413988973458
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.9717846074380163,
+              "max_abs": 22.0,
+              "rmse": 5.058471384512705
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 4.05962680785124,
+              "max_abs": 30.0,
+              "rmse": 5.206619897220483
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.163094008264462,
+              "max_abs": 46.0,
+              "rmse": 11.375780442757243
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            384,
+            384
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.6153857514177694,
+              "max_abs": 22.0,
+              "rmse": 0.9768936702175693
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7587207585066162,
+              "max_abs": 4.0,
+              "rmse": 1.0148974509827788
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 3.9604501417769375,
+              "max_abs": 22.0,
+              "rmse": 5.063143935568822
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 4.050965855387524,
+              "max_abs": 35.0,
+              "rmse": 5.209623973673143
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.183150697069943,
+              "max_abs": 45.0,
+              "rmse": 11.406390076696397
+            }
+          ],
+          "not_acceptance": true
+        }
+      ],
+      "binary_files_sha256": {
+        "sample-checker-128x256-cubic.bin": "e0c41dc7ec3137d4447f215ef341452b67b0a66ff381299b67825023e0328623",
+        "sample-checker-128x256-linear.bin": "e0c41dc7ec3137d4447f215ef341452b67b0a66ff381299b67825023e0328623",
+        "sample-checker-192x192-cubic.bin": "09870d8b38d548965c6e0e6e92c8ba23fbdb62bae2aa31f4dad3ee28a6d5e338",
+        "sample-checker-192x192-linear.bin": "09870d8b38d548965c6e0e6e92c8ba23fbdb62bae2aa31f4dad3ee28a6d5e338",
+        "sample-checker-256x128-cubic.bin": "b5cd9d797ac46e0e8366ed8df02264c7cacd62cc1180767c2b45f777c4e18201",
+        "sample-checker-256x128-linear.bin": "b5cd9d797ac46e0e8366ed8df02264c7cacd62cc1180767c2b45f777c4e18201",
+        "sample-checker-256x256-cubic.bin": "cd83baa82bacbb1a2d0e95fb46ba3e424f809c0cb74bcf988790acb377a62e37",
+        "sample-checker-256x256-linear.bin": "cd83baa82bacbb1a2d0e95fb46ba3e424f809c0cb74bcf988790acb377a62e37",
+        "sample-checker-384x384-cubic.bin": "2e6479ee9326a393d5512b4482d8a659a2051f8410e82f8267ce3ce517825a22",
+        "sample-checker-384x384-linear.bin": "2e6479ee9326a393d5512b4482d8a659a2051f8410e82f8267ce3ce517825a22",
+        "sample-checker-input.bin": "aee6b261c1b02ce1a6b47f61a0a27609648712965a0936c60429fa1202365e84",
+        "sample-constant-128x256-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-128x256-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-192x192-cubic.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-192x192-linear.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-256x128-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x128-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x256-cubic.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-256x256-linear.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-384x384-cubic.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-384x384-linear.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-input.bin": "0e7e803cc89e5ae2ed3e05e8c5bbee2ae40a0dd66b40efe18bd1d85fd56d81b1",
+        "sample-impulse-128x256-cubic.bin": "413debede225ec13680a84d99b18190ece9e951656775abe27559a658bfc2f86",
+        "sample-impulse-128x256-linear.bin": "413debede225ec13680a84d99b18190ece9e951656775abe27559a658bfc2f86",
+        "sample-impulse-192x192-cubic.bin": "66065cb4921232e06923aadd0fe1d7e89299bfc09e8a7c828666e725fa6b4b98",
+        "sample-impulse-192x192-linear.bin": "66065cb4921232e06923aadd0fe1d7e89299bfc09e8a7c828666e725fa6b4b98",
+        "sample-impulse-256x128-cubic.bin": "9fad7865b7f623266050a691bbe1313509d1fbfe460bd703a745febbe40df1f5",
+        "sample-impulse-256x128-linear.bin": "9fad7865b7f623266050a691bbe1313509d1fbfe460bd703a745febbe40df1f5",
+        "sample-impulse-256x256-cubic.bin": "cea4ef58ef039c90d03131df6663b0800de890162dcc94e41d8c427a23c74eb7",
+        "sample-impulse-256x256-linear.bin": "cea4ef58ef039c90d03131df6663b0800de890162dcc94e41d8c427a23c74eb7",
+        "sample-impulse-384x384-cubic.bin": "93dc896893213aacb516d395e0aff3f0c3cceef72db882680b3bd6532a762b74",
+        "sample-impulse-384x384-linear.bin": "93dc896893213aacb516d395e0aff3f0c3cceef72db882680b3bd6532a762b74",
+        "sample-impulse-input.bin": "605e8efc4a1ca3f1228c1a20d17984da30f5afdd52c30a17982f8bce55895e54",
+        "sample-random-128x256-cubic.bin": "81b1e5abf14af7f1e368260a28adfde0e28bf7d1978e0ac8a8b391c2e33ba105",
+        "sample-random-128x256-linear.bin": "81b1e5abf14af7f1e368260a28adfde0e28bf7d1978e0ac8a8b391c2e33ba105",
+        "sample-random-192x192-cubic.bin": "f60e257353c544e0c781a9f4e5c0e94d3c0be3f49ea2dcf1ae7bb70471146d1b",
+        "sample-random-192x192-linear.bin": "f60e257353c544e0c781a9f4e5c0e94d3c0be3f49ea2dcf1ae7bb70471146d1b",
+        "sample-random-256x128-cubic.bin": "500f1605a9699680b6cecfbc65c6a36b8f8a0068f2c055c92ba8783d1070661f",
+        "sample-random-256x128-linear.bin": "500f1605a9699680b6cecfbc65c6a36b8f8a0068f2c055c92ba8783d1070661f",
+        "sample-random-256x256-cubic.bin": "e35ba97b554d02972ae1675f5f642fbdbcd4b13e6262c623f5909da09a97da87",
+        "sample-random-256x256-linear.bin": "e35ba97b554d02972ae1675f5f642fbdbcd4b13e6262c623f5909da09a97da87",
+        "sample-random-384x384-cubic.bin": "f9621267b9a9b9dbaf670d672f90f1c294de04f5d8d4e2e9a99a0a90e77f38ab",
+        "sample-random-384x384-linear.bin": "f9621267b9a9b9dbaf670d672f90f1c294de04f5d8d4e2e9a99a0a90e77f38ab",
+        "sample-random-input.bin": "00b0a6f06d337302f2f27620d11dfcca9d206421334c31cfde51470f459ad2d3",
+        "sample-step-128x256-cubic.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-128x256-linear.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-192x192-cubic.bin": "17edb65f4dd0989379c53f236cc192c167d60b84dae24a1f9fa542a33b3b079d",
+        "sample-step-192x192-linear.bin": "17edb65f4dd0989379c53f236cc192c167d60b84dae24a1f9fa542a33b3b079d",
+        "sample-step-256x128-cubic.bin": "4f4e84ed4d626509a62c2933e7398a70f5ad5b8fd56a10e293a19e245478f224",
+        "sample-step-256x128-linear.bin": "4f4e84ed4d626509a62c2933e7398a70f5ad5b8fd56a10e293a19e245478f224",
+        "sample-step-256x256-cubic.bin": "fcb7ae552dac157a58b551e6dedd47c66668d68ddd8d13197943f925b8af1af0",
+        "sample-step-256x256-linear.bin": "fcb7ae552dac157a58b551e6dedd47c66668d68ddd8d13197943f925b8af1af0",
+        "sample-step-384x384-cubic.bin": "ffd6616ed83a010189959243c25378b9c6f099ce4384d75d3ce6d7ad0f5136c0",
+        "sample-step-384x384-linear.bin": "ffd6616ed83a010189959243c25378b9c6f099ce4384d75d3ce6d7ad0f5136c0",
+        "sample-step-input.bin": "e7ce78b893d72bc6c7595136cb2dc9201685f7192011ef9c70b42b6d904d264b",
+        "sample-x-ramp-128x256-cubic.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-128x256-linear.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-192x192-cubic.bin": "25286bf226b46b2e1b643aba0ba721ee1644dab7616308bd42c4a68dfe1750e1",
+        "sample-x-ramp-192x192-linear.bin": "25286bf226b46b2e1b643aba0ba721ee1644dab7616308bd42c4a68dfe1750e1",
+        "sample-x-ramp-256x128-cubic.bin": "62b631e0daa148705bdcafe6a649528419955a127e3b4e7ff6af45dc1d0e6769",
+        "sample-x-ramp-256x128-linear.bin": "62b631e0daa148705bdcafe6a649528419955a127e3b4e7ff6af45dc1d0e6769",
+        "sample-x-ramp-256x256-cubic.bin": "9dae10b472bdddb2c03ffd004de201bf69ba4577157567a5e4c71e9bab5a4dea",
+        "sample-x-ramp-256x256-linear.bin": "9dae10b472bdddb2c03ffd004de201bf69ba4577157567a5e4c71e9bab5a4dea",
+        "sample-x-ramp-384x384-cubic.bin": "6fc0d037b7ea1c177f1cc2b02bc3ea178f557f2875adc1d98dab96098a1c31ec",
+        "sample-x-ramp-384x384-linear.bin": "6fc0d037b7ea1c177f1cc2b02bc3ea178f557f2875adc1d98dab96098a1c31ec",
+        "sample-x-ramp-input.bin": "3431d224f0269a250530d4cb743de267e669c68432f440faec9016e43aa453ed",
+        "sample-y-ramp-128x256-cubic.bin": "f69ded5c506c082e437c87e99b73ed878248de5f423f0352c8231019442a970b",
+        "sample-y-ramp-128x256-linear.bin": "f69ded5c506c082e437c87e99b73ed878248de5f423f0352c8231019442a970b",
+        "sample-y-ramp-192x192-cubic.bin": "4d74f8695fddc2257e4168a039630c970fb1c810303ec42adfaaf03c017a4732",
+        "sample-y-ramp-192x192-linear.bin": "4d74f8695fddc2257e4168a039630c970fb1c810303ec42adfaaf03c017a4732",
+        "sample-y-ramp-256x128-cubic.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x128-linear.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x256-cubic.bin": "90a2f55afeb04d9c7f04bc4058a910ce3c9ea6ba47a4713daad99b05cd7ddd75",
+        "sample-y-ramp-256x256-linear.bin": "90a2f55afeb04d9c7f04bc4058a910ce3c9ea6ba47a4713daad99b05cd7ddd75",
+        "sample-y-ramp-384x384-cubic.bin": "bb38fdfcbdfa253aa69f8af275c4fa76a2a72af57cd7996a58618898a822ea61",
+        "sample-y-ramp-384x384-linear.bin": "bb38fdfcbdfa253aa69f8af275c4fa76a2a72af57cd7996a58618898a822ea61",
+        "sample-y-ramp-input.bin": "ecc42b34ca09e954d02a3fd2fb20901a7653770ff50e458f9a75567569cf1a40"
+      }
+    },
+    "3": {
+      "integrity_cases": 210,
+      "integrity_failures": 0,
+      "ramps": [
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 1.0,
+          "fitted_intercept_including_quantization": 1.7404671430534643e-14,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "fitted_slope": 0.49769431988041857,
+          "fitted_intercept_including_quantization": -1.3444186418962203,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.663803761865698,
+          "fitted_intercept_including_quantization": -1.2745092581741593,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "fitted_slope": 0.663803761865698,
+          "fitted_intercept_including_quantization": -1.2745092581741593,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313631796280521,
+          "fitted_intercept_including_quantization": -1.3338898078628951,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "fitted_slope": 0.3313631796280521,
+          "fitted_intercept_including_quantization": -1.3338898078628951,
+          "caveat": "Fit only; does not establish API coordinate contract"
+        }
+      ],
+      "interpolation_pairs": [
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            128
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            128,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            256,
+            256
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            192,
+            192
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "constant",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "x-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "y-ramp",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "impulse",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "step",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "checker",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        },
+        {
+          "pattern": "random",
+          "size": [
+            384,
+            384
+          ],
+          "equal": true,
+          "max_abs": 0
+        }
+      ],
+      "kernel_comparisons": [
+        {
+          "size": [
+            256,
+            128
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.36421130952380953,
+              "max_abs": 3.0,
+              "rmse": 0.6180566702326313
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.47745535714285714,
+              "max_abs": 3.0,
+              "rmse": 0.7211721609395954
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 6.07358630952381,
+              "max_abs": 29.0,
+              "rmse": 7.68895408238028
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 6.081212797619048,
+              "max_abs": 28.0,
+              "rmse": 7.696394390046735
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 7.634375,
+              "max_abs": 29.0,
+              "rmse": 9.335707340508218
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            128,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.36476934523809523,
+              "max_abs": 3.0,
+              "rmse": 0.6197697825268131
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.46979166666666666,
+              "max_abs": 3.0,
+              "rmse": 0.7147989227747898
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 5.952604166666666,
+              "max_abs": 27.0,
+              "rmse": 7.561798963965424
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 5.957068452380953,
+              "max_abs": 28.0,
+              "rmse": 7.569764810462362
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 7.486495535714286,
+              "max_abs": 27.0,
+              "rmse": 9.198381958516503
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.52140625,
+              "max_abs": 10.0,
+              "rmse": 0.7790998188793127
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7123090277777778,
+              "max_abs": 3.0,
+              "rmse": 0.9488937272189946
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 9.355590277777777,
+              "max_abs": 46.0,
+              "rmse": 11.582221169629866
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.382291666666667,
+              "max_abs": 46.0,
+              "rmse": 11.617106041427778
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 11.890746527777777,
+              "max_abs": 46.0,
+              "rmse": 14.461383563937904
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            192,
+            192
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.5331869834710744,
+              "max_abs": 11.0,
+              "rmse": 0.7886068896771579
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7216554752066116,
+              "max_abs": 4.0,
+              "rmse": 0.9624604209958304
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 9.312564566115702,
+              "max_abs": 45.0,
+              "rmse": 11.570453206192669
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.336776859504132,
+              "max_abs": 46.0,
+              "rmse": 11.604061722104603
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 11.883135330578513,
+              "max_abs": 45.0,
+              "rmse": 14.446804584634332
+            }
+          ],
+          "not_acceptance": true
+        },
+        {
+          "size": [
+            384,
+            384
+          ],
+          "best_hypotheses": [
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 0.5355254607750473,
+              "max_abs": 11.0,
+              "rmse": 0.7939294801027239
+            },
+            {
+              "kernel": "Mitchell",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 0.7194662689035917,
+              "max_abs": 4.0,
+              "rmse": 0.9584921343183231
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 9.29014797967864,
+              "max_abs": 46.0,
+              "rmse": 11.54116396036461
+            },
+            {
+              "kernel": "Catrom",
+              "phase": "driver_minus_one",
+              "rounding": "nearest_final",
+              "mae": 9.318584593572778,
+              "max_abs": 48.0,
+              "rmse": 11.576868339621473
+            },
+            {
+              "kernel": "Keys_A_minus_075_hypothesis",
+              "phase": "driver_minus_one",
+              "rounding": "floor_each",
+              "mae": 11.864647329867674,
+              "max_abs": 47.0,
+              "rmse": 14.436257352474737
+            }
+          ],
+          "not_acceptance": true
+        }
+      ],
+      "binary_files_sha256": {
+        "sample-checker-128x256-cubic.bin": "ffa992f12a0f45291e260098a617e8ab915bfe82748ee5dbaab624d7a5ed0f42",
+        "sample-checker-128x256-linear.bin": "ffa992f12a0f45291e260098a617e8ab915bfe82748ee5dbaab624d7a5ed0f42",
+        "sample-checker-192x192-cubic.bin": "35ccd273cb351c9962f4aa6e4b832de1a93629e358e26f47d535b63257f10cb1",
+        "sample-checker-192x192-linear.bin": "35ccd273cb351c9962f4aa6e4b832de1a93629e358e26f47d535b63257f10cb1",
+        "sample-checker-256x128-cubic.bin": "99491abb84634eaab64b2b90d7ed0093b1178be22cc9473b6c9dbbbd948f76e9",
+        "sample-checker-256x128-linear.bin": "99491abb84634eaab64b2b90d7ed0093b1178be22cc9473b6c9dbbbd948f76e9",
+        "sample-checker-256x256-cubic.bin": "1cf660db7d9c4f310e1be2e76915799f808b2d0ebaa3fb5122cc0b08b0fa54d5",
+        "sample-checker-256x256-linear.bin": "1cf660db7d9c4f310e1be2e76915799f808b2d0ebaa3fb5122cc0b08b0fa54d5",
+        "sample-checker-384x384-cubic.bin": "9388ab3a09db89194f95d14867de31f1db0cfdf48418e60d5cb96f3ff9a04b5f",
+        "sample-checker-384x384-linear.bin": "9388ab3a09db89194f95d14867de31f1db0cfdf48418e60d5cb96f3ff9a04b5f",
+        "sample-checker-input.bin": "aee6b261c1b02ce1a6b47f61a0a27609648712965a0936c60429fa1202365e84",
+        "sample-constant-128x256-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-128x256-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-192x192-cubic.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-192x192-linear.bin": "f042ac6980e94ae902a4f777d4eb16eb51dab3d03071e2ee4744700867355c88",
+        "sample-constant-256x128-cubic.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x128-linear.bin": "e86751c54c5a2d358f4e8638212a6c0dbe0ed4713ac5247a5c8df7cb850dcff8",
+        "sample-constant-256x256-cubic.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-256x256-linear.bin": "7b60b6e763eef4cdb61f55567e5d6e03c9018f7d57497a164cd8acb964d38deb",
+        "sample-constant-384x384-cubic.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-384x384-linear.bin": "647332c4541832f1b8f9dce52f041471e7b7ca26bf25347f6a14f2502e864e83",
+        "sample-constant-input.bin": "0e7e803cc89e5ae2ed3e05e8c5bbee2ae40a0dd66b40efe18bd1d85fd56d81b1",
+        "sample-impulse-128x256-cubic.bin": "be8d54bccf8a1f8987ec1fd8cb5621c5699860de4f04e6da3b9f42cde702b54e",
+        "sample-impulse-128x256-linear.bin": "be8d54bccf8a1f8987ec1fd8cb5621c5699860de4f04e6da3b9f42cde702b54e",
+        "sample-impulse-192x192-cubic.bin": "6c65fe0fe9e80f6477bbfa0f13d341b51cce064a82da8cc356454a86fb2e89b0",
+        "sample-impulse-192x192-linear.bin": "6c65fe0fe9e80f6477bbfa0f13d341b51cce064a82da8cc356454a86fb2e89b0",
+        "sample-impulse-256x128-cubic.bin": "24f2c777c2630065139beb64621004f65be9f87e2d692a4c9f860a9edd6bf9d3",
+        "sample-impulse-256x128-linear.bin": "24f2c777c2630065139beb64621004f65be9f87e2d692a4c9f860a9edd6bf9d3",
+        "sample-impulse-256x256-cubic.bin": "d0f1b4641b845a9c3fd5b285ceb91b21a988eaad0c58682f1c6a742be31ee13f",
+        "sample-impulse-256x256-linear.bin": "d0f1b4641b845a9c3fd5b285ceb91b21a988eaad0c58682f1c6a742be31ee13f",
+        "sample-impulse-384x384-cubic.bin": "f562b5d262ff7840d12c8ac29710d3dd783f589b67baaf3eaf27cf14e0563005",
+        "sample-impulse-384x384-linear.bin": "f562b5d262ff7840d12c8ac29710d3dd783f589b67baaf3eaf27cf14e0563005",
+        "sample-impulse-input.bin": "605e8efc4a1ca3f1228c1a20d17984da30f5afdd52c30a17982f8bce55895e54",
+        "sample-random-128x256-cubic.bin": "ba4a06134d538c61cfc5c21ad880ab701344903a0ae9f35153da238ae7260168",
+        "sample-random-128x256-linear.bin": "ba4a06134d538c61cfc5c21ad880ab701344903a0ae9f35153da238ae7260168",
+        "sample-random-192x192-cubic.bin": "ac35a1945adfccb9a4169f1f63b6929bd603aa236ffcd962cd103cf74021866b",
+        "sample-random-192x192-linear.bin": "ac35a1945adfccb9a4169f1f63b6929bd603aa236ffcd962cd103cf74021866b",
+        "sample-random-256x128-cubic.bin": "4b956c3d5a8ab44a80808e686e5848849deded7a189c7abd4605ee39cb0f4d68",
+        "sample-random-256x128-linear.bin": "4b956c3d5a8ab44a80808e686e5848849deded7a189c7abd4605ee39cb0f4d68",
+        "sample-random-256x256-cubic.bin": "f665f18611cde99d6e64e2ef43f68ca10b916b21f2b7ca2cf7a49ac3a22b5dc9",
+        "sample-random-256x256-linear.bin": "f665f18611cde99d6e64e2ef43f68ca10b916b21f2b7ca2cf7a49ac3a22b5dc9",
+        "sample-random-384x384-cubic.bin": "1ccbfd6730008269471bcc28924763e1606907ff84fc6f22b7eae70bb178848e",
+        "sample-random-384x384-linear.bin": "1ccbfd6730008269471bcc28924763e1606907ff84fc6f22b7eae70bb178848e",
+        "sample-random-input.bin": "00b0a6f06d337302f2f27620d11dfcca9d206421334c31cfde51470f459ad2d3",
+        "sample-step-128x256-cubic.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-128x256-linear.bin": "f6fc2ec726a049e0088c17f3d0d4dd572420ca1fbd267137ecdcb1a8e6d45cb4",
+        "sample-step-192x192-cubic.bin": "5bb7b6757f9a4fac35f60a51049f7e5fa88bf67205606ca6a5bcb21a6470d78f",
+        "sample-step-192x192-linear.bin": "5bb7b6757f9a4fac35f60a51049f7e5fa88bf67205606ca6a5bcb21a6470d78f",
+        "sample-step-256x128-cubic.bin": "306b6572cfdbe10e7dac72c12e66327f2bf5a3b7e88089f5ba35800ee64c6983",
+        "sample-step-256x128-linear.bin": "306b6572cfdbe10e7dac72c12e66327f2bf5a3b7e88089f5ba35800ee64c6983",
+        "sample-step-256x256-cubic.bin": "10398d81eae1eeb0a84584826031be39562326a9c7a7ab8c5758de90686530d6",
+        "sample-step-256x256-linear.bin": "10398d81eae1eeb0a84584826031be39562326a9c7a7ab8c5758de90686530d6",
+        "sample-step-384x384-cubic.bin": "4cc4f78d92de85b2673b76dca7fd0288bd0fa81c07a0edd1c22964f3201e1003",
+        "sample-step-384x384-linear.bin": "4cc4f78d92de85b2673b76dca7fd0288bd0fa81c07a0edd1c22964f3201e1003",
+        "sample-step-input.bin": "e7ce78b893d72bc6c7595136cb2dc9201685f7192011ef9c70b42b6d904d264b",
+        "sample-x-ramp-128x256-cubic.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-128x256-linear.bin": "e5a254def903ee1f94169dfa557ff9611bcd7b1917d555e96013f7704c49a9d8",
+        "sample-x-ramp-192x192-cubic.bin": "25286bf226b46b2e1b643aba0ba721ee1644dab7616308bd42c4a68dfe1750e1",
+        "sample-x-ramp-192x192-linear.bin": "25286bf226b46b2e1b643aba0ba721ee1644dab7616308bd42c4a68dfe1750e1",
+        "sample-x-ramp-256x128-cubic.bin": "62b631e0daa148705bdcafe6a649528419955a127e3b4e7ff6af45dc1d0e6769",
+        "sample-x-ramp-256x128-linear.bin": "62b631e0daa148705bdcafe6a649528419955a127e3b4e7ff6af45dc1d0e6769",
+        "sample-x-ramp-256x256-cubic.bin": "9dae10b472bdddb2c03ffd004de201bf69ba4577157567a5e4c71e9bab5a4dea",
+        "sample-x-ramp-256x256-linear.bin": "9dae10b472bdddb2c03ffd004de201bf69ba4577157567a5e4c71e9bab5a4dea",
+        "sample-x-ramp-384x384-cubic.bin": "6fc0d037b7ea1c177f1cc2b02bc3ea178f557f2875adc1d98dab96098a1c31ec",
+        "sample-x-ramp-384x384-linear.bin": "6fc0d037b7ea1c177f1cc2b02bc3ea178f557f2875adc1d98dab96098a1c31ec",
+        "sample-x-ramp-input.bin": "3431d224f0269a250530d4cb743de267e669c68432f440faec9016e43aa453ed",
+        "sample-y-ramp-128x256-cubic.bin": "f69ded5c506c082e437c87e99b73ed878248de5f423f0352c8231019442a970b",
+        "sample-y-ramp-128x256-linear.bin": "f69ded5c506c082e437c87e99b73ed878248de5f423f0352c8231019442a970b",
+        "sample-y-ramp-192x192-cubic.bin": "4d74f8695fddc2257e4168a039630c970fb1c810303ec42adfaaf03c017a4732",
+        "sample-y-ramp-192x192-linear.bin": "4d74f8695fddc2257e4168a039630c970fb1c810303ec42adfaaf03c017a4732",
+        "sample-y-ramp-256x128-cubic.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x128-linear.bin": "aa060fb66ecc7f8686ec18c5b10ad093e1fb25e05b836e81c42c401a250dfc82",
+        "sample-y-ramp-256x256-cubic.bin": "90a2f55afeb04d9c7f04bc4058a910ce3c9ea6ba47a4713daad99b05cd7ddd75",
+        "sample-y-ramp-256x256-linear.bin": "90a2f55afeb04d9c7f04bc4058a910ce3c9ea6ba47a4713daad99b05cd7ddd75",
+        "sample-y-ramp-384x384-cubic.bin": "bb38fdfcbdfa253aa69f8af275c4fa76a2a72af57cd7996a58618898a822ea61",
+        "sample-y-ramp-384x384-linear.bin": "bb38fdfcbdfa253aa69f8af275c4fa76a2a72af57cd7996a58618898a822ea61",
+        "sample-y-ramp-input.bin": "ecc42b34ca09e954d02a3fd2fb20901a7653770ff50e458f9a75567569cf1a40"
+      }
+    }
+  }
+}

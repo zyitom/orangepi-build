@@ -1,0 +1,28 @@
+{
+  "returncode": 0,
+  "requested_megabytes": 1024,
+  "passes": 1,
+  "result": "PASS",
+  "locked_bytes": 1073741824,
+  "patterns_passed": [
+    "Stuck Address",
+    "Random Value",
+    "Compare XOR",
+    "Compare SUB",
+    "Compare MUL",
+    "Compare DIV",
+    "Compare OR",
+    "Compare AND",
+    "Sequential Increment",
+    "Solid Bits",
+    "Block Sequential",
+    "Checkerboard",
+    "Bit Spread",
+    "Bit Flip",
+    "Walking Ones",
+    "Walking Zeroes",
+    "8-bit Writes",
+    "16-bit Writes"
+  ],
+  "dma_copies_in_parallel": 9000
+}

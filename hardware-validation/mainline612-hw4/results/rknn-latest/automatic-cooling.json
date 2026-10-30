@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "method": "Temporarily lower passive trip below measured temperature; critical trip unchanged, no physical overheating",
+  "temporary_passive_mC": 36000,
+  "samples": [
+    {
+      "core": 0,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    },
+    {
+      "core": 1,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    },
+    {
+      "core": 2,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    }
+  ],
+  "passive_restored_mC": 75000,
+  "critical_mC": 115000,
+  "restored_frequency_hz": 200000000
+}

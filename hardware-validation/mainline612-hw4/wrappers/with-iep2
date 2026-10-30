@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+P=/home/orangepi/mpp-iep-iso
+export LD_LIBRARY_PATH="$P/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PATH="$P/bin:$PATH"
+exec "$@"

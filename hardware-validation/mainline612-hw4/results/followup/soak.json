@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 302.375,
+  "counts": {
+    "rga3": 736,
+    "opencl": 193,
+    "vulkan": 779,
+    "npu": 49,
+    "crypto": 234,
+    "hevc": 584,
+    "main10": 488,
+    "h264-encode": 272,
+    "hevc-encode": 275
+  },
+  "failures": {},
+  "cyclictest_cpu": 4,
+  "cyclictest_priority": 95,
+  "cyclictest_interval_us": 1000,
+  "cyclictest_max_us": 6,
+  "maximum_temperature_mC": 50846,
+  "frequency_caps_and_thermal_trips_unchanged": true,
+  "scope": "bounded mixed load; data checked each task; no24h or EtherCATT1 qualification",
+  "boot_id": "f2df8de5-dd0b-40bd-ae56-d5fa776b24f2",
+  "modules": {
+    "RGA3": "c92d9a34210a326a3fe41d8095bf781ec8853fb7fe5160957b3002c66c19545f",
+    "VDPU381": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92",
+    "diagnostics_in_production": false,
+    "sources": "hardware-validation/mainline612-hw4/extra; builds completed",
+    "RGA3_loader": "7b53cc5e50bac4e6abbabc902e7a5461e157b3a1b4196c110d17e330de53df54",
+    "restore_current": "a187a7629b0896c49e162772e4b3d6054819e17b372734b6f65c8671a508183c",
+    "restore_previous": "2cfce26f6afd52d2e0623020d07ac2ffcf8081cb9325ff8fada8f47ec3a21cb2"
+  },
+  "controls_before_and_after": {
+    "cpu_effective_max_khz": {
+      "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "1800000\n"
+    },
+    "thermal_trip_mC": {
+      "/sys/class/thermal/thermal_zone2/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone2/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone0/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone6/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_1_temp": "75000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_0_temp": "115000\n"
+    }
+  },
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-followup-20261028-2009/final-soak-raw"
+}

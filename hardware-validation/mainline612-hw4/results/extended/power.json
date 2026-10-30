@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "dvfs_khz": {
+    "minimum_cap": [
+      1008000,
+      1008000,
+      1008000,
+      1008000,
+      1008000
+    ],
+    "restored_cap": [
+      1800000,
+      1800000,
+      1800000,
+      1800000,
+      1800000
+    ]
+  },
+  "all_original_caps_governors_and_critical_trips_restored": true,
+  "arch_timer_irq_delta_per_cpu": [
+    258,
+    150,
+    206,
+    181,
+    28,
+    40,
+    52,
+    57
+  ],
+  "cpuidle_entry_deltas": {
+    "/sys/devices/system/cpu/cpu7/cpuidle/state1/usage": 220,
+    "/sys/devices/system/cpu/cpu7/cpuidle/state0/usage": 54,
+    "/sys/devices/system/cpu/cpu5/cpuidle/state1/usage": 173,
+    "/sys/devices/system/cpu/cpu5/cpuidle/state0/usage": 39,
+    "/sys/devices/system/cpu/cpu3/cpuidle/state1/usage": 233,
+    "/sys/devices/system/cpu/cpu3/cpuidle/state0/usage": 176,
+    "/sys/devices/system/cpu/cpu1/cpuidle/state1/usage": 485,
+    "/sys/devices/system/cpu/cpu1/cpuidle/state0/usage": 146,
+    "/sys/devices/system/cpu/cpu6/cpuidle/state1/usage": 180,
+    "/sys/devices/system/cpu/cpu6/cpuidle/state0/usage": 50,
+    "/sys/devices/system/cpu/cpu4/cpuidle/state1/usage": 156,
+    "/sys/devices/system/cpu/cpu4/cpuidle/state0/usage": 25,
+    "/sys/devices/system/cpu/cpu2/cpuidle/state1/usage": 433,
+    "/sys/devices/system/cpu/cpu2/cpuidle/state0/usage": 167,
+    "/sys/devices/system/cpu/cpu0/cpuidle/state1/usage": 922,
+    "/sys/devices/system/cpu/cpu0/cpuidle/state0/usage": 277
+  },
+  "rtc_read_count": 32,
+  "rtc_i2c_controller": "fec80000.i2c",
+  "rtc_i2c_irq_delta": 96,
+  "scope": "existing OPP limits only, little-cluster down-cap and restore; idle/timer functionality, powered RTC/I2C reads; no system suspend, watchdog reset or battery-retention qualification"
+}

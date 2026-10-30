@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "decoder": "v4l2slh264dec",
+      "result": "PASS",
+      "bytes": 88704,
+      "reference_bytes": 88704,
+      "all_bits_exact": true,
+      "hardware_irq_delta": 6,
+      "scope": "twoSPS crop origins within one context, samecoded/displaydimensions, before/after zero-vs-nonzero origin"
+    },
+    {
+      "decoder": "v4l2slvideo4h264dec",
+      "result": "PASS",
+      "bytes": 88704,
+      "reference_bytes": 88704,
+      "all_bits_exact": true,
+      "hardware_irq_delta": 6,
+      "scope": "twoSPS crop origins within one context, samecoded/displaydimensions, before/after zero-vs-nonzero origin"
+    },
+    {
+      "decoder": "v4l2slh265dec",
+      "result": "PASS",
+      "bytes": 15814656,
+      "reference_bytes": 15814656,
+      "all_bits_exact": true,
+      "hardware_irq_delta": 24,
+      "scope": "twoSPS crop origins within one context, samecoded/displaydimensions, before/after zero-vs-nonzero origin"
+    }
+  ],
+  "result": "PASS"
+}

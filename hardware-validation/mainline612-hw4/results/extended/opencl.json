@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "api": "OpenCL",
+  "platform": "rusticl",
+  "device": "Mali-G610 MC4 (Panfrost)",
+  "vendor": 5045,
+  "device_version": "OpenCL 3.0 ",
+  "driver": "26.2.5-1",
+  "uint32_exact_values": 65536,
+  "float_exact_values": 65536,
+  "local64_barrier_exact_groups": 1024,
+  "rgba8_image_exact_pixels": 12288,
+  "kernel_profile_nanoseconds": {
+    "integer": 0,
+    "reduction": 0,
+    "saxpy": 0,
+    "image": 0
+  },
+  "gpu_irq_deltas": {
+    "panthor-gpu": 4,
+    "panthor-mmu": 0,
+    "panthor-job": 67
+  },
+  "normal_user": true,
+  "queue_profiling": "unavailable: zero timer resolution; standard queue used",
+  "compiler_resource_header": "explicit include path into isolated LLVM22 prefix",
+  "runtime_warning": "Upstream libclc, not patched Mesa fork; diagnostics only, conformance not claimed",
+  "new_kernel_faults": false,
+  "isolated_prefix": "/home/orangepi/rusticl26-iso",
+  "source": "official Debian26.2.5 Rusticl and matchedLLVM22 packages, SHA256 verified against official Packages index"
+}

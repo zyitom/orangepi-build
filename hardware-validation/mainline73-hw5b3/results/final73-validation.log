@@ -1,0 +1,9 @@
+HW5B3_EXACT_PROFILE_MATCH
+Traceback (most recent call last):
+  File "/home/orangepi/all-drivers-tests/final73-validation.py", line 10, in <module>
+    f=P(subprocess.check_output(['modinfo','-n',module],text=True).strip());src=subprocess.check_output(['modinfo','-F','srcversion',module],text=True).strip();assert (P('/sys/module')/module/'srcversion').read_text().strip()==src;mods[module]={'file':str(f),'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'srcversion':src}
+  File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/module/rga3/srcversion'

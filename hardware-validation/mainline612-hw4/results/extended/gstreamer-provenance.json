@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "base": "GStreamer1.28.8",
+  "fuzz": 0,
+  "plugin_sha256": "f58d5db7d3cbc648e8005459115ede72961679ebbce6aa8f8f6ab105722b6e8c",
+  "prefix": "/home/orangepi/v4l2-crop-v3-iso",
+  "fixes": [
+    "non-DMA_DRM visible/coded size distinction preserving codedDPB",
+    "H264 nonzeroSPS x/y via existing GStreamer crop conversion",
+    "NV15 packed10bit x/y ROI copy retaining allbits and rowstride",
+    "propagate output-copy errors; correct map/unmap/buffer references; free cached converter on allocation reset",
+    "H264 base class drains oldpictures/notifies subclass whenSPS crop changes withsamecoded dimensions",
+    "nativeVDPU381 SPS controlflags appliedafter6.12 standard-IDfill; queryflags0x300; same-contextH2646/Main1024frame test exactownIRQs"
+  ],
+  "limits": "CPU-readable surfaces; DMADRM offsetcrop explicitly rejected; no universalformat/CTS/throughputclaim",
+  "base_codecs_library_sha256": "dc60c8df5655933551754c32309e9cbaf305cf899e9722ee1d753cc2e06d6085",
+  "all3_source_files_exact": true
+}

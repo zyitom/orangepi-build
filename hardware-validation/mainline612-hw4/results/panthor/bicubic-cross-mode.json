@@ -1,0 +1,14 @@
+{
+  "0_vs_1": {
+    "different_bytes": 194601,
+    "max_abs": 119
+  },
+  "0_vs_2": {
+    "different_bytes": 178257,
+    "max_abs": 25
+  },
+  "0_vs_3": {
+    "different_bytes": 191535,
+    "max_abs": 47
+  }
+}

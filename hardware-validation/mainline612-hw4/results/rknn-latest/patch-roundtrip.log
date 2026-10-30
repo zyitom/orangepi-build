@@ -1,0 +1,17 @@
+patching file drivers/rknpu/Kconfig
+patching file drivers/rknpu/Makefile
+patching file drivers/rknpu/include/devfreq/governor.h
+patching file drivers/rknpu/include/linux/version_compat_defs.h
+patching file drivers/rknpu/include/rknpu_drv.h
+patching file drivers/rknpu/include/rknpu_gem.h
+patching file drivers/rknpu/include/rknpu_iommu.h
+patching file drivers/rknpu/include/rknpu_job.h
+patching file drivers/rknpu/include/soc/rockchip/rockchip_iommu.h
+patching file drivers/rknpu/rknpu_debugger.c
+patching file drivers/rknpu/rknpu_devfreq.c
+patching file drivers/rknpu/rknpu_drv.c
+patching file drivers/rknpu/rknpu_fence.c
+patching file drivers/rknpu/rknpu_gem.c
+patching file drivers/rknpu/rknpu_iommu.c
+patching file drivers/rknpu/rknpu_job.c
+patching file drivers/rknpu/rknpu_reset.c

@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "result": "PASS",
+      "case": "h264",
+      "frames": 30,
+      "all_bits_exact": true,
+      "try_queries_during_active_capture": 1,
+      "own_hardware_irq_delta": 30,
+      "sha256": "637aabfb3428113344787c3000c30290c8a3e9d46b9bb3beaaca79823e12bd51"
+    },
+    {
+      "result": "PASS",
+      "case": "hevc",
+      "frames": 12,
+      "all_bits_exact": true,
+      "try_queries_during_active_capture": 1,
+      "own_hardware_irq_delta": 12,
+      "sha256": "cc9259fb3ba274b884fdfdf09de892ef2b4529dae2a5f0310c8fbd5946c060ec"
+    },
+    {
+      "result": "PASS",
+      "case": "main10",
+      "frames": 12,
+      "all_bits_exact": true,
+      "try_queries_during_active_capture": 1,
+      "own_hardware_irq_delta": 12,
+      "sha256": "42e96f165f3080829ce7ef4a14788da47135b2e604cadc87b0733733df3f5eff"
+    }
+  ]
+}

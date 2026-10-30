@@ -1,0 +1,11 @@
+{
+  "rga26_zero_fuzz_source_match": true,
+  "production_roundtrip_build": "PASS",
+  "optional_patch_zero_fuzz_and_build": "PASS",
+  "original_AB_patch_matches_exact_tested_source": true,
+  "extra_python_syntax": "PASS",
+  "new_rga_source_sha256": "d0b61f03824dc424513b3de0e87a9c9c6338c4ff3294ecc58567051ec6547177",
+  "shell_syntax_files": 53,
+  "python_syntax_files": 25,
+  "syntax_result": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "result": "UNSUPPORTED_REJECTED",
+  "profile": "HEVC4:2:2 10bit",
+  "returncode": 1,
+  "hardware_irq_delta": 0,
+  "kernel_module": "c6c305f8",
+  "guard_retained": true,
+  "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc"
+}

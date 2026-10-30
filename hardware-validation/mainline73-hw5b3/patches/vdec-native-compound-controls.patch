@@ -1,0 +1,22 @@
+--- a/rkvdec.c
++++ b/rkvdec.c
+@@ -332,13 +332,11 @@
+ 	},
+ 	{
+ 		.cfg.id = V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS,
+-        .cfg.name = "HEVC Short Term Ref Sets",
+ 		.cfg.ops = &rkvdec_ctrl_ops,
+ 		.cfg.dims = { 64 },
+ 	},
+ 	{
+ 		.cfg.id = V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS,
+-        .cfg.name = "HEVC Long Term Ref Sets",
+ 		.cfg.ops = &rkvdec_ctrl_ops,
+ 		.cfg.dims = { 32 },
+ 	},
+@@ -2014,4 +2012,4 @@
+ MODULE_DESCRIPTION("Rockchip Video Decoder driver");
+ MODULE_LICENSE("GPL v2");
+ 
+-MODULE_VERSION("7.3-hw5-native-layout1");
++MODULE_VERSION("7.3-hw5-native-layout2");

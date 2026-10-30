@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+  "module_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+  "results": [
+    {
+      "kind": "int8",
+      "core": 0,
+      "irq_delta": [
+        50,
+        0,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "int8",
+      "core": 1,
+      "irq_delta": [
+        0,
+        50,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "int8",
+      "core": 2,
+      "irq_delta": [
+        0,
+        0,
+        50
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-normal",
+      "core": 0,
+      "irq_delta": [
+        20,
+        0,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-normal",
+      "core": 1,
+      "irq_delta": [
+        0,
+        20,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-normal",
+      "core": 2,
+      "irq_delta": [
+        0,
+        0,
+        20
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-native",
+      "core": 0,
+      "irq_delta": [
+        20,
+        0,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-native",
+      "core": 1,
+      "irq_delta": [
+        0,
+        20,
+        0
+      ],
+      "exit": 0
+    },
+    {
+      "kind": "external-native",
+      "core": 2,
+      "irq_delta": [
+        0,
+        0,
+        20
+      ],
+      "exit": 0
+    }
+  ],
+  "negative_cases": 24,
+  "negative_case_irq_delta": [
+    0,
+    0,
+    0
+  ]
+}

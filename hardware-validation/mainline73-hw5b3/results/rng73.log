@@ -1,0 +1,1 @@
+{"result": "PASS", "driver": "rockchip-rng native7.3", "read_bytes": 1024, "random_bytes_exported": false, "scope": "bounded hardware readout only; no entropy or statistical certification", "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"}

@@ -1,0 +1,16 @@
+{
+  "entry": "source ~/deepseek.sh",
+  "finished": true,
+  "scope": "Read-only current handler and queue excerpts plus ac5b392a (post-refactor timeout reset condition) and 6f53bcb4 (slot clearing); full perqueue refactor was fetched later, not covered by this agent review",
+  "correction": "Search title was initially assigned to the wrong matching commit; subject and provenance corrected before reporting any applied change. No GPU patch applied.",
+  "accepted": [
+    "GPU failure is not causally linked to RGA by current data",
+    "Perqueue follow-up is not directly applicable to current per-job handler",
+    "MMU patches targeting newer atomic-PT implementation must not be blindly applied",
+    "One old successful run cannot establish a new RGA change caused the GPU failure"
+  ],
+  "not_accepted": [
+    "Claim that candidate fixes are the identified GPU cause",
+    "Treating retry success as erasing first failure"
+  ]
+}

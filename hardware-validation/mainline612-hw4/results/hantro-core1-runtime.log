@@ -1,0 +1,48 @@
+[2026-10-28T01:49:31+08:00] === Hantro hw3 JPEG isolated test ===
+[2026-10-28T01:49:31+08:00] kernel=6.12.114-hw4 boot_id=9236ccba-7324-4955-bf9f-5888a84aae09
+[2026-10-28T01:49:32+08:00] sysfs bindings captured (sysfs-bindings.txt)
+[    1.316084] hantro-vpu fdb50000.video-codec: registered rockchip,rk3568-vpu-dec as /dev/video1
+[    1.316452] hantro-vpu fdba4000.video-codec: Adding to iommu group 1
+[    1.316655] hantro-vpu fdba4000.video-codec: hantro-dbg probe regs[0]=ffffffc082bcd000 enc_base=ffffffc082bcd000 dec_base=ffffffc082bcd000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[    1.317031] hantro-vpu fdba4000.video-codec: registered rockchip,rk3588-vepu121-enc as /dev/video2
+[    1.317689] hantro-vpu fdc70000.video-codec: hantro-dbg probe regs[0]=ffffffc082bd5000 enc_base=ffffffc082bd5000 dec_base=ffffffc082bd5000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[    1.318086] hantro-vpu fdc70000.video-codec: registered rockchip,rk3588-av1-vpu-dec as /dev/video3
+[    5.532568] rocket fdab0000.npu: Adding to iommu group 2
+[    5.534987] rocket fdac0000.npu: Adding to iommu group 3
+[    5.538619] rocket fdad0000.npu: Adding to iommu group 4
+[    5.566884] rkvdec7 fdc38100.video-codec: Adding to iommu group 5
+[    9.121889] mpp_jpgdec fdb90000.jpegd: Adding to iommu group 6
+[    9.124786] mpp_rkvenc2 fdbd0000.rkvenc-core: Adding to iommu group 7
+[2026-10-28T01:49:32+08:00] encoder node=/dev/video2
+[2026-10-28T01:49:32+08:00] chosen OUTPUT multiplanar format=NM12 planes=2 (from enum)
+[2026-10-28T01:49:32+08:00] input.mplane size=18432 fmt=NM12 sha=7d7fa95b5baca3d95f32e0397e22ec54176312d80dc3d3e719cabcb6359de1d4
+[2026-10-28T01:49:32+08:00] v4l2-ctl encode rc=0 (bounded timeout=60s); rc=0 itself is NOT success
+[2026-10-28T01:49:32+08:00] hw.jpg size=1310
+luma vs input gradient: mse=0.51 maxdiff=1
+quad(qx=0,qy=0) CbCr=(44, 235) expected=(44, 235)
+quad(qx=1,qy=0) CbCr=(99, 119) expected=(99, 119)
+quad(qx=0,qy=1) CbCr=(158, 77) expected=(158, 77)
+quad(qx=1,qy=1) CbCr=(192, 219) expected=(192, 219)
+PASS criteria: mse<=1 and maxdiff<=2
+COMPARE-PASS
+[    1.315572] hantro-vpu fdb50000.video-codec: hantro-dbg probe regs[0]=ffffffc082b7d000 enc_base=ffffffc082b7d000 dec_base=ffffffc082b7d400 enc_offset=0x0 dec_offset=0x400 clocks=2 irqs=1
+[    1.316655] hantro-vpu fdba4000.video-codec: hantro-dbg probe regs[0]=ffffffc082bcd000 enc_base=ffffffc082bcd000 dec_base=ffffffc082bcd000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[    1.317689] hantro-vpu fdc70000.video-codec: hantro-dbg probe regs[0]=ffffffc082bd5000 enc_base=ffffffc082bd5000 dec_base=ffffffc082bd5000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[   21.067666] hantro-vpu fdba4000.video-codec: vb2-dc-dbg alloc#1 dev=fdba4000.video-codec q_type=10 size=12288 dma_addr=0x00000000ffffc000 attrs=0x90 non_coh=0 domain=ffffff81f6596960 dom_type=3 iova_to_phys=0x00000000067f9000 mapped=1
+[   21.067697] hantro-vpu fdba4000.video-codec: vb2-dc-dbg alloc#2 dev=fdba4000.video-codec q_type=10 size=8192 dma_addr=0x00000000ffffa000 attrs=0x90 non_coh=0 domain=ffffff81f6596960 dom_type=3 iova_to_phys=0x000000000d276000 mapped=1
+[   21.068012] hantro-vpu fdba4000.video-codec: vb2-dc-dbg alloc#3 dev=fdba4000.video-codec q_type=9 size=8192 dma_addr=0x00000000ffff8000 attrs=0x80 non_coh=0 domain=ffffff81f6596960 dom_type=3 iova_to_phys=0x0000000011cca000 mapped=1
+[   21.068279] hantro-vpu fdba4000.video-codec: hantro-dbg device_run#1 dev=fdba4000.video-codec mode=-1 is_encoder=1 pm_resume_rc=0 rt_status=0 domain=ffffff81f6596960 dom_type=3
+[   21.068295] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 dev=fdba4000.video-codec queue_dev=fdba4000.video-codec dma_mask=0x00000000ffffffff domain=ffffff81f6596960 dom_type=3 src=NM12 128x96 num_planes=2
+[   21.068304] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 src plane0 dma_addr=0x00000000ffffc000 size=12288 iova_to_phys=0x00000000067f9000 mapped=1
+[   21.068309] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 src plane1 dma_addr=0x00000000ffffa000 size=6144 iova_to_phys=0x000000000d276000 mapped=1
+[   21.068315] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 dst plane0 dma_addr=0x00000000ffff8000 hdr_size=624 stream_reg_val=0x00000000ffff8270 size=6768 size_left=6144 iova_to_phys=0x0000000011cca000 mapped=1
+[   21.068322] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 reg_rdback ADDR_IN_PLANE_0(0x0c0)=0xffffc000 PLANE_1(0x0c4)=0xffffa000 PLANE_2(0x0c8)=0x00000000 OUT_STREAM(0x134)=0xffff8270 STR_BUF_LIMIT(0x0d4)=0x00001800
+[   21.068328] hantro-vpu fdba4000.video-codec: hantro-dbg run#1 input_fmt=1 ENC_CTRL1=0x00000010 LUMA_INFO=0x00000080
+13c13
+<  85:          0          0          0          0          0          0          0          0     GICv3 156 Level     fdba4000.video-codec
+---
+>  85:          1          0          0          0          0          0          0          0     GICv3 156 Level     fdba4000.video-codec
+7d7fa95b5baca3d95f32e0397e22ec54176312d80dc3d3e719cabcb6359de1d4  /home/orangepi/hw-verify-20261027/hantro-other-cores/core1/jpeg-20261028-014931/input.mplane
+136226374e7e0126f3ea7f08ac8e235d151560ec1adafff0ef2811152b02f07a  /home/orangepi/hw-verify-20261027/hantro-other-cores/core1/jpeg-20261028-014931/hw.jpg
+{"luma_mse": 0.5078125, "max_luma_error": 1, "chroma_quadrants": "all four Cb/Cr values exact", "result": "PASS", "physical_core": 1, "address": "fdba4000", "irq_delta": {"fdba0000": 0, "fdba4000": 1, "fdba8000": 0, "fdbac000": 0}, "jpeg_bytes": 1310, "width": 128, "height": 96, "scope": "one physical core enabled, mainline multi-core guard retained, no simultaneous scheduling claim", "criterion": "predeclared lumaMSE<=1/maxabs<=2 and exact interior Cb/Cr quadrants", "new_kernel_faults": false}
+[2026-10-28T01:49:33+08:00] HANTRO-JPEG-TEST-PASS (kernel 6.12.114-hw4, node /dev/video2, fmt NM12, 1310 bytes)

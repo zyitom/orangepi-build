@@ -1,0 +1,8 @@
+{
+  "result": "BUILD_PASS_NOT_TESTED",
+  "source_sha256": "dda48ee66e369fef176386f97fae8308128cfbd06da4b84cd302897bfaa82c01",
+  "module_sha256": "fa49f3101c27f0cd16e8dffa60a97df77f896f54e923a4f7e927c820a25e6531",
+  "evidence": "trial3 times out in initial rknpu_power_off during probe; driver core gets suppliers before probe and releases only after probe returns; delayed worker preserves complete MMU-stop guard",
+  "scope": "probe success path; no IOMMU error suppression or forced power-off",
+  "read_only_diagnostic": "public OF lookup and usage_count/active snapshot; no private device-link helper, no reference mutation beyond balanced device get/put"
+}

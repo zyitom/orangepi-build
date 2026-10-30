@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "boot_id": "ddde966e-66cc-46c9-96a6-e9fd19b72701",
+  "kernel_version": "#14 SMP PREEMPT_RT Thu Oct 29 12:21:35 CST 2026",
+  "rounds": [
+    {
+      "round": 0,
+      "target_epoch": 1793247960,
+      "rtc_after": 1793247960,
+      "irq_before": 0,
+      "irq_after": 1,
+      "rtc_event": 416,
+      "alarm_irq_and_event": true,
+      "event_at_correct_minute": true
+    },
+    {
+      "round": 1,
+      "target_epoch": 1793248020,
+      "rtc_after": 1793248020,
+      "irq_before": 1,
+      "irq_after": 2,
+      "rtc_event": 416,
+      "alarm_irq_and_event": true,
+      "event_at_correct_minute": true
+    },
+    {
+      "round": 2,
+      "target_epoch": 1793248080,
+      "rtc_after": 1793248080,
+      "irq_before": 2,
+      "irq_after": 3,
+      "rtc_event": 416,
+      "alarm_irq_and_event": true,
+      "event_at_correct_minute": true
+    }
+  ],
+  "clock_set_during_test": false,
+  "fake_irq_injected": false,
+  "system_suspend_attempted": false,
+  "scope": "awake hardware alarm and RTC core/user event; no battery/deep-wake claim"
+}

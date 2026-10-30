@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "vendor_commit": "470f9dccbdc42e7b8a824d0a5c5640a10e9457d2",
+  "all_source_files_exact": true,
+  "fuzz": 0
+}

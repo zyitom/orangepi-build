@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "files": 8,
+  "zero_fuzz": true,
+  "source_files_exact": true,
+  "official_tar_sha256": "87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953",
+  "patch_sha256": "15cd67a5919a43f832831b9b4fdbdc9418e793d32685427f3a8f10e5aaba2146"
+}

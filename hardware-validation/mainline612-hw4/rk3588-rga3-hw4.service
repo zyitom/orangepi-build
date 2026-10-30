@@ -1,0 +1,14 @@
+[Unit]
+Description=Verified RK3588S RGA3 core0 with native IOMMU, exact hw4 kernel
+ConditionKernelVersion=6.12.114-hw4
+After=rk3588-extra-hw4.service rk3588-mpp-hw4.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/local/lib/rk3588-rga3-hw4/matches-rga3-hw4.sh
+ExecStart=/usr/local/lib/rk3588-rga3-hw4/load-rga3-hw4.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "files": 7,
+  "zero_fuzz": true,
+  "source_files_exact": true,
+  "patch_sha256": "395238f6660f31dad57698ae3a2683eedcc5e52b1232be1110a5130a1c9871e2"
+}

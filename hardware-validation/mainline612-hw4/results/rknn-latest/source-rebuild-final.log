@@ -1,0 +1,14 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_drv.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_reset.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_job.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_debugger.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_iommu.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_devfreq.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_fence.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu_gem.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu.o
+  MODPOST /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/Module.symvers
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu.mod.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rknpu/rknpu.ko
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'

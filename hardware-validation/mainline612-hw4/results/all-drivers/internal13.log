@@ -1,0 +1,19 @@
+START inventory
+{"test": "inventory", "returncode": 0, "elapsed_seconds": 0.416, "result": "PASS"}
+START internal-smoke
+{"test": "internal-smoke", "returncode": 0, "elapsed_seconds": 0.266, "result": "PASS"}
+START power
+{"test": "power", "returncode": 0, "elapsed_seconds": 8.34, "result": "PASS"}
+START pmu
+{"test": "pmu", "returncode": 0, "elapsed_seconds": 1.82, "result": "PASS"}
+START can-classic
+{"test": "can-classic", "returncode": 0, "elapsed_seconds": 0.818, "result": "PASS"}
+START can-fd
+{"test": "can-fd", "returncode": 0, "elapsed_seconds": 0.868, "result": "PASS"}
+START dma
+{"test": "dma", "returncode": 1, "elapsed_seconds": 4.63, "result": "FAIL"}
+START storage
+{"test": "storage", "returncode": 0, "elapsed_seconds": 14.411, "result": "PASS"}
+START memory
+{"test": "memory", "returncode": 0, "elapsed_seconds": 450.146, "result": "PASS"}
+{"result": "FAIL", "boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60", "tests": [{"test": "inventory", "returncode": 0, "elapsed_seconds": 0.416, "result": "PASS"}, {"test": "internal-smoke", "returncode": 0, "elapsed_seconds": 0.266, "result": "PASS"}, {"test": "power", "returncode": 0, "elapsed_seconds": 8.34, "result": "PASS"}, {"test": "pmu", "returncode": 0, "elapsed_seconds": 1.82, "result": "PASS"}, {"test": "can-classic", "returncode": 0, "elapsed_seconds": 0.818, "result": "PASS"}, {"test": "can-fd", "returncode": 0, "elapsed_seconds": 0.868, "result": "PASS"}, {"test": "dma", "returncode": 1, "elapsed_seconds": 4.63, "result": "FAIL"}, {"test": "storage", "returncode": 0, "elapsed_seconds": 14.411, "result": "PASS"}, {"test": "memory", "returncode": 0, "elapsed_seconds": 450.146, "result": "PASS"}], "controls_unchanged": true, "changed_controls": {}, "kernel_taint": "4096"}

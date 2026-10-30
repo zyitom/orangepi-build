@@ -1,0 +1,2077 @@
+{
+  "status": "INVENTORY_ONLY_NO_FUNCTIONAL_PASS",
+  "boot_id": "706c30b2-a3e6-428b-a186-a15149144dad",
+  "uname": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+  "kernel_taint": "4096",
+  "deferred_devices": "",
+  "platform_bound_drivers": {
+    "fd880000.i2c": {
+      "driver": "rk3x-i2c",
+      "of_node": "i2c@fd880000"
+    },
+    "fdab0000.npu": {
+      "driver": "rocket",
+      "of_node": "npu@fdab0000"
+    },
+    "reg-dummy": {
+      "driver": "reg-dummy",
+      "of_node": null
+    },
+    "vcc5v0-sys-regulator": {
+      "driver": "reg-fixed-voltage",
+      "of_node": "vcc5v0-sys-regulator"
+    },
+    "pinctrl": {
+      "driver": "rockchip-pinctrl",
+      "of_node": "pinctrl"
+    },
+    "rkvenc-ccu": {
+      "driver": "mpp_rkvenc2",
+      "of_node": "rkvenc-ccu"
+    },
+    "fd8d8000.power-management:power-controller": {
+      "driver": "rockchip-pm-domain",
+      "of_node": "power-management@fd8d8000/power-controller"
+    },
+    "fb000000.gpu": {
+      "driver": "panthor",
+      "of_node": "gpu@fb000000"
+    },
+    "feb50000.serial": {
+      "driver": "dw-apb-uart",
+      "of_node": "serial@feb50000"
+    },
+    "fdada000.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdad9000"
+    },
+    "xhci-hcd.6.auto": {
+      "driver": "xhci-hcd",
+      "of_node": null
+    },
+    "fd8a0000.gpio": {
+      "driver": "rockchip-gpio",
+      "of_node": "pinctrl/gpio@fd8a0000"
+    },
+    "fe370000.crypto": {
+      "driver": "rk2-crypto",
+      "of_node": "crypto@fe370000"
+    },
+    "fdad0000.npu": {
+      "driver": "rocket",
+      "of_node": "npu@fdad0000"
+    },
+    "fc8c0000.usb": {
+      "driver": "ohci-platform",
+      "of_node": "usb@fc8c0000"
+    },
+    "fec20000.gpio": {
+      "driver": "rockchip-gpio",
+      "of_node": "pinctrl/gpio@fec20000"
+    },
+    "fd5d8000.syscon:usb2phy@8000": {
+      "driver": "rockchip-usb2phy",
+      "of_node": "syscon@fd5d8000/usb2phy@8000"
+    },
+    "fee00000.phy": {
+      "driver": "rockchip-naneng-combphy",
+      "of_node": "phy@fee00000"
+    },
+    "fdc38100.video-codec": {
+      "driver": "rkvdec7",
+      "of_node": "video-codec@fdc38000"
+    },
+    "fdba8800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdba8800"
+    },
+    "fc880000.usb": {
+      "driver": "ehci-platform",
+      "of_node": "usb@fc880000"
+    },
+    "fe1c0000.ethernet": {
+      "driver": "rk_gmac-dwmac",
+      "of_node": "ethernet@fe1c0000"
+    },
+    "fea70000.can": {
+      "driver": "rockchip_canfd",
+      "of_node": "can@fea70000"
+    },
+    "adc-keys": {
+      "driver": "adc_keys",
+      "of_node": "adc-keys"
+    },
+    "fdbac800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdbac800"
+    },
+    "fdb90480.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdb90480"
+    },
+    "ff001000.sram": {
+      "driver": "sram",
+      "of_node": "sram@ff001000"
+    },
+    "snd-soc-dummy": {
+      "driver": "snd-soc-dummy",
+      "of_node": null
+    },
+    "fdc38700.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdc38700"
+    },
+    "fee20000.phy": {
+      "driver": "rockchip-naneng-combphy",
+      "of_node": "phy@fee20000"
+    },
+    "fd600000.sram": {
+      "driver": "sram",
+      "of_node": "sram@fd600000"
+    },
+    "feb20000.spi": {
+      "driver": "rockchip-spi",
+      "of_node": "spi@feb20000"
+    },
+    "rk808-regulator.1.auto": {
+      "driver": "rk808-regulator",
+      "of_node": null
+    },
+    "fdbb0000.iep": {
+      "driver": "mpp-iep2",
+      "of_node": "iep@fdbb0000"
+    },
+    "fdba4800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdba4800"
+    },
+    "fdbd0000.rkvenc-core": {
+      "driver": "mpp_rkvenc2",
+      "of_node": "rkvenc-core@fdbd0000"
+    },
+    "leds": {
+      "driver": "leds-gpio",
+      "of_node": "leds"
+    },
+    "vcc-3v3-sd-s0-regulator": {
+      "driver": "reg-fixed-voltage",
+      "of_node": "vcc-3v3-sd-s0-regulator"
+    },
+    "fec30000.gpio": {
+      "driver": "rockchip-gpio",
+      "of_node": "pinctrl/gpio@fec30000"
+    },
+    "psci": {
+      "driver": "psci-cpuidle-domain",
+      "of_node": "psci"
+    },
+    "fd5d0000.syscon:usb2phy@0": {
+      "driver": "rockchip-usb2phy",
+      "of_node": "syscon@fd5d0000/usb2phy@0"
+    },
+    "alarmtimer.4.auto": {
+      "driver": "alarmtimer",
+      "of_node": null
+    },
+    "fec80000.i2c": {
+      "driver": "rk3x-i2c",
+      "of_node": "i2c@fec80000"
+    },
+    "fe2c0000.mmc": {
+      "driver": "dwmmc_rockchip",
+      "of_node": "mmc@fe2c0000"
+    },
+    "fec00000.tsadc": {
+      "driver": "rockchip-thermal",
+      "of_node": "tsadc@fec00000"
+    },
+    "fdba0800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdba0800"
+    },
+    "fed80000.phy": {
+      "driver": "rockchip-usbdp-phy",
+      "of_node": "phy@fed80000"
+    },
+    "feaf0000.watchdog": {
+      "driver": "dw_wdt",
+      "of_node": "watchdog@feaf0000"
+    },
+    "fdb50800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdb50800"
+    },
+    "fdb60f00.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdb60f00"
+    },
+    "arm-scmi.5.auto": {
+      "driver": "arm-scmi",
+      "of_node": "firmware/scmi"
+    },
+    "fdba0000.video-codec": {
+      "driver": "hantro-vpu",
+      "of_node": "video-codec@fdba0000"
+    },
+    "pmu-a55": {
+      "driver": "armv8-pmu",
+      "of_node": "pmu-a55"
+    },
+    "mpp-srv": {
+      "driver": "mpp_service",
+      "of_node": "mpp-srv"
+    },
+    "fdac0000.npu": {
+      "driver": "rocket",
+      "of_node": "npu@fdac0000"
+    },
+    "fdb50000.video-codec": {
+      "driver": "hantro-vpu",
+      "of_node": "video-codec@fdb50000"
+    },
+    "xhci-hcd.3.auto": {
+      "driver": "xhci-hcd",
+      "of_node": null
+    },
+    "fd5dc000.syscon:usb2phy@c000": {
+      "driver": "rockchip-usb2phy",
+      "of_node": "syscon@fd5dc000/usb2phy@c000"
+    },
+    "fec40000.gpio": {
+      "driver": "rockchip-gpio",
+      "of_node": "pinctrl/gpio@fec40000"
+    },
+    "fdbdf000.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdbdf000"
+    },
+    "fe060000.dfi": {
+      "driver": "rockchip-dfi",
+      "of_node": "dfi@fe060000"
+    },
+    "psci-cpuidle": {
+      "driver": "psci-cpuidle",
+      "of_node": null
+    },
+    "fe378000.rng": {
+      "driver": "rk3588-rng",
+      "of_node": "rng@fe378000"
+    },
+    "fecc0000.efuse": {
+      "driver": "rockchip-otp",
+      "of_node": "efuse@fecc0000"
+    },
+    "fea60000.can": {
+      "driver": "rockchip_canfd",
+      "of_node": "can@fea60000"
+    },
+    "fdb60000.rga": {
+      "driver": "rga3",
+      "of_node": "rga@fdb60000"
+    },
+    "fdaca000.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdac9000"
+    },
+    "fc800000.usb": {
+      "driver": "ehci-platform",
+      "of_node": "usb@fc800000"
+    },
+    "fdb90000.jpegd": {
+      "driver": "mpp_jpgdec",
+      "of_node": "jpegd@fdb90000"
+    },
+    "feaa0000.i2c": {
+      "driver": "rk3x-i2c",
+      "of_node": "i2c@feaa0000"
+    },
+    "fdc70000.video-codec": {
+      "driver": "hantro-vpu",
+      "of_node": "video-codec@fdc70000"
+    },
+    "vbus-typec-regulator": {
+      "driver": "reg-fixed-voltage",
+      "of_node": "vbus-typec-regulator"
+    },
+    "fec50000.gpio": {
+      "driver": "rockchip-gpio",
+      "of_node": "pinctrl/gpio@fec50000"
+    },
+    "fdb80000.rga": {
+      "driver": "rockchip-rga",
+      "of_node": "rga@fdb80000"
+    },
+    "serial8250": {
+      "driver": "serial8250",
+      "of_node": null
+    },
+    "cpufreq-dt": {
+      "driver": "cpufreq-dt",
+      "of_node": null
+    },
+    "fec10000.adc": {
+      "driver": "rockchip-saradc",
+      "of_node": "adc@fec10000"
+    },
+    "fdbb0800.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdbb0800"
+    },
+    "firmware:scmi": {
+      "driver": "scmi_smc_transport",
+      "of_node": "firmware/scmi"
+    },
+    "vcc3v3-pcie20-regulator": {
+      "driver": "reg-fixed-voltage",
+      "of_node": "vcc3v3-pcie20-regulator"
+    },
+    "fdab9000.iommu": {
+      "driver": "rk_iommu",
+      "of_node": "iommu@fdab9000"
+    },
+    "fe2b0000.spi": {
+      "driver": "rockchip-sfc",
+      "of_node": "spi@fe2b0000"
+    },
+    "pmu-a76": {
+      "driver": "armv8-pmu",
+      "of_node": "pmu-a76"
+    },
+    "fc000000.usb": {
+      "driver": "dwc3",
+      "of_node": "usb@fc000000"
+    },
+    "fc840000.usb": {
+      "driver": "ohci-platform",
+      "of_node": "usb@fc840000"
+    },
+    "fcd00000.usb": {
+      "driver": "dwc3",
+      "of_node": "usb@fcd00000"
+    }
+  },
+  "dt_compatible_status": {
+    "/.": {
+      "compatible": [
+        "xunlong,orangepi-5",
+        "rockchip,rk3588s"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5bc000": {
+      "compatible": [
+        "rockchip,rk3588-pipe-phy-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febd0030": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf66600": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@febb0000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf41000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/video-codec@fdc38000": {
+      "compatible": [
+        "rockchip,rk3588-vdec"
+      ],
+      "status": "okay"
+    },
+    "/pwm@febd0020": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf39000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/opp-table-cluster1": {
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf3e400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/vcc5v0-sys-regulator": {
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": "okay(default)"
+    },
+    "/clock-controller@fd7c0000": {
+      "compatible": [
+        "rockchip,rk3588-cru"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf81000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf36000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2s@fe4a0000": {
+      "compatible": [
+        "rockchip,rk3588-i2s",
+        "rockchip,rk3066-i2s"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd5c4000": {
+      "compatible": [
+        "rockchip,rk3588-pipe-phy-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/sram@ff001000": {
+      "compatible": [
+        "mmio-sram"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febd0010": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/serial@feb40000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/pinctrl": {
+      "compatible": [
+        "rockchip,rk3588-pinctrl"
+      ],
+      "status": "okay(default)"
+    },
+    "/pinctrl/gpio@fec50000": {
+      "compatible": [
+        "rockchip,gpio-bank"
+      ],
+      "status": "okay(default)"
+    },
+    "/pinctrl/gpio@fec20000": {
+      "compatible": [
+        "rockchip,gpio-bank"
+      ],
+      "status": "okay(default)"
+    },
+    "/pinctrl/gpio@fd8a0000": {
+      "compatible": [
+        "rockchip,gpio-bank"
+      ],
+      "status": "okay(default)"
+    },
+    "/pinctrl/gpio@fec30000": {
+      "compatible": [
+        "rockchip,gpio-bank"
+      ],
+      "status": "okay(default)"
+    },
+    "/pinctrl/gpio@fec40000": {
+      "compatible": [
+        "rockchip,gpio-bank"
+      ],
+      "status": "okay(default)"
+    },
+    "/phy@fed80000": {
+      "compatible": [
+        "rockchip,rk3588-usbdp-phy"
+      ],
+      "status": "okay"
+    },
+    "/interrupt-controller@fe600000": {
+      "compatible": [
+        "arm,gic-v3"
+      ],
+      "status": "okay(default)"
+    },
+    "/interrupt-controller@fe600000/msi-controller@fe640000": {
+      "compatible": [
+        "arm,gic-v3-its"
+      ],
+      "status": "okay(default)"
+    },
+    "/interrupt-controller@fe600000/msi-controller@fe660000": {
+      "compatible": [
+        "arm,gic-v3-its"
+      ],
+      "status": "okay(default)"
+    },
+    "/ethernet@fe1c0000": {
+      "compatible": [
+        "rockchip,rk3588-gmac",
+        "snps,dwmac-4.20a"
+      ],
+      "status": "okay"
+    },
+    "/ethernet@fe1c0000/mdio": {
+      "compatible": [
+        "snps,dwmac-mdio"
+      ],
+      "status": "okay(default)"
+    },
+    "/ethernet@fe1c0000/mdio/ethernet-phy@1": {
+      "compatible": [
+        "ethernet-phy-ieee802.3-c22"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdab9000": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/clock-1": {
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2s@fddf0000": {
+      "compatible": [
+        "rockchip,rk3588-i2s-tdm"
+      ],
+      "status": "disabled"
+    },
+    "/dma-controller@fea10000": {
+      "compatible": [
+        "arm,pl330",
+        "arm,primecell"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febd0000": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/rkvenc-ccu": {
+      "compatible": [
+        "rockchip,rkv-encoder-v2-ccu"
+      ],
+      "status": "okay"
+    },
+    "/syscon@fd58c000": {
+      "compatible": [
+        "rockchip,rk3588-sys-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/spi@fe2b0000": {
+      "compatible": [
+        "rockchip,sfc"
+      ],
+      "status": "okay"
+    },
+    "/spi@fe2b0000/flash@0": {
+      "compatible": [
+        "jedec,spi-nor"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf82200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/mmc@fe2c0000": {
+      "compatible": [
+        "rockchip,rk3588-dw-mshc",
+        "rockchip,rk3288-dw-mshc"
+      ],
+      "status": "okay"
+    },
+    "/serial@feb80000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/can@fea60000": {
+      "compatible": [
+        "rockchip,rk3588-canfd"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf66e00": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/video-codec@fdba8000": {
+      "compatible": [
+        "rockchip,rk3588-vepu121"
+      ],
+      "status": "okay(default)"
+    },
+    "/usb@fc800000": {
+      "compatible": [
+        "rockchip,rk3588-ehci",
+        "generic-ehci"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fd880000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fd880000/regulator@43": {
+      "compatible": [
+        "rockchip,rk8603",
+        "rockchip,rk8602"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2c@fd880000/regulator@42": {
+      "compatible": [
+        "rockchip,rk8602"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@fd890000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf70000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdbac800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf40400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/spi@feb00000": {
+      "compatible": [
+        "rockchip,rk3588-spi",
+        "rockchip,rk3066-spi"
+      ],
+      "status": "disabled"
+    },
+    "/i2s@fe470000": {
+      "compatible": [
+        "rockchip,rk3588-i2s-tdm"
+      ],
+      "status": "disabled"
+    },
+    "/usb@fc840000": {
+      "compatible": [
+        "rockchip,rk3588-ohci",
+        "generic-ohci"
+      ],
+      "status": "okay"
+    },
+    "/syscon@fd5b0000": {
+      "compatible": [
+        "rockchip,rk3588-php-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2c@feaa0000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "okay"
+    },
+    "/i2c@feaa0000/regulator@42": {
+      "compatible": [
+        "rockchip,rk8602"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf3d800": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf35400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5a8000": {
+      "compatible": [
+        "rockchip,rk3588-vo1-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/usb@fc880000": {
+      "compatible": [
+        "rockchip,rk3588-ehci",
+        "generic-ehci"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf62000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5f0000": {
+      "compatible": [
+        "rockchip,rk3588-ioc",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/npu@fdac0000": {
+      "compatible": [
+        "rockchip,rk3588-rknn-core"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fec80000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fec80000/rtc@51": {
+      "compatible": [
+        "haoyu,hym8563"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2c@fec80000/usb-typec@22": {
+      "compatible": [
+        "fcs,fusb302"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fec80000/usb-typec@22/connector": {
+      "compatible": [
+        "usb-c-connector"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf66200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf72400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/power-management@fd8d8000": {
+      "compatible": [
+        "rockchip,rk3588-pmu",
+        "syscon",
+        "simple-mfd"
+      ],
+      "status": "okay(default)"
+    },
+    "/power-management@fd8d8000/power-controller": {
+      "compatible": [
+        "rockchip,rk3588-power-controller"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf3e000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@fd8b0030": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf60200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febe0030": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/display-subsystem": {
+      "compatible": [
+        "rockchip,display-subsystem"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@febc0000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/adc-keys": {
+      "compatible": [
+        "adc-keys"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@fd8b0020": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/pwm@febe0020": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/iommu@fdba0800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@fd8b0010": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/i2s@fddc0000": {
+      "compatible": [
+        "rockchip,rk3588-i2s-tdm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf61400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febe0010": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/iommu@fdbdf000": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/serial@feb50000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf66a00": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@fd8b0000": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/iommu@fdac9000": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/vop@fdd90000": {
+      "compatible": [
+        "rockchip,rk3588-vop"
+      ],
+      "status": "disabled"
+    },
+    "/pwm@febe0000": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/efuse@fecc0000": {
+      "compatible": [
+        "rockchip,rk3588-otp"
+      ],
+      "status": "okay(default)"
+    },
+    "/usb@fc8c0000": {
+      "compatible": [
+        "rockchip,rk3588-ohci",
+        "generic-ohci"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf40000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/mmc@fe2d0000": {
+      "compatible": [
+        "rockchip,rk3588-dw-mshc",
+        "rockchip,rk3288-dw-mshc"
+      ],
+      "status": "disabled"
+    },
+    "/serial@feb90000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/phy@fee20000": {
+      "compatible": [
+        "rockchip,rk3588-naneng-combphy"
+      ],
+      "status": "okay"
+    },
+    "/can@fea70000": {
+      "compatible": [
+        "rockchip,rk3588-canfd"
+      ],
+      "status": "okay"
+    },
+    "/usb@fc000000": {
+      "compatible": [
+        "rockchip,rk3588-dwc3",
+        "snps,dwc3"
+      ],
+      "status": "okay"
+    },
+    "/sata@fe210000": {
+      "compatible": [
+        "rockchip,rk3588-dwc-ahci",
+        "snps,dwc-ahci"
+      ],
+      "status": "disabled"
+    },
+    "/leds": {
+      "compatible": [
+        "gpio-leds"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf80000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/vcc-3v3-sd-s0-regulator": {
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf35000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/psci": {
+      "compatible": [
+        "arm,psci-1.0"
+      ],
+      "status": "okay(default)"
+    },
+    "/rga@fdb80000": {
+      "compatible": [
+        "rockchip,rk3588-rga",
+        "rockchip,rk3288-rga"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf66800": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/spi@feb10000": {
+      "compatible": [
+        "rockchip,rk3588-spi",
+        "rockchip,rk3066-spi"
+      ],
+      "status": "disabled"
+    },
+    "/pcie@fe180000": {
+      "compatible": [
+        "rockchip,rk3588-pcie",
+        "rockchip,rk3568-pcie"
+      ],
+      "status": "disabled"
+    },
+    "/opp-table-gpu": {
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2s@fe480000": {
+      "compatible": [
+        "rockchip,rk3588-i2s-tdm"
+      ],
+      "status": "disabled"
+    },
+    "/i2c@feab0000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/video-codec@fdb50000": {
+      "compatible": [
+        "rockchip,rk3588-vpu121",
+        "rockchip,rk3568-vpu"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf3e600": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf81200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf72000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/timer@feae0000": {
+      "compatible": [
+        "rockchip,rk3588-timer",
+        "rockchip,rk3288-timer"
+      ],
+      "status": "okay(default)"
+    },
+    "/npu@fdad0000": {
+      "compatible": [
+        "rockchip,rk3588-rknn-core"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fec90000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/l3-cache": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/iep@fdbb0000": {
+      "compatible": [
+        "rockchip,iep-v2"
+      ],
+      "status": "okay"
+    },
+    "/video-codec@fdba4000": {
+      "compatible": [
+        "rockchip,rk3588-vepu121"
+      ],
+      "status": "okay(default)"
+    },
+    "/opp-table-cluster2": {
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf67000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/adc@fec10000": {
+      "compatible": [
+        "rockchip,rk3588-saradc"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf64000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5dc000": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy-grf",
+        "syscon",
+        "simple-mfd"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5dc000/usb2phy@c000": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy"
+      ],
+      "status": "okay"
+    },
+    "/pwm@febf0030": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf61000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf40600": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/clock-2": {
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5a4000": {
+      "compatible": [
+        "rockchip,rk3588-vop-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdb60f00": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/pwm@febf0020": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/tsadc@fec00000": {
+      "compatible": [
+        "rockchip,rk3588-tsadc"
+      ],
+      "status": "okay"
+    },
+    "/iommu@fdbb0800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/phy@fed60000": {
+      "compatible": [
+        "rockchip,rk3588-hdptx-phy"
+      ],
+      "status": "disabled"
+    },
+    "/pmu-a55": {
+      "compatible": [
+        "arm,cortex-a55-pmu"
+      ],
+      "status": "okay(default)"
+    },
+    "/dfi@fe060000": {
+      "compatible": [
+        "rockchip,rk3588-dfi"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf35600": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdba8800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay(default)"
+    },
+    "/mpp-srv": {
+      "compatible": [
+        "rockchip,mpp-service"
+      ],
+      "status": "okay"
+    },
+    "/pwm@febf0010": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/opp-table-cluster0": {
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@feb60000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/timer": {
+      "compatible": [
+        "arm,armv8-timer"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdad9000": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/dma-controller@fea30000": {
+      "compatible": [
+        "arm,pl330",
+        "arm,primecell"
+      ],
+      "status": "okay(default)"
+    },
+    "/pwm@febf0000": {
+      "compatible": [
+        "rockchip,rk3588-pwm",
+        "rockchip,rk3328-pwm"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf66400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/mmc@fe2e0000": {
+      "compatible": [
+        "rockchip,rk3588-dwcmshc"
+      ],
+      "status": "disabled"
+    },
+    "/dma-controller@fed10000": {
+      "compatible": [
+        "arm,pl330",
+        "arm,primecell"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fc900000": {
+      "compatible": [
+        "arm,smmu-v3"
+      ],
+      "status": "disabled"
+    },
+    "/clock-0": {
+      "compatible": [
+        "fixed-clock"
+      ],
+      "status": "okay(default)"
+    },
+    "/rng@fe378000": {
+      "compatible": [
+        "rockchip,rk3588-rng"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf3e200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/jpegd@fdb90000": {
+      "compatible": [
+        "rockchip,rkv-jpeg-decoder-v1"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf60400": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/spi@feb20000": {
+      "compatible": [
+        "rockchip,rk3588-spi",
+        "rockchip,rk3066-spi"
+      ],
+      "status": "okay"
+    },
+    "/spi@feb20000/pmic@0": {
+      "compatible": [
+        "rockchip,rk806"
+      ],
+      "status": "okay(default)"
+    },
+    "/pcie@fe190000": {
+      "compatible": [
+        "rockchip,rk3588-pcie",
+        "rockchip,rk3568-pcie"
+      ],
+      "status": "okay"
+    },
+    "/i2s@fe490000": {
+      "compatible": [
+        "rockchip,rk3588-i2s",
+        "rockchip,rk3066-i2s"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd5d0000": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy-grf",
+        "syscon",
+        "simple-mfd"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5d0000/usb2phy@0": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy"
+      ],
+      "status": "okay"
+    },
+    "/i2c@feac0000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/firmware/optee": {
+      "compatible": [
+        "linaro,optee-tz"
+      ],
+      "status": "okay(default)"
+    },
+    "/firmware/scmi": {
+      "compatible": [
+        "arm,scmi-smc"
+      ],
+      "status": "okay(default)"
+    },
+    "/video-codec@fdbac000": {
+      "compatible": [
+        "rockchip,rk3588-vepu121"
+      ],
+      "status": "okay(default)"
+    },
+    "/rkvenc-core@fdbd0000": {
+      "compatible": [
+        "rockchip,rkv-encoder-v2-core"
+      ],
+      "status": "okay"
+    },
+    "/syscon@fd5c8000": {
+      "compatible": [
+        "rockchip,rk3588-usbdpphy-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/gpu@fb000000": {
+      "compatible": [
+        "rockchip,rk3588-mali",
+        "arm,mali-valhall-csf"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf82000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf41100": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf66c00": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/crypto@fe370000": {
+      "compatible": [
+        "rockchip,rk3588-crypto",
+        "rockchip,rk3568-crypto"
+      ],
+      "status": "okay"
+    },
+    "/venc-native-opp-table": {
+      "compatible": [
+        "operating-points-v2"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fcb00000": {
+      "compatible": [
+        "arm,smmu-v3"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd5ac000": {
+      "compatible": [
+        "rockchip,rk3588-usb-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf40200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@feba0000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/usb@fcd00000": {
+      "compatible": [
+        "rockchip,rk3588-dwc3",
+        "snps,dwc3"
+      ],
+      "status": "okay"
+    },
+    "/i2c@fea90000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd58a000": {
+      "compatible": [
+        "rockchip,rk3588-pmugrf",
+        "syscon",
+        "simple-mfd"
+      ],
+      "status": "okay(default)"
+    },
+    "/video-codec@fdc70000": {
+      "compatible": [
+        "rockchip,rk3588-av1-vpu"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdc38700": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf35200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf71000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/vbus-typec-regulator": {
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf66000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf40500": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf72200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/video-codec@fdba0000": {
+      "compatible": [
+        "rockchip,rk3588-vepu121"
+      ],
+      "status": "okay(default)"
+    },
+    "/serial@feb70000": {
+      "compatible": [
+        "rockchip,rk3588-uart",
+        "snps,dw-apb-uart"
+      ],
+      "status": "disabled"
+    },
+    "/i2c@feca0000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf63000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/phy@fee00000": {
+      "compatible": [
+        "rockchip,rk3588-naneng-combphy"
+      ],
+      "status": "okay"
+    },
+    "/can@fea50000": {
+      "compatible": [
+        "rockchip,rk3568v3-canfd",
+        "rockchip,rk3568v2-canfd"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd5a6000": {
+      "compatible": [
+        "rockchip,rk3588-vo0-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-b0": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-l3": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@300": {
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-l1": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@600": {
+      "compatible": [
+        "arm,cortex-a76"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-b3": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/idle-states/cpu-sleep": {
+      "compatible": [
+        "arm,idle-state"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@200": {
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-b1": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@500": {
+      "compatible": [
+        "arm,cortex-a76"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@0": {
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-l2": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-l0": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@100": {
+      "compatible": [
+        "arm,cortex-a55"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@400": {
+      "compatible": [
+        "arm,cortex-a76"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/l2-cache-b2": {
+      "compatible": [
+        "cache"
+      ],
+      "status": "okay(default)"
+    },
+    "/cpus/cpu@700": {
+      "compatible": [
+        "arm,cortex-a76"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf60000": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdb50800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay(default)"
+    },
+    "/rga@fdb60000": {
+      "compatible": [
+        "rockchip,rga3_core0"
+      ],
+      "status": "okay"
+    },
+    "/qos@fdf67200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/reserved-memory/shmem@10f000": {
+      "compatible": [
+        "arm,scmi-shmem"
+      ],
+      "status": "okay(default)"
+    },
+    "/sata@fe230000": {
+      "compatible": [
+        "rockchip,rk3588-dwc-ahci",
+        "snps,dwc-ahci"
+      ],
+      "status": "disabled"
+    },
+    "/sram@fd600000": {
+      "compatible": [
+        "mmio-sram"
+      ],
+      "status": "okay(default)"
+    },
+    "/iommu@fdb90480": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay"
+    },
+    "/vcc3v3-pcie20-regulator": {
+      "compatible": [
+        "regulator-fixed"
+      ],
+      "status": "okay(default)"
+    },
+    "/spi@feb30000": {
+      "compatible": [
+        "rockchip,rk3588-spi",
+        "rockchip,rk3066-spi"
+      ],
+      "status": "disabled"
+    },
+    "/qos@fdf61200": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/qos@fdf40800": {
+      "compatible": [
+        "rockchip,rk3588-qos",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2s@fddfc000": {
+      "compatible": [
+        "rockchip,rk3588-i2s-tdm"
+      ],
+      "status": "disabled"
+    },
+    "/iommu@fdd97e00": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "disabled"
+    },
+    "/syscon@fd5e0000": {
+      "compatible": [
+        "rockchip,rk3588-hdptxphy-grf",
+        "syscon"
+      ],
+      "status": "okay(default)"
+    },
+    "/i2c@fead0000": {
+      "compatible": [
+        "rockchip,rk3588-i2c",
+        "rockchip,rk3399-i2c"
+      ],
+      "status": "disabled"
+    },
+    "/iommu@fdba4800": {
+      "compatible": [
+        "rockchip,rk3588-iommu",
+        "rockchip,rk3568-iommu"
+      ],
+      "status": "okay(default)"
+    },
+    "/npu@fdab0000": {
+      "compatible": [
+        "rockchip,rk3588-rknn-core"
+      ],
+      "status": "okay"
+    },
+    "/watchdog@feaf0000": {
+      "compatible": [
+        "rockchip,rk3588-wdt",
+        "snps,dw-wdt"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5d8000": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy-grf",
+        "syscon",
+        "simple-mfd"
+      ],
+      "status": "okay(default)"
+    },
+    "/syscon@fd5d8000/usb2phy@8000": {
+      "compatible": [
+        "rockchip,rk3588-usb2phy"
+      ],
+      "status": "okay"
+    },
+    "/spi@fecb0000": {
+      "compatible": [
+        "rockchip,rk3588-spi",
+        "rockchip,rk3066-spi"
+      ],
+      "status": "disabled"
+    },
+    "/pmu-a76": {
+      "compatible": [
+        "arm,cortex-a76-pmu"
+      ],
+      "status": "okay(default)"
+    }
+  },
+  "usb_root_hubs": [
+    {
+      "name": "usb5",
+      "product": "Generic Platform OHCI controller",
+      "version": "1.10",
+      "speed": "12",
+      "idVendor": "1d6b",
+      "idProduct": "0001"
+    },
+    {
+      "name": "usb3",
+      "product": "EHCI Host Controller",
+      "version": "2.00",
+      "speed": "480",
+      "idVendor": "1d6b",
+      "idProduct": "0002"
+    },
+    {
+      "name": "usb1",
+      "product": "xHCI Host Controller",
+      "version": "2.00",
+      "speed": "480",
+      "idVendor": "1d6b",
+      "idProduct": "0002"
+    },
+    {
+      "name": "usb8",
+      "product": "xHCI Host Controller",
+      "version": "3.00",
+      "speed": "5000",
+      "idVendor": "1d6b",
+      "idProduct": "0003"
+    },
+    {
+      "name": "usb6",
+      "product": "Generic Platform OHCI controller",
+      "version": "1.10",
+      "speed": "12",
+      "idVendor": "1d6b",
+      "idProduct": "0001"
+    },
+    {
+      "name": "usb4",
+      "product": "EHCI Host Controller",
+      "version": "2.00",
+      "speed": "480",
+      "idVendor": "1d6b",
+      "idProduct": "0002"
+    },
+    {
+      "name": "usb2",
+      "product": "xHCI Host Controller",
+      "version": "3.00",
+      "speed": "5000",
+      "idVendor": "1d6b",
+      "idProduct": "0003"
+    },
+    {
+      "name": "usb7",
+      "product": "xHCI Host Controller",
+      "version": "2.00",
+      "speed": "480",
+      "idVendor": "1d6b",
+      "idProduct": "0002"
+    }
+  ],
+  "usb_endpoints": [],
+  "pci_endpoints": [],
+  "drm_connectors": {},
+  "soundcards": "--- no soundcards ---",
+  "cpufreq": {
+    "policy6": {
+      "affected_cpus": "6 7",
+      "scaling_driver": "cpufreq-dt",
+      "scaling_governor": "ondemand",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "1200000"
+    },
+    "policy4": {
+      "affected_cpus": "4 5",
+      "scaling_driver": "cpufreq-dt",
+      "scaling_governor": "ondemand",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "1200000"
+    },
+    "policy0": {
+      "affected_cpus": "0 1 2 3",
+      "scaling_driver": "cpufreq-dt",
+      "scaling_governor": "ondemand",
+      "scaling_min_freq": "1008000",
+      "scaling_max_freq": "1800000"
+    }
+  },
+  "watchdog": "platform driver bound; device intentionally never opened or armed by this test",
+  "serial": "existing sole host reader retained; no competing reader or loopback",
+  "limits": "No external display/camera/USB/PCIe/audio/CAN/EtherCAT endpoint; no EEPROM/OTP/SPI writes, no reboot or suspend."
+}

@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "boot_id": "d881a7f2-e06a-45ae-90d5-e5a47d7cddf6",
+  "manual_cooling_samples": [
+    {
+      "core": 0,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    },
+    {
+      "core": 1,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    },
+    {
+      "core": 2,
+      "frequency_hz": 100000000,
+      "cooling_state": 1
+    }
+  ],
+  "restored_frequency_hz": 200000000,
+  "power_idle_resume_cycles": [
+    {
+      "fdab0000.npu": "suspended",
+      "fdab9000.iommu": "suspended"
+    },
+    {
+      "fdab0000.npu": "suspended",
+      "fdab9000.iommu": "suspended"
+    },
+    {
+      "fdab0000.npu": "suspended",
+      "fdab9000.iommu": "suspended"
+    },
+    {
+      "fdab0000.npu": "suspended",
+      "fdab9000.iommu": "suspended"
+    },
+    {
+      "fdab0000.npu": "suspended",
+      "fdab9000.iommu": "suspended"
+    }
+  ],
+  "thermal_trips_unchanged": {
+    "passive_C": 75,
+    "critical_C": 115
+  },
+  "automatic_trip_test": "No emul_temp interface; threshold crossing not induced. Cooling actuator and real inference checked."
+}

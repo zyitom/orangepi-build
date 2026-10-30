@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+P=/home/orangepi/rga1106-iso
+export LD_LIBRARY_PATH="$P/lib"
+exec "$@"

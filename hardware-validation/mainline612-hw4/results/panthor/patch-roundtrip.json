@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "fuzz": 0,
+  "source_match": true,
+  "module_export_crcs_unchanged": true,
+  "kernel_config_unchanged": true,
+  "patch_sha256": "0b457956ff73b3136d3e47080dc0a106bfa6dc05ae56f5d5d440f350423e094f",
+  "source_sha256": "0ca7e1b1106b53e346576e090d8f3633b3d3e3b500e54b2b08346abeaca72042",
+  "timer_ms": 5000,
+  "patch_output": "patching file drivers/gpu/drm/panthor/panthor_sched.c\n"
+}

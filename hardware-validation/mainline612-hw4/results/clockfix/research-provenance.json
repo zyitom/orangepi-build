@@ -1,0 +1,21 @@
+{
+  "retrieved_at": "2026-10-28T21:40:19.757301+08:00",
+  "snapshots": {
+    "armbian-pr519.json": {
+      "url": "https://api.github.com/repos/armbian/linux-rockchip/pulls/519",
+      "sha256": "fd94bb9871bd5183f46ef0ea843e0d9e0aafe66815e512881941e2ebe8952220"
+    },
+    "armbian-62cb19df.json": {
+      "url": "https://api.github.com/repos/armbian/linux-rockchip/commits/62cb19df4666be90ec42c750fbd91f115085665b",
+      "sha256": "8b6abf0e64038fa0062f72f8e98eae8ed71e6d48ba410e0effdb5ccf0368caca"
+    },
+    "armbian-original-6cddb8d.json": {
+      "url": "https://api.github.com/repos/armbian/linux-rockchip/commits/6cddb8da052cd9b943e823159894f64c5f342ca8",
+      "sha256": "6142fdbbc6180024c01cc91b56de1ae9e15679547d9bb15f9ddbbd51e52d2078"
+    },
+    "armbian-62cb19df.patch": {
+      "url": "https://github.com/armbian/linux-rockchip/commit/62cb19df4666be90ec42c750fbd91f115085665b.patch",
+      "sha256": "aff502b979a8fdac493504179471795282c8f6642c714a74abb75a54c3721a4e"
+    }
+  }
+}

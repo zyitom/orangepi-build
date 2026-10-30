@@ -1,0 +1,158 @@
+[
+  {
+    "driver": "ecb-aes-rk2",
+    "bytes": 16,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "ecb-aes-rk2",
+    "bytes": 8192,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "ecb-aes-rk2",
+    "bytes": 32768,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "ecb-aes-rk2",
+    "bytes": 1024,
+    "misaligned_destination": true,
+    "hash": false,
+    "hardware": 0,
+    "fallback": 2,
+    "jobs": 2
+  },
+  {
+    "driver": "cbc-aes-rk2",
+    "bytes": 16,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "cbc-aes-rk2",
+    "bytes": 8192,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "cbc-aes-rk2",
+    "bytes": 32768,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "cbc-aes-rk2",
+    "bytes": 1024,
+    "misaligned_destination": true,
+    "hash": false,
+    "hardware": 0,
+    "fallback": 2,
+    "jobs": 2
+  },
+  {
+    "driver": "xts-aes-rk2",
+    "bytes": 16,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 2,
+    "fallback": 0,
+    "jobs": 2
+  },
+  {
+    "driver": "xts-aes-rk2",
+    "bytes": 8192,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 0,
+    "fallback": 2,
+    "jobs": 2
+  },
+  {
+    "driver": "xts-aes-rk2",
+    "bytes": 32768,
+    "misaligned_destination": false,
+    "hash": false,
+    "hardware": 0,
+    "fallback": 2,
+    "jobs": 2
+  },
+  {
+    "driver": "xts-aes-rk2",
+    "bytes": 1024,
+    "misaligned_destination": true,
+    "hash": false,
+    "hardware": 0,
+    "fallback": 2,
+    "jobs": 2
+  },
+  {
+    "driver": "rk2-sha256",
+    "bytes": 0,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 0,
+    "jobs": 1
+  },
+  {
+    "driver": "rk2-sha256",
+    "bytes": 15,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 1,
+    "jobs": 1
+  },
+  {
+    "driver": "rk2-sha256",
+    "bytes": 32768,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 1,
+    "jobs": 1
+  },
+  {
+    "driver": "rk2-sm3",
+    "bytes": 0,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 0,
+    "jobs": 1
+  },
+  {
+    "driver": "rk2-sm3",
+    "bytes": 15,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 1,
+    "jobs": 1
+  },
+  {
+    "driver": "rk2-sm3",
+    "bytes": 32768,
+    "hash": true,
+    "hardware": 0,
+    "fallback": 1,
+    "jobs": 1
+  }
+]

@@ -1,0 +1,25 @@
+PM_START freezer
+{"phase": "pm_callback_debug", "level": "freezer", "serial_mode": false, "console_kept_active": true, "callback_start_end_logging": true, "firmware_deep_sleep_exercised": false}
+PM_STATE_WRITE_RETURNED 5.157596794000256
+
+{"level": "freezer", "returncode": 0, "result": "PASS"}
+PM_START devices
+{"phase": "pm_callback_debug", "level": "devices", "serial_mode": false, "console_kept_active": true, "callback_start_end_logging": true, "firmware_deep_sleep_exercised": false}
+PM_STATE_WRITE_RETURNED 6.01927871099997
+
+{"level": "devices", "returncode": 0, "result": "PASS"}
+PM_START platform
+{"phase": "pm_callback_debug", "level": "platform", "serial_mode": false, "console_kept_active": true, "callback_start_end_logging": true, "firmware_deep_sleep_exercised": false}
+PM_STATE_WRITE_RETURNED 6.174688627999785
+
+{"level": "platform", "returncode": 0, "result": "PASS"}
+PM_START processors
+{"phase": "pm_callback_debug", "level": "processors", "serial_mode": false, "console_kept_active": true, "callback_start_end_logging": true, "firmware_deep_sleep_exercised": false}
+PM_STATE_WRITE_RETURNED 6.30710616999977
+
+{"level": "processors", "returncode": 0, "result": "PASS"}
+PM_START core
+{"phase": "pm_callback_debug", "level": "core", "serial_mode": false, "console_kept_active": true, "callback_start_end_logging": true, "firmware_deep_sleep_exercised": false}
+PM_STATE_WRITE_RETURNED 1.1480049589999908
+
+{"level": "core", "returncode": 0, "result": "PASS"}

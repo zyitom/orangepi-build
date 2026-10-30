@@ -1,0 +1,261 @@
+{
+  "passed": true,
+  "changed_nodes": {
+    "/iommu@fdad9000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ad a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 17",
+        "clock-names": "61 63 6c 6b 0 69 66 61 63 65 0",
+        "#iommu-cells": "0 0 0 0",
+        "power-domains": "0 0 0 20 0 0 0 b",
+        "phandle": "0 0 1 7",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ad a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 17",
+        "clock-names": "61 63 6c 6b 0 69 66 61 63 65 0",
+        "#iommu-cells": "0 0 0 0",
+        "power-domains": "0 0 0 20 0 0 0 b",
+        "phandle": "0 0 1 7",
+        "status": "64 69 73 61 62 6c 65 64 0"
+      }
+    },
+    "/thermal-zones/npu-thermal/cooling-maps": {
+      "old": null,
+      "new": {}
+    },
+    "/npu-api-opp-table": {
+      "old": null,
+      "new": {
+        "compatible": "6f 70 65 72 61 74 69 6e 67 2d 70 6f 69 6e 74 73 2d 76 32 0",
+        "phandle": "0 0 1 1a"
+      }
+    },
+    "/iommu@fdac9000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ac a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 15",
+        "clock-names": "61 63 6c 6b 0 69 66 61 63 65 0",
+        "#iommu-cells": "0 0 0 0",
+        "power-domains": "0 0 0 20 0 0 0 a",
+        "phandle": "0 0 1 6",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ac a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 15",
+        "clock-names": "61 63 6c 6b 0 69 66 61 63 65 0",
+        "#iommu-cells": "0 0 0 0",
+        "power-domains": "0 0 0 20 0 0 0 a",
+        "phandle": "0 0 1 6",
+        "status": "64 69 73 61 62 6c 65 64 0"
+      }
+    },
+    "/thermal-zones/npu-thermal/cooling-maps/map-npu": {
+      "old": null,
+      "new": {
+        "trip": "0 0 1 1b",
+        "cooling-device": "0 0 1 19 ff ff ff ff ff ff ff ff"
+      }
+    },
+    "/i2c@feaa0000/regulator@42": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 38 36 30 32 0",
+        "reg": "0 0 0 42",
+        "fcs,suspend-voltage-selector": "0 0 0 1",
+        "regulator-name": "76 64 64 5f 6e 70 75 5f 73 30 0",
+        "regulator-always-on": "",
+        "regulator-boot-on": "",
+        "regulator-min-microvolt": "0 8 64 70",
+        "regulator-max-microvolt": "0 e 7e f0",
+        "regulator-ramp-delay": "0 0 8 fc",
+        "vin-supply": "0 0 0 2d"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 38 36 30 32 0",
+        "reg": "0 0 0 42",
+        "fcs,suspend-voltage-selector": "0 0 0 1",
+        "regulator-name": "76 64 64 5f 6e 70 75 5f 73 30 0",
+        "phandle": "0 0 1 18",
+        "regulator-always-on": "",
+        "regulator-boot-on": "",
+        "regulator-min-microvolt": "0 8 64 70",
+        "regulator-max-microvolt": "0 e 7e f0",
+        "regulator-ramp-delay": "0 0 8 fc",
+        "vin-supply": "0 0 0 2d"
+      }
+    },
+    "/npu-api-opp-table/opp-100000000": {
+      "old": null,
+      "new": {
+        "opp-hz": "0 0 0 0 5 f5 e1 0",
+        "opp-microvolt": "0 b 71 b0"
+      }
+    },
+    "/npu@fdac0000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 6e 2d 63 6f 72 65 0",
+        "reg": "0 0 0 0 fd ac 0 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ac 10 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ac 30 0 0 0 0 0 0 0 10 0",
+        "reg-names": "70 63 0 63 6e 61 0 63 6f 72 65 0",
+        "interrupts": "0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 15 0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 23",
+        "clock-names": "61 63 6c 6b 0 68 63 6c 6b 0 6e 70 75 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 0 fa 0 0 0 1f 0 0 0 fc",
+        "reset-names": "73 72 73 74 5f 61 0 73 72 73 74 5f 68 0",
+        "power-domains": "0 0 0 20 0 0 0 a",
+        "iommus": "0 0 1 6",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 6e 2d 63 6f 72 65 0",
+        "reg": "0 0 0 0 fd ac 0 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ac 10 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ac 30 0 0 0 0 0 0 0 10 0",
+        "reg-names": "70 63 0 63 6e 61 0 63 6f 72 65 0",
+        "interrupts": "0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 15 0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 23",
+        "clock-names": "61 63 6c 6b 0 68 63 6c 6b 0 6e 70 75 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 0 fa 0 0 0 1f 0 0 0 fc",
+        "reset-names": "73 72 73 74 5f 61 0 73 72 73 74 5f 68 0",
+        "power-domains": "0 0 0 20 0 0 0 a",
+        "iommus": "0 0 1 6",
+        "status": "64 69 73 61 62 6c 65 64 0"
+      }
+    },
+    "/iommu@fdab9000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ab 90 0 0 0 0 0 0 0 1 0 0 0 0 0 fd ab a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 6e 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 1f 0 0 0 1f 0 0 1 20",
+        "clock-names": "61 63 6c 6b 0 69 66 61 63 65 0",
+        "#iommu-cells": "0 0 0 0",
+        "power-domains": "0 0 0 20 0 0 0 9",
+        "phandle": "0 0 1 5",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 69 6f 6d 6d 75 0 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 38 2d 69 6f 6d 6d 75 0",
+        "reg": "0 0 0 0 fd ab 90 0 0 0 0 0 0 0 1 0 0 0 0 0 fd ab a0 0 0 0 0 0 0 0 1 0 0 0 0 0 fd ac a0 0 0 0 0 0 0 0 1 0 0 0 0 0 fd ad a0 0 0 0 0 0 0 0 1 0",
+        "interrupts": "0 0 0 0 0 0 0 6e 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "interrupt-names": "6e 70 75 30 5f 6d 6d 75 0 6e 70 75 31 5f 6d 6d 75 0 6e 70 75 32 5f 6d 6d 75 0",
+        "clocks": "0 0 0 1f 0 0 1 1f 0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 20 0 0 0 1f 0 0 1 15 0 0 0 1f 0 0 1 17",
+        "clock-names": "61 63 6c 6b 30 0 61 63 6c 6b 31 0 61 63 6c 6b 32 0 69 66 61 63 65 30 0 69 66 61 63 65 31 0 69 66 61 63 65 32 0",
+        "rockchip,all-iommu-clocks": "",
+        "power-domains": "0 0 0 20 0 0 0 9",
+        "#iommu-cells": "0 0 0 0",
+        "phandle": "0 0 1 5",
+        "status": "6f 6b 61 79 0"
+      }
+    },
+    "/npu@fdad0000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 6e 2d 63 6f 72 65 0",
+        "reg": "0 0 0 0 fd ad 0 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ad 10 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ad 30 0 0 0 0 0 0 0 10 0",
+        "reg-names": "70 63 0 63 6e 61 0 63 6f 72 65 0",
+        "interrupts": "0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 17 0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 23",
+        "clock-names": "61 63 6c 6b 0 68 63 6c 6b 0 6e 70 75 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 0 fe 0 0 0 1f 0 0 1 0",
+        "reset-names": "73 72 73 74 5f 61 0 73 72 73 74 5f 68 0",
+        "power-domains": "0 0 0 20 0 0 0 b",
+        "iommus": "0 0 1 7",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 6e 2d 63 6f 72 65 0",
+        "reg": "0 0 0 0 fd ad 0 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ad 10 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ad 30 0 0 0 0 0 0 0 10 0",
+        "reg-names": "70 63 0 63 6e 61 0 63 6f 72 65 0",
+        "interrupts": "0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 17 0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 23",
+        "clock-names": "61 63 6c 6b 0 68 63 6c 6b 0 6e 70 75 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 0 fe 0 0 0 1f 0 0 1 0",
+        "reset-names": "73 72 73 74 5f 61 0 73 72 73 74 5f 68 0",
+        "power-domains": "0 0 0 20 0 0 0 b",
+        "iommus": "0 0 1 7",
+        "status": "64 69 73 61 62 6c 65 64 0"
+      }
+    },
+    "/thermal-zones/npu-thermal/trips/npu-warm": {
+      "old": null,
+      "new": {
+        "temperature": "0 1 24 f8",
+        "hysteresis": "0 0 13 88",
+        "type": "70 61 73 73 69 76 65 0",
+        "phandle": "0 0 1 1b"
+      }
+    },
+    "/npu@fdab0000": {
+      "old": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 6e 2d 63 6f 72 65 0",
+        "reg": "0 0 0 0 fd ab 0 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ab 10 0 0 0 0 0 0 0 10 0 0 0 0 0 fd ab 30 0 0 0 0 0 0 0 10 0",
+        "reg-names": "70 63 0 63 6e 61 0 63 6f 72 65 0",
+        "interrupts": "0 0 0 0 0 0 0 6e 0 0 0 4 0 0 0 0",
+        "clocks": "0 0 0 1f 0 0 1 1f 0 0 0 1f 0 0 1 20 0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 23",
+        "clock-names": "61 63 6c 6b 0 68 63 6c 6b 0 6e 70 75 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 1 10 0 0 0 1f 0 0 1 12",
+        "reset-names": "73 72 73 74 5f 61 0 73 72 73 74 5f 68 0",
+        "power-domains": "0 0 0 20 0 0 0 9",
+        "iommus": "0 0 1 5",
+        "status": "6f 6b 61 79 0"
+      },
+      "new": {
+        "compatible": "72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 38 38 2d 72 6b 6e 70 75 0",
+        "reg": "0 0 0 0 fd ab 0 0 0 0 0 0 0 1 0 0 0 0 0 0 fd ac 0 0 0 0 0 0 0 1 0 0 0 0 0 0 fd ad 0 0 0 0 0 0 0 1 0 0",
+        "interrupts": "0 0 0 0 0 0 0 6e 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 6f 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 70 0 0 0 4 0 0 0 0",
+        "interrupt-names": "6e 70 75 30 5f 69 72 71 0 6e 70 75 31 5f 69 72 71 0 6e 70 75 32 5f 69 72 71 0",
+        "clocks": "0 0 0 a 0 0 0 6 0 0 0 1f 0 0 1 1f 0 0 0 1f 0 0 1 14 0 0 0 1f 0 0 1 16 0 0 0 1f 0 0 1 20 0 0 0 1f 0 0 1 15 0 0 0 1f 0 0 1 17 0 0 0 1f 0 0 1 23",
+        "clock-names": "63 6c 6b 5f 6e 70 75 0 61 63 6c 6b 30 0 61 63 6c 6b 31 0 61 63 6c 6b 32 0 68 63 6c 6b 30 0 68 63 6c 6b 31 0 68 63 6c 6b 32 0 70 63 6c 6b 0",
+        "assigned-clocks": "0 0 0 a 0 0 0 6",
+        "assigned-clock-rates": "b eb c2 0",
+        "resets": "0 0 0 1f 0 0 1 10 0 0 0 1f 0 0 0 fa 0 0 0 1f 0 0 0 fe 0 0 0 1f 0 0 1 12 0 0 0 1f 0 0 0 fc 0 0 0 1f 0 0 1 0",
+        "reset-names": "73 72 73 74 5f 61 30 0 73 72 73 74 5f 61 31 0 73 72 73 74 5f 61 32 0 73 72 73 74 5f 68 30 0 73 72 73 74 5f 68 31 0 73 72 73 74 5f 68 32 0",
+        "power-domains": "0 0 0 20 0 0 0 9 0 0 0 20 0 0 0 a 0 0 0 20 0 0 0 b",
+        "power-domain-names": "6e 70 75 30 0 6e 70 75 31 0 6e 70 75 32 0",
+        "operating-points-v2": "0 0 1 1a",
+        "rknpu-supply": "0 0 1 18",
+        "iommus": "0 0 1 5",
+        "#cooling-cells": "0 0 0 2",
+        "phandle": "0 0 1 19",
+        "status": "6f 6b 61 79 0"
+      }
+    },
+    "/npu-api-opp-table/opp-200000000": {
+      "old": null,
+      "new": {
+        "opp-hz": "0 0 0 0 b eb c2 0",
+        "opp-microvolt": "0 b 71 b0"
+      }
+    },
+    "/thermal-zones/npu-thermal": {
+      "old": {
+        "polling-delay-passive": "0 0 0 0",
+        "polling-delay": "0 0 0 0",
+        "thermal-sensors": "0 0 0 d7 0 0 0 6"
+      },
+      "new": {
+        "polling-delay-passive": "0 0 0 64",
+        "polling-delay": "0 0 3 e8",
+        "thermal-sensors": "0 0 0 d7 0 0 0 6"
+      }
+    }
+  },
+  "other_nodes_identical": true
+}

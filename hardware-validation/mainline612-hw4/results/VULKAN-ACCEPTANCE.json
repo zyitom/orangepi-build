@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-27T23:37:10.465479+08:00",
+  "result": "PASS",
+  "kernel": "6.12.114-hw4",
+  "boot_id": "5c1ff554-52cd-41ee-89e0-bbd89796521d",
+  "test": "Headless Vulkan compute shader, 16 workgroups x 64 invocations; 1024 uint32 outputs exactly match CPU formula",
+  "device": "Mali-G610",
+  "vendor_id": "0x13b5",
+  "reported_device_api": "1.1.305",
+  "mesa_package": "mesa-vulkan-drivers_25.0.7-2~bpo12+1_arm64.deb",
+  "package_source": "https://deb.debian.org/debian/pool/main/m/mesa/",
+  "system_graphics_replaced": false,
+  "normal_user": true,
+  "new_dmesg_messages": 0,
+  "wrapper": "/usr/local/bin/with-panvk",
+  "files": {
+    "dmesg-before.txt": "209f533d8db7dbdbe78bdff3a671f9d4fe6a8637403e0ab3457d9cd4f628a6d6",
+    "boot-id.txt": "72363f7548b0b92645db0987b0c15323aef1e2f0521733a5317652c90487570c",
+    "dmesg-delta.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compute.log": "301f0b8dd4d085fe5818a7f468446052c62bc482f2b7521934e83dd6c51a504e",
+    "irq-before.txt": "80dfe57ff434ad59523cd2c5f395066e88729fc6badc7e2cd57e748e26a150eb",
+    "run-test.sh": "7fc6fc2c5f0d7181b7ab21eabbdc97ca69d60eb8080647ade9ebc24696ed6904",
+    "vulkan-compute": "643106525da90a7e2d22de924659d8eb636627f1b14d3406b1ac0a12f6f14fcb",
+    "process-maps.txt": "0bf9b8a5998185629630d44ab9a210b21933d9ec1089d719f212977b8d4cdbe6",
+    "compute.spv": "eb96744f1646cb61c20095878fe3316454963395a612848527aac3404b5df6f1",
+    "uname.txt": "f72ba8aa051405832a87d86c80764565fd5263a029ebaaa04d7c486e652ece7b",
+    "dmesg-after.txt": "209f533d8db7dbdbe78bdff3a671f9d4fe6a8637403e0ab3457d9cd4f628a6d6",
+    "irq-after.txt": "2fd9504b8bbe848c7fa5f0cdc11c9e4eedda714bbf451d04c7c66e3c29bdf1fc"
+  },
+  "limits": "Compute smoke test only; no Vulkan graphics presentation, conformance suite, OpenCL or performance claim."
+}

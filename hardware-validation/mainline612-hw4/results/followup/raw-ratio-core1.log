@@ -1,0 +1,4 @@
+{"case":"ratio-544-to68","returncode":0,"errno":0,"irq_delta":1,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-545-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-551-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-552-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}

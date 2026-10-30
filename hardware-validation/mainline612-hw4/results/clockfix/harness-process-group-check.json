@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "property": "Owned test process group terminates both parent and descendant; parent reaps descendant",
+  "elapsed_seconds": 0.007,
+  "no_board_hardware_operations": true,
+  "early_failure_empty_temperature_handled": true
+}

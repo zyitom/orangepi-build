@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "bytes": 268435456,
+  "regular_file_only": true,
+  "distinct_block_indices": true,
+  "write_fsync_seconds": 9.772763880000014,
+  "aligned_O_DIRECT_read_seconds": 4.2901034189999905,
+  "sha256": "927d74c65dc4e11269fdd05b029e8dd56aa3d4ff29f3f33d766ad27989d0a130",
+  "read_sectors_delta": 524288,
+  "write_sectors_delta": 524472,
+  "scope": "filesystem/SD transfer integrity, bypassing pagecache on reads; no full-capacity, power-cut or destructive raw-device test",
+  "temporary_file_removed": true
+}

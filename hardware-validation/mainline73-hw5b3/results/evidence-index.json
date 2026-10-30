@@ -1,0 +1,222 @@
+{
+  "updated_at": "2026-10-29T14:15:20.938284+08:00",
+  "raw_work_dir": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920",
+  "records": [
+    {
+      "path": "collected73/post-deep73-crypto/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-additional73/npu-cooling/result.json",
+      "result": true,
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-additional73/npu-int8-dma/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-additional73/phc/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-additional73/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-av173/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-codec73-extra/result.json",
+      "result": "PASS_FOR_CODEC_TESTS_WITH_MODEL_LIMITATION",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-codec73-h264/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-codec73-mpeg2/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-codec73-vp8/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-crypto73-boundaries-v2/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-deep73-rtc/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-deep73-rtc-repeat2/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-final73-baseline-v2/result.json",
+      "result": "PASS",
+      "boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-final73-v2/audio/result.json",
+      "result": "PASS",
+      "boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-final73-v2/crypto/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-final73-v2/result.json",
+      "result": "PASS",
+      "boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-final73-v2/rtc/result.json",
+      "result": "PASS",
+      "boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/dma73/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/internal-smoke/result.json",
+      "result": "recorded",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/inventory/result.json",
+      "result": "recorded",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/pmu/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/power/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/result.json",
+      "result": "FAIL",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-hw5b3-internal/storage/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-matrix73/result.json",
+      "result": true,
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/controls/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/edge/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/encode1080-h264/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/encode1080-hevc/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/hantro-h264-1080-b30/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/vdpu381-h264-1080-b30/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/vdpu381-hevc-1080-b12/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73/extended/vdpu381-main10-640-b12/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73-remainder/jpeg/jpeg-20261029-135056/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-media73-remainder/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-pm73-staged/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-post-deep73/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-post-deep73-audio/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/resume-current-model-20261029-121920-post-pm73/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    },
+    {
+      "path": "collected73/t73iep/n/result.json",
+      "result": "PASS",
+      "boot_id": null
+    },
+    {
+      "path": "collected73/t73iep/p/result.json",
+      "result": "PASS",
+      "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925"
+    }
+  ],
+  "reconciled_script_failures": "reconciled-script-failures.json"
+}

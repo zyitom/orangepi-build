@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/usr/local/lib/rk3588-rga3-hw4/rga3.ko",
+    "previous": "a640e66d78fbbdbd97f416cd5ff4c20621476cb351ee30e553c010492d4213bc",
+    "expected_new": "c92d9a34210a326a3fe41d8095bf781ec8853fb7fe5160957b3002c66c19545f"
+  },
+  {
+    "path": "/usr/local/lib/rk3588-rga3-hw4/load-rga3-hw4.sh",
+    "previous": "7b3ffbcc59de22b612b79162480d1da138f7979289465fb89afadd7cf1aa1493",
+    "expected_new": "7b53cc5e50bac4e6abbabc902e7a5461e157b3a1b4196c110d17e330de53df54"
+  },
+  {
+    "path": "/usr/lib/modules/6.12.114-hw4/extra/rockchip-vdec7.ko",
+    "previous": "c6c305f8fe7287cf5380ebc5aed3dff6a0afe799c500d7725db638a2880fa2c4",
+    "expected_new": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92"
+  },
+  {
+    "path": "/home/orangepi/hw-verify-20261027/remaining/restore-main-extended.sh",
+    "previous": "2cfce26f6afd52d2e0623020d07ac2ffcf8081cb9325ff8fada8f47ec3a21cb2",
+    "expected_new": "a187a7629b0896c49e162772e4b3d6054819e17b372734b6f65c8671a508183c"
+  },
+  {
+    "path": "/usr/local/lib/rk3588-rga3-hw4/profiles/followup-20261028/rga3.ko",
+    "previous": null,
+    "expected_new": "c92d9a34210a326a3fe41d8095bf781ec8853fb7fe5160957b3002c66c19545f"
+  },
+  {
+    "path": "/usr/local/lib/rk3588-rga3-hw4/profiles/followup-20261028/load-rga3-hw4.sh",
+    "previous": null,
+    "expected_new": "7b53cc5e50bac4e6abbabc902e7a5461e157b3a1b4196c110d17e330de53df54"
+  },
+  {
+    "path": "/usr/local/lib/rk3588-rga3-hw4/profiles/followup-20261028/matches-rga3-hw4.sh",
+    "previous": null,
+    "expected_new": "e5b21cde0773feed90c01e9a791636906353f3bbd6cc3d97a41acfc5ab222ab3"
+  },
+  {
+    "path": "/usr/local/lib/rk3588-vdec7-hw4/profiles/layout-checked/rockchip-vdec7.ko",
+    "previous": null,
+    "expected_new": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92"
+  },
+  {
+    "path": "/home/orangepi/hw-verify-20261027/rga-followup/restore-before-followup.sh",
+    "previous": null,
+    "expected_new": "2cfce26f6afd52d2e0623020d07ac2ffcf8081cb9325ff8fada8f47ec3a21cb2"
+  }
+]

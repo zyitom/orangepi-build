@@ -1,0 +1,21 @@
+{
+  "result": "FAIL",
+  "boot_id": "194a0ea9-5dbd-4697-9da7-9ed070bbae72",
+  "requested_seconds": 300,
+  "elapsed_seconds": 247.571,
+  "counts": {
+    "vulkan0": 2265,
+    "vulkan1": 2263,
+    "opencl0": 421,
+    "opencl1": 413
+  },
+  "errors": {
+    "vulkan0": "Traceback (most recent call last):\n  File \"/home/orangepi/hw-verify-20261027/rga-gpu-repair/gpu-churn.py\", line 35, in worker\n    if not good:(d/'failed.log').write_text(out);raise RuntimeError('GPU result validation failure rc='+str(p.returncode))\nRuntimeError: GPU result validation failure rc=2\n",
+    "kernel_final": "[  329.617890] panthor fb000000.gpu: [drm] job timeout"
+  },
+  "rga_irq_delta": 0,
+  "cpu_caps_and_thermal_trips_unchanged": true,
+  "max_temperature_mC": 51769,
+  "cyclictest_max_us": 5,
+  "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+}

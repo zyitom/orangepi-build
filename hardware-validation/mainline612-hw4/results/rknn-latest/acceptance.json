@@ -1,0 +1,423 @@
+{
+  "status": "FUNCTIONAL_PASS_WITH_DECLARED_LIMITS",
+  "updated_at": "2026-10-29T01:35:04.811000+08:00",
+  "evidence_directory": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rknn-latest-20261028-235550",
+  "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+  "kernel": "6.12.114-hw4 #13 SMP PREEMPT_RT Thu Oct 29 00:17:29 CST 2026",
+  "image_sha256": "2577c0f6c4ef7aab0328cf571e69f4854abf7265dcfd5084e8e3a0f5e2b01b98",
+  "dt_sha256": "18c2805fec1fd3d73f2a057ac87b1e5d09227d516ea603015bfb1d6072d76d5d",
+  "rknpu_module_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+  "rknpu_srcversion": "86976170F7DAEED3C4082D3",
+  "RKNN_API": "2.5.0",
+  "RKNPU_kernel_driver": "0.9.8 + documented native6.12 adaptations",
+  "Mesa_GLES_Vulkan_OpenCL": "26.2.5 (Debian26.2.5-1, isolated)",
+  "librga_API": "1.10.6_[3] (isolated)",
+  "RGA_kernel": "1.3.13 + accepted local safeguards/clock fix",
+  "api_matrix": {
+    "passed": true,
+    "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+    "results": [
+      {
+        "kind": "c",
+        "core": 0,
+        "exit": 0,
+        "irq_delta": [
+          30,
+          0,
+          0
+        ],
+        "seconds": 0.12787133399999107,
+        "log": "c-core0.log"
+      },
+      {
+        "kind": "python",
+        "core": 0,
+        "exit": 0,
+        "irq_delta": [
+          20,
+          0,
+          0
+        ],
+        "seconds": 2.084554835000006,
+        "log": "python-core0.log"
+      },
+      {
+        "kind": "matmul",
+        "core": 0,
+        "exit": 0,
+        "irq_delta": [
+          20,
+          0,
+          0
+        ],
+        "seconds": 0.11639541600000314,
+        "log": "matmul-core0.log"
+      },
+      {
+        "kind": "c",
+        "core": 1,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          30,
+          0
+        ],
+        "seconds": 0.11823145799999679,
+        "log": "c-core1.log"
+      },
+      {
+        "kind": "python",
+        "core": 1,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          20,
+          0
+        ],
+        "seconds": 1.3765634180000035,
+        "log": "python-core1.log"
+      },
+      {
+        "kind": "matmul",
+        "core": 1,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          20,
+          0
+        ],
+        "seconds": 0.1168072499999937,
+        "log": "matmul-core1.log"
+      },
+      {
+        "kind": "c",
+        "core": 2,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          0,
+          30
+        ],
+        "seconds": 0.11842162499999631,
+        "log": "c-core2.log"
+      },
+      {
+        "kind": "python",
+        "core": 2,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          0,
+          20
+        ],
+        "seconds": 1.376550875999996,
+        "log": "python-core2.log"
+      },
+      {
+        "kind": "matmul",
+        "core": 2,
+        "exit": 0,
+        "irq_delta": [
+          0,
+          0,
+          20
+        ],
+        "seconds": 0.11664158300000338,
+        "log": "matmul-core2.log"
+      },
+      {
+        "kind": "concurrent-3-contexts",
+        "cores": [
+          0,
+          1,
+          2
+        ],
+        "exits": [
+          0,
+          0,
+          0
+        ],
+        "irq_delta": [
+          100,
+          100,
+          100
+        ],
+        "inferences_each": 100
+      }
+    ]
+  },
+  "final_smoke": {
+    "passed": true,
+    "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+    "module_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+    "results": [
+      {
+        "kind": "int8",
+        "core": 0,
+        "irq_delta": [
+          50,
+          0,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "int8",
+        "core": 1,
+        "irq_delta": [
+          0,
+          50,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "int8",
+        "core": 2,
+        "irq_delta": [
+          0,
+          0,
+          50
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-normal",
+        "core": 0,
+        "irq_delta": [
+          20,
+          0,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-normal",
+        "core": 1,
+        "irq_delta": [
+          0,
+          20,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-normal",
+        "core": 2,
+        "irq_delta": [
+          0,
+          0,
+          20
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-native",
+        "core": 0,
+        "irq_delta": [
+          20,
+          0,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-native",
+        "core": 1,
+        "irq_delta": [
+          0,
+          20,
+          0
+        ],
+        "exit": 0
+      },
+      {
+        "kind": "external-native",
+        "core": 2,
+        "irq_delta": [
+          0,
+          0,
+          20
+        ],
+        "exit": 0
+      }
+    ],
+    "negative_cases": 24,
+    "negative_case_irq_delta": [
+      0,
+      0,
+      0
+    ]
+  },
+  "reset_recovery": {
+    "passed": true,
+    "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+    "srcversion": "86976170F7DAEED3C4082D3",
+    "cycles": [
+      {
+        "cycle": 0,
+        "reset_return": 0,
+        "post_reset_cores": [
+          0,
+          1,
+          2
+        ],
+        "fp16_matmul_each": 10
+      },
+      {
+        "cycle": 1,
+        "reset_return": 0,
+        "post_reset_cores": [
+          0,
+          1,
+          2
+        ],
+        "fp16_matmul_each": 10
+      },
+      {
+        "cycle": 2,
+        "reset_return": 0,
+        "post_reset_cores": [
+          0,
+          1,
+          2
+        ],
+        "fp16_matmul_each": 10
+      }
+    ],
+    "scope": "quiesced NPU-only reset and real IOMMU restore; no whole-board reset or error injection"
+  },
+  "automatic_cooling": {
+    "passed": true,
+    "method": "Temporarily lower passive trip below measured temperature; critical trip unchanged, no physical overheating",
+    "temporary_passive_mC": 36000,
+    "samples": [
+      {
+        "core": 0,
+        "frequency_hz": 100000000,
+        "cooling_state": 1
+      },
+      {
+        "core": 1,
+        "frequency_hz": 100000000,
+        "cooling_state": 1
+      },
+      {
+        "core": 2,
+        "frequency_hz": 100000000,
+        "cooling_state": 1
+      }
+    ],
+    "passive_restored_mC": 75000,
+    "critical_mC": 115000,
+    "restored_frequency_hz": 200000000
+  },
+  "final_mixed": {
+    "result": "PASS",
+    "requested_seconds": 300,
+    "elapsed_seconds": 302.638,
+    "counts": {
+      "rga3": 431,
+      "opencl": 135,
+      "vulkan": 504,
+      "npu": 613,
+      "crypto": 128,
+      "hevc": 351,
+      "main10": 281,
+      "h264-encode": 153,
+      "hevc-encode": 156
+    },
+    "failures": {},
+    "cyclictest_cpu": 4,
+    "cyclictest_priority": 95,
+    "cyclictest_interval_us": 1000,
+    "cyclictest_max_us": 6,
+    "maximum_temperature_mC": 48076,
+    "frequency_caps_and_thermal_trips_unchanged": true,
+    "scope": "RKNN2.5 three concurrent contexts + librga1.10.6 + Mesa26.2.5 + codec/crypto/CPU/VM/RT; data checked each task; bounded test"
+  },
+  "gpu_only_on_prior_NPU_profile": {
+    "result": "PASS",
+    "boot_id": "d881a7f2-e06a-45ae-90d5-e5a47d7cddf6",
+    "requested_seconds": 300,
+    "elapsed_seconds": 303.457,
+    "counts": {
+      "vulkan0": 2106,
+      "vulkan1": 2087,
+      "opencl0": 505,
+      "opencl1": 507
+    },
+    "errors": {},
+    "rga_irq_delta": 0,
+    "cpu_caps_and_thermal_trips_unchanged": true,
+    "max_temperature_mC": 47153,
+    "cyclictest_max_us": 7,
+    "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+  },
+  "source_rebuild": {
+    "passed": true,
+    "rknpu_source_files_roundtrip_equal": 26,
+    "native_IOMMU_patch_roundtrip_equal": true,
+    "source_rebuild_pass": true,
+    "machine_code_data_and_runtime_relocations_equal": true,
+    "differences": "DWARF/source filename strings, symbol metadata and derived GNU build ID; source-filename strings normalized and equal",
+    "installed_reviewed_module_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+    "published_source_rebuild_sha256": "0dd4a9097d850a1d09408925ee757a0251bd9f50b94f349af45c8e36461b8623"
+  },
+  "installed_files": {
+    "passed": true,
+    "files_checked": 938,
+    "missing": [],
+    "different": []
+  },
+  "limits": {
+    "RGA_enlargement": "production rejects pending exact sampling contract; no new enlargement pass",
+    "RKNN_MobileNetV2": {
+      "status": "NUMERIC_LIMIT",
+      "hardware_execution_all_cores": true,
+      "three_core_outputs_bitwise_equal": true,
+      "cpu_top1": 446,
+      "npu_top1": 446,
+      "max_abs_error": 0.019023984670639038,
+      "strict_failed_elements": 2,
+      "original_atol": 0.01,
+      "original_rtol": 0.02,
+      "comparison_with_fp32": "FAIL; contract retained, not relaxed",
+      "cores": [
+        {
+          "core": 1,
+          "hardware_execution": true,
+          "strict_fp32_contract_pass": false,
+          "irq_delta": [
+            0,
+            3,
+            0
+          ],
+          "max_abs_error": 0.019023984670639038,
+          "top1": 446,
+          "strict_failed_elements": 2
+        },
+        {
+          "core": 2,
+          "hardware_execution": true,
+          "strict_fp32_contract_pass": false,
+          "irq_delta": [
+            0,
+            0,
+            3
+          ],
+          "max_abs_error": 0.019023984670639038,
+          "top1": 446,
+          "strict_failed_elements": 2
+        }
+      ]
+    },
+    "NPU_profile": "100/200MHz at750mV; default native DMA domain0; nonzero domains rejected; SRAM/NBUF allocation not exposed",
+    "Rocket": "retained in #12 fallback, mutually exclusive device ownership; default boot uses RKNN/RKNPU",
+    "kernel_update_scope": "latest checked6.12 LTS baseline+recorded native fixes and official BSP develop6.12 HEAD; not an assertion that every driver from Linux7.3 was ported",
+    "external_hardware": "prior README conditions remain; no peripherals added",
+    "duration": "bounded per-version tests, not24h or full temperature/performance qualification"
+  },
+  "recovery_current": "/usr/local/lib/rk3588-rknn-hw4/restore-accepted-rknn.sh",
+  "recovery_pre_RKNN": "/usr/local/lib/rk3588-rknn-hw4/restore-pre-rknn.sh"
+}

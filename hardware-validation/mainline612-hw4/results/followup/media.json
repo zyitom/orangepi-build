@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "result": "PASS",
+      "case": "hantro-h264-1080-b30",
+      "decoder": "v4l2slh264dec",
+      "device": "fdb50000.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "output_sha256": "637aabfb3428113344787c3000c30290c8a3e9d46b9bb3beaaca79823e12bd51"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-h264-1080-b30",
+      "decoder": "v4l2slvideo4h264dec",
+      "device": "fdc38100.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "output_sha256": "637aabfb3428113344787c3000c30290c8a3e9d46b9bb3beaaca79823e12bd51"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-hevc-1080-b12",
+      "decoder": "v4l2slh265dec",
+      "device": "fdc38100.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 12,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 12,
+      "normal_user": true,
+      "output_sha256": "cc9259fb3ba274b884fdfdf09de892ef2b4529dae2a5f0310c8fbd5946c060ec"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-main10-640-b12",
+      "decoder": "v4l2slh265dec",
+      "device": "fdc38100.video-codec",
+      "width": 640,
+      "height": 360,
+      "frames": 12,
+      "format": "I420_10LE",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 12,
+      "normal_user": true,
+      "output_sha256": "42e96f165f3080829ce7ef4a14788da47135b2e604cadc87b0733733df3f5eff"
+    },
+    {
+      "result": "PASS",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "input": "NV12 limited",
+      "qp": 10,
+      "requested_gop": 12,
+      "I_frames": 3,
+      "max_per_frame_plane_mse": 0.026427469135802472,
+      "declared_mse_limit": 25,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "scope": "quality/function at existing200MHz request; no realtime1080p30 throughput claim"
+    },
+    {
+      "result": "PASS",
+      "codec": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "input": "NV12 limited",
+      "qp": 10,
+      "requested_gop": 12,
+      "I_frames": 3,
+      "max_per_frame_plane_mse": 0.04298804012345679,
+      "declared_mse_limit": 25,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "scope": "quality/function at existing200MHz request; no realtime1080p30 throughput claim"
+    }
+  ]
+}

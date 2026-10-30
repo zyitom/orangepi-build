@@ -1,0 +1,6 @@
+{
+  "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz",
+  "checksum_url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc",
+  "sha256": "87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953",
+  "matches_official_checksum": true
+}

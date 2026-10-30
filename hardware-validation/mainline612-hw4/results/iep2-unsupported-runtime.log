@@ -1,0 +1,25 @@
+mpp[2981]: mpp_platform: client 1 driver is not ready!
+mpp[2981]: mpp_platform: client 3 driver is not ready!
+mpp[2981]: mpp_platform: client 4 driver is not ready!
+mpp[2981]: mpp_platform: client 9 driver is not ready!
+mpp[2981]: mpp_platform: client 12 driver is not ready!
+mpp[2981]: mpp_platform: client 18 driver is not ready!
+mpp[2981]: mpp_platform: client 19 driver is not ready!
+mpp[2981]: iep2_test: format yuv420sp
+mpp[2981]: iep2_test: format yuv420sp
+mpp[2981]: iep2_test: input filename: /home/orangepi/hw-verify-20261027/iep2/input-three.nv12
+mpp[2981]: iep2_test: output filename: /home/orangepi/hw-verify-20261027/iep2/unsupported/hardware.nv12
+mpp[2981]: iep2_test: src fmt 3, 0 dst fmt 3, 0
+mpp[2981]: iep2_test: IEP hardware RUN_SYNC failed -5
+--- /home/orangepi/hw-verify-20261027/iep2/unsupported/dmesg-before.txt	2026-10-28 03:31:29.872910930 +0800
++++ /home/orangepi/hw-verify-20261027/iep2/unsupported/dmesg-after.txt	2026-10-28 03:31:29.914910930 +0800
+@@ -671,3 +671,7 @@
+ [   92.839417] mpp_rkvenc2 fdbd0000.rkvenc-core: attach ccu as core 0
+ [   92.839465] mpp_rkvenc2 fdbd0000.rkvenc-core: probing finish
+ [   92.839591] mpp_service mpp-srv: probe success
++[  291.713452] iep2_alloc_task:357: I1O1T auxiliary-fault workaround is unsupported with native IOMMU
++[  291.713461] rk_vcodec: mpp_process_task_default:595: alloc_task failed.
++[  291.713466] rk_vcodec: mpp_wait_result_default:1009: session 2981:3 pending list is empty!
++[  291.713470] rk_vcodec: mpp_msgs_wait:1719: session 3 wait result ret -5
+{"result": "PASS", "mode": "I1O1T", "behavior": "driver explicitly rejected before fd translation or hardware submission", "process_exit_code": 251, "iep_irq_delta": 0, "output_bytes": 0, "new_kernel_faults": false}
+IEP_UNSUPPORTED_MODE_REJECTION_PASS

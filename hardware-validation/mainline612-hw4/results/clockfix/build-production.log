@@ -1,0 +1,6 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'
+  CC [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-clockfix-20261028-2140/production/extra/rga3/rga3_reg_info.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-clockfix-20261028-2140/production/extra/rga3/rga3.o
+  MODPOST /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-clockfix-20261028-2140/production/extra/rga3/Module.symvers
+  LD [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-clockfix-20261028-2140/production/extra/rga3/rga3.ko
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'

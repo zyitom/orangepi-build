@@ -1,0 +1,7 @@
+{
+  "source": "official Linux6.12.114 rtc-hym8563.c",
+  "original_source_sha256": "10adad7a73c79c955fdcd9848733232cfebed2ad4e53d57bb8192f8ca6241a71",
+  "module_sha256": "216c2b11d209710e62d0cf190746a189bcc5b84d02fd1eeda22951324bffc0a1",
+  "new_driver_name": "rtc-hym8563-hw4-event",
+  "status": "BUILT_NOT_TESTED"
+}

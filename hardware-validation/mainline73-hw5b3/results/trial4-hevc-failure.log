@@ -1,0 +1,72 @@
+WARNING: erroneous pipeline: no element "v4l2slh265dec"
+[    5.671821] read descriptors
+[    5.671832] read strings
+[    5.721891] systemd[1]: Started Manage USB device functions.
+[    6.902865] systemd[1]: Finished Orange Pi memory supported logging.
+[    6.919227] systemd[1]: Starting Journal Service...
+[    7.032705] systemd[1]: Started Journal Service.
+[    7.052816] systemd-journald[799]: Received client request to flush runtime journal.
+[    7.506732] dwc3 fc000000.usb: request 00000000b73da752 was not queued to ep0out
+[    7.613327] xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[    7.614300] xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 7
+[    7.614406] xhci-hcd xhci-hcd.6.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    7.616008] xhci-hcd xhci-hcd.6.auto: irq 65, io mem 0xfc000000
+[    7.616146] xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[    7.616303] xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 8
+[    7.616312] xhci-hcd xhci-hcd.6.auto: Host supports USB 3.0 SuperSpeed
+[    7.616482] usb usb7: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+[    7.616584] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    7.616589] usb usb7: Product: xHCI Host Controller
+[    7.616593] usb usb7: Manufacturer: Linux 7.3.0-hw5b xhci-hcd
+[    7.616596] usb usb7: SerialNumber: xhci-hcd.6.auto
+[    7.617276] hub 7-0:1.0: USB hub found
+[    7.617303] hub 7-0:1.0: 1 port detected
+[    7.620801] usb usb8: We don't know the algorithms for LPM for this host, disabling LPM.
+[    7.620806] usb usb8: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+[    7.620899] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    7.620904] usb usb8: Product: xHCI Host Controller
+[    7.620908] usb usb8: Manufacturer: Linux 7.3.0-hw5b xhci-hcd
+[    7.620911] usb usb8: SerialNumber: xhci-hcd.6.auto
+[    7.623095] hub 8-0:1.0: USB hub found
+[    7.623485] hub 8-0:1.0: 1 port detected
+[    8.300596] NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030
+[    9.303104] rk_gmac-dwmac fe1c0000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    9.304103] rk_gmac-dwmac fe1c0000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-1
+[    9.306977] rk_gmac-dwmac fe1c0000.ethernet eth0: PHY [stmmac-0:01] driver [YT8531 Gigabit Ethernet] (irq=POLL)
+[    9.319696] dwmac4: Master AXI performs any burst length
+[    9.319720] rk_gmac-dwmac fe1c0000.ethernet eth0: No Safety Features support found
+[    9.329970] rk_gmac-dwmac fe1c0000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+[    9.330198] rk_gmac-dwmac fe1c0000.ethernet eth0: registered PTP clock
+[    9.330204] rk_gmac-dwmac fe1c0000.ethernet eth0: configuring for phy/rgmii-rxid link mode
+[   10.391446] mpp_service mpp-srv: 
+[   10.391456] mpp_service mpp-srv: probe start
+[   10.392758] mpp-iep2 fdbb0000.iep: probe device
+[   10.393300] mpp-iep2 fdbb0000.iep: probing finish
+[   10.393722] mpp_jpgdec fdb90000.jpegd: probe device
+[   10.395003] mpp_jpgdec fdb90000.jpegd: probing finish
+[   10.395285] mpp_rkvenc2 rkvenc-ccu: probing start
+[   10.395291] mpp_rkvenc2 rkvenc-ccu: probing finish
+[   10.395531] mpp_rkvenc2 fdbd0000.rkvenc-core: probing start
+[   10.399526] mpp_rkvenc2 fdbd0000.rkvenc-core: native OPP/thermal enabled: 100/200MHz, 750mV, checked RM=3
+[   10.399592] mpp_rkvenc2 fdbd0000.rkvenc-core: attach ccu as core 0
+[   10.400313] mpp_rkvenc2 fdbd0000.rkvenc-core: probing finish
+[   10.400411] mpp_service mpp-srv: probe success
+[   10.408714] rga3 fdb60000.rga: probe successfully, irq = 43, hw_version:3.0.76831
+[   10.409573] rga: IOMMU binding successfully, default mapping core[0x1]
+[   10.409791] rga: Module initialized. v1.3.13
+[   10.417322] rockchip-pm-domain fd8d8000.power-management:power-controller: supply domain not found, using dummy regulator
+[   10.417806] RKNPU fdab0000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+[   10.418543] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdab0000-0xfdabffff]
+[   10.418572] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdac0000-0xfdacffff]
+[   10.418585] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdad0000-0xfdadffff]
+[   10.419301] [drm] Initialized rknpu 0.9.8 for fdab0000.npu on minor 1
+[   10.425287] RKNPU fdab0000.npu: probe IOMMU supplier fdab9000.iommu: runtime_usage=2 active=1
+[   10.425295] RKNPU fdab0000.npu: defer initial power release until after probe supplier references
+[   12.390441] rk_gmac-dwmac fe1c0000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   31.204954] vcc3v3_pcie20: disabling
+crw-rw----+ 1 root video 81, 0 Oct 29 12:44 /dev/video0
+crw-rw----+ 1 root video 81, 1 Oct 29 12:44 /dev/video1
+crw-rw----+ 1 root video 81, 2 Oct 29 12:44 /dev/video2
+crw-rw----+ 1 root video 81, 3 Oct 29 12:44 /dev/video3
+crw-rw----+ 1 root video 81, 4 Oct 29 12:44 /dev/video4
+7.3-hw5-native-layout1

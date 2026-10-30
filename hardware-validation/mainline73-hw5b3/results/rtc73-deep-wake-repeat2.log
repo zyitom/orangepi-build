@@ -1,0 +1,78 @@
+HW5B3_EXACT_PROFILE_MATCH
+CURRENT73_COMPLETE_SNAPSHOT_VERIFIED 3781 1127093722
+/boot/vmlinuz-6.12.114-hw4-panthor12: OK
+/boot/dtb-6.12.114-hw4-iep2-rga3-mpp/rockchip/rk3588s-orangepi-5.dtb: OK
+/boot/uInitrd-6.12.114-hw4: OK
+/usr/local/lib/rk3588-mpp-hw4/profiles/iep-combined/rk_vcodec.ko: OK
+/usr/local/lib/rk3588-vdec7-hw4/profiles/layout-checked/rockchip-vdec7.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/rga3.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/load-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-rusticl: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-v4l2-crop: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/apply-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/rk3588-tested-cpu-hw4.service: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/load-mpp-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/rk3588-mpp-hw4.service: OK
+CURRENT13_RECOVERY_VERIFIED 33 55
+Removed /etc/systemd/system/multi-user.target.wants/rk3588-hw5b3.service.
+/boot/vmlinuz-6.12.114-hw4-panthor12: OK
+/boot/dtb-6.12.114-hw4-iep2-rga3-mpp/rockchip/rk3588s-orangepi-5.dtb: OK
+/boot/uInitrd-6.12.114-hw4: OK
+/usr/local/lib/rk3588-mpp-hw4/profiles/iep-combined/rk_vcodec.ko: OK
+/usr/local/lib/rk3588-vdec7-hw4/profiles/layout-checked/rockchip-vdec7.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/rga3.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/load-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-rusticl: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-v4l2-crop: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/apply-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/rk3588-tested-cpu-hw4.service: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/load-mpp-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/rk3588-mpp-hw4.service: OK
+/boot/vmlinuz-6.12.114-hw4-panthor12: OK
+/boot/dtb-6.12.114-hw4-iep2-rga3-mpp/rockchip/rk3588s-orangepi-5.dtb: OK
+/boot/uInitrd-6.12.114-hw4: OK
+/usr/local/lib/rk3588-mpp-hw4/profiles/iep-combined/rk_vcodec.ko: OK
+/usr/local/lib/rk3588-vdec7-hw4/profiles/layout-checked/rockchip-vdec7.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/rga3.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/load-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-rusticl: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-v4l2-crop: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/apply-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/rk3588-tested-cpu-hw4.service: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/load-mpp-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/rk3588-mpp-hw4.service: OK
+/boot/vmlinuz-6.12.114-hw4-panthor12: OK
+/boot/dtb-6.12.114-hw4-iep2-rga3-mpp/rockchip/rk3588s-orangepi-5.dtb: OK
+/boot/uInitrd-6.12.114-hw4: OK
+/usr/local/lib/rk3588-mpp-hw4/profiles/iep-combined/rk_vcodec.ko: OK
+/usr/local/lib/rk3588-vdec7-hw4/profiles/layout-checked/rockchip-vdec7.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/rga3.ko: OK
+/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/load-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-rusticl: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/with-v4l2-crop: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/apply-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/extended/rk3588-tested-cpu-hw4.service: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/load-mpp-hw4.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh: OK
+/usr/local/lib/rk3588-hw4/profiles/panthor12/rk3588-mpp-hw4.service: OK
+CURRENT13_SELECTED_FOR_NEXT_ORDINARY_BOOT_NO_HOT_UNLOAD
+CURRENT14_SELECTED_FOR_NEXT_ORDINARY_BOOT_NO_HOT_UNLOAD
+ACTUAL_DEEP_SLEEP_ARMED {"boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925", "kernel_version": "#3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026", "clock_set_during_test": false, "forced_reset_used": false, "console_kept_active": true, "target_epoch": 1793254080, "target_utc": "2026-10-29T06:08:00+00:00", "irq_before": 2, "rtc_before": 1793254025}
+{"boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925", "kernel_version": "#3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026", "clock_set_during_test": false, "forced_reset_used": false, "console_kept_active": true, "target_epoch": 1793254080, "target_utc": "2026-10-29T06:08:00+00:00", "irq_before": 2, "rtc_before": 1793254025, "returned": true, "monotonic_elapsed": 0.39788379200035706, "boottime_elapsed": 54.48255202600012, "wall_elapsed": 54.48255252838135, "rtc_after": 1793254080, "irq_after": 3, "rtc_event": 416, "suspended_seconds": 54.084668233999764, "result": "PASS", "scope": "actual PSCI deep suspend and RTC-minute wake; console retained, no power consumption qualification"}
+Created symlink /etc/systemd/system/multi-user.target.wants/rk3588-hw5b3.service → /etc/systemd/system/rk3588-hw5b3.service.
+{"result": "CURRENT73_SELECTED_FOR_NEXT_ORDINARY_BOOT_NO_HOT_UNLOAD", "restored_files": [], "kernel_release": "7.3.0-hw5b", "uts_version": "#3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026"}

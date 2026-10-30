@@ -1,0 +1,30 @@
+{
+  "result": "PASS_COMPONENT_CHECKS_WITH_OPEN_GPU_TIMEOUT",
+  "boot_id": "7fa90b40-2031-479d-a412-8da29f264f00",
+  "kernel": "6.12.114-hw4 #10 PREEMPT_RT",
+  "active_modules": {
+    "RGA3": "ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d",
+    "VDPU381": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92",
+    "RGA3_loader": "f8887de8412a324d3b2af2bb95c8d9eafdd56ce61c5592912e19e26b6a2ac2e7",
+    "diagnostics_in_production": false
+  },
+  "normal_reboot_four_services": "PASS",
+  "core0_production_supported_jobs": 1200,
+  "core0_combined_regression_boot": "a0d1feb9-c08a-4921-94b3-6c62438434e1",
+  "core0_combined": "PASS CPU/GLES/NPU/Crypto/encode/JPEG/RGA/IEP/AV1/HEVC/Main10/Vulkan/RNG",
+  "combined_cyclictest_max_us": 6,
+  "core1_corrected_bit_diagnostic_supported_jobs": 1200,
+  "core1_boot": "3c776c16-48e8-469f-93d9-9bc6179a62bb",
+  "same_production_binary_used_for_both_core_regressions": false,
+  "core1_note": "core1 used original diagnostic binary with bit2 cleared; final production binary ca877 tested on core0",
+  "latest_soak_ref": "clockfix/soak-retry.json",
+  "failed_soak_ref": "clockfix/soak-first-failure.json",
+  "first_soak_cannot_count_as_pass": true,
+  "GPU_timeout_root_cause": "OPEN; subsequent302.269s PASS does not erase first observed Panthor job timeout/Vulkan init failure",
+  "negative_HEVC422": "rejected before hardware IRQ0",
+  "installed_identities_verified": 1357,
+  "kernel_taint": 4096,
+  "no_diagnostic_parameters_in_production": true,
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-clockfix-20261028-2140",
+  "scope": "RGA random-pixel trigger identified and corrected; generic enlargement sampling and intermittent GPU timeout remain unqualified; no all-SoC/24h/CTS/EtherCAT T1 claim"
+}

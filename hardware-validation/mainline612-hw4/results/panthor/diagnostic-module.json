@@ -1,0 +1,13 @@
+{
+  "diagnostic_module_sha256": "7f9237e6ed7474359b2cede11bc732bc711a3a52bb2d4a38c0bad619ff8adce3",
+  "production_unmodified": "ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d",
+  "bic_modes": {
+    "0": "Precise",
+    "1": "Spline",
+    "2": "Catrom",
+    "3": "Mitchell"
+  },
+  "default_upscale": false,
+  "default_logic_force": false,
+  "readback_and_error_guards_preserved": true
+}

@@ -1,0 +1,2 @@
+2.5.0
+-I/home/orangepi/rknn250-iso/include -L/home/orangepi/rknn250-iso/lib -Wl,-rpath,/home/orangepi/rknn250-iso/lib -lrknnrt

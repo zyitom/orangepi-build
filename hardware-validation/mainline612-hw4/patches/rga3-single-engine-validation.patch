@@ -1,0 +1,53 @@
+--- a/rga_job.c
++++ b/rga_job.c
+@@ -398,15 +398,14 @@
+ 		rga_job_scheduler_timeout_clean(scheduler);
+ 	}
+ 
+-	if (rga_drvdata->num_of_scheduler > 1) {
+-		job->core = rga_job_assign(job);
+-		if (job->core <= 0) {
+-			rga_job_err(job, "job assign failed");
+-			return ERR_PTR(-EINVAL);
+-		}
+-	} else {
+-		job->core = rga_drvdata->scheduler[0]->core;
+-		job->scheduler = rga_drvdata->scheduler[0];
++	/* Eligibility checks are required even with one physical engine.
++	 * Skipping policy accepts unsupported output formats and programs
++	 * the backend's zero/default write format, corrupting output.
++	 */
++	job->core = rga_job_assign(job);
++	if (job->core <= 0) {
++		rga_job_err(job, "job assign failed");
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
+ 	scheduler = job->scheduler;
+--- a/rga_policy.c
++++ b/rga_policy.c
+@@ -254,6 +254,24 @@
+ 				w + img->x_offset,
+ 				h + img->y_offset);
+ 		return false;
++	}
++
++	/* RGA3 register strides and plane offsets use bytes for YUV10.
++	 * A compact row carries four samples in five bytes; the legacy
++	 * format helper deliberately does not multiply vir_w by 10/8.
++	 * Reject a row that cannot hold the active pixels before mapping
++	 * it to a hardware engine, including the single-engine path.
++	 */
++	if (data == &rga3_data && rga_is_yuv10bit_format(img->format)) {
++		u32 samples = (u32)w + img->x_offset;
++		u32 minimum = img->compact_mode == RGA_10BIT_INCOMPACT ?
++			      samples * 2 : DIV_ROUND_UP(samples * 10, 8);
++
++		if (img->vir_w < minimum) {
++			rga_job_err(job, "%s YUV10 byte stride %u below active row %u\n",
++				    name, img->vir_w, minimum);
++			return false;
++		}
+ 	}
+ 
+ 	if (!rga_check_format(data, img->rd_mode, img->format, win_num)) {

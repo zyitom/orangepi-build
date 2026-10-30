@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-27T22:17:27.258759+08:00",
+  "kernel": "6.12.114-hw4",
+  "image_sha256": "52bcd077e195b5a5e180c67b126ba28e2a755ac08bae7b4ffc8270617c7cb326",
+  "boot_id": "c0390f68-88f3-406c-a351-cdb44c0560b8",
+  "result": "PASS",
+  "codec": "JPEG encode",
+  "input_format": "NV12M",
+  "size": [
+    128,
+    96
+  ],
+  "jpeg_bytes": 1310,
+  "luma_mse": 0.51,
+  "max_luma_error": 1,
+  "chroma_quadrants": "all four Cb/Cr values match exactly",
+  "encoder_irq_delta": 1,
+  "new_faults": false,
+  "evidence": "hantro-jpeg-runtime-fmtfix2.log",
+  "root_cause": "Repeated identical CAPTURE S_FMT while OUTPUT busy changed vpu_src_fmt to planar but kept src_fmt NV12M. Skip resetting raw format when buffers allocated. Retain original initialization needed by TRY_FMT."
+}

@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "changes": [
+    {
+      "node": "/opp-table-cluster1/opp-1416000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster1/opp-1608000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster1/opp-1800000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster1/opp-2016000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster1/opp-2208000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster1/opp-2400000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-1416000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-1608000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-1800000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-2016000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-2208000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/opp-table-cluster2/opp-2400000000",
+      "property": "status",
+      "before": null,
+      "after": "64697361626c656400"
+    },
+    {
+      "node": "/iommu@fdab9000",
+      "property": "power-domain-names",
+      "before": null,
+      "after": "6e707530006e707531006e70753200"
+    },
+    {
+      "node": "/iommu@fdab9000",
+      "property": "power-domains",
+      "before": "0000002000000009",
+      "after": "0000002000000009000000200000000a000000200000000b"
+    }
+  ],
+  "all_other_properties_exact": true,
+  "reservations_exact": true,
+  "hardware_validated": false
+}

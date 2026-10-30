@@ -1,0 +1,15 @@
+W: Possible missing firmware /lib/firmware/arm/mali/arch14.8/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/arm/mali/arch13.8/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/arm/mali/arch12.8/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/arm/mali/arch11.8/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/arm/mali/arch10.12/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/arm/mali/arch10.10/mali_csffw.bin for built-in driver panthor
+W: Possible missing firmware /lib/firmware/rtl_nic/rtl8261c.bin for built-in driver realtek
+Image Name:   uInitrd
+Created:      Thu Oct 29 12:50:45 2026
+Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+Data Size:    17647508 Bytes = 17233.89 KiB = 16.83 MiB
+Load Address: 00000000
+Entry Point:  00000000
+HW5B3_EXACT_PROFILE_MATCH
+HEVC_NATIVE_COMPOUND_LAYOUT2_RELOADED_IDLE_ONLY_NO_GPU_RGA_NPU_UNLOAD

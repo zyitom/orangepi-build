@@ -1,0 +1,6 @@
+{
+  "url": "https://ftrg.zbox.filez.com/v2/delivery/data/95f00b0fc900458ba134f8b180b3f7a1/examples/mobilenet/mobilenetv2-12.onnx",
+  "sha256": "10c7eccc10d48a50265ed7904e00673690d56d1653a8e1e90a4b2b69e5add47a",
+  "bytes": 13964551,
+  "scope": "Model input for independent RKNN/CPU comparison; not an NPU runtime binary"
+}

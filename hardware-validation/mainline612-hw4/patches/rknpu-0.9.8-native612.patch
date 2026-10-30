@@ -1,0 +1,4015 @@
+--- a/drivers/rknpu/Kconfig
++++ b/drivers/rknpu/Kconfig
+@@ -1,60 +1,26 @@
+ # SPDX-License-Identifier: GPL-2.0
+-menu "RKNPU"
+-	depends on ARCH_ROCKCHIP
++# External-module port: selection is done via make command line
++# (CONFIG_ROCKCHIP_RKNPU=m CONFIG_ROCKCHIP_RKNPU_DRM_GEM=y
++#  CONFIG_ROCKCHIP_RKNPU_FENCE=y CONFIG_ROCKCHIP_RKNPU_DEBUG_FS=y).
++# The macros are actually defined in the Makefile via ccflags-y.
++menu "RKNPU (mainline port)"
+ 
+ config ROCKCHIP_RKNPU
+ 	tristate "ROCKCHIP_RKNPU"
+-	depends on DRM || DMABUF_HEAPS_ROCKCHIP_CMA_HEAP
+-	help
+-	  rknpu module.
+ 
+-if ROCKCHIP_RKNPU
++config ROCKCHIP_RKNPU_DRM_GEM
++	bool
++
++config ROCKCHIP_RKNPU_FENCE
++	bool
+ 
+ config ROCKCHIP_RKNPU_DEBUG_FS
+-	bool "RKNPU debugfs"
+-	depends on DEBUG_FS
+-	default y
+-	help
+-	  Enable debugfs to debug RKNPU usage.
++	bool
+ 
+-config ROCKCHIP_RKNPU_PROC_FS
+-	bool "RKNPU procfs"
+-	depends on PROC_FS
+-	help
+-	  Enable procfs to debug RKNPU usage.
+-
+-config ROCKCHIP_RKNPU_FENCE
+-	bool "RKNPU fence"
+-	depends on SYNC_FILE
+-	help
+-	  Enable fence support for RKNPU.
++config ROCKCHIP_RKNPU_DMA_HEAP
++	bool
+ 
+ config ROCKCHIP_RKNPU_SRAM
+-	bool "RKNPU SRAM"
+-	depends on NO_GKI
+-	help
+-	  Enable RKNPU SRAM support
+-
+-choice
+-	prompt "RKNPU memory manager"
+-	default ROCKCHIP_RKNPU_DRM_GEM
+-	help
+-	  Select RKNPU memory manager
+-
+-config ROCKCHIP_RKNPU_DRM_GEM
+-	bool "RKNPU DRM GEM"
+-	depends on DRM
+-	help
+-	  Enable RKNPU memory manager by DRM GEM.
+-
+-config ROCKCHIP_RKNPU_DMA_HEAP
+-	bool "RKNPU DMA heap"
+-	depends on DMABUF_HEAPS_ROCKCHIP_CMA_HEAP
+-	help
+-	  Enable RKNPU memory manager by DMA Heap.
+-
+-endchoice
+-
+-endif
++	bool
+ 
+ endmenu
+--- a/drivers/rknpu/Makefile
++++ b/drivers/rknpu/Makefile
+@@ -1,5 +1,16 @@
+ # SPDX-License-Identifier: GPL-2.0
++# RKNPU 0.9.8 mainline 6.12 port (external module build)
+ obj-$(CONFIG_ROCKCHIP_RKNPU) += rknpu.o
++
++# Optional feature macros are NOT in the mainline Kconfig; they must be
++# defined here (Kbuild ccflags) so the #ifdef CONFIG_ROCKCHIP_RKNPU_* guards
++# in the sources actually take effect. Selection: DRM_GEM memory manager,
++# fence (sync_file), debugfs - see PORT-REVIEW.md.
++ccflags-$(CONFIG_ROCKCHIP_RKNPU_DRM_GEM) += -DCONFIG_ROCKCHIP_RKNPU_DRM_GEM
++ccflags-$(CONFIG_ROCKCHIP_RKNPU_FENCE) += -DCONFIG_ROCKCHIP_RKNPU_FENCE
++ccflags-$(CONFIG_ROCKCHIP_RKNPU_DEBUG_FS) += -DCONFIG_ROCKCHIP_RKNPU_DEBUG_FS
++ccflags-$(CONFIG_ROCKCHIP_RKNPU_DMA_HEAP) += -DCONFIG_ROCKCHIP_RKNPU_DMA_HEAP
++ccflags-$(CONFIG_ROCKCHIP_RKNPU_SRAM) += -DCONFIG_ROCKCHIP_RKNPU_SRAM
+ 
+ ccflags-y += -I$(srctree)/$(src)/include
+ ccflags-y += -I$(src)/include
+--- /dev/null
++++ b/drivers/rknpu/include/devfreq/governor.h
+@@ -0,0 +1,127 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * governor.h - internal header for devfreq governors.
++ *
++ * Copyright (C) 2011 Samsung Electronics
++ *	MyungJoo Ham <myungjoo.ham@samsung.com>
++ *
++ * This header is for devfreq governors in drivers/devfreq/
++ */
++
++#ifndef _GOVERNOR_H
++#define _GOVERNOR_H
++
++#include <linux/devfreq.h>
++
++#define DEVFREQ_NAME_LEN			16
++
++#define to_devfreq(DEV)	container_of((DEV), struct devfreq, dev)
++
++/* Devfreq events */
++#define DEVFREQ_GOV_START			0x1
++#define DEVFREQ_GOV_STOP			0x2
++#define DEVFREQ_GOV_UPDATE_INTERVAL		0x3
++#define DEVFREQ_GOV_SUSPEND			0x4
++#define DEVFREQ_GOV_RESUME			0x5
++
++#define DEVFREQ_MIN_FREQ			0
++#define DEVFREQ_MAX_FREQ			ULONG_MAX
++
++/*
++ * Definition of the governor feature flags
++ * - DEVFREQ_GOV_FLAG_IMMUTABLE
++ *   : This governor is never changeable to other governors.
++ * - DEVFREQ_GOV_FLAG_IRQ_DRIVEN
++ *   : The devfreq won't schedule the work for this governor.
++ */
++#define DEVFREQ_GOV_FLAG_IMMUTABLE			BIT(0)
++#define DEVFREQ_GOV_FLAG_IRQ_DRIVEN			BIT(1)
++
++/*
++ * Definition of governor attribute flags except for common sysfs attributes
++ * - DEVFREQ_GOV_ATTR_POLLING_INTERVAL
++ *   : Indicate polling_interval sysfs attribute
++ * - DEVFREQ_GOV_ATTR_TIMER
++ *   : Indicate timer sysfs attribute
++ */
++#define DEVFREQ_GOV_ATTR_POLLING_INTERVAL		BIT(0)
++#define DEVFREQ_GOV_ATTR_TIMER				BIT(1)
++
++/**
++ * struct devfreq_cpu_data - Hold the per-cpu data
++ * @node:	list node
++ * @dev:	reference to cpu device.
++ * @first_cpu:	the cpumask of the first cpu of a policy.
++ * @opp_table:	reference to cpu opp table.
++ * @cur_freq:	the current frequency of the cpu.
++ * @min_freq:	the min frequency of the cpu.
++ * @max_freq:	the max frequency of the cpu.
++ *
++ * This structure stores the required cpu_data of a cpu.
++ * This is auto-populated by the governor.
++ */
++struct devfreq_cpu_data {
++	struct list_head node;
++
++	struct device *dev;
++	unsigned int first_cpu;
++
++	struct opp_table *opp_table;
++	unsigned int cur_freq;
++	unsigned int min_freq;
++	unsigned int max_freq;
++};
++
++/**
++ * struct devfreq_governor - Devfreq policy governor
++ * @node:		list node - contains registered devfreq governors
++ * @name:		Governor's name
++ * @attrs:		Governor's sysfs attribute flags
++ * @flags:		Governor's feature flags
++ * @get_target_freq:	Returns desired operating frequency for the device.
++ *			Basically, get_target_freq will run
++ *			devfreq_dev_profile.get_dev_status() to get the
++ *			status of the device (load = busy_time / total_time).
++ * @event_handler:      Callback for devfreq core framework to notify events
++ *                      to governors. Events include per device governor
++ *                      init and exit, opp changes out of devfreq, suspend
++ *                      and resume of per device devfreq during device idle.
++ *
++ * Note that the callbacks are called with devfreq->lock locked by devfreq.
++ */
++struct devfreq_governor {
++	struct list_head node;
++
++	const char name[DEVFREQ_NAME_LEN];
++	const u64 attrs;
++	const u64 flags;
++	int (*get_target_freq)(struct devfreq *this, unsigned long *freq);
++	int (*event_handler)(struct devfreq *devfreq,
++				unsigned int event, void *data);
++};
++
++void devfreq_monitor_start(struct devfreq *devfreq);
++void devfreq_monitor_stop(struct devfreq *devfreq);
++void devfreq_monitor_suspend(struct devfreq *devfreq);
++void devfreq_monitor_resume(struct devfreq *devfreq);
++void devfreq_update_interval(struct devfreq *devfreq, unsigned int *delay);
++
++int devfreq_add_governor(struct devfreq_governor *governor);
++int devfreq_remove_governor(struct devfreq_governor *governor);
++
++int devm_devfreq_add_governor(struct device *dev,
++			      struct devfreq_governor *governor);
++
++int devfreq_update_status(struct devfreq *devfreq, unsigned long freq);
++int devfreq_update_target(struct devfreq *devfreq, unsigned long freq);
++void devfreq_get_freq_range(struct devfreq *devfreq, unsigned long *min_freq,
++			    unsigned long *max_freq);
++
++static inline int devfreq_update_stats(struct devfreq *df)
++{
++	if (!df->profile->get_dev_status)
++		return -EINVAL;
++
++	return df->profile->get_dev_status(df->dev.parent, &df->last_status);
++}
++#endif /* _GOVERNOR_H */
+--- /dev/null
++++ b/drivers/rknpu/include/linux/version_compat_defs.h
+@@ -0,0 +1,428 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/*
++ *
++ * (C) COPYRIGHT 2022-2024 ARM Limited. All rights reserved.
++ *
++ * This program is free software and is provided to you under the terms of the
++ * GNU General Public License version 2 as published by the Free Software
++ * Foundation, and any use by you of this program is subject to the terms
++ * of such GNU license.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, you can access it online at
++ * http://www.gnu.org/licenses/gpl-2.0.html.
++ *
++ */
++
++#ifndef _VERSION_COMPAT_DEFS_H_
++#define _VERSION_COMPAT_DEFS_H_
++
++#include <linux/version.h>
++#include <linux/highmem.h>
++#include <linux/timer.h>
++#include <linux/iopoll.h>
++
++#if (KERNEL_VERSION(4, 4, 267) < LINUX_VERSION_CODE)
++#include <linux/overflow.h>
++#endif
++
++#include <linux/bitops.h>
++#if (KERNEL_VERSION(4, 19, 0) <= LINUX_VERSION_CODE)
++#include <linux/bits.h>
++#endif
++
++#ifndef BITS_PER_TYPE
++#define BITS_PER_TYPE(type) (sizeof(type) * BITS_PER_BYTE)
++#endif
++
++#if KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE
++typedef unsigned int __poll_t;
++
++#ifndef HRTIMER_MODE_REL_SOFT
++#define HRTIMER_MODE_REL_SOFT HRTIMER_MODE_REL
++#endif
++#endif /* KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE */
++
++#if KERNEL_VERSION(4, 9, 78) >= LINUX_VERSION_CODE
++
++#ifndef EPOLLHUP
++#define EPOLLHUP POLLHUP
++#endif
++
++#ifndef EPOLLERR
++#define EPOLLERR POLLERR
++#endif
++
++#ifndef EPOLLIN
++#define EPOLLIN POLLIN
++#endif
++
++#ifndef EPOLLRDNORM
++#define EPOLLRDNORM POLLRDNORM
++#endif
++
++#endif
++
++#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
++/* This is defined inside kbase for matching the default to kernel's
++ * mmap_min_addr, used inside file mali_kbase_mmap.c.
++ * Note: the value is set at compile time, matching a kernel's configuration
++ * value. It would not be able to track any runtime update of mmap_min_addr.
++ */
++#ifdef CONFIG_MMU
++#define kbase_mmap_min_addr CONFIG_DEFAULT_MMAP_MIN_ADDR
++
++#ifdef CONFIG_LSM_MMAP_MIN_ADDR
++#if (CONFIG_LSM_MMAP_MIN_ADDR > CONFIG_DEFAULT_MMAP_MIN_ADDR)
++/* Replace the default definition with CONFIG_LSM_MMAP_MIN_ADDR */
++#undef kbase_mmap_min_addr
++#define kbase_mmap_min_addr CONFIG_LSM_MMAP_MIN_ADDR
++#define KBASE_COMPILED_MMAP_MIN_ADDR_MSG \
++	"* MALI kbase_mmap_min_addr compiled to CONFIG_LSM_MMAP_MIN_ADDR, no runtime update possible! *"
++#endif /* (CONFIG_LSM_MMAP_MIN_ADDR > CONFIG_DEFAULT_MMAP_MIN_ADDR) */
++#endif /* CONFIG_LSM_MMAP_MIN_ADDR */
++
++#if (kbase_mmap_min_addr == CONFIG_DEFAULT_MMAP_MIN_ADDR)
++#define KBASE_COMPILED_MMAP_MIN_ADDR_MSG \
++	"* MALI kbase_mmap_min_addr compiled to CONFIG_DEFAULT_MMAP_MIN_ADDR, no runtime update possible! *"
++#endif
++
++#else /* CONFIG_MMU */
++#define kbase_mmap_min_addr (0UL)
++#define KBASE_COMPILED_MMAP_MIN_ADDR_MSG \
++	"* MALI kbase_mmap_min_addr compiled to (0UL), no runtime update possible! *"
++#endif /* CONFIG_MMU */
++#endif /* KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE */
++
++static inline void kbase_timer_setup(struct timer_list *timer,
++				     void (*callback)(struct timer_list *timer))
++{
++#if KERNEL_VERSION(4, 14, 0) > LINUX_VERSION_CODE
++	setup_timer(timer, (void (*)(unsigned long))callback, (unsigned long)timer);
++#else
++	timer_setup(timer, callback, 0);
++#endif
++}
++
++#ifndef WRITE_ONCE
++#ifdef ASSIGN_ONCE
++#define WRITE_ONCE(x, val) ASSIGN_ONCE(val, x)
++#else
++#define WRITE_ONCE(x, val) (ACCESS_ONCE(x) = (val))
++#endif
++#endif
++
++#ifndef READ_ONCE
++#define READ_ONCE(x) ACCESS_ONCE(x)
++#endif
++
++#ifndef CSTD_UNUSED
++#define CSTD_UNUSED(x) ((void)(x))
++#endif
++
++static inline void *kbase_kmap(struct page *p)
++{
++#if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
++	return kmap_local_page(p);
++#else
++	return kmap(p);
++#endif /* KERNEL_VERSION(5, 11, 0) */
++}
++
++static inline void *kbase_kmap_atomic(struct page *p)
++{
++#if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
++	return kmap_local_page(p);
++#else
++	return kmap_atomic(p);
++#endif /* KERNEL_VERSION(5, 11, 0) */
++}
++
++static inline void kbase_kunmap(struct page *p, void *address)
++{
++#if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
++	CSTD_UNUSED(p);
++	kunmap_local(address);
++#else
++	CSTD_UNUSED(address);
++	kunmap(p);
++#endif /* KERNEL_VERSION(5, 11, 0) */
++}
++
++static inline void kbase_kunmap_atomic(void *address)
++{
++#if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
++	kunmap_local(address);
++#else
++	kunmap_atomic(address);
++#endif /* KERNEL_VERSION(5, 11, 0) */
++}
++
++/* Some of the older 4.4 kernel patch versions do
++ * not contain the overflow check functions. However,
++ * they are based on compiler instrinsics, so they
++ * are simple to reproduce.
++ */
++#if (KERNEL_VERSION(4, 4, 267) >= LINUX_VERSION_CODE)
++/* Some of the older 4.4 kernel patch versions do
++ * not contain the overflow check functions. However,
++ * they are based on compiler instrinsics, so they
++ * are simple to reproduce.
++ */
++#define check_mul_overflow(a, b, d) __builtin_mul_overflow(a, b, d)
++#define check_add_overflow(a, b, d) __builtin_add_overflow(a, b, d)
++#define check_sub_overflow(a, b, d) __builtin_sub_overflow(a, b, d)
++#endif
++
++/*
++ * There was a big rename in the 4.10 kernel (fence* -> dma_fence*),
++ * with most of the related functions keeping the same signatures.
++ */
++
++#if (KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE)
++
++#include <linux/fence.h>
++
++#define dma_fence fence
++#define dma_fence_ops fence_ops
++#define dma_fence_cb fence_cb
++#define dma_fence_context_alloc(a) fence_context_alloc(a)
++#define dma_fence_init(a, b, c, d, e) fence_init(a, b, c, d, e)
++#define dma_fence_get(a) fence_get(a)
++#define dma_fence_put(a) fence_put(a)
++#define dma_fence_signal(a) fence_signal(a)
++#define dma_fence_is_signaled(a) fence_is_signaled(a)
++#define dma_fence_add_callback(a, b, c) fence_add_callback(a, b, c)
++#define dma_fence_remove_callback(a, b) fence_remove_callback(a, b)
++#define dma_fence_default_wait fence_default_wait
++
++#if (KERNEL_VERSION(4, 9, 68) <= LINUX_VERSION_CODE)
++#define dma_fence_get_status(a) (fence_is_signaled(a) ? (a)->error ?: 1 : 0)
++#else
++#define dma_fence_get_status(a) (fence_is_signaled(a) ? (a)->status ?: 1 : 0)
++#endif
++
++#else
++
++#include <linux/dma-fence.h>
++
++#if (KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE)
++#define dma_fence_get_status(a) (dma_fence_is_signaled(a) ? (a)->status ?: 1 : 0)
++#endif
++
++#endif /* < 4.10.0 */
++
++static inline void dma_fence_set_error_helper(
++#if (KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE)
++	struct fence *fence,
++#else
++	struct dma_fence *fence,
++#endif
++	int error)
++{
++#if (KERNEL_VERSION(4, 11, 0) <= LINUX_VERSION_CODE)
++	dma_fence_set_error(fence, error);
++#elif (KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE && \
++       KERNEL_VERSION(4, 9, 68) <= LINUX_VERSION_CODE)
++	fence_set_error(fence, error);
++#else
++	fence->status = error;
++#endif
++}
++
++#include <linux/mm.h>
++#if !((KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE) || \
++      ((KERNEL_VERSION(6, 1, 25) <= LINUX_VERSION_CODE) && defined(__ANDROID_COMMON_KERNEL__)))
++static inline void vm_flags_set(struct vm_area_struct *vma, vm_flags_t flags)
++{
++	vma->vm_flags |= flags;
++}
++static inline void vm_flags_clear(struct vm_area_struct *vma, vm_flags_t flags)
++{
++	vma->vm_flags &= ~flags;
++}
++static inline void __vm_flags_mod(struct vm_area_struct *vma, vm_flags_t set, vm_flags_t clear)
++{
++	vma->vm_flags = (vma->vm_flags | set) & ~clear;
++}
++#endif
++
++static inline void kbase_unpin_user_buf_page(struct page *page)
++{
++#if KERNEL_VERSION(5, 9, 0) > LINUX_VERSION_CODE
++	put_page(page);
++#else
++	unpin_user_page(page);
++#endif
++}
++
++static inline long kbase_get_user_pages(unsigned long start, unsigned long nr_pages,
++					unsigned int gup_flags, struct page **pages,
++					struct vm_area_struct **vmas)
++{
++#if ((KERNEL_VERSION(6, 5, 0) > LINUX_VERSION_CODE) && !defined(__ANDROID_COMMON_KERNEL__)) || \
++	((KERNEL_VERSION(6, 4, 0) > LINUX_VERSION_CODE) && defined(__ANDROID_COMMON_KERNEL__))
++	return get_user_pages(start, nr_pages, gup_flags, pages, vmas);
++#else
++	return get_user_pages(start, nr_pages, gup_flags, pages);
++#endif
++}
++
++static inline long kbase_pin_user_pages_remote(struct task_struct *tsk, struct mm_struct *mm,
++					       unsigned long start, unsigned long nr_pages,
++					       unsigned int gup_flags, struct page **pages,
++					       struct vm_area_struct **vmas, int *locked)
++{
++#if KERNEL_VERSION(4, 10, 0) > LINUX_VERSION_CODE
++	return get_user_pages_remote(tsk, mm, start, nr_pages, gup_flags, pages, vmas);
++#elif KERNEL_VERSION(5, 6, 0) > LINUX_VERSION_CODE
++	return get_user_pages_remote(tsk, mm, start, nr_pages, gup_flags, pages, vmas, locked);
++#elif KERNEL_VERSION(5, 9, 0) > LINUX_VERSION_CODE
++	return pin_user_pages_remote(tsk, mm, start, nr_pages, gup_flags, pages, vmas, locked);
++#elif ((KERNEL_VERSION(6, 5, 0) > LINUX_VERSION_CODE) && !defined(__ANDROID_COMMON_KERNEL__)) || \
++	((KERNEL_VERSION(6, 4, 0) > LINUX_VERSION_CODE) && defined(__ANDROID_COMMON_KERNEL__))
++	return pin_user_pages_remote(mm, start, nr_pages, gup_flags, pages, vmas, locked);
++#else
++	return pin_user_pages_remote(mm, start, nr_pages, gup_flags, pages, locked);
++#endif
++}
++
++#if (KERNEL_VERSION(6, 4, 0) <= LINUX_VERSION_CODE)
++#define KBASE_CLASS_CREATE(owner, name) class_create(name)
++#else
++#define KBASE_CLASS_CREATE(owner, name) class_create(owner, name)
++#endif /* (KERNEL_VERSION(6, 4, 0) <= LINUX_VERSION_CODE) */
++
++#if KERNEL_VERSION(5, 0, 0) > LINUX_VERSION_CODE
++#define kbase_totalram_pages() totalram_pages
++#else
++#define kbase_totalram_pages() totalram_pages()
++#endif /* KERNEL_VERSION(5, 0, 0) > LINUX_VERSION_CODE */
++
++/* For kernel versions from 6.5 onward, the read_poll_timeout_atomic() implementation does not
++ * suit our usecase where we have a delay_us of zero. This causes the timeout to take allot longer
++ * than expected. mali_read_poll_timeout_atomic() is the previous kernel implementation with the
++ * desired timekeeping.
++ */
++#define mali_read_poll_timeout_atomic(op, val, cond, delay_us, timeout_us, delay_before_read, \
++				      args...)                                                \
++	({                                                                                    \
++		u64 __timeout_us = (timeout_us);                                              \
++		unsigned long __delay_us = (delay_us);                                        \
++		ktime_t __timeout = ktime_add_us(ktime_get(), __timeout_us);                  \
++		if (delay_before_read && __delay_us)                                          \
++			udelay(__delay_us);                                                   \
++		for (;;) {                                                                    \
++			(val) = op(args);                                                     \
++			if (cond)                                                             \
++				break;                                                        \
++			if (__timeout_us && ktime_compare(ktime_get(), __timeout) > 0) {      \
++				(val) = op(args);                                             \
++				break;                                                        \
++			}                                                                     \
++			if (__delay_us)                                                       \
++				udelay(__delay_us);                                           \
++		}                                                                             \
++		(cond) ? 0 : -ETIMEDOUT;                                                      \
++	})
++
++#ifndef read_poll_timeout_atomic
++#define read_poll_timeout_atomic(op, val, cond, delay_us, timeout_us, delay_before_read, ...) \
++	mali_read_poll_timeout_atomic(op, val, cond, delay_us, timeout_us, delay_before_read, \
++				      __VA_ARGS__)
++#endif
++
++#if (KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE)
++
++#define kbase_refcount_t atomic_t
++#define kbase_refcount_read(x) atomic_read(x)
++#define kbase_refcount_set(x, v) atomic_set(x, v)
++#define kbase_refcount_dec_and_test(x) atomic_dec_and_test(x)
++#define kbase_refcount_dec(x) atomic_dec(x)
++#define kbase_refcount_inc_not_zero(x) atomic_inc_not_zero(x)
++#define kbase_refcount_inc(x) atomic_inc(x)
++
++#else
++
++#include <linux/refcount.h>
++
++#define kbase_refcount_t refcount_t
++#define kbase_refcount_read(x) refcount_read(x)
++#define kbase_refcount_set(x, v) refcount_set(x, v)
++#define kbase_refcount_dec_and_test(x) refcount_dec_and_test(x)
++#define kbase_refcount_dec(x) refcount_dec(x)
++#define kbase_refcount_inc_not_zero(x) refcount_inc_not_zero(x)
++#define kbase_refcount_inc(x) refcount_inc(x)
++
++#endif /* (KERNEL_VERSION(4, 11, 0) > LINUX_VERSION_CODE) */
++
++#if (KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE)
++/* Null definition */
++#define ALLOW_ERROR_INJECTION(fname, err_type)
++#endif /* (KERNEL_VERSION(4, 16, 0) > LINUX_VERSION_CODE) */
++
++#if KERNEL_VERSION(6, 0, 0) > LINUX_VERSION_CODE
++#define KBASE_REGISTER_SHRINKER(reclaim, name, priv_data) register_shrinker(reclaim)
++
++#elif ((KERNEL_VERSION(6, 7, 0) > LINUX_VERSION_CODE) && \
++       !(defined(__ANDROID_COMMON_KERNEL__) && (KERNEL_VERSION(6, 6, 0) == LINUX_VERSION_CODE)))
++#define KBASE_REGISTER_SHRINKER(reclaim, name, priv_data) register_shrinker(reclaim, name)
++
++#else
++#define KBASE_REGISTER_SHRINKER(reclaim, name, priv_data) \
++	do {                                              \
++		reclaim->private_data = priv_data;        \
++		shrinker_register(reclaim);               \
++	} while (0)
++
++#endif /* KERNEL_VERSION(6, 0, 0) > LINUX_VERSION_CODE */
++
++#if ((KERNEL_VERSION(6, 7, 0) > LINUX_VERSION_CODE) && \
++     !(defined(__ANDROID_COMMON_KERNEL__) && (KERNEL_VERSION(6, 6, 0) == LINUX_VERSION_CODE)))
++#define KBASE_UNREGISTER_SHRINKER(reclaim) unregister_shrinker(&reclaim)
++#define KBASE_GET_KBASE_DATA_FROM_SHRINKER(s, type, var) container_of(s, type, var)
++#define DEFINE_KBASE_SHRINKER struct shrinker
++#define KBASE_INIT_RECLAIM(var, attr, name) (&((var)->attr))
++#define KBASE_SET_RECLAIM(var, attr, reclaim) ((var)->attr = (*reclaim))
++
++#else
++#define KBASE_UNREGISTER_SHRINKER(reclaim) shrinker_free(reclaim)
++#define KBASE_GET_KBASE_DATA_FROM_SHRINKER(s, type, var) s->private_data
++#define DEFINE_KBASE_SHRINKER struct shrinker *
++#define KBASE_SHRINKER_ALLOC(name) shrinker_alloc(0, name)
++#define KBASE_INIT_RECLAIM(var, attr, name) (KBASE_SHRINKER_ALLOC(name))
++#define KBASE_SET_RECLAIM(var, attr, reclaim) ((var)->attr = reclaim)
++
++#endif
++
++#if (KERNEL_VERSION(4, 20, 0) <= LINUX_VERSION_CODE)
++#include <linux/compiler_attributes.h>
++#endif
++#ifndef __maybe_unused
++#define __maybe_unused __attribute__((unused))
++#endif
++
++/* Definition of struct defined as extern in of.h */
++#if KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE
++#define mali_kobj_type const struct kobj_type
++#else
++#define mali_kobj_type struct kobj_type
++#endif
++
++static inline unsigned long
++kbase_mm_get_unmapped_area_helper(struct mm_struct *mm, struct file *filp, unsigned long addr,
++				  unsigned long len, unsigned long pgoff, unsigned long flags)
++{
++#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
++	return mm_get_unmapped_area(mm, filp, addr, len, pgoff, flags);
++#else
++	return mm->get_unmapped_area(filp, addr, len, pgoff, flags);
++#endif
++}
++
++#endif /* _VERSION_COMPAT_DEFS_H_ */
+--- a/drivers/rknpu/include/rknpu_drv.h
++++ b/drivers/rknpu/include/rknpu_drv.h
+@@ -18,9 +18,12 @@
+ #include <linux/hrtimer.h>
+ #include <linux/miscdevice.h>
+ 
+-#include <soc/rockchip/rockchip_opp_select.h>
+-#include <soc/rockchip/rockchip_system_monitor.h>
+-#include <soc/rockchip/rockchip_ipa.h>
++/*
++ * Mainline port note: the BSP rockchip_opp_select/rockchip_system_monitor/
++ * rockchip_ipa private helpers are NOT available in mainline 6.12.114.
++ * devfreq/OPP is re-implemented generically in rknpu_devfreq.c (see
++ * PORT-REVIEW.md); thermal is provided via of_devfreq_cooling_register.
++ */
+ 
+ #include "rknpu_job.h"
+ #include "rknpu_fence.h"
+@@ -137,12 +140,17 @@
+ 	int num_clks;
+ 	struct regulator *vdd;
+ 	struct regulator *mem;
+-	struct monitor_dev_info *mdev_info;
+-	struct ipa_power_model_data *model_data;
++	/* mainline port: serialize DVFS frequency/voltage changes */
++	struct mutex dvfs_lock;
++	bool native_powered;
++ bool native_reset_failed;
+ 	struct thermal_cooling_device *devfreq_cooling;
+ 	struct devfreq *devfreq;
++	/* mainline port: NPU core clock (for devfreq/power-down rate control)
++	 * and the OPP-core config token (dev_pm_opp_set_config). */
++	struct clk *npu_clk;
++	int opp_config_token;
+ 	unsigned long ondemand_freq;
+-	struct rockchip_opp_info opp_info;
+ 	unsigned long current_freq;
+ 	unsigned long current_volt;
+ 	int bypass_irq_handler;
+--- a/drivers/rknpu/include/rknpu_gem.h
++++ b/drivers/rknpu/include/rknpu_gem.h
+@@ -70,6 +70,9 @@
+ 	RKNPU_CACHE_NBUF = 1 << 1,
+ };
+ 
++/* Resolve a legacy object-address cookie only within this drm_file. */
++struct rknpu_gem_object *rknpu_gem_lookup_cookie(struct drm_file *, u64);
++
+ /* create a new buffer with gem object */
+ struct rknpu_gem_object *
+ rknpu_gem_object_create(struct drm_device *dev, unsigned int flags,
+--- a/drivers/rknpu/include/rknpu_iommu.h
++++ b/drivers/rknpu/include/rknpu_iommu.h
+@@ -1,60 +1,13 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * Copyright (C) Rockchip Electronics Co., Ltd.
+- * Author: Felix Zeng <felix.zeng@rock-chips.com>
+- */
+-
+ #ifndef __LINUX_RKNPU_IOMMU_H
+ #define __LINUX_RKNPU_IOMMU_H
+-
+-#include <linux/mutex.h>
+-#include <linux/seq_file.h>
+ #include <linux/iommu.h>
+-#include <linux/iova.h>
+-#include <linux/version.h>
+-
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-#include <linux/dma-iommu.h>
++#include "rknpu_drv.h"
++int rknpu_iommu_dma_map_sg(struct device *, struct scatterlist *, int, enum dma_data_direction, bool);
++void rknpu_iommu_dma_unmap_sg(struct device *, struct scatterlist *, int, enum dma_data_direction, bool);
++int rknpu_iommu_init_domain(struct rknpu_device *);
++int rknpu_iommu_switch_domain(struct rknpu_device *, int);
++int rknpu_iommu_domain_get_and_switch(struct rknpu_device *, int);
++int rknpu_iommu_domain_put(struct rknpu_device *);
++void rknpu_iommu_free_domains(struct rknpu_device *);
+ #endif
+-
+-#include "rknpu_drv.h"
+-
+-enum iommu_dma_cookie_type {
+-	IOMMU_DMA_IOVA_COOKIE,
+-	IOMMU_DMA_MSI_COOKIE,
+-};
+-
+-struct rknpu_iommu_dma_cookie {
+-	enum iommu_dma_cookie_type type;
+-
+-	/* Full allocator for IOMMU_DMA_IOVA_COOKIE */
+-	struct iova_domain iovad;
+-};
+-
+-dma_addr_t rknpu_iommu_dma_alloc_iova(struct iommu_domain *domain, size_t size,
+-				      u64 dma_limit, struct device *dev,
+-				      bool size_aligned);
+-
+-void rknpu_iommu_dma_free_iova(struct rknpu_iommu_dma_cookie *cookie,
+-			       dma_addr_t iova, size_t size, bool size_aligned);
+-
+-int rknpu_iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
+-			   int nents, enum dma_data_direction dir,
+-			   bool iova_aligned);
+-
+-void rknpu_iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg,
+-			      int nents, enum dma_data_direction dir,
+-			      bool iova_aligned);
+-
+-int rknpu_iommu_init_domain(struct rknpu_device *rknpu_dev);
+-int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id);
+-void rknpu_iommu_free_domains(struct rknpu_device *rknpu_dev);
+-int rknpu_iommu_domain_get_and_switch(struct rknpu_device *rknpu_dev,
+-				      int domain_id);
+-int rknpu_iommu_domain_put(struct rknpu_device *rknpu_dev);
+-
+-#if KERNEL_VERSION(5, 10, 0) < LINUX_VERSION_CODE
+-int iommu_get_dma_cookie(struct iommu_domain *domain);
+-#endif
+-
+-#endif
+--- a/drivers/rknpu/include/rknpu_job.h
++++ b/drivers/rknpu/include/rknpu_job.h
+@@ -35,6 +35,8 @@
+ 	int ret;
+ 	struct rknpu_submit *args;
+ 	bool args_owner;
++ bool domain_acquired;
++ struct rknpu_gem_object *task_obj;
+ 	struct rknpu_task *first_task;
+ 	struct rknpu_task *last_task;
+ 	uint32_t int_mask[RKNPU_MAX_CORES];
+--- /dev/null
++++ b/drivers/rknpu/include/soc/rockchip/rockchip_iommu.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * RKNPU mainline-port shim: declarations for the rockchip_iommu bridges
++ * exported by the mainline 6.12.114-hw4 kernel (drivers/iommu/rockchip-iommu.c).
++ * These are REAL implementations in vmlinux (see System.map); no stubs here.
++ * Symbols:
++ *   rockchip_iommu_enable / rockchip_iommu_disable / rockchip_iommu_is_enabled
++ *   rockchip_iommu_mask_irq   (all EXPORT_SYMBOL_GPL, verified in System.map)
++ */
++#ifndef __SOC_ROCKCHIP_IOMMU_H
++#define __SOC_ROCKCHIP_IOMMU_H
++
++struct device;
++
++int rockchip_iommu_enable(struct device *dev);
++int rockchip_iommu_disable(struct device *dev);
++bool rockchip_iommu_is_enabled(struct device *dev);
++void rockchip_iommu_mask_irq(struct device *dev);
++
++#endif
+--- a/drivers/rknpu/rknpu_debugger.c
++++ b/drivers/rknpu/rknpu_debugger.c
+@@ -15,7 +15,7 @@
+ 
+ #ifndef FPGA_PLATFORM
+ #ifdef CONFIG_PM_DEVFREQ
+-#include <../drivers/devfreq/governor.h>
++#include <devfreq/governor.h>
+ #endif
+ #endif
+ 
+--- a/drivers/rknpu/rknpu_devfreq.c
++++ b/drivers/rknpu/rknpu_devfreq.c
+@@ -1,871 +1,181 @@
+ // SPDX-License-Identifier: GPL-2.0
+-/*
+- * Copyright (C) Rockchip Electronics Co., Ltd.
+- * Author: Finley Xiao <finley.xiao@rock-chips.com>
++/* RK3588 native OPP/devfreq port: two measured operating points, real
++ * regulator/clock transitions and mandatory thermal cooling. No BSP helpers.
+  */
+-
+ #include <linux/clk.h>
+-#include <linux/clk-provider.h>
++#include <linux/devfreq.h>
+ #include <linux/devfreq_cooling.h>
+-#include <linux/pm_runtime.h>
+-#include <linux/regmap.h>
+-#include <../drivers/devfreq/governor.h>
++#include <linux/pm_opp.h>
++#include <linux/regulator/consumer.h>
++#include <devfreq/governor.h>
+ #include "rknpu_drv.h"
+ #include "rknpu_devfreq.h"
+ 
+-#define POWER_DOWN_FREQ 200000000
+-
+-static int npu_devfreq_target(struct device *dev, unsigned long *freq,
+-			      u32 flags);
+-
+-static struct monitor_dev_profile npu_mdevp = {
+-	.type = MONITOR_TYPE_DEV,
+-	.low_temp_adjust = rockchip_monitor_dev_low_temp_adjust,
+-	.high_temp_adjust = rockchip_monitor_dev_high_temp_adjust,
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	.check_rate_volt = rockchip_monitor_check_rate_volt,
+-#else
+-	.update_volt = rockchip_monitor_check_rate_volt,
+-#endif
++static int npu_status(struct device *dev, struct devfreq_dev_status *stat)
++{
++ struct rknpu_device *d = dev_get_drvdata(dev);
++ stat->current_frequency = d->current_freq;
++ stat->busy_time = 0;
++ stat->total_time = 1;
++ return 0;
++}
++static int npu_cur_freq(struct device *dev, unsigned long *freq)
++{
++ struct rknpu_device *d = dev_get_drvdata(dev);
++ *freq = d->current_freq;
++ return 0;
++}
++static int npu_target(struct device *dev, unsigned long *freq, u32 flags)
++{
++ struct rknpu_device *d = dev_get_drvdata(dev);
++ struct dev_pm_opp *opp;
++ int ret;
++ unsigned long volt;
++ opp = devfreq_recommended_opp(dev, freq, flags);
++ if (IS_ERR(opp))
++  return PTR_ERR(opp);
++ volt = dev_pm_opp_get_voltage(opp);
++ dev_pm_opp_put(opp);
++ if ((*freq != 100000000UL && *freq != 200000000UL) || volt != 750000UL)
++  return -EINVAL;
++ mutex_lock(&d->dvfs_lock);
++ ret = dev_pm_opp_set_rate(dev, *freq);
++ if (!ret) {
++  d->current_freq = *freq;
++  d->current_volt = volt;
++ }
++ mutex_unlock(&d->dvfs_lock);
++ return ret;
++}
++static struct devfreq_dev_profile npu_profile = {
++ .polling_ms = 0,
++ .target = npu_target,
++ .get_dev_status = npu_status,
++ .get_cur_freq = npu_cur_freq,
++};
++static int npu_governor_target(struct devfreq *df, unsigned long *freq)
++{
++ struct rknpu_device *d = df->data;
++ *freq = d->ondemand_freq ? d->ondemand_freq : df->previous_freq;
++ return 0;
++}
++static int npu_governor_event(struct devfreq *df, unsigned int event, void *data)
++{
++ /* Requests are driven by the RKNN action ioctl and thermal PM QoS. */
++ return 0;
++}
++static struct devfreq_governor npu_governor = {
++ .name = "rknpu_ondemand",
++ .get_target_freq = npu_governor_target,
++ .event_handler = npu_governor_event,
+ };
+ 
+-static int npu_devfreq_get_dev_status(struct device *dev,
+-				      struct devfreq_dev_status *stat)
++int rknpu_devfreq_init(struct rknpu_device *d)
+ {
+-	return 0;
++ struct device *dev = d->dev;
++ const char * const regulators[] = { "rknpu", NULL };
++ const char * const clocks[] = { "clk_npu", NULL };
++ struct dev_pm_opp_config config = { .regulator_names = regulators, .clk_names = clocks };
++ struct dev_pm_opp *opp;
++ unsigned long freq;
++ int ret, count = 0;
++ if (!d->vdd || d->num_clks != 8)
++  return -ENODEV;
++ ret = devm_pm_opp_set_config(dev, &config);
++ if (ret < 0)
++  return ret;
++ ret = dev_pm_opp_of_add_table(dev);
++ if (ret)
++  return ret;
++ for (freq = 0; ; freq++) {
++  opp = dev_pm_opp_find_freq_ceil(dev, &freq);
++  if (IS_ERR(opp)) {
++   ret = PTR_ERR(opp);
++   if (ret == -ERANGE) ret = 0;
++   break;
++  }
++  if ((freq != 100000000UL && freq != 200000000UL) ||
++      dev_pm_opp_get_voltage(opp) != 750000UL)
++   ret = -EINVAL;
++  dev_pm_opp_put(opp);
++  if (ret) break;
++  count++;
++ }
++ if (ret || count != 2) {
++  ret = ret ? ret : -EINVAL;
++  goto remove_opp;
++ }
++ ret = dev_pm_opp_set_rate(dev, 200000000UL);
++ if (ret)
++  goto remove_opp;
++ d->current_freq = clk_get_rate(d->clks[0].clk);
++ d->current_volt = regulator_get_voltage(d->vdd);
++ if (d->current_freq != 200000000UL || d->current_volt != 750000UL) {
++  ret = -ERANGE;
++  goto remove_opp;
++ }
++ d->ondemand_freq = d->current_freq;
++ npu_profile.initial_freq = d->current_freq;
++ ret = devfreq_add_governor(&npu_governor);
++ if (ret)
++  goto remove_opp;
++ d->devfreq = devm_devfreq_add_device(dev, &npu_profile, npu_governor.name, d);
++ if (IS_ERR(d->devfreq)) {
++  ret = PTR_ERR(d->devfreq);
++  d->devfreq = NULL;
++  goto remove_governor;
++ }
++ d->devfreq_cooling = of_devfreq_cooling_register(dev->of_node, d->devfreq);
++ if (IS_ERR(d->devfreq_cooling)) {
++  ret = PTR_ERR(d->devfreq_cooling);
++  d->devfreq_cooling = NULL;
++  devm_devfreq_remove_device(dev, d->devfreq);
++  d->devfreq = NULL;
++  goto remove_governor;
++ }
++ return 0;
++remove_governor:
++ devfreq_remove_governor(&npu_governor);
++remove_opp:
++ dev_pm_opp_of_remove_table(dev);
++ return ret;
+ }
+-
+-static int npu_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-
+-	*freq = rknpu_dev->current_freq;
+-
+-	return 0;
+-}
+-
+-static struct devfreq_dev_profile npu_devfreq_profile = {
+-	.polling_ms = 50,
+-	.target = npu_devfreq_target,
+-	.get_dev_status = npu_devfreq_get_dev_status,
+-	.get_cur_freq = npu_devfreq_get_cur_freq,
+-};
+-
+-static int devfreq_rknpu_ondemand_func(struct devfreq *df, unsigned long *freq)
+-{
+-	struct rknpu_device *rknpu_dev = df->data;
+-
+-	if (rknpu_dev && rknpu_dev->ondemand_freq)
+-		*freq = rknpu_dev->ondemand_freq;
+-	else
+-		*freq = df->previous_freq;
+-
+-	return 0;
+-}
+-
+-static int devfreq_rknpu_ondemand_handler(struct devfreq *devfreq,
+-					  unsigned int event, void *data)
+-{
+-	return 0;
+-}
+-
+-static struct devfreq_governor devfreq_rknpu_ondemand = {
+-	.name = "rknpu_ondemand",
+-	.get_target_freq = devfreq_rknpu_ondemand_func,
+-	.event_handler = devfreq_rknpu_ondemand_handler,
+-};
+-
+-static int rk3576_npu_set_read_margin(struct device *dev,
+-				      struct rockchip_opp_info *opp_info,
+-				      u32 rm)
+-{
+-	if (!opp_info->grf || !opp_info->volt_rm_tbl)
+-		return 0;
+-
+-	if (rm == opp_info->current_rm || rm == UINT_MAX)
+-		return 0;
+-
+-	LOG_DEV_DEBUG(dev, "set rm to %d\n", rm);
+-
+-	regmap_write(opp_info->grf, 0x08, 0x001c0000 | (rm << 2));
+-	regmap_write(opp_info->grf, 0x0c, 0x003c0000 | (rm << 2));
+-	regmap_write(opp_info->grf, 0x10, 0x001c0000 | (rm << 2));
+-
+-	return 0;
+-}
+-
+-static int rk3588_npu_get_soc_info(struct device *dev, struct device_node *np,
+-				   int *bin, int *process)
+-{
+-	int ret = 0;
+-	u8 value = 0;
+-
+-	if (!bin)
+-		return 0;
+-
+-	if (of_property_match_string(np, "nvmem-cell-names",
+-				     "specification_serial_number") >= 0) {
+-		ret = rockchip_nvmem_cell_read_u8(
+-			np, "specification_serial_number", &value);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				dev,
+-				"Failed to get specification_serial_number\n");
+-			return ret;
+-		}
+-		/* RK3588M */
+-		if (value == 0xd)
+-			*bin = 1;
+-		/* RK3588J */
+-		else if (value == 0xa)
+-			*bin = 2;
+-	}
+-	if (of_property_match_string(np, "nvmem-cell-names", "customer_demand") >= 0) {
+-		ret = rockchip_nvmem_cell_read_u8(np, "customer_demand", &value);
+-		if (ret) {
+-			dev_err(dev, "Failed to get customer_demand\n");
+-			return ret;
+-		}
+-		if (value == 0x3)
+-			*bin = 4;
+-	}
+-	if (*bin < 0)
+-		*bin = 0;
+-	LOG_DEV_DEBUG(dev, "bin=%d\n", *bin);
+-
+-	return ret;
+-}
+-
+-static int rv1126b_npu_get_soc_info(struct device *dev, struct device_node *np,
+-				    int *bin, int *process)
+-{
+-	int ret = 0;
+-	u8 value = 0;
+-
+-	if (!bin)
+-		return 0;
+-
+-	if (of_property_match_string(np, "nvmem-cell-names",
+-				     "specification_serial_number") >= 0) {
+-		ret = rockchip_nvmem_cell_read_u8(
+-			np, "specification_serial_number", &value);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				dev,
+-				"Failed to get specification_serial_number\n");
+-			return ret;
+-		}
+-		/* RV1126BM */
+-		if (value == 0xd)
+-			*bin = 1;
+-		/* RV1126BJ */
+-		else if (value == 0xa)
+-			*bin = 2;
+-		/* RV1126BP */
+-		else if (value == 0x10)
+-			*bin = 3;
+-	}
+-	if (*bin < 0)
+-		*bin = 0;
+-	LOG_DEV_DEBUG(dev, "bin=%d\n", *bin);
+-
+-	return ret;
+-}
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-static int rk3588_npu_set_soc_info(struct device *dev, struct device_node *np,
+-				   struct rockchip_opp_info *opp_info)
+-{
+-	int bin = opp_info->bin;
+-
+-	if (opp_info->volt_sel < 0)
+-		return 0;
+-	if (bin < 0)
+-		bin = 0;
+-
+-	if (!of_property_read_bool(np, "rockchip,supported-hw"))
+-		return 0;
+-
+-	/* SoC Version */
+-	opp_info->supported_hw[0] = BIT(bin);
+-	/* Speed Grade */
+-	opp_info->supported_hw[1] = BIT(opp_info->volt_sel);
+-
+-	return 0;
+-}
+-#else
+-static int rk3588_npu_set_soc_info(struct device *dev, struct device_node *np,
+-				   int bin, int process, int volt_sel)
+-{
+-	struct opp_table *opp_table;
+-	u32 supported_hw[2];
+-
+-	if (volt_sel < 0)
+-		return 0;
+-	if (bin < 0)
+-		bin = 0;
+-
+-	if (!of_property_read_bool(np, "rockchip,supported-hw"))
+-		return 0;
+-
+-	/* SoC Version */
+-	supported_hw[0] = BIT(bin);
+-	/* Speed Grade */
+-	supported_hw[1] = BIT(volt_sel);
+-	opp_table = dev_pm_opp_set_supported_hw(dev, supported_hw, 2);
+-	if (IS_ERR(opp_table)) {
+-		LOG_DEV_ERROR(dev, "failed to set supported opp\n");
+-		return PTR_ERR(opp_table);
+-	}
+-
+-	return 0;
+-}
+-#endif
+-
+-static int rk3588_npu_set_read_margin(struct device *dev,
+-				      struct rockchip_opp_info *opp_info,
+-				      u32 rm)
+-{
+-	u32 offset = 0, val = 0;
+-	int i, ret = 0;
+-
+-	if (!opp_info->grf || !opp_info->volt_rm_tbl)
+-		return 0;
+-
+-	if (rm == opp_info->current_rm || rm == UINT_MAX)
+-		return 0;
+-
+-	LOG_DEV_DEBUG(dev, "set rm to %d\n", rm);
+-
+-	for (i = 0; i < 3; i++) {
+-		ret = regmap_read(opp_info->grf, offset, &val);
+-		if (ret < 0) {
+-			LOG_DEV_ERROR(dev, "failed to get rm from 0x%x\n",
+-				      offset);
+-			return ret;
+-		}
+-		val &= ~0x1c;
+-		regmap_write(opp_info->grf, offset, val | (rm << 2));
+-		offset += 4;
+-	}
+-	opp_info->current_rm = rm;
+-
+-	return 0;
+-}
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-static int npu_opp_config_regulators(struct device *dev,
+-				     struct dev_pm_opp *old_opp,
+-				     struct dev_pm_opp *new_opp,
+-				     struct regulator **regulators,
+-				     unsigned int count)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-
+-	return rockchip_opp_config_regulators(dev, old_opp, new_opp, regulators,
+-					      count, &rknpu_dev->opp_info);
+-}
+-
+-static int npu_opp_config_clks(struct device *dev, struct opp_table *opp_table,
+-			       struct dev_pm_opp *opp, void *data,
+-			       bool scaling_down)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-
+-	return rockchip_opp_config_clks(dev, opp_table, opp, data, scaling_down,
+-					&rknpu_dev->opp_info);
+-}
+-#endif
+-
+-static const struct rockchip_opp_data rk3576_npu_opp_data = {
+-	.set_read_margin = rk3576_npu_set_read_margin,
+-	.set_soc_info = rockchip_opp_set_low_length,
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	.config_regulators = npu_opp_config_regulators,
+-	.config_clks = npu_opp_config_clks,
+-#endif
+-};
+-
+-static const struct rockchip_opp_data rk3588_npu_opp_data = {
+-	.get_soc_info = rk3588_npu_get_soc_info,
+-	.set_soc_info = rk3588_npu_set_soc_info,
+-	.set_read_margin = rk3588_npu_set_read_margin,
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	.config_regulators = npu_opp_config_regulators,
+-	.config_clks = npu_opp_config_clks,
+-#endif
+-};
+-
+-static const struct rockchip_opp_data rv1126b_npu_opp_data = {
+-	.is_use_pvtpll = true,
+-	.get_soc_info = rv1126b_npu_get_soc_info,
+-	.set_soc_info = rk3588_npu_set_soc_info,
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	.config_regulators = npu_opp_config_regulators,
+-	.config_clks = npu_opp_config_clks,
+-#endif
+-};
+-
+-static const struct of_device_id rockchip_npu_of_match[] = {
+-	{
+-		.compatible = "rockchip,rk3576",
+-		.data = (void *)&rk3576_npu_opp_data,
+-	},
+-	{
+-		.compatible = "rockchip,rk3576s",
+-		.data = (void *)&rk3576_npu_opp_data,
+-	},
+-	{
+-		.compatible = "rockchip,rk3588",
+-		.data = (void *)&rk3588_npu_opp_data,
+-	},
+-	{
+-		.compatible = "rockchip,rv1126b",
+-		.data = (void *)&rv1126b_npu_opp_data,
+-	},
+-	{},
+-};
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-void rknpu_devfreq_lock(struct rknpu_device *rknpu_dev)
+-{
+-	if (rknpu_dev->devfreq)
+-		rockchip_opp_dvfs_lock(&rknpu_dev->opp_info);
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_lock);
+-
+-void rknpu_devfreq_unlock(struct rknpu_device *rknpu_dev)
+-{
+-	if (rknpu_dev->devfreq)
+-		rockchip_opp_dvfs_unlock(&rknpu_dev->opp_info);
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_unlock);
+-
+-static int npu_devfreq_target(struct device *dev, unsigned long *freq,
+-			      u32 flags)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-	struct dev_pm_opp *opp;
+-	unsigned long opp_volt;
+-	int ret = 0;
+-
+-	if (!opp_info->is_rate_volt_checked)
+-		return -EINVAL;
+-
+-	opp = devfreq_recommended_opp(dev, freq, flags);
+-	if (IS_ERR(opp))
+-		return PTR_ERR(opp);
+-	opp_volt = dev_pm_opp_get_voltage(opp);
+-	dev_pm_opp_put(opp);
+-
+-	if (*freq == rknpu_dev->current_freq)
+-		return 0;
+-
+-	rockchip_opp_dvfs_lock(opp_info);
+-	if (pm_runtime_active(dev))
+-		opp_info->is_runtime_active = true;
+-	else
+-		opp_info->is_runtime_active = false;
+-	ret = dev_pm_opp_set_rate(dev, *freq);
+-	if (!ret) {
+-		rknpu_dev->current_freq = *freq;
+-		if (rknpu_dev->devfreq)
+-			rknpu_dev->devfreq->last_status.current_frequency =
+-				*freq;
+-		rknpu_dev->current_volt = opp_volt;
+-		LOG_DEV_DEBUG(dev, "set rknpu freq: %lu, volt: %lu\n",
+-			      rknpu_dev->current_freq, rknpu_dev->current_volt);
+-	}
+-	rockchip_opp_dvfs_unlock(opp_info);
+-
+-	return ret;
+-}
+-
+-static const struct rockchip_opp_data rockchip_npu_opp_data = {
+-	.config_clks = npu_opp_config_clks,
+-};
+-
+-int rknpu_devfreq_init(struct rknpu_device *rknpu_dev)
+-{
+-	struct rockchip_opp_info *info = &rknpu_dev->opp_info;
+-	struct device *dev = rknpu_dev->dev;
+-	struct devfreq_dev_profile *dp;
+-	struct dev_pm_opp *opp;
+-	unsigned int dyn_power_coeff = 0;
+-	int ret = 0;
+-
+-	info->data = &rockchip_npu_opp_data;
+-	rockchip_get_opp_data(rockchip_npu_of_match, info);
+-	ret = rockchip_init_opp_table(dev, info, "clk_npu", "rknpu");
+-	if (ret) {
+-		LOG_DEV_ERROR(dev, "failed to init_opp_table\n");
+-		return -EINVAL;
+-	}
+-
+-	rknpu_dev->current_freq = clk_get_rate(rknpu_dev->clks[0].clk);
+-	opp = devfreq_recommended_opp(dev, &rknpu_dev->current_freq, 0);
+-	if (IS_ERR(opp)) {
+-		ret = PTR_ERR(opp);
+-		goto err_uinit_table;
+-	}
+-	dev_pm_opp_put(opp);
+-
+-	dp = &npu_devfreq_profile;
+-	dp->initial_freq = rknpu_dev->current_freq;
+-	of_property_read_u32(dev->of_node, "dynamic-power-coefficient",
+-			     &dyn_power_coeff);
+-	if (dyn_power_coeff)
+-		dp->is_cooling_device = true;
+-
+-	ret = devfreq_add_governor(&devfreq_rknpu_ondemand);
+-	if (ret) {
+-		LOG_DEV_ERROR(dev, "failed to add rknpu_ondemand governor\n");
+-		goto err_uinit_table;
+-	}
+-
+-	rknpu_dev->devfreq = devm_devfreq_add_device(dev, dp, "rknpu_ondemand",
+-						     (void *)rknpu_dev);
+-	if (IS_ERR(rknpu_dev->devfreq)) {
+-		LOG_DEV_ERROR(dev, "failed to add devfreq\n");
+-		ret = PTR_ERR(rknpu_dev->devfreq);
+-		rknpu_dev->devfreq = NULL;
+-		goto err_remove_governor;
+-	}
+-
+-	npu_mdevp.data = rknpu_dev->devfreq;
+-	npu_mdevp.opp_info = &rknpu_dev->opp_info;
+-	rknpu_dev->mdev_info =
+-		rockchip_system_monitor_register(dev, &npu_mdevp);
+-	if (IS_ERR(rknpu_dev->mdev_info)) {
+-		dev_dbg(dev, "without system monitor\n");
+-		rknpu_dev->mdev_info = NULL;
+-	}
+-
+-	rknpu_dev->current_freq = clk_get_rate(rknpu_dev->clks[0].clk);
+-	rknpu_dev->ondemand_freq = rknpu_dev->current_freq;
+-	rknpu_dev->current_volt = regulator_get_voltage(rknpu_dev->vdd);
+-
+-	rknpu_dev->devfreq->previous_freq = rknpu_dev->current_freq;
+-	if (rknpu_dev->devfreq->suspend_freq)
+-		rknpu_dev->devfreq->resume_freq = rknpu_dev->current_freq;
+-	rknpu_dev->devfreq->last_status.current_frequency =
+-		rknpu_dev->current_freq;
+-	rknpu_dev->devfreq->last_status.total_time = 1;
+-	rknpu_dev->devfreq->last_status.busy_time = 1;
+-
+-	return 0;
+-
+-err_remove_governor:
+-	devfreq_remove_governor(&devfreq_rknpu_ondemand);
+-err_uinit_table:
+-#if KERNEL_VERSION(5, 10, 198) <= LINUX_VERSION_CODE
+-	rockchip_uninit_opp_table(dev, info);
+-#else
+-	dev_pm_opp_of_remove_table(dev);
+-#endif
+-
+-	return ret;
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_init);
+ 
+ int rknpu_devfreq_runtime_suspend(struct device *dev)
+ {
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-
+-	if (rockchip_opp_is_use_pvtpll(opp_info)) {
+-		if (clk_set_rate(opp_info->clk, POWER_DOWN_FREQ))
+-			LOG_DEV_ERROR(dev, "failed to restore clk rate\n");
+-	}
+-	opp_info->current_rm = UINT_MAX;
+-
+-	return 0;
++ struct rknpu_device *d = dev_get_drvdata(dev);
++ /* Clock and domains are disabled by the surrounding real power-off path.
++  * Keep a thermal-selected 100 MHz OPP intact while idle; no forced 200 MHz.
++  */
++ if (d->devfreq && d->current_freq != 100000000UL && d->current_freq != 200000000UL)
++  return -ERANGE;
++ return 0;
+ }
+-EXPORT_SYMBOL(rknpu_devfreq_runtime_suspend);
+-
+ int rknpu_devfreq_runtime_resume(struct device *dev)
+ {
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-	int ret = 0;
+-
+-	if (!rknpu_dev->current_freq || !rknpu_dev->current_volt)
+-		return 0;
+-
+-	ret = clk_bulk_prepare_enable(opp_info->nclocks, opp_info->clocks);
+-	if (ret) {
+-		LOG_DEV_INFO(dev, "failed to enable opp clks\n");
+-		return ret;
+-	}
+-
+-	if (opp_info->data && opp_info->data->set_read_margin)
+-		opp_info->data->set_read_margin(dev, opp_info,
+-						opp_info->target_rm);
+-	if (rockchip_opp_is_use_pvtpll(opp_info)) {
+-		if (clk_set_rate(opp_info->clk, rknpu_dev->current_freq))
+-			LOG_DEV_ERROR(dev, "failed to set power down rate\n");
+-	}
+-
+-	clk_bulk_disable_unprepare(opp_info->nclocks, opp_info->clocks);
+-
+-	return ret;
++ struct rknpu_device *d = dev_get_drvdata(dev);
++ if (!d->devfreq)
++  return 0; /* Initial resume precedes OPP initialization in the BSP probe. */
++ return clk_set_rate(d->clks[0].clk, d->current_freq);
+ }
+-EXPORT_SYMBOL(rknpu_devfreq_runtime_resume);
+-#else
+-void rknpu_devfreq_lock(struct rknpu_device *rknpu_dev)
++void rknpu_devfreq_remove(struct rknpu_device *d)
+ {
+-	rockchip_monitor_volt_adjust_lock(rknpu_dev->mdev_info);
++ if (d->devfreq_cooling) {
++  devfreq_cooling_unregister(d->devfreq_cooling);
++  d->devfreq_cooling = NULL;
++ }
++ if (d->devfreq) {
++  devm_devfreq_remove_device(d->dev, d->devfreq);
++  d->devfreq = NULL;
++  devfreq_remove_governor(&npu_governor);
++ }
++ dev_pm_opp_of_remove_table(d->dev);
+ }
+-EXPORT_SYMBOL(rknpu_devfreq_lock);
+-
+-void rknpu_devfreq_unlock(struct rknpu_device *rknpu_dev)
++void rknpu_devfreq_lock(struct rknpu_device *d)
+ {
+-	rockchip_monitor_volt_adjust_unlock(rknpu_dev->mdev_info);
++ mutex_lock(&d->dvfs_lock);
+ }
+-EXPORT_SYMBOL(rknpu_devfreq_unlock);
+-
+-static int npu_opp_helper(struct dev_pm_set_opp_data *data)
++void rknpu_devfreq_unlock(struct rknpu_device *d)
+ {
+-	struct device *dev = data->dev;
+-	struct dev_pm_opp_supply *old_supply_vdd = &data->old_opp.supplies[0];
+-	struct dev_pm_opp_supply *old_supply_mem = &data->old_opp.supplies[1];
+-	struct dev_pm_opp_supply *new_supply_vdd = &data->new_opp.supplies[0];
+-	struct dev_pm_opp_supply *new_supply_mem = &data->new_opp.supplies[1];
+-	struct regulator *vdd_reg = data->regulators[0];
+-	struct regulator *mem_reg = data->regulators[1];
+-	struct clk *clk = data->clk;
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-	unsigned long old_freq = data->old_opp.rate;
+-	unsigned long new_freq = data->new_opp.rate;
+-	bool is_set_rm = true;
+-	bool is_set_clk = true;
+-	u32 target_rm = UINT_MAX;
+-	int ret = 0;
+-
+-	if (!pm_runtime_active(dev)) {
+-		is_set_rm = false;
+-		if (opp_info->scmi_clk)
+-			is_set_clk = false;
+-	}
+-
+-	ret = clk_bulk_prepare_enable(opp_info->num_clks, opp_info->clks);
+-	if (ret < 0) {
+-		LOG_DEV_ERROR(dev, "failed to enable opp clks\n");
+-		return ret;
+-	}
+-	rockchip_get_read_margin(dev, opp_info, new_supply_vdd->u_volt,
+-				 &target_rm);
+-
+-	/* Change frequency */
+-	LOG_DEV_DEBUG(dev, "switching OPP: %lu Hz --> %lu Hz\n", old_freq,
+-		      new_freq);
+-	/* Scaling up? Scale voltage before frequency */
+-	if (new_freq >= old_freq) {
+-		rockchip_set_intermediate_rate(dev, opp_info, clk, old_freq,
+-					       new_freq, true, is_set_clk);
+-		ret = regulator_set_voltage(mem_reg, new_supply_mem->u_volt,
+-					    INT_MAX);
+-		if (ret) {
+-			LOG_DEV_ERROR(dev,
+-				      "failed to set volt %lu uV for mem reg\n",
+-				      new_supply_mem->u_volt);
+-			goto restore_voltage;
+-		}
+-		ret = regulator_set_voltage(vdd_reg, new_supply_vdd->u_volt,
+-					    INT_MAX);
+-		if (ret) {
+-			LOG_DEV_ERROR(dev,
+-				      "failed to set volt %lu uV for vdd reg\n",
+-				      new_supply_vdd->u_volt);
+-			goto restore_voltage;
+-		}
+-		rockchip_set_read_margin(dev, opp_info, target_rm, is_set_rm);
+-		if (is_set_clk && clk_set_rate(clk, new_freq)) {
+-			ret = -EINVAL;
+-			LOG_DEV_ERROR(dev, "failed to set clk rate: %d\n", ret);
+-			goto restore_rm;
+-		}
+-		/* Scaling down? Scale voltage after frequency */
+-	} else {
+-		rockchip_set_intermediate_rate(dev, opp_info, clk, old_freq,
+-					       new_freq, false, is_set_clk);
+-		rockchip_set_read_margin(dev, opp_info, target_rm, is_set_rm);
+-		if (is_set_clk && clk_set_rate(clk, new_freq)) {
+-			ret = -EINVAL;
+-			LOG_DEV_ERROR(dev, "failed to set clk rate: %d\n", ret);
+-			goto restore_rm;
+-		}
+-		ret = regulator_set_voltage(vdd_reg, new_supply_vdd->u_volt,
+-					    INT_MAX);
+-		if (ret) {
+-			LOG_DEV_ERROR(dev,
+-				      "failed to set volt %lu uV for vdd reg\n",
+-				      new_supply_vdd->u_volt);
+-			goto restore_freq;
+-		}
+-		ret = regulator_set_voltage(mem_reg, new_supply_mem->u_volt,
+-					    INT_MAX);
+-		if (ret) {
+-			LOG_DEV_ERROR(dev,
+-				      "failed to set volt %lu uV for mem reg\n",
+-				      new_supply_mem->u_volt);
+-			goto restore_freq;
+-		}
+-	}
+-
+-	clk_bulk_disable_unprepare(opp_info->num_clks, opp_info->clks);
+-
+-	return 0;
+-
+-restore_freq:
+-	if (is_set_clk && clk_set_rate(clk, old_freq))
+-		LOG_DEV_ERROR(dev, "failed to restore old-freq %lu Hz\n",
+-			      old_freq);
+-restore_rm:
+-	rockchip_get_read_margin(dev, opp_info, old_supply_vdd->u_volt,
+-				 &target_rm);
+-	rockchip_set_read_margin(dev, opp_info, opp_info->current_rm,
+-				 is_set_rm);
+-restore_voltage:
+-	regulator_set_voltage(mem_reg, old_supply_mem->u_volt, INT_MAX);
+-	regulator_set_voltage(vdd_reg, old_supply_vdd->u_volt, INT_MAX);
+-	clk_bulk_disable_unprepare(opp_info->num_clks, opp_info->clks);
+-
+-	return ret;
++ mutex_unlock(&d->dvfs_lock);
+ }
+-
+-static int npu_devfreq_target(struct device *dev, unsigned long *freq,
+-			      u32 flags)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct dev_pm_opp *opp;
+-	unsigned long opp_volt;
+-	int ret = 0;
+-
+-	if (!npu_mdevp.is_checked)
+-		return -EINVAL;
+-
+-	opp = devfreq_recommended_opp(dev, freq, flags);
+-	if (IS_ERR(opp))
+-		return PTR_ERR(opp);
+-	opp_volt = dev_pm_opp_get_voltage(opp);
+-	dev_pm_opp_put(opp);
+-
+-	rockchip_monitor_volt_adjust_lock(rknpu_dev->mdev_info);
+-
+-	ret = dev_pm_opp_set_rate(dev, *freq);
+-	if (!ret) {
+-		rknpu_dev->current_freq = *freq;
+-		if (rknpu_dev->devfreq)
+-			rknpu_dev->devfreq->last_status.current_frequency =
+-				*freq;
+-		rknpu_dev->current_volt = opp_volt;
+-		LOG_DEV_DEBUG(dev, "set rknpu freq: %lu, volt: %lu\n",
+-			      rknpu_dev->current_freq, rknpu_dev->current_volt);
+-	}
+-
+-	rockchip_monitor_volt_adjust_unlock(rknpu_dev->mdev_info);
+-
+-	return ret;
+-}
+-
+-static unsigned long npu_get_static_power(struct devfreq *devfreq,
+-					  unsigned long voltage)
+-{
+-	struct device *dev = devfreq->dev.parent;
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-
+-	if (!rknpu_dev->model_data)
+-		return 0;
+-
+-	return rockchip_ipa_get_static_power(rknpu_dev->model_data, voltage);
+-}
+-
+-static struct devfreq_cooling_power npu_cooling_power = {
+-	.get_static_power = &npu_get_static_power,
+-};
+-
+-int rknpu_devfreq_init(struct rknpu_device *rknpu_dev)
+-{
+-	struct device *dev = rknpu_dev->dev;
+-	struct devfreq_dev_profile *dp = &npu_devfreq_profile;
+-	struct dev_pm_opp *opp;
+-	struct opp_table *reg_table = NULL;
+-	struct opp_table *opp_table = NULL;
+-	const char *const reg_names[] = { "rknpu", "mem" };
+-	int ret = -EINVAL;
+-
+-	if (strstr(__clk_get_name(rknpu_dev->clks[0].clk), "scmi"))
+-		rknpu_dev->opp_info.scmi_clk = rknpu_dev->clks[0].clk;
+-
+-	if (of_find_property(dev->of_node, "rknpu-supply", NULL) &&
+-	    of_find_property(dev->of_node, "mem-supply", NULL)) {
+-		reg_table = dev_pm_opp_set_regulators(dev, reg_names, 2);
+-		if (IS_ERR(reg_table))
+-			return PTR_ERR(reg_table);
+-		opp_table =
+-			dev_pm_opp_register_set_opp_helper(dev, npu_opp_helper);
+-		if (IS_ERR(opp_table)) {
+-			dev_pm_opp_put_regulators(reg_table);
+-			return PTR_ERR(opp_table);
+-		}
+-	} else {
+-		reg_table = dev_pm_opp_set_regulators(dev, reg_names, 1);
+-		if (IS_ERR(reg_table))
+-			return PTR_ERR(reg_table);
+-	}
+-
+-	rockchip_get_opp_data(rockchip_npu_of_match, &rknpu_dev->opp_info);
+-	ret = rockchip_init_opp_table(dev, &rknpu_dev->opp_info, "npu_leakage",
+-				      "rknpu");
+-	if (ret) {
+-		LOG_DEV_ERROR(dev, "failed to init_opp_table\n");
+-		return ret;
+-	}
+-
+-	rknpu_dev->current_freq = clk_get_rate(rknpu_dev->clks[0].clk);
+-
+-	opp = devfreq_recommended_opp(dev, &rknpu_dev->current_freq, 0);
+-	if (IS_ERR(opp)) {
+-		ret = PTR_ERR(opp);
+-		goto err_remove_table;
+-	}
+-	dev_pm_opp_put(opp);
+-	dp->initial_freq = rknpu_dev->current_freq;
+-
+-	ret = devfreq_add_governor(&devfreq_rknpu_ondemand);
+-	if (ret) {
+-		LOG_DEV_ERROR(dev, "failed to add rknpu_ondemand governor\n");
+-		goto err_remove_table;
+-	}
+-
+-	rknpu_dev->devfreq = devm_devfreq_add_device(dev, dp, "rknpu_ondemand",
+-						     (void *)rknpu_dev);
+-	if (IS_ERR(rknpu_dev->devfreq)) {
+-		LOG_DEV_ERROR(dev, "failed to add devfreq\n");
+-		ret = PTR_ERR(rknpu_dev->devfreq);
+-		goto err_remove_governor;
+-	}
+-
+-	npu_mdevp.data = rknpu_dev->devfreq;
+-	npu_mdevp.opp_info = &rknpu_dev->opp_info;
+-	rknpu_dev->mdev_info =
+-		rockchip_system_monitor_register(dev, &npu_mdevp);
+-	if (IS_ERR(rknpu_dev->mdev_info)) {
+-		LOG_DEV_DEBUG(dev, "without system monitor\n");
+-		rknpu_dev->mdev_info = NULL;
+-		npu_mdevp.is_checked = true;
+-	}
+-	rknpu_dev->current_freq = clk_get_rate(rknpu_dev->clks[0].clk);
+-	rknpu_dev->ondemand_freq = rknpu_dev->current_freq;
+-	rknpu_dev->current_volt = regulator_get_voltage(rknpu_dev->vdd);
+-
+-	rknpu_dev->devfreq->previous_freq = rknpu_dev->current_freq;
+-	if (rknpu_dev->devfreq->suspend_freq)
+-		rknpu_dev->devfreq->resume_freq = rknpu_dev->current_freq;
+-	rknpu_dev->devfreq->last_status.current_frequency =
+-		rknpu_dev->current_freq;
+-	rknpu_dev->devfreq->last_status.total_time = 1;
+-	rknpu_dev->devfreq->last_status.busy_time = 1;
+-
+-	of_property_read_u32(dev->of_node, "dynamic-power-coefficient",
+-			     (u32 *)&npu_cooling_power.dyn_power_coeff);
+-	rknpu_dev->model_data =
+-		rockchip_ipa_power_model_init(dev, "npu_leakage");
+-	if (IS_ERR_OR_NULL(rknpu_dev->model_data)) {
+-		rknpu_dev->model_data = NULL;
+-		LOG_DEV_ERROR(dev, "failed to initialize power model\n");
+-	} else if (rknpu_dev->model_data->dynamic_coefficient) {
+-		npu_cooling_power.dyn_power_coeff =
+-			rknpu_dev->model_data->dynamic_coefficient;
+-	}
+-	if (!npu_cooling_power.dyn_power_coeff) {
+-		LOG_DEV_ERROR(dev, "failed to get dynamic-coefficient\n");
+-		goto out;
+-	}
+-
+-	rknpu_dev->devfreq_cooling = of_devfreq_cooling_register_power(
+-		dev->of_node, rknpu_dev->devfreq, &npu_cooling_power);
+-	if (IS_ERR_OR_NULL(rknpu_dev->devfreq_cooling))
+-		LOG_DEV_ERROR(dev, "failed to register cooling device\n");
+-
+-out:
+-	return 0;
+-
+-err_remove_governor:
+-	devfreq_remove_governor(&devfreq_rknpu_ondemand);
+-err_remove_table:
+-#if KERNEL_VERSION(5, 10, 198) <= LINUX_VERSION_CODE
+-	rockchip_uninit_opp_table(dev, &rknpu_dev->opp_info);
+-#else
+-	dev_pm_opp_of_remove_table(dev);
+-#endif
+-
+-	rknpu_dev->devfreq = NULL;
+-
+-	return ret;
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_init);
+-
+-int rknpu_devfreq_runtime_suspend(struct device *dev)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-
+-	if (opp_info->scmi_clk) {
+-		if (clk_set_rate(opp_info->scmi_clk, POWER_DOWN_FREQ))
+-			LOG_DEV_ERROR(dev, "failed to restore clk rate\n");
+-	}
+-	opp_info->current_rm = UINT_MAX;
+-
+-	return 0;
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_runtime_suspend);
+-
+-int rknpu_devfreq_runtime_resume(struct device *dev)
+-{
+-	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev);
+-	struct rockchip_opp_info *opp_info = &rknpu_dev->opp_info;
+-	int ret = 0;
+-
+-	if (!rknpu_dev->current_freq || !rknpu_dev->current_volt)
+-		return 0;
+-
+-	ret = clk_bulk_prepare_enable(opp_info->num_clks, opp_info->clks);
+-	if (ret) {
+-		LOG_DEV_INFO(dev, "failed to enable opp clks\n");
+-		return ret;
+-	}
+-
+-	if (opp_info->data && opp_info->data->set_read_margin)
+-		opp_info->data->set_read_margin(dev, opp_info,
+-						opp_info->target_rm);
+-	if (opp_info->scmi_clk) {
+-		if (clk_set_rate(opp_info->scmi_clk, rknpu_dev->current_freq))
+-			LOG_DEV_ERROR(dev, "failed to set power down rate\n");
+-	}
+-
+-	clk_bulk_disable_unprepare(opp_info->num_clks, opp_info->clks);
+-
+-	return ret;
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_runtime_resume);
+-#endif
+-
+-void rknpu_devfreq_remove(struct rknpu_device *rknpu_dev)
+-{
+-	if (rknpu_dev->mdev_info) {
+-		rockchip_system_monitor_unregister(rknpu_dev->mdev_info);
+-		rknpu_dev->mdev_info = NULL;
+-	}
+-	if (rknpu_dev->devfreq)
+-		devfreq_remove_governor(&devfreq_rknpu_ondemand);
+-#if KERNEL_VERSION(5, 10, 198) <= LINUX_VERSION_CODE
+-	rockchip_uninit_opp_table(rknpu_dev->dev, &rknpu_dev->opp_info);
+-#else
+-	dev_pm_opp_of_remove_table(rknpu_dev->dev);
+-#endif
+-}
+-EXPORT_SYMBOL(rknpu_devfreq_remove);
+--- a/drivers/rknpu/rknpu_drv.c
++++ b/drivers/rknpu/rknpu_drv.c
+@@ -32,6 +32,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/regmap.h>
+ #include <linux/of_address.h>
++#include <linux/nvmem-consumer.h>
+ 
+ #ifndef FPGA_PLATFORM
+ #include <soc/rockchip/rockchip_iommu.h>
+@@ -851,41 +852,9 @@
+ }
+ 
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DRM_GEM
+-static int drm_fake_dev_register(struct rknpu_device *rknpu_dev)
+-{
+-	const struct platform_device_info rknpu_dev_info = {
+-		.name = "rknpu_dev",
+-		.id = PLATFORM_DEVID_AUTO,
+-		.dma_mask = rknpu_dev->config->dma_mask,
+-	};
+-	struct platform_device *pdev = NULL;
+-	int ret = -EINVAL;
+-
+-	pdev = platform_device_register_full(&rknpu_dev_info);
+-	if (pdev) {
+-		ret = of_dma_configure(&pdev->dev, NULL, true);
+-		if (ret) {
+-			platform_device_unregister(pdev);
+-			pdev = NULL;
+-		}
+-	}
+-
+-	rknpu_dev->fake_dev = pdev ? &pdev->dev : NULL;
+-
+-	return ret;
+-}
+-
+-static void drm_fake_dev_unregister(struct rknpu_device *rknpu_dev)
+-{
+-	struct platform_device *pdev = NULL;
+-
+-	if (!rknpu_dev->fake_dev)
+-		return;
+-
+-	pdev = to_platform_device(rknpu_dev->fake_dev);
+-
+-	platform_device_unregister(pdev);
+-}
++
++
++
+ 
+ static int rknpu_drm_probe(struct rknpu_device *rknpu_dev)
+ {
+@@ -905,7 +874,6 @@
+ 	drm_dev->dev_private = rknpu_dev;
+ 	rknpu_dev->drm_dev = drm_dev;
+ 
+-	drm_fake_dev_register(rknpu_dev);
+ 
+ 	return 0;
+ 
+@@ -923,7 +891,6 @@
+ {
+ 	struct drm_device *drm_dev = rknpu_dev->drm_dev;
+ 
+-	drm_fake_dev_unregister(rknpu_dev);
+ 
+ 	drm_dev_unregister(drm_dev);
+ 
+@@ -935,171 +902,99 @@
+ }
+ #endif
+ 
+-static int rknpu_power_on(struct rknpu_device *rknpu_dev)
+-{
+-	struct device *dev = rknpu_dev->dev;
+-	int ret = -EINVAL;
+-
+-#ifndef FPGA_PLATFORM
+-	if (rknpu_dev->vdd) {
+-		ret = regulator_enable(rknpu_dev->vdd);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				dev,
+-				"failed to enable vdd reg for rknpu, ret: %d\n",
+-				ret);
+-			return ret;
+-		}
+-	}
+-
+-	if (rknpu_dev->mem) {
+-		ret = regulator_enable(rknpu_dev->mem);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				dev,
+-				"failed to enable mem reg for rknpu, ret: %d\n",
+-				ret);
+-			return ret;
+-		}
+-	}
+-#endif
+-
+-	ret = clk_bulk_prepare_enable(rknpu_dev->num_clks, rknpu_dev->clks);
+-	if (ret) {
+-		LOG_DEV_ERROR(dev, "failed to enable clk for rknpu, ret: %d\n",
+-			      ret);
+-		return ret;
+-	}
+-
+-#ifndef FPGA_PLATFORM
+-	rknpu_devfreq_lock(rknpu_dev);
+-#endif
+-
+-	if (rknpu_dev->multiple_domains) {
+-		if (rknpu_dev->genpd_dev_npu0) {
+-#if KERNEL_VERSION(5, 5, 0) < LINUX_VERSION_CODE
+-			ret = pm_runtime_resume_and_get(
+-				rknpu_dev->genpd_dev_npu0);
+-#else
+-			ret = pm_runtime_get_sync(rknpu_dev->genpd_dev_npu0);
+-#endif
+-			if (ret < 0) {
+-				LOG_DEV_ERROR(
+-					dev,
+-					"failed to get pm runtime for npu0, ret: %d\n",
+-					ret);
+-				goto out;
+-			}
+-		}
+-		if (rknpu_dev->genpd_dev_npu1) {
+-#if KERNEL_VERSION(5, 5, 0) < LINUX_VERSION_CODE
+-			ret = pm_runtime_resume_and_get(
+-				rknpu_dev->genpd_dev_npu1);
+-#else
+-			ret = pm_runtime_get_sync(rknpu_dev->genpd_dev_npu1);
+-#endif
+-			if (ret < 0) {
+-				LOG_DEV_ERROR(
+-					dev,
+-					"failed to get pm runtime for npu1, ret: %d\n",
+-					ret);
+-				goto out;
+-			}
+-		}
+-		if (rknpu_dev->genpd_dev_npu2) {
+-#if KERNEL_VERSION(5, 5, 0) < LINUX_VERSION_CODE
+-			ret = pm_runtime_resume_and_get(
+-				rknpu_dev->genpd_dev_npu2);
+-#else
+-			ret = pm_runtime_get_sync(rknpu_dev->genpd_dev_npu2);
+-#endif
+-			if (ret < 0) {
+-				LOG_DEV_ERROR(
+-					dev,
+-					"failed to get pm runtime for npu2, ret: %d\n",
+-					ret);
+-				goto out;
+-			}
+-		}
+-	}
+-	ret = pm_runtime_get_sync(dev);
+-	if (ret < 0) {
+-		LOG_DEV_ERROR(dev,
+-			      "failed to get pm runtime for rknpu, ret: %d\n",
+-			      ret);
+-	}
+-
+-	if (rknpu_dev->config->state_init != NULL)
+-		rknpu_dev->config->state_init(rknpu_dev);
+-
+-out:
+-#ifndef FPGA_PLATFORM
+-	rknpu_devfreq_unlock(rknpu_dev);
+-#endif
+-
+-	return ret;
+-}
+-
+-static int rknpu_power_off(struct rknpu_device *rknpu_dev)
+-{
+-	struct device *dev = rknpu_dev->dev;
+-
+-#ifndef FPGA_PLATFORM
+-	int ret;
+-	bool val;
+-
+-	rknpu_devfreq_lock(rknpu_dev);
+-#endif
+-
+-	pm_runtime_put_sync(dev);
+-
+-	if (rknpu_dev->multiple_domains) {
+-#ifndef FPGA_PLATFORM
+-		/*
+-		 * Because IOMMU's runtime suspend callback is asynchronous,
+-		 * So it may be executed after the NPU is turned off after PD/CLK/VD,
+-		 * and the runtime suspend callback has a register access.
+-		 * If the PD/VD/CLK is closed, the register access will crash.
+-		 * As a workaround, it's safe to close pd stuff until iommu disabled.
+-		 * If pm runtime framework can handle this issue in the future, remove
+-		 * this.
+-		 */
+-		ret = readx_poll_timeout(rockchip_iommu_is_enabled, dev, val,
+-					 !val, NPU_MMU_DISABLED_POLL_PERIOD_US,
+-					 NPU_MMU_DISABLED_POLL_TIMEOUT_US);
+-		if (ret) {
+-			LOG_DEV_ERROR(dev, "iommu still enabled\n");
+-			pm_runtime_get_sync(dev);
+-			rknpu_devfreq_unlock(rknpu_dev);
+-			return ret;
+-		}
+-#else
+-		if (rknpu_dev->iommu_en)
+-			msleep(20);
+-#endif
+-		if (rknpu_dev->genpd_dev_npu2)
+-			pm_runtime_put_sync(rknpu_dev->genpd_dev_npu2);
+-		if (rknpu_dev->genpd_dev_npu1)
+-			pm_runtime_put_sync(rknpu_dev->genpd_dev_npu1);
+-		if (rknpu_dev->genpd_dev_npu0)
+-			pm_runtime_put_sync(rknpu_dev->genpd_dev_npu0);
+-	}
+-
+-#ifndef FPGA_PLATFORM
+-	rknpu_devfreq_unlock(rknpu_dev);
+-#endif
+-
+-	clk_bulk_disable_unprepare(rknpu_dev->num_clks, rknpu_dev->clks);
+-
+-#ifndef FPGA_PLATFORM
+-	if (rknpu_dev->vdd)
+-		regulator_disable(rknpu_dev->vdd);
+-
+-	if (rknpu_dev->mem)
+-		regulator_disable(rknpu_dev->mem);
+-#endif
+-
+-	return 0;
++static int rknpu_power_on(struct rknpu_device *d)
++{
++ struct device *dev = d->dev;
++ int ret;
++ if (d->native_powered) return 0;
++ ret = regulator_enable(d->vdd);
++ if (ret) return ret;
++ if (d->mem) {
++  ret = regulator_enable(d->mem);
++  if (ret) goto disable_vdd;
++ }
++ ret = clk_bulk_prepare_enable(d->num_clks, d->clks);
++ if (ret) goto disable_mem;
++ rknpu_devfreq_lock(d);
++ ret = pm_runtime_resume_and_get(d->genpd_dev_npu0);
++ if (ret < 0) goto unlock;
++ ret = pm_runtime_resume_and_get(d->genpd_dev_npu1);
++ if (ret < 0) goto put_npu0;
++ ret = pm_runtime_resume_and_get(d->genpd_dev_npu2);
++ if (ret < 0) goto put_npu1;
++ ret = pm_runtime_resume_and_get(dev);
++ if (ret < 0) goto put_npu2;
++ if (d->config->state_init)
++  d->config->state_init(d);
++ d->native_powered = true;
++ rknpu_devfreq_unlock(d);
++ return 0;
++put_npu2:
++ pm_runtime_put_sync(d->genpd_dev_npu2);
++put_npu1:
++ pm_runtime_put_sync(d->genpd_dev_npu1);
++put_npu0:
++ pm_runtime_put_sync(d->genpd_dev_npu0);
++unlock:
++ rknpu_devfreq_unlock(d);
++ clk_bulk_disable_unprepare(d->num_clks, d->clks);
++disable_mem:
++ if (d->mem) regulator_disable(d->mem);
++disable_vdd:
++ regulator_disable(d->vdd);
++ return ret;
++}
++
++static int rknpu_power_off(struct rknpu_device *d)
++{
++ struct device *dev = d->dev;
++ int ret;
++ bool enabled;
++ if (!d->native_powered) return 0;
++ rknpu_devfreq_lock(d);
++ ret = pm_runtime_put_sync(dev);
++ if (ret < 0) {
++  pm_runtime_get_noresume(dev);
++  goto unlock;
++ }
++ /* The provider can suspend asynchronously. Do not release any NPU domain
++  * or clock until its final MMIO access and clock disable have completed. */
++ ret = readx_poll_timeout(rockchip_iommu_is_enabled, dev, enabled,
++                         !enabled, NPU_MMU_DISABLED_POLL_PERIOD_US,
++                         NPU_MMU_DISABLED_POLL_TIMEOUT_US);
++ if (ret) {
++  dev_err(dev, "IOMMU still enabled, preserving NPU power\n");
++  pm_runtime_resume_and_get(dev);
++  goto unlock;
++ }
++ ret = pm_runtime_put_sync(d->genpd_dev_npu2);
++ if (ret < 0) {
++  pm_runtime_get_noresume(d->genpd_dev_npu2);
++  goto restore_master;
++ }
++ ret = pm_runtime_put_sync(d->genpd_dev_npu1);
++ if (ret < 0) {
++  pm_runtime_get_noresume(d->genpd_dev_npu1);
++  pm_runtime_resume_and_get(d->genpd_dev_npu2);
++  goto restore_master;
++ }
++ ret = pm_runtime_put_sync(d->genpd_dev_npu0);
++ if (ret < 0) {
++  pm_runtime_get_noresume(d->genpd_dev_npu0);
++  pm_runtime_resume_and_get(d->genpd_dev_npu1);
++  pm_runtime_resume_and_get(d->genpd_dev_npu2);
++  goto restore_master;
++ }
++ d->native_powered = false;
++ rknpu_devfreq_unlock(d);
++ clk_bulk_disable_unprepare(d->num_clks, d->clks);
++ if (d->mem) regulator_disable(d->mem);
++ return regulator_disable(d->vdd);
++restore_master:
++ pm_runtime_resume_and_get(dev);
++unlock:
++ rknpu_devfreq_unlock(d);
++ return ret;
+ }
+ 
+ static int rknpu_register_irq(struct platform_device *pdev,
+@@ -1259,8 +1154,22 @@
+ 
+ 	if (of_property_match_string(dev->of_node, "nvmem-cell-names",
+ 				     "cores") >= 0) {
+-		ret = rockchip_nvmem_cell_read_u8(dev->of_node, "cores",
+-						  &invalid_core_mask);
++		/* Mainline port: read the nvmem cell via the generic API
++		 * instead of the BSP rockchip_nvmem_cell_read_u8 helper. */
++		struct nvmem_cell *cell = nvmem_cell_get(dev, "cores");
++		size_t len = 0;
++		u8 *val = NULL;
++
++		if (IS_ERR(cell)) {
++			ret = PTR_ERR(cell);
++			val = NULL;
++		} else {
++			val = nvmem_cell_read(cell, &len);
++			nvmem_cell_put(cell);
++			ret = IS_ERR(val) ? PTR_ERR(val) : 0;
++			if (!ret && len < 1)
++				ret = -EINVAL;
++		}
+ 		/* The default valid npu cores for RK3583 are core0 and core1 */
+ 		invalid_core_mask |= RKNPU_CORE2_MASK;
+ 		if (ret) {
+@@ -1269,9 +1178,16 @@
+ 				"failed to get specification_serial_number\n");
+ 			return invalid_core_mask;
+ 		}
++		invalid_core_mask |= val[0];
++		kfree(val);
+ 	}
+ 
+ 	return (int)invalid_core_mask;
++}
++
++static void rknpu_release_iommu_group(void *group)
++{
++ iommu_group_put(group);
+ }
+ 
+ static int rknpu_probe(struct platform_device *pdev)
+@@ -1280,6 +1196,7 @@
+ 	struct rknpu_device *rknpu_dev = NULL;
+ 	struct device *dev = &pdev->dev;
+ 	struct device *virt_dev = NULL;
++ bool pm_enabled = false;
+ 	const struct of_device_id *match = NULL;
+ 	const struct rknpu_config *config = NULL;
+ 	int ret = -EINVAL, i = 0;
+@@ -1330,6 +1247,8 @@
+ 		rknpu_dev->iommu_group = iommu_group_get(dev);
+ 		if (!rknpu_dev->iommu_group)
+ 			return -EINVAL;
++  ret = devm_add_action_or_reset(dev, rknpu_release_iommu_group, rknpu_dev->iommu_group);
++  if (ret) return ret;
+ 	} else {
+ 		/* Initialize reserved memory resources */
+ 		ret = of_reserved_mem_device_init(dev);
+@@ -1340,10 +1259,13 @@
+ 		}
+ 	}
+ 
+-	rknpu_dev->bypass_irq_handler = bypass_irq_handler;
++	if (bypass_irq_handler || bypass_soft_reset) return -EINVAL;
++ rknpu_dev->bypass_irq_handler = bypass_irq_handler;
+ 	rknpu_dev->bypass_soft_reset = bypass_soft_reset;
+ 
+-	rknpu_reset_get(rknpu_dev);
++	ret = rknpu_reset_get(rknpu_dev);
++ if (ret < 0) return ret;
++ if (ret != 6 || config->num_irqs != 3) return -EINVAL;
+ 
+ 	rknpu_dev->num_clks = devm_clk_bulk_get_all(dev, &rknpu_dev->clks);
+ 	if (rknpu_dev->num_clks < 1) {
+@@ -1354,7 +1276,7 @@
+ 	}
+ 
+ #ifndef FPGA_PLATFORM
+-	rknpu_dev->vdd = devm_regulator_get_optional(dev, "rknpu");
++	rknpu_dev->vdd = devm_regulator_get(dev, "rknpu");
+ 	if (IS_ERR(rknpu_dev->vdd)) {
+ 		if (PTR_ERR(rknpu_dev->vdd) != -ENODEV) {
+ 			ret = PTR_ERR(rknpu_dev->vdd);
+@@ -1386,6 +1308,7 @@
+ 	mutex_init(&rknpu_dev->power_lock);
+ 	mutex_init(&rknpu_dev->reset_lock);
+ 	mutex_init(&rknpu_dev->domain_lock);
++	mutex_init(&rknpu_dev->dvfs_lock);
+ 	for (i = 0; i < config->num_irqs; i++) {
+ 		INIT_LIST_HEAD(&rknpu_dev->subcore_datas[i].todo_list);
+ 		init_waitqueue_head(&rknpu_dev->subcore_datas[i].job_done_wq);
+@@ -1473,29 +1396,39 @@
+ 	platform_set_drvdata(pdev, rknpu_dev);
+ 
+ 	pm_runtime_enable(dev);
+-
+-	if (of_count_phandle_with_args(dev->of_node, "power-domains",
+-				       "#power-domain-cells") > 1) {
+-		virt_dev = dev_pm_domain_attach_by_name(dev, "npu0");
+-		if (!IS_ERR(virt_dev))
+-			rknpu_dev->genpd_dev_npu0 = virt_dev;
+-		virt_dev = dev_pm_domain_attach_by_name(dev, "npu1");
+-		if (!IS_ERR(virt_dev))
+-			rknpu_dev->genpd_dev_npu1 = virt_dev;
+-		if (config->num_irqs > 2) {
+-			virt_dev = dev_pm_domain_attach_by_name(dev, "npu2");
+-			if (!IS_ERR(virt_dev))
+-				rknpu_dev->genpd_dev_npu2 = virt_dev;
+-		}
+-		rknpu_dev->multiple_domains = true;
+-	}
++ pm_enabled = true;
++
++ if (of_count_phandle_with_args(dev->of_node, "power-domains", "#power-domain-cells") != 3) {
++  ret = -EINVAL;
++  goto err_detach_domains;
++ }
++ virt_dev = dev_pm_domain_attach_by_name(dev, "npu0");
++ if (IS_ERR_OR_NULL(virt_dev)) {
++  ret = virt_dev ? PTR_ERR(virt_dev) : -ENODEV;
++  goto err_detach_domains;
++ }
++ rknpu_dev->genpd_dev_npu0 = virt_dev;
++ virt_dev = dev_pm_domain_attach_by_name(dev, "npu1");
++ if (IS_ERR_OR_NULL(virt_dev)) {
++  ret = virt_dev ? PTR_ERR(virt_dev) : -ENODEV;
++  goto err_detach_domains;
++ }
++ rknpu_dev->genpd_dev_npu1 = virt_dev;
++ virt_dev = dev_pm_domain_attach_by_name(dev, "npu2");
++ if (IS_ERR_OR_NULL(virt_dev)) {
++  ret = virt_dev ? PTR_ERR(virt_dev) : -ENODEV;
++  goto err_detach_domains;
++ }
++ rknpu_dev->genpd_dev_npu2 = virt_dev;
++ rknpu_dev->multiple_domains = true;
+ 
+ 	ret = rknpu_power_on(rknpu_dev);
+ 	if (ret)
+-		goto err_remove_drv;
++		goto err_detach_domains;
+ 
+ #ifndef FPGA_PLATFORM
+-	rknpu_devfreq_init(rknpu_dev);
++	ret = rknpu_devfreq_init(rknpu_dev);
++ if (ret) goto err_power_off;
+ #endif
+ 
+ 	// set default power put delay to 3s
+@@ -1529,10 +1462,11 @@
+ 			rknpu_dev->config->cache_sgt_init(rknpu_dev);
+ 	}
+ 
+-	if (rknpu_dev->iommu_en)
+-		rknpu_iommu_init_domain(rknpu_dev);
+-
+-	rknpu_power_off(rknpu_dev);
++	ret = rknpu_iommu_init_domain(rknpu_dev);
++ if (ret) goto err_remove_wq;
++
++	ret = rknpu_power_off(rknpu_dev);
++ if (ret) goto err_remove_wq;
+ 	atomic_set(&rknpu_dev->power_refcount, 0);
+ 	atomic_set(&rknpu_dev->cmdline_power_refcount, 0);
+ 	atomic_set(&rknpu_dev->iommu_domain_refcount, 0);
+@@ -1546,10 +1480,16 @@
+ 	destroy_workqueue(rknpu_dev->power_off_wq);
+ 
+ err_devfreq_remove:
+-#ifndef FPGA_PLATFORM
+-	rknpu_devfreq_remove(rknpu_dev);
+-#endif
+-
++ rknpu_power_off(rknpu_dev);
++ rknpu_devfreq_remove(rknpu_dev);
++ goto err_detach_domains;
++err_power_off:
++ rknpu_power_off(rknpu_dev);
++err_detach_domains:
++ if (rknpu_dev->genpd_dev_npu2) dev_pm_domain_detach(rknpu_dev->genpd_dev_npu2, true);
++ if (rknpu_dev->genpd_dev_npu1) dev_pm_domain_detach(rknpu_dev->genpd_dev_npu1, true);
++ if (rknpu_dev->genpd_dev_npu0) dev_pm_domain_detach(rknpu_dev->genpd_dev_npu0, true);
++ if (pm_enabled) pm_runtime_disable(dev);
+ err_remove_drv:
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DRM_GEM
+ 	rknpu_drm_remove(rknpu_dev);
+@@ -1592,7 +1532,7 @@
+ 
+ 	if (rknpu_dev->iommu_en) {
+ 		rknpu_iommu_free_domains(rknpu_dev);
+-		iommu_group_put(rknpu_dev->iommu_group);
++
+ 	}
+ 
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DRM_GEM
+--- a/drivers/rknpu/rknpu_fence.c
++++ b/drivers/rknpu/rknpu_fence.c
+@@ -71,8 +71,10 @@
+ 		return fence_fd;
+ 
+ 	sync_file = sync_file_create(job->fence);
+-	if (!sync_file)
++	if (!sync_file) {
++  put_unused_fd(fence_fd);
+ 		return -ENOMEM;
++ }
+ 
+ 	fd_install(fence_fd, sync_file->file);
+ 
+--- a/drivers/rknpu/rknpu_gem.c
++++ b/drivers/rknpu/rknpu_gem.c
+@@ -420,276 +420,18 @@
+ 	kfree(rknpu_obj);
+ }
+ 
+-static int rknpu_iommu_map_with_cache_sgt(struct iommu_domain *domain,
+-					  struct rknpu_device *rknpu_dev,
+-					  struct rknpu_gem_object *rknpu_obj,
+-					  unsigned long cache_size)
+-{
+-	phys_addr_t cache_start = 0;
+-	unsigned long iova_start = rknpu_obj->iova_start;
+-	struct scatterlist *s = NULL;
+-	unsigned long length = cache_size;
+-	unsigned long size = 0;
+-	int i = 0;
+-	int ret = 0;
+-	int index = 0;
+-
+-	switch (rknpu_obj->core_mask) {
+-	case RKNPU_CORE0_MASK:
+-		index = 0;
+-		break;
+-	case RKNPU_CORE1_MASK:
+-		index = 1;
+-		break;
+-	default:
+-		break;
+-	}
+-
+-	for_each_sgtable_sg(rknpu_dev->cache_sgt[index], s, i) {
+-		cache_start = rknpu_dev->nbuf_start + s->offset;
+-		size = length < s->length ? length : s->length;
+-#if KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE
+-		ret = iommu_map(domain, iova_start, cache_start, size,
+-				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
+-#else
+-		ret = iommu_map(domain, iova_start, cache_start, size,
+-				IOMMU_READ | IOMMU_WRITE);
+-#endif
+-		if (ret) {
+-			LOG_ERROR("cache iommu_map error: %d\n", ret);
+-			return ret;
+-		}
+-		length -= size;
+-		iova_start += size;
+-
+-		if (length == 0)
+-			break;
+-	}
+-
+-	return ret;
+-}
++
+ 
+ static int rknpu_gem_alloc_buf_with_cache(struct rknpu_gem_object *rknpu_obj,
+ 					  enum rknpu_cache_type cache_type)
+ {
+-	struct drm_device *drm = rknpu_obj->base.dev;
+-	struct rknpu_device *rknpu_dev = drm->dev_private;
+-	struct iommu_domain *domain = NULL;
+-	struct rknpu_iommu_dma_cookie *cookie = NULL;
+-	struct iova_domain *iovad = NULL;
+-	struct scatterlist *s = NULL;
+-	unsigned long length = 0;
+-	unsigned long size = 0;
+-	unsigned long offset = 0;
+-	int i = 0;
+-	int ret = -EINVAL;
+-	phys_addr_t cache_start = 0;
+-	unsigned long cache_offset = 0;
+-	unsigned long cache_size = 0;
+-	bool iova_aligned =
+-		!(rknpu_obj->flags & RKNPU_MEM_IOMMU_LIMIT_IOVA_ALIGNMENT);
+-
+-	switch (cache_type) {
+-	case RKNPU_CACHE_SRAM:
+-		cache_start = rknpu_dev->sram_start;
+-		cache_offset = rknpu_obj->sram_obj->range_start *
+-			       rknpu_dev->sram_mm->chunk_size;
+-		cache_size = rknpu_obj->sram_size;
+-		break;
+-	case RKNPU_CACHE_NBUF:
+-		cache_start = rknpu_dev->nbuf_start;
+-		cache_offset = 0;
+-		cache_size = rknpu_obj->nbuf_size;
+-		break;
+-	default:
+-		LOG_ERROR("Unknown rknpu_cache_type: %d", cache_type);
+-		return -EINVAL;
+-	}
+-
+-	/* iova map to cache */
+-	domain = iommu_get_domain_for_dev(rknpu_dev->dev);
+-	if (!domain) {
+-		LOG_ERROR("failed to get iommu domain!");
+-		return -EINVAL;
+-	}
+-
+-	cookie = (void *)domain->iova_cookie;
+-	iovad = &cookie->iovad;
+-	rknpu_obj->iova_size = iova_align(iovad, cache_size + rknpu_obj->size);
+-	rknpu_obj->iova_start = rknpu_iommu_dma_alloc_iova(
+-		domain, rknpu_obj->iova_size, dma_get_mask(drm->dev), drm->dev,
+-		iova_aligned);
+-	if (!rknpu_obj->iova_start) {
+-		LOG_ERROR("iommu_dma_alloc_iova failed\n");
+-		return -ENOMEM;
+-	}
+-
+-	LOG_INFO("allocate iova start: %pad, size: %lu\n",
+-		 &rknpu_obj->iova_start, rknpu_obj->iova_size);
+-
+-	/*
+-	 * Overview cache + DDR map to IOVA
+-	 * --------
+-	 * cache_size:
+-	 *   - allocate from CACHE, this size value has been page-aligned
+-	 * size: rknpu_obj->size
+-	 *   - allocate from DDR pages, this size value has been page-aligned
+-	 * iova_size: rknpu_obj->iova_size
+-	 *   - from iova_align(cache_size + size)
+-	 *   - it may be larger than the (cache_size + size), and the larger part is not mapped
+-	 * --------
+-	 *
+-	 * |<- cache_size ->|      |<- - - - size - - - ->|
+-	 * +---------------+      +----------------------+
+-	 * |     CACHE      |      |         DDR          |
+-	 * +---------------+      +----------------------+
+-	 *         |                    |
+-	 * |       V       |            V          |
+-	 * +---------------------------------------+
+-	 * |             IOVA range                |
+-	 * +---------------------------------------+
+-	 * |<- - - - - - - iova_size - - - - - - ->|
+-	 *
+-	 */
+-	if (!rknpu_obj->cache_with_sgt)
+-#if KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE
+-		ret = iommu_map(domain, rknpu_obj->iova_start,
+-				cache_start + cache_offset, cache_size,
+-				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
+-#else
+-		ret = iommu_map(domain, rknpu_obj->iova_start,
+-				cache_start + cache_offset, cache_size,
+-				IOMMU_READ | IOMMU_WRITE);
+-#endif
+-	else
+-		ret = rknpu_iommu_map_with_cache_sgt(domain, rknpu_dev,
+-						     rknpu_obj, cache_size);
+-
+-	if (ret) {
+-		LOG_ERROR("cache iommu_map error: %d\n", ret);
+-		goto free_iova;
+-	}
+-
+-	rknpu_obj->dma_addr = rknpu_obj->iova_start;
+-
+-	if (rknpu_obj->size == 0) {
+-		LOG_INFO("allocate cache size: %lu\n", cache_size);
+-		return 0;
+-	}
+-
+-	rknpu_obj->pages = drm_gem_get_pages(&rknpu_obj->base);
+-	if (IS_ERR(rknpu_obj->pages)) {
+-		ret = PTR_ERR(rknpu_obj->pages);
+-		LOG_ERROR("failed to get pages: %d\n", ret);
+-		goto cache_unmap;
+-	}
+-
+-	rknpu_obj->num_pages = rknpu_obj->size >> PAGE_SHIFT;
+-
+-#if KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE
+-	rknpu_obj->sgt = drm_prime_pages_to_sg(drm, rknpu_obj->pages,
+-					       rknpu_obj->num_pages);
+-#else
+-	rknpu_obj->sgt =
+-		drm_prime_pages_to_sg(rknpu_obj->pages, rknpu_obj->num_pages);
+-#endif
+-	if (IS_ERR(rknpu_obj->sgt)) {
+-		ret = PTR_ERR(rknpu_obj->sgt);
+-		LOG_ERROR("failed to allocate sgt: %d\n", ret);
+-		goto put_pages;
+-	}
+-
+-	length = rknpu_obj->size;
+-	offset = rknpu_obj->iova_start + cache_size;
+-
+-	for_each_sg(rknpu_obj->sgt->sgl, s, rknpu_obj->sgt->nents, i) {
+-		size = (length < s->length) ? length : s->length;
+-
+-#if KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE
+-		ret = iommu_map(domain, offset, sg_phys(s), size,
+-				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
+-#else
+-		ret = iommu_map(domain, offset, sg_phys(s), size,
+-				IOMMU_READ | IOMMU_WRITE);
+-#endif
+-		if (ret) {
+-			LOG_ERROR("ddr iommu_map error: %d\n", ret);
+-			goto sgl_unmap;
+-		}
+-
+-		length -= size;
+-		offset += size;
+-
+-		if (length == 0)
+-			break;
+-	}
+-
+-	LOG_INFO("allocate size: %lu with cache size: %lu\n", rknpu_obj->size,
+-		 cache_size);
+-
+-	return 0;
+-
+-sgl_unmap:
+-	iommu_unmap(domain, rknpu_obj->iova_start + cache_size,
+-		    rknpu_obj->size - length);
+-	sg_free_table(rknpu_obj->sgt);
+-	kfree(rknpu_obj->sgt);
+-
+-put_pages:
+-	drm_gem_put_pages(&rknpu_obj->base, rknpu_obj->pages, false, false);
+-
+-cache_unmap:
+-	iommu_unmap(domain, rknpu_obj->iova_start, cache_size);
+-
+-free_iova:
+-	rknpu_iommu_dma_free_iova((void *)domain->iova_cookie,
+-				  rknpu_obj->iova_start, rknpu_obj->iova_size,
+-				  iova_aligned);
+-
+-	return ret;
++ return -EOPNOTSUPP;
+ }
+ 
+ static void rknpu_gem_free_buf_with_cache(struct rknpu_gem_object *rknpu_obj,
+ 					  enum rknpu_cache_type cache_type)
+ {
+-	struct drm_device *drm = rknpu_obj->base.dev;
+-	struct rknpu_device *rknpu_dev = drm->dev_private;
+-	struct iommu_domain *domain = NULL;
+-	unsigned long cache_size = 0;
+-	bool iova_aligned =
+-		!(rknpu_obj->flags & RKNPU_MEM_IOMMU_LIMIT_IOVA_ALIGNMENT);
+-
+-	switch (cache_type) {
+-	case RKNPU_CACHE_SRAM:
+-		cache_size = rknpu_obj->sram_size;
+-		break;
+-	case RKNPU_CACHE_NBUF:
+-		cache_size = rknpu_obj->nbuf_size;
+-		break;
+-	default:
+-		LOG_ERROR("Unknown rknpu_cache_type: %d", cache_type);
+-		return;
+-	}
+-
+-	domain = iommu_get_domain_for_dev(rknpu_dev->dev);
+-	if (domain) {
+-		iommu_unmap(domain, rknpu_obj->iova_start, cache_size);
+-		if (rknpu_obj->size > 0)
+-			iommu_unmap(domain, rknpu_obj->iova_start + cache_size,
+-				    rknpu_obj->size);
+-		rknpu_iommu_dma_free_iova((void *)domain->iova_cookie,
+-					  rknpu_obj->iova_start,
+-					  rknpu_obj->iova_size, iova_aligned);
+-	}
+-
+-	if (rknpu_obj->pages)
+-		drm_gem_put_pages(&rknpu_obj->base, rknpu_obj->pages, true,
+-				  true);
+-
+-	if (rknpu_obj->sgt != NULL) {
+-		sg_free_table(rknpu_obj->sgt);
+-		kfree(rknpu_obj->sgt);
+-	}
++ WARN_ON(rknpu_obj->sram_size || rknpu_obj->nbuf_size);
+ }
+ 
+ struct rknpu_gem_object *
+@@ -1442,6 +1184,28 @@
+ 	int npages = 0;
+ 	int ret = -EINVAL;
+ 
++	/* The NPU consumes one linear IOVA base. DMA mapping may merge
++  * physically separate pages; validate every mapped DMA segment rather
++  * than assuming nents==1 proves physical contiguity. */
++ {
++  struct scatterlist *sg;
++  dma_addr_t next = 0;
++  u64 bytes = 0;
++  int i;
++  if (!sgt->nents)
++   return ERR_PTR(-EINVAL);
++  for_each_sgtable_dma_sg(sgt, sg, i) {
++   if (!sg_dma_len(sg) || (i && sg_dma_address(sg) != next))
++    return ERR_PTR(-EINVAL);
++   next = sg_dma_address(sg) + sg_dma_len(sg);
++   if (next < sg_dma_address(sg))
++    return ERR_PTR(-EOVERFLOW);
++   bytes += sg_dma_len(sg);
++  }
++  if (bytes < attach->dmabuf->size)
++   return ERR_PTR(-EINVAL);
++ }
++
+ 	rknpu_obj = rknpu_gem_init(dev, attach->dmabuf->size);
+ 	if (IS_ERR(rknpu_obj)) {
+ 		ret = PTR_ERR(rknpu_obj);
+@@ -1451,6 +1215,7 @@
+ 	rknpu_obj->dma_addr = sg_dma_address(sgt->sgl);
+ 
+ 	npages = rknpu_obj->size >> PAGE_SHIFT;
++ rknpu_obj->num_pages = npages;
+ 	rknpu_obj->pages = rknpu_gem_alloc_page(npages);
+ 	if (!rknpu_obj->pages) {
+ 		ret = -ENOMEM;
+@@ -1468,8 +1233,8 @@
+ 
+ 	rknpu_obj->sgt = sgt;
+ 
+-	if (sgt->nents == 1) {
+-		/* always physically continuous memory if sgt->nents is 1. */
++	if (sgt->orig_nents == 1) {
++		/* One original CPU SG entry is physically contiguous. */
+ 		rknpu_obj->flags |= RKNPU_MEM_CONTIGUOUS;
+ 	} else {
+ 		/*
+@@ -1547,228 +1312,63 @@
+ 	return rknpu_gem_mmap_obj(obj, vma);
+ }
+ 
+-static int rknpu_cache_sync_with_sg(struct rknpu_device *rknpu_dev,
+-				    struct rknpu_gem_object *rknpu_obj,
+-				    unsigned long *length,
+-				    unsigned long *offset, uint32_t dir)
+-{
+-	struct scatterlist *s = NULL;
+-	int i = 0;
+-	int index = 0;
+-	void __iomem *cache_start = 0;
+-	unsigned long cache_length = 0;
+-
+-	switch (rknpu_obj->core_mask) {
+-	case RKNPU_CORE0_MASK:
+-		index = 0;
+-		break;
+-	case RKNPU_CORE1_MASK:
+-		index = 1;
+-		break;
+-	default:
+-		break;
+-	}
+-
+-	for_each_sgtable_sg(rknpu_dev->cache_sgt[index], s, i) {
+-		cache_start = rknpu_dev->nbuf_base_io + s->offset;
+-		cache_length = (*offset + *length) <= s->length ?
+-				       *length :
+-				       s->length - *offset;
+-		if (dir & RKNPU_MEM_SYNC_TO_DEVICE) {
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-			__dma_map_area(cache_start, cache_length,
+-				       DMA_TO_DEVICE);
+-#else
+-			dcache_clean_poc((unsigned long)cache_start,
+-					 (unsigned long)cache_start +
+-						 cache_length);
+-#endif
+-		}
+-
+-		if (dir & RKNPU_MEM_SYNC_FROM_DEVICE) {
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-			__dma_unmap_area(cache_start, cache_length,
+-					 DMA_FROM_DEVICE);
+-#else
+-			dcache_inval_poc((unsigned long)cache_start,
+-					 (unsigned long)cache_start +
+-						 cache_length);
+-#endif
+-		}
+-
+-		*length = (*offset + *length) <= s->length ?
+-				  0 :
+-				  *length - cache_length;
+-		*offset = 0;
+-
+-		if (*length == 0)
+-			break;
+-	}
+-
+-	return 0;
+-}
+-
+-static int rknpu_cache_sync(struct rknpu_gem_object *rknpu_obj,
+-			    unsigned long *length, unsigned long *offset,
+-			    enum rknpu_cache_type cache_type, uint32_t dir)
+-{
+-	struct drm_gem_object *obj = &rknpu_obj->base;
+-	struct rknpu_device *rknpu_dev = obj->dev->dev_private;
+-	void __iomem *cache_base_io = NULL;
+-	unsigned long cache_offset = 0;
+-	unsigned long cache_size = 0;
+-	void __iomem *cache_start = 0;
+-	unsigned long cache_length = 0;
+-
+-	switch (cache_type) {
+-	case RKNPU_CACHE_SRAM:
+-		cache_base_io = rknpu_dev->sram_base_io;
+-		cache_offset = rknpu_obj->sram_obj->range_start *
+-			       rknpu_dev->sram_mm->chunk_size;
+-		cache_size = rknpu_obj->sram_size;
+-		break;
+-	case RKNPU_CACHE_NBUF:
+-		cache_base_io = rknpu_dev->nbuf_base_io;
+-		cache_offset = 0;
+-		cache_size = rknpu_obj->nbuf_size;
+-		break;
+-	default:
+-		LOG_ERROR("Unknown rknpu_cache_type: %d", cache_type);
+-		return -EINVAL;
+-	}
+-
+-	if (*offset >= cache_size) {
+-		*offset -= cache_size;
+-		return 0;
+-	}
+-
+-	if (!rknpu_obj->cache_with_sgt) {
+-		cache_start = cache_base_io + cache_offset;
+-		cache_length = (*offset + *length) <= cache_size ?
+-				       *length :
+-				       cache_size - *offset;
+-		if (dir & RKNPU_MEM_SYNC_TO_DEVICE) {
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-			__dma_map_area(cache_start, cache_length,
+-				       DMA_TO_DEVICE);
+-#else
+-			dcache_clean_poc((unsigned long)cache_start,
+-					 (unsigned long)cache_start +
+-						 cache_length);
+-#endif
+-		}
+-
+-		if (dir & RKNPU_MEM_SYNC_FROM_DEVICE) {
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-			__dma_unmap_area(cache_start, cache_length,
+-					 DMA_FROM_DEVICE);
+-#else
+-			dcache_inval_poc((unsigned long)cache_start,
+-					 (unsigned long)cache_start +
+-						 cache_length);
+-#endif
+-		}
+-
+-		*length = (*offset + *length) <= cache_size ?
+-				  0 :
+-				  *length - cache_length;
+-		*offset = 0;
+-	} else {
+-		rknpu_cache_sync_with_sg(rknpu_dev, rknpu_obj, length, offset,
+-					 dir);
+-	}
+-
+-	return 0;
++struct rknpu_gem_object *rknpu_gem_lookup_cookie(struct drm_file *file, u64 cookie)
++{
++ struct drm_gem_object *obj;
++ struct rknpu_gem_object *found = NULL;
++ int id;
++ if (!file || !cookie)
++  return NULL;
++ spin_lock(&file->table_lock);
++ idr_for_each_entry(&file->object_idr, obj, id) {
++  if ((u64)(uintptr_t)to_rknpu_obj(obj) == cookie) {
++   drm_gem_object_get(obj);
++   found = to_rknpu_obj(obj);
++   break;
++  }
++ }
++ spin_unlock(&file->table_lock);
++ return found;
+ }
+ 
+ int rknpu_gem_sync_ioctl(struct drm_device *dev, void *data,
+-			 struct drm_file *file_priv)
+-{
+-	struct rknpu_gem_object *rknpu_obj = NULL;
+-	struct rknpu_device *rknpu_dev = dev->dev_private;
+-	struct rknpu_mem_sync *args = data;
+-	struct scatterlist *sg;
+-	dma_addr_t sg_phys_addr;
+-	unsigned long length, offset = 0;
+-	unsigned long sg_offset, sg_left, size = 0;
+-	unsigned long len = 0;
+-	int i;
+-
+-	rknpu_obj = (struct rknpu_gem_object *)(uintptr_t)args->obj_addr;
+-	if (!rknpu_obj)
+-		return -EINVAL;
+-
+-	if (!(rknpu_obj->flags & RKNPU_MEM_CACHEABLE))
+-		return -EINVAL;
+-
+-	if (rknpu_iommu_domain_get_and_switch(rknpu_dev,
+-					      rknpu_obj->iommu_domain_id)) {
+-		LOG_DEV_ERROR(rknpu_dev->dev, "%s error\n", __func__);
+-		return -EINVAL;
+-	}
+-
+-	if (!(rknpu_obj->flags & RKNPU_MEM_NON_CONTIGUOUS)) {
+-		if (args->flags & RKNPU_MEM_SYNC_TO_DEVICE) {
+-			dma_sync_single_range_for_device(
+-				dev->dev, rknpu_obj->dma_addr, args->offset,
+-				args->size, DMA_TO_DEVICE);
+-		}
+-		if (args->flags & RKNPU_MEM_SYNC_FROM_DEVICE) {
+-			dma_sync_single_range_for_cpu(dev->dev,
+-						      rknpu_obj->dma_addr,
+-						      args->offset, args->size,
+-						      DMA_FROM_DEVICE);
+-		}
+-	} else {
+-		WARN_ON(!rknpu_dev->fake_dev);
+-
+-		length = args->size;
+-		offset = args->offset;
+-
+-		if (IS_ENABLED(CONFIG_NO_GKI) &&
+-		    IS_ENABLED(CONFIG_ROCKCHIP_RKNPU_SRAM) &&
+-		    rknpu_obj->sram_size > 0) {
+-			rknpu_cache_sync(rknpu_obj, &length, &offset,
+-					 RKNPU_CACHE_SRAM, args->flags);
+-		} else if (IS_ENABLED(CONFIG_NO_GKI) &&
+-			   rknpu_obj->nbuf_size > 0) {
+-			rknpu_cache_sync(rknpu_obj, &length, &offset,
+-					 RKNPU_CACHE_NBUF, args->flags);
+-		}
+-
+-		for_each_sg(rknpu_obj->sgt->sgl, sg, rknpu_obj->sgt->nents, i) {
+-			if (length == 0)
+-				break;
+-
+-			len += sg->length;
+-			if (len <= offset)
+-				continue;
+-
+-			sg_phys_addr = sg_phys(sg);
+-
+-			sg_left = len - offset;
+-			sg_offset = sg->length - sg_left;
+-
+-			size = (length < sg_left) ? length : sg_left;
+-
+-			if (args->flags & RKNPU_MEM_SYNC_TO_DEVICE) {
+-				dma_sync_single_range_for_device(
+-					rknpu_dev->fake_dev, sg_phys_addr,
+-					sg_offset, size, DMA_TO_DEVICE);
+-			}
+-
+-			if (args->flags & RKNPU_MEM_SYNC_FROM_DEVICE) {
+-				dma_sync_single_range_for_cpu(
+-					rknpu_dev->fake_dev, sg_phys_addr,
+-					sg_offset, size, DMA_FROM_DEVICE);
+-			}
+-
+-			offset += size;
+-			length -= size;
+-		}
+-	}
+-
+-	rknpu_iommu_domain_put(rknpu_dev);
+-
+-	return 0;
+-}
++                         struct drm_file *file_priv)
++{
++ struct rknpu_device *d = dev->dev_private;
++ struct rknpu_mem_sync *args = data;
++ struct rknpu_gem_object *obj = rknpu_gem_lookup_cookie(file_priv, args->obj_addr);
++ int ret = -EINVAL;
++ if (!obj)
++  return -ENOENT;
++ if (!(obj->flags & RKNPU_MEM_CACHEABLE) || !args->flags ||
++     (args->flags & ~(RKNPU_MEM_SYNC_TO_DEVICE | RKNPU_MEM_SYNC_FROM_DEVICE)) ||
++     args->offset > obj->size || args->size > obj->size - args->offset)
++  goto put;
++ ret = rknpu_iommu_domain_get_and_switch(d, obj->iommu_domain_id);
++ if (ret)
++  goto put;
++ if ((obj->flags & RKNPU_MEM_NON_CONTIGUOUS) || obj->base.import_attach) {
++  if (!obj->sgt) {
++   ret = -ENODEV;
++   goto put_domain;
++  }
++  /* A merged DMA segment can cover non-contiguous physical pages. Sync
++   * through the native SG API, using the original CPU-entry count. The
++   * requested range is checked; cache ownership covers the whole buffer. */
++  if (args->flags & RKNPU_MEM_SYNC_TO_DEVICE)
++   dma_sync_sg_for_device(dev->dev, obj->sgt->sgl, obj->sgt->orig_nents, DMA_BIDIRECTIONAL);
++  if (args->flags & RKNPU_MEM_SYNC_FROM_DEVICE)
++   dma_sync_sg_for_cpu(dev->dev, obj->sgt->sgl, obj->sgt->orig_nents, DMA_BIDIRECTIONAL);
++ } else {
++  if (args->flags & RKNPU_MEM_SYNC_TO_DEVICE)
++   dma_sync_single_range_for_device(dev->dev, obj->dma_addr, args->offset, args->size, DMA_BIDIRECTIONAL);
++  if (args->flags & RKNPU_MEM_SYNC_FROM_DEVICE)
++   dma_sync_single_range_for_cpu(dev->dev, obj->dma_addr, args->offset, args->size, DMA_BIDIRECTIONAL);
++ }
++ ret = 0;
++put_domain:
++ rknpu_iommu_domain_put(d);
++put:
++ rknpu_gem_object_put(&obj->base);
++ return ret;
++}
+--- a/drivers/rknpu/rknpu_iommu.c
++++ b/drivers/rknpu/rknpu_iommu.c
+@@ -1,628 +1,83 @@
+ // SPDX-License-Identifier: GPL-2.0
+-/*
+- * Copyright (C) Rockchip Electronics Co., Ltd.
+- * Author: Felix Zeng <felix.zeng@rock-chips.com>
++/* Native Linux DMA-domain port. No private iommu_group/iova_cookie layouts.
++ * This profile owns the real default DMA domain (id 0); extra private domains
++ * are rejected explicitly. All mappings and cache synchronization are real.
+  */
+-
+-#include <linux/dma-map-ops.h>
+-#include <linux/delay.h>
+-#include <linux/jiffies.h>
++#include <linux/dma-mapping.h>
+ #include <linux/scatterlist.h>
+-
+ #include "rknpu_iommu.h"
+ 
+-#define RKNPU_SWITCH_DOMAIN_WAIT_TIME_MS 6000
+-
+-#if KERNEL_VERSION(6, 5, 0) <= LINUX_VERSION_CODE
+-#define sg_is_dma_bus_address(sg) sg_dma_is_bus_address(sg)
+-#endif
+-
+-dma_addr_t rknpu_iommu_dma_alloc_iova(struct iommu_domain *domain, size_t size,
+-				      u64 dma_limit, struct device *dev,
+-				      bool size_aligned)
++int rknpu_iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
++                         int nents, enum dma_data_direction dir,
++                         bool iova_aligned)
+ {
+-	struct rknpu_iommu_dma_cookie *cookie = (void *)domain->iova_cookie;
+-	struct iova_domain *iovad = &cookie->iovad;
+-	unsigned long shift, iova_len, iova = 0;
+-	unsigned long limit_pfn;
+-	struct iova *new_iova = NULL;
+-	bool alloc_fast = size_aligned;
+-
+-	shift = iova_shift(iovad);
+-	iova_len = size >> shift;
+-
+-#if KERNEL_VERSION(6, 1, 0) > LINUX_VERSION_CODE
+-	/*
+-	 * Freeing non-power-of-two-sized allocations back into the IOVA caches
+-	 * will come back to bite us badly, so we have to waste a bit of space
+-	 * rounding up anything cacheable to make sure that can't happen. The
+-	 * order of the unadjusted size will still match upon freeing.
+-	 */
+-	if (iova_len < (1 << (IOVA_RANGE_CACHE_MAX_SIZE - 1)))
+-		iova_len = roundup_pow_of_two(iova_len);
+-#endif
+-
+-#if (KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE)
+-	dma_limit = min_not_zero(dma_limit, dev->bus_dma_limit);
+-#else
+-	if (dev->bus_dma_mask)
+-		dma_limit &= dev->bus_dma_mask;
+-#endif
+-
+-	if (domain->geometry.force_aperture)
+-		dma_limit =
+-			min_t(u64, dma_limit, domain->geometry.aperture_end);
+-
+-#if (KERNEL_VERSION(5, 4, 0) <= LINUX_VERSION_CODE)
+-	limit_pfn = dma_limit >> shift;
+-#else
+-	limit_pfn = min_t(dma_addr_t, dma_limit >> shift, iovad->end_pfn);
+-#endif
+-
+-	if (alloc_fast) {
+-		iova = alloc_iova_fast(iovad, iova_len, limit_pfn, true);
+-	} else {
+-		new_iova = alloc_iova(iovad, iova_len, limit_pfn, size_aligned);
+-		if (!new_iova)
+-			return 0;
+-		iova = new_iova->pfn_lo;
+-	}
+-
+-	return (dma_addr_t)iova << shift;
+-}
+-
+-void rknpu_iommu_dma_free_iova(struct rknpu_iommu_dma_cookie *cookie,
+-			       dma_addr_t iova, size_t size, bool size_aligned)
+-{
+-	struct iova_domain *iovad = &cookie->iovad;
+-	bool alloc_fast = size_aligned;
+-
+-	if (alloc_fast)
+-		free_iova_fast(iovad, iova_pfn(iovad, iova),
+-			       size >> iova_shift(iovad));
+-	else
+-		free_iova(iovad, iova_pfn(iovad, iova));
+-}
+-
+-static int rknpu_dma_info_to_prot(enum dma_data_direction dir, bool coherent)
+-{
+-	int prot = coherent ? IOMMU_CACHE : 0;
+-
+-	switch (dir) {
+-	case DMA_BIDIRECTIONAL:
+-		return prot | IOMMU_READ | IOMMU_WRITE;
+-	case DMA_TO_DEVICE:
+-		return prot | IOMMU_READ;
+-	case DMA_FROM_DEVICE:
+-		return prot | IOMMU_WRITE;
+-	default:
+-		return 0;
+-	}
+-}
+-
+-/*
+- * Prepare a successfully-mapped scatterlist to give back to the caller.
+- *
+- * At this point the segments are already laid out by iommu_dma_map_sg() to
+- * avoid individually crossing any boundaries, so we merely need to check a
+- * segment's start address to avoid concatenating across one.
+- */
+-static int __finalise_sg(struct device *dev, struct scatterlist *sg, int nents,
+-			 dma_addr_t dma_addr)
+-{
+-	struct scatterlist *s, *cur = sg;
+-	unsigned long seg_mask = dma_get_seg_boundary(dev);
+-	unsigned int cur_len = 0, max_len = dma_get_max_seg_size(dev);
+-	int i, count = 0;
+-
+-	for_each_sg(sg, s, nents, i) {
+-		/* Restore this segment's original unaligned fields first */
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-		dma_addr_t s_dma_addr = sg_dma_address(s);
+-#endif
+-		unsigned int s_iova_off = sg_dma_address(s);
+-		unsigned int s_length = sg_dma_len(s);
+-		unsigned int s_iova_len = s->length;
+-
+-		sg_dma_address(s) = DMA_MAPPING_ERROR;
+-		sg_dma_len(s) = 0;
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-		if (sg_is_dma_bus_address(s)) {
+-			if (i > 0)
+-				cur = sg_next(cur);
+-
+-			sg_dma_unmark_bus_address(s);
+-			sg_dma_address(cur) = s_dma_addr;
+-			sg_dma_len(cur) = s_length;
+-			sg_dma_mark_bus_address(cur);
+-			count++;
+-			cur_len = 0;
+-			continue;
+-		}
+-#endif
+-
+-		s->offset += s_iova_off;
+-		s->length = s_length;
+-
+-		/*
+-		 * Now fill in the real DMA data. If...
+-		 * - there is a valid output segment to append to
+-		 * - and this segment starts on an IOVA page boundary
+-		 * - but doesn't fall at a segment boundary
+-		 * - and wouldn't make the resulting output segment too long
+-		 */
+-		if (cur_len && !s_iova_off && (dma_addr & seg_mask) &&
+-		    (max_len - cur_len >= s_length)) {
+-			/* ...then concatenate it with the previous one */
+-			cur_len += s_length;
+-		} else {
+-			/* Otherwise start the next output segment */
+-			if (i > 0)
+-				cur = sg_next(cur);
+-			cur_len = s_length;
+-			count++;
+-
+-			sg_dma_address(cur) = dma_addr + s_iova_off;
+-		}
+-
+-		sg_dma_len(cur) = cur_len;
+-		dma_addr += s_iova_len;
+-
+-		if (s_length + s_iova_off < s_iova_len)
+-			cur_len = 0;
+-	}
+-	return count;
+-}
+-
+-/*
+- * If mapping failed, then just restore the original list,
+- * but making sure the DMA fields are invalidated.
+- */
+-static void __invalidate_sg(struct scatterlist *sg, int nents)
+-{
+-	struct scatterlist *s;
+-	int i;
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	for_each_sg(sg, s, nents, i) {
+-		if (sg_is_dma_bus_address(s)) {
+-			sg_dma_unmark_bus_address(s);
+-		} else {
+-			if (sg_dma_address(s) != DMA_MAPPING_ERROR)
+-				s->offset += sg_dma_address(s);
+-			if (sg_dma_len(s))
+-				s->length = sg_dma_len(s);
+-		}
+-		sg_dma_address(s) = DMA_MAPPING_ERROR;
+-		sg_dma_len(s) = 0;
+-	}
+-#else
+-	for_each_sg(sg, s, nents, i) {
+-		if (sg_dma_address(s) != DMA_MAPPING_ERROR)
+-			s->offset += sg_dma_address(s);
+-		if (sg_dma_len(s))
+-			s->length = sg_dma_len(s);
+-		sg_dma_address(s) = DMA_MAPPING_ERROR;
+-		sg_dma_len(s) = 0;
+-	}
+-#endif
+-}
+-
+-int rknpu_iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
+-			   int nents, enum dma_data_direction dir,
+-			   bool iova_aligned)
+-{
+-	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
+-	struct rknpu_iommu_dma_cookie *cookie = (void *)domain->iova_cookie;
+-	struct iova_domain *iovad = &cookie->iovad;
+-	struct scatterlist *s = NULL, *prev = NULL;
+-	int prot = rknpu_dma_info_to_prot(dir, dev_is_dma_coherent(dev));
+-	dma_addr_t iova;
+-	unsigned long iova_len = 0;
+-	unsigned long mask = dma_get_seg_boundary(dev);
+-	ssize_t ret = -EINVAL;
+-	int i = 0;
+-
+-	if (iova_aligned)
+-		return dma_map_sg(dev, sg, nents, dir);
+-
+-	/*
+-	 * Work out how much IOVA space we need, and align the segments to
+-	 * IOVA granules for the IOMMU driver to handle. With some clever
+-	 * trickery we can modify the list in-place, but reversibly, by
+-	 * stashing the unaligned parts in the as-yet-unused DMA fields.
+-	 */
+-	for_each_sg(sg, s, nents, i) {
+-		size_t s_iova_off = iova_offset(iovad, s->offset);
+-		size_t s_length = s->length;
+-		size_t pad_len = (mask - iova_len + 1) & mask;
+-
+-		sg_dma_address(s) = s_iova_off;
+-		sg_dma_len(s) = s_length;
+-		s->offset -= s_iova_off;
+-		s_length = iova_align(iovad, s_length + s_iova_off);
+-		s->length = s_length;
+-
+-		/*
+-		 * Due to the alignment of our single IOVA allocation, we can
+-		 * depend on these assumptions about the segment boundary mask:
+-		 * - If mask size >= IOVA size, then the IOVA range cannot
+-		 *   possibly fall across a boundary, so we don't care.
+-		 * - If mask size < IOVA size, then the IOVA range must start
+-		 *   exactly on a boundary, therefore we can lay things out
+-		 *   based purely on segment lengths without needing to know
+-		 *   the actual addresses beforehand.
+-		 * - The mask must be a power of 2, so pad_len == 0 if
+-		 *   iova_len == 0, thus we cannot dereference prev the first
+-		 *   time through here (i.e. before it has a meaningful value).
+-		 */
+-		if (pad_len && pad_len < s_length - 1) {
+-			prev->length += pad_len;
+-			iova_len += pad_len;
+-		}
+-
+-		iova_len += s_length;
+-		prev = s;
+-	}
+-
+-	if (!iova_len) {
+-		ret = __finalise_sg(dev, sg, nents, 0);
+-		goto out;
+-	}
+-
+-	iova = rknpu_iommu_dma_alloc_iova(domain, iova_len, dma_get_mask(dev),
+-					  dev, iova_aligned);
+-	if (!iova) {
+-		ret = -ENOMEM;
+-		LOG_ERROR("failed to allocate IOVA: %zd\n", ret);
+-		goto out_restore_sg;
+-	}
+-
+-#if KERNEL_VERSION(6, 3, 0) <= LINUX_VERSION_CODE
+-	ret = iommu_map_sg(domain, iova, sg, nents, prot, GFP_KERNEL);
+-#else
+-	ret = iommu_map_sg(domain, iova, sg, nents, prot);
+-#endif
+-	if (ret < 0 || ret < iova_len) {
+-		LOG_ERROR("failed to map SG: %zd\n", ret);
+-		goto out_free_iova;
+-	}
+-
+-	return __finalise_sg(dev, sg, nents, iova);
+-
+-out_free_iova:
+-	rknpu_iommu_dma_free_iova(cookie, iova, iova_len, iova_aligned);
+-out_restore_sg:
+-	__invalidate_sg(sg, nents);
+-out:
+-
+-	if (ret < 0)
+-		ret = 0;
+-
+-	return ret;
++ struct scatterlist *s;
++ dma_addr_t next = 0;
++ int mapped, i;
++ /* Alignment is chosen by the native DMA allocator; the optional BSP
++  * limit-alignment hint cannot weaken the DMA API's alignment guarantees. */
++ mapped = dma_map_sg(dev, sg, nents, dir);
++ if (!mapped)
++  return 0;
++ for_each_sg(sg, s, mapped, i) {
++  if (i && sg_dma_address(s) != next) {
++   dev_err(dev, "NPU DMA mapping is not contiguous in IOVA\n");
++   dma_unmap_sg(dev, sg, nents, dir);
++   return 0;
++  }
++  next = sg_dma_address(s) + sg_dma_len(s);
++ }
++ return mapped;
+ }
+ 
+ void rknpu_iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg,
+-			      int nents, enum dma_data_direction dir,
+-			      bool iova_aligned)
++                            int nents, enum dma_data_direction dir,
++                            bool iova_aligned)
+ {
+-	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
+-	struct rknpu_iommu_dma_cookie *cookie = (void *)domain->iova_cookie;
+-	struct iova_domain *iovad = &cookie->iovad;
+-	size_t iova_off = 0;
+-	dma_addr_t end = 0, start = 0;
+-	struct scatterlist *tmp = NULL;
+-	dma_addr_t dma_addr = 0;
+-	size_t size = 0;
+-	int i = 0;
+-
+-	if (iova_aligned)
+-		return dma_unmap_sg(dev, sg, nents, dir);
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-	/*
+-	 * The scatterlist segments are mapped into a single
+-	 * contiguous IOVA allocation, the start and end points
+-	 * just have to be determined.
+-	 */
+-	for_each_sg(sg, tmp, nents, i) {
+-		if (sg_is_dma_bus_address(tmp)) {
+-			sg_dma_unmark_bus_address(tmp);
+-			continue;
+-		}
+-
+-		if (sg_dma_len(tmp) == 0)
+-			break;
+-
+-		start = sg_dma_address(tmp);
+-		break;
+-	}
+-
+-	nents -= i;
+-	for_each_sg(tmp, tmp, nents, i) {
+-		if (sg_is_dma_bus_address(tmp)) {
+-			sg_dma_unmark_bus_address(tmp);
+-			continue;
+-		}
+-
+-		if (sg_dma_len(tmp) == 0)
+-			break;
+-
+-		end = sg_dma_address(tmp) + sg_dma_len(tmp);
+-	}
+-#else
+-	start = sg_dma_address(sg);
+-	for_each_sg(sg_next(sg), tmp, nents - 1, i) {
+-		if (sg_dma_len(tmp) == 0)
+-			break;
+-		sg = tmp;
+-	}
+-	end = sg_dma_address(sg) + sg_dma_len(sg);
+-#endif
+-
+-	dma_addr = start;
+-	size = end - start;
+-	iova_off = iova_offset(iovad, start);
+-
+-	if (end) {
+-		dma_addr -= iova_off;
+-		size = iova_align(iovad, size + iova_off);
+-		iommu_unmap(domain, dma_addr, size);
+-		rknpu_iommu_dma_free_iova(cookie, dma_addr, size, iova_aligned);
+-	}
++ dma_unmap_sg(dev, sg, nents, dir);
+ }
+ 
+-#if defined(CONFIG_IOMMU_API) && defined(CONFIG_NO_GKI) && !defined(CONFIG_ARM)
+-
+-#if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+-struct iommu_group {
+-	struct kobject kobj;
+-	struct kobject *devices_kobj;
+-	struct list_head devices;
+-#ifdef __ANDROID_COMMON_KERNEL__
+-	struct xarray pasid_array;
+-#endif
+-	struct mutex mutex;
+-	void *iommu_data;
+-	void (*iommu_data_release)(void *iommu_data);
+-	char *name;
+-	int id;
+-	struct iommu_domain *default_domain;
+-	struct iommu_domain *blocking_domain;
+-	struct iommu_domain *domain;
+-	struct list_head entry;
+-	unsigned int owner_cnt;
+-	void *owner;
+-};
+-#else
+-struct iommu_group {
+-	struct kobject kobj;
+-	struct kobject *devices_kobj;
+-	struct list_head devices;
+-	struct mutex mutex;
+-	struct blocking_notifier_head notifier;
+-	void *iommu_data;
+-	void (*iommu_data_release)(void *iommu_data);
+-	char *name;
+-	int id;
+-	struct iommu_domain *default_domain;
+-	struct iommu_domain *domain;
+-	struct list_head entry;
+-};
+-#endif
+-
+-int rknpu_iommu_init_domain(struct rknpu_device *rknpu_dev)
++int rknpu_iommu_init_domain(struct rknpu_device *d)
+ {
+-	// init domain 0
+-	if (!rknpu_dev->iommu_domains[0]) {
+-		rknpu_dev->iommu_domain_id = 0;
+-		rknpu_dev->iommu_domains[rknpu_dev->iommu_domain_id] =
+-			iommu_get_domain_for_dev(rknpu_dev->dev);
+-		rknpu_dev->iommu_domain_num = 1;
+-	}
+-	return 0;
++ struct iommu_domain *domain = iommu_get_domain_for_dev(d->dev);
++ if (!domain || !(domain->type & __IOMMU_DOMAIN_DMA_API))
++  return -ENODEV;
++ d->iommu_domains[0] = domain;
++ d->iommu_domain_id = 0;
++ d->iommu_domain_num = 1;
++ return 0;
+ }
+ 
+-int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id)
++int rknpu_iommu_switch_domain(struct rknpu_device *d, int domain_id)
+ {
+-	struct iommu_domain *src_domain = NULL;
+-	struct iommu_domain *dst_domain = NULL;
+-	const struct bus_type *bus = NULL;
+-	int src_domain_id = 0;
+-	int ret = -EINVAL;
+-
+-	if (!rknpu_dev->iommu_en)
+-		return -EINVAL;
+-
+-	if (domain_id < 0 || domain_id > (RKNPU_MAX_IOMMU_DOMAIN_NUM - 1)) {
+-		LOG_DEV_ERROR(
+-			rknpu_dev->dev,
+-			"invalid iommu domain id: %d, reuse domain id: %d\n",
+-			domain_id, rknpu_dev->iommu_domain_id);
+-		return -EINVAL;
+-	}
+-
+-	bus = rknpu_dev->dev->bus;
+-	if (!bus)
+-		return -EFAULT;
+-
+-	src_domain_id = rknpu_dev->iommu_domain_id;
+-	if (domain_id == src_domain_id) {
+-		return 0;
+-	}
+-
+-	src_domain = iommu_get_domain_for_dev(rknpu_dev->dev);
+-	if (src_domain != rknpu_dev->iommu_domains[src_domain_id]) {
+-		LOG_DEV_ERROR(
+-			rknpu_dev->dev,
+-			"mismatch domain get from iommu_get_domain_for_dev\n");
+-		return -EINVAL;
+-	}
+-
+-	dst_domain = rknpu_dev->iommu_domains[domain_id];
+-	if (dst_domain != NULL) {
+-		iommu_detach_device(src_domain, rknpu_dev->dev);
+-		ret = iommu_attach_device(dst_domain, rknpu_dev->dev);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				rknpu_dev->dev,
+-				"failed to attach dst iommu domain, id: %d, ret: %d\n",
+-				domain_id, ret);
+-			if (iommu_attach_device(src_domain, rknpu_dev->dev)) {
+-				LOG_DEV_ERROR(
+-					rknpu_dev->dev,
+-					"failed to reattach src iommu domain, id: %d\n",
+-					src_domain_id);
+-			}
+-			return ret;
+-		}
+-		rknpu_dev->iommu_domain_id = domain_id;
+-	} else {
+-		dst_domain = iommu_domain_alloc(bus);
+-		if (!dst_domain) {
+-			LOG_DEV_ERROR(rknpu_dev->dev,
+-				      "failed to allocate iommu domain\n");
+-			return -EIO;
+-		}
+-		// init domain iova_cookie
+-		iommu_get_dma_cookie(dst_domain);
+-
+-		iommu_detach_device(src_domain, rknpu_dev->dev);
+-		ret = iommu_attach_device(dst_domain, rknpu_dev->dev);
+-		if (ret) {
+-			LOG_DEV_ERROR(
+-				rknpu_dev->dev,
+-				"failed to attach iommu domain, id: %d, ret: %d\n",
+-				domain_id, ret);
+-			iommu_domain_free(dst_domain);
+-			return ret;
+-		}
+-
+-		// set domain type to dma domain
+-		dst_domain->type |= __IOMMU_DOMAIN_DMA_API;
+-		// iommu dma init domain
+-#if KERNEL_VERSION(6, 10, 0) > LINUX_VERSION_CODE
+-		iommu_setup_dma_ops(rknpu_dev->dev, 0, 1ULL << 32);
+-#endif
+-
+-		rknpu_dev->iommu_domain_id = domain_id;
+-		rknpu_dev->iommu_domains[domain_id] = dst_domain;
+-		rknpu_dev->iommu_domain_num++;
+-	}
+-
+-	// reset default iommu domain
+-	rknpu_dev->iommu_group->default_domain = dst_domain;
+-
+-	LOG_INFO("switch iommu domain from %d to %d\n", src_domain_id,
+-		 domain_id);
+-
+-	return ret;
++ if (domain_id != 0)
++  return -EOPNOTSUPP;
++ if (!d->iommu_en || !d->iommu_domains[0] ||
++     iommu_get_domain_for_dev(d->dev) != d->iommu_domains[0])
++  return -ENODEV;
++ return 0;
+ }
+ 
+-int rknpu_iommu_domain_get_and_switch(struct rknpu_device *rknpu_dev,
+-				      int domain_id)
++int rknpu_iommu_domain_get_and_switch(struct rknpu_device *d, int domain_id)
+ {
+-	unsigned long timeout_jiffies =
+-		msecs_to_jiffies(RKNPU_SWITCH_DOMAIN_WAIT_TIME_MS);
+-	unsigned long start = jiffies;
+-	int ret = -EINVAL;
+-
+-	while (true) {
+-		mutex_lock(&rknpu_dev->domain_lock);
+-
+-		if (domain_id == rknpu_dev->iommu_domain_id) {
+-			atomic_inc(&rknpu_dev->iommu_domain_refcount);
+-			mutex_unlock(&rknpu_dev->domain_lock);
+-			break;
+-		}
+-
+-		if (atomic_read(&rknpu_dev->iommu_domain_refcount) == 0) {
+-			ret = rknpu_iommu_switch_domain(rknpu_dev, domain_id);
+-			if (ret) {
+-				LOG_DEV_ERROR(
+-					rknpu_dev->dev,
+-					"failed to switch iommu domain, id: %d, ret: %d\n",
+-					domain_id, ret);
+-				mutex_unlock(&rknpu_dev->domain_lock);
+-				return ret;
+-			}
+-			atomic_inc(&rknpu_dev->iommu_domain_refcount);
+-			mutex_unlock(&rknpu_dev->domain_lock);
+-			break;
+-		}
+-
+-		mutex_unlock(&rknpu_dev->domain_lock);
+-
+-		usleep_range(10, 100);
+-		if (time_after(jiffies, start + timeout_jiffies)) {
+-			LOG_DEV_ERROR(
+-				rknpu_dev->dev,
+-				"switch iommu domain time out, failed to switch iommu domain, id: %d\n",
+-				domain_id);
+-			return -EINVAL;
+-		}
+-	}
+-
+-	return 0;
++ int ret;
++ mutex_lock(&d->domain_lock);
++ ret = rknpu_iommu_switch_domain(d, domain_id);
++ if (!ret)
++  atomic_inc(&d->iommu_domain_refcount);
++ mutex_unlock(&d->domain_lock);
++ return ret;
+ }
+ 
+-int rknpu_iommu_domain_put(struct rknpu_device *rknpu_dev)
++int rknpu_iommu_domain_put(struct rknpu_device *d)
+ {
+-	atomic_dec(&rknpu_dev->iommu_domain_refcount);
+-
+-	return 0;
++ if (WARN_ON(atomic_dec_return(&d->iommu_domain_refcount) < 0))
++  return -EINVAL;
++ return 0;
+ }
+ 
+-void rknpu_iommu_free_domains(struct rknpu_device *rknpu_dev)
++void rknpu_iommu_free_domains(struct rknpu_device *d)
+ {
+-	int i = 0;
+-
+-	if (rknpu_iommu_domain_get_and_switch(rknpu_dev, 0)) {
+-		LOG_DEV_ERROR(rknpu_dev->dev, "%s error\n", __func__);
+-		return;
+-	}
+-
+-	for (i = 1; i < RKNPU_MAX_IOMMU_DOMAIN_NUM; i++) {
+-		struct iommu_domain *domain = rknpu_dev->iommu_domains[i];
+-
+-		if (domain == NULL)
+-			continue;
+-
+-		iommu_detach_device(domain, rknpu_dev->dev);
+-		iommu_domain_free(domain);
+-
+-		rknpu_dev->iommu_domains[i] = NULL;
+-	}
+-
+-	rknpu_iommu_domain_put(rknpu_dev);
++ /* The default domain belongs to IOMMU core, not this module. */
++ WARN_ON(atomic_read(&d->iommu_domain_refcount));
+ }
+-
+-#else
+-
+-int rknpu_iommu_init_domain(struct rknpu_device *rknpu_dev)
+-{
+-	return 0;
+-}
+-
+-int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id)
+-{
+-	return 0;
+-}
+-
+-int rknpu_iommu_domain_get_and_switch(struct rknpu_device *rknpu_dev,
+-				      int domain_id)
+-{
+-	return 0;
+-}
+-
+-int rknpu_iommu_domain_put(struct rknpu_device *rknpu_dev)
+-{
+-	return 0;
+-}
+-
+-void rknpu_iommu_free_domains(struct rknpu_device *rknpu_dev)
+-{
+-}
+-
+-#endif
+--- a/drivers/rknpu/rknpu_job.c
++++ b/drivers/rknpu/rknpu_job.c
+@@ -96,7 +96,7 @@
+ 	struct rknpu_gem_object *task_obj = NULL;
+ 
+ 	task_obj =
+-		(struct rknpu_gem_object *)(uintptr_t)job->args->task_obj_addr;
++		job->task_obj;
+ 	if (task_obj)
+ 		rknpu_gem_object_put(&task_obj->base);
+ #endif
+@@ -126,7 +126,7 @@
+ }
+ 
+ static inline struct rknpu_job *rknpu_job_alloc(struct rknpu_device *rknpu_dev,
+-						struct rknpu_submit *args)
++						struct rknpu_submit *args, struct drm_file *file_priv)
+ {
+ 	struct rknpu_job *job = NULL;
+ 	int i = 0;
+@@ -149,9 +149,22 @@
+ 	for (i = 0; i < rknpu_dev->config->num_irqs; i++)
+ 		atomic_set(&job->submit_count[i], 0);
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DRM_GEM
+-	task_obj = (struct rknpu_gem_object *)(uintptr_t)args->task_obj_addr;
+-	if (task_obj)
+-		rknpu_gem_object_get(&task_obj->base);
++ task_obj = rknpu_gem_lookup_cookie(file_priv, args->task_obj_addr);
++ if (!task_obj || !task_obj->kv_addr ||
++     (u64)args->task_start + args->task_number > task_obj->size / sizeof(struct rknpu_task)) {
++  if (task_obj) rknpu_gem_object_put(&task_obj->base);
++  kfree(job);
++  return NULL;
++ }
++ for (i = 0; i < ARRAY_SIZE(args->subcore_task); i++) {
++  if ((u64)args->subcore_task[i].task_start + args->subcore_task[i].task_number >
++      task_obj->size / sizeof(struct rknpu_task)) {
++   rknpu_gem_object_put(&task_obj->base);
++   kfree(job);
++   return NULL;
++  }
++ }
++ job->task_obj = task_obj;
+ #endif
+ 
+ 	if (!(args->flags & RKNPU_JOB_NONBLOCK)) {
+@@ -162,6 +175,7 @@
+ 
+ 	job->args = kzalloc(sizeof(*args), GFP_KERNEL);
+ 	if (!job->args) {
++  if (job->task_obj) rknpu_gem_object_put(&job->task_obj->base);
+ 		kfree(job);
+ 		return NULL;
+ 	}
+@@ -275,8 +289,7 @@
+ 	struct rknpu_device *rknpu_dev = job->rknpu_dev;
+ 	struct rknpu_submit *args = job->args;
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DRM_GEM
+-	struct rknpu_gem_object *task_obj =
+-		(struct rknpu_gem_object *)(uintptr_t)args->task_obj_addr;
++	struct rknpu_gem_object *task_obj = job->task_obj;
+ #endif
+ #ifdef CONFIG_ROCKCHIP_RKNPU_DMA_HEAP
+ 	struct rknpu_mem_object *task_obj =
+@@ -334,7 +347,12 @@
+ 	task_number = task_number - submit_index * max_submit_number;
+ 	task_number = task_number > max_submit_number ? max_submit_number :
+ 							task_number;
+-	task_end = task_start + task_number - 1;
++	if (task_start < 0 || task_number <= 0 || !task_obj->kv_addr ||
++     (u64)task_start + task_number > task_obj->size / sizeof(struct rknpu_task)) {
++  job->ret = -EINVAL;
++  return job->ret;
++ }
++ task_end = task_start + task_number - 1;
+ 
+ 	task_base = task_obj->kv_addr;
+ 
+@@ -485,7 +503,7 @@
+ 	if (atomic_dec_and_test(&job->interrupt_count)) {
+ 		int use_core_num = job->use_core_num;
+ 
+-		rknpu_iommu_domain_put(rknpu_dev);
++		if (xchg(&job->domain_acquired, false)) rknpu_iommu_domain_put(rknpu_dev);
+ 
+ 		job->flags |= RKNPU_JOB_DONE;
+ 		job->ret = ret;
+@@ -541,6 +559,7 @@
+ 		job->ret = -EINVAL;
+ 		return;
+ 	}
++ job->domain_acquired = true;
+ 
+ 	spin_lock_irqsave(&rknpu_dev->irq_lock, flags);
+ 	for (i = 0; i < rknpu_dev->config->num_irqs; i++) {
+@@ -565,7 +584,7 @@
+ 	unsigned long flags;
+ 	int i = 0;
+ 
+-	rknpu_iommu_domain_put(rknpu_dev);
++	if (xchg(&job->domain_acquired, false)) rknpu_iommu_domain_put(rknpu_dev);
+ 
+ 	msleep(100);
+ 
+@@ -744,11 +763,15 @@
+ }
+ 
+ static int rknpu_submit(struct rknpu_device *rknpu_dev,
+-			struct rknpu_submit *args)
++			struct rknpu_submit *args, struct drm_file *file_priv)
+ {
+ 	struct rknpu_job *job = NULL;
+ 	int ret = -EINVAL;
+ 
++ if (rknpu_dev->native_reset_failed)
++  return -EIO;
++ if (rknpu_dev->soft_reseting)
++  return -EBUSY;
+ 	if (args->task_number == 0) {
+ 		LOG_ERROR("invalid rknpu task number!\n");
+ 		return -EINVAL;
+@@ -759,7 +782,8 @@
+ 		return -EINVAL;
+ 	}
+ 
+-	job = rknpu_job_alloc(rknpu_dev, args);
++	if (args->iommu_domain_id != 0 || !(args->flags & RKNPU_JOB_PC)) return -EINVAL;
++	job = rknpu_job_alloc(rknpu_dev, args, file_priv);
+ 	if (!job) {
+ 		LOG_ERROR("failed to allocate rknpu job!\n");
+ 		return -ENOMEM;
+@@ -774,6 +798,7 @@
+ 		if (!in_fence) {
+ 			LOG_ERROR("invalid fence in fd, fd: %d\n",
+ 				  args->fence_fd);
++   rknpu_job_free(job);
+ 			return -EINVAL;
+ 		}
+ 		args->fence_fd = -1;
+@@ -782,17 +807,19 @@
+ 		 * Wait if the fence is from a foreign context, or if the fence
+ 		 * array contains any fence from a foreign context.
+ 		 */
+-		ret = 0;
++		ret = 1;
+ 		if (!dma_fence_match_context(in_fence,
+ 					     rknpu_dev->fence_ctx->context))
+ 			ret = dma_fence_wait_timeout(in_fence, true,
+-						     args->timeout);
++						     msecs_to_jiffies(args->timeout));
+ 		dma_fence_put(in_fence);
+-		if (ret < 0) {
++		if (ret <= 0) {
+ 			if (ret != -ERESTARTSYS)
+ 				LOG_ERROR("Error (%d) waiting for fence!\n",
+ 					  ret);
+ 
++   if (!ret) ret = -ETIMEDOUT;
++   rknpu_job_free(job);
+ 			return ret;
+ 		}
+ #else
+@@ -811,6 +838,7 @@
+ 			return ret;
+ 		}
+ 		job->args->fence_fd = rknpu_fence_get_fd(job);
++  if (job->args->fence_fd < 0) { ret = job->args->fence_fd; rknpu_job_free(job); return ret; }
+ 		args->fence_fd = job->args->fence_fd;
+ #else
+ 		LOG_ERROR(
+@@ -831,7 +859,7 @@
+ 		}
+ 	} else {
+ 		rknpu_job_schedule(job);
+-		if (args->flags & RKNPU_JOB_PC)
++		if (!job->ret && (args->flags & RKNPU_JOB_PC))
+ 			job->ret = rknpu_job_wait(job);
+ 
+ 		args->task_counter = job->args->task_counter;
+@@ -852,7 +880,7 @@
+ 	struct rknpu_device *rknpu_dev = dev_get_drvdata(dev->dev);
+ 	struct rknpu_submit *args = data;
+ 
+-	return rknpu_submit(rknpu_dev, args);
++	return rknpu_submit(rknpu_dev, args, file_priv);
+ }
+ #endif
+ 
+@@ -869,7 +897,7 @@
+ 		return ret;
+ 	}
+ 
+-	ret = rknpu_submit(rknpu_dev, &args);
++	ret = rknpu_submit(rknpu_dev, &args, NULL);
+ 
+ 	if (unlikely(copy_to_user((struct rknpu_submit *)data, &args,
+ 				  sizeof(struct rknpu_submit)))) {
+--- a/drivers/rknpu/rknpu_reset.c
++++ b/drivers/rknpu/rknpu_reset.c
+@@ -6,6 +6,7 @@
+ 
+ #include <linux/delay.h>
+ #include <linux/iommu.h>
++#include <soc/rockchip/rockchip_iommu.h>
+ 
+ #include "rknpu_reset.h"
+ 
+@@ -95,64 +96,43 @@
+ }
+ #endif
+ 
+-int rknpu_soft_reset(struct rknpu_device *rknpu_dev)
++int rknpu_soft_reset(struct rknpu_device *d)
+ {
+-#ifndef FPGA_PLATFORM
+-	struct iommu_domain *domain = NULL;
+-	struct rknpu_subcore_data *subcore_data = NULL;
+-	int ret = 0, i = 0;
+-
+-	if (rknpu_dev->bypass_soft_reset) {
+-		LOG_WARN("bypass soft reset\n");
+-		return 0;
+-	}
+-
+-	if (!mutex_trylock(&rknpu_dev->reset_lock))
+-		return 0;
+-
+-	rknpu_dev->soft_reseting = true;
+-
+-	msleep(100);
+-
+-	for (i = 0; i < rknpu_dev->config->num_irqs; ++i) {
+-		subcore_data = &rknpu_dev->subcore_datas[i];
+-		wake_up(&subcore_data->job_done_wq);
+-	}
+-
+-	LOG_INFO("soft reset, num: %d\n", rknpu_dev->num_srsts);
+-
+-	for (i = 0; i < rknpu_dev->num_srsts; ++i)
+-		ret |= rknpu_reset_assert(rknpu_dev->srsts[i]);
+-
+-	udelay(10);
+-
+-	for (i = 0; i < rknpu_dev->num_srsts; ++i)
+-		ret |= rknpu_reset_deassert(rknpu_dev->srsts[i]);
+-
+-	udelay(10);
+-
+-	if (ret) {
+-		LOG_DEV_ERROR(rknpu_dev->dev,
+-			      "failed to soft reset for rknpu: %d\n", ret);
+-		mutex_unlock(&rknpu_dev->reset_lock);
+-		return ret;
+-	}
+-
+-	if (rknpu_dev->iommu_en)
+-		domain = iommu_get_domain_for_dev(rknpu_dev->dev);
+-
+-	if (domain) {
+-		iommu_detach_device(domain, rknpu_dev->dev);
+-		iommu_attach_device(domain, rknpu_dev->dev);
+-	}
+-
+-	rknpu_dev->soft_reseting = false;
+-
+-	if (rknpu_dev->config->state_init != NULL)
+-		rknpu_dev->config->state_init(rknpu_dev);
+-
+-	mutex_unlock(&rknpu_dev->reset_lock);
+-#endif
+-
+-	return 0;
++ int ret = 0, i;
++ if (d->bypass_soft_reset || d->native_reset_failed)
++  return -EIO;
++ if (!mutex_trylock(&d->reset_lock))
++  return -EBUSY;
++ d->soft_reseting = true;
++ for (i = 0; i < d->config->num_irqs; i++)
++  wake_up(&d->subcore_datas[i].job_done_wq);
++ /* The default DMA domain belongs to IOMMU core. Detach/attach of that
++  * same domain can be a no-op on native Linux and does not restore the
++  * hardware registers after an NPU reset. Use the real provider bridge. */
++ ret = rockchip_iommu_disable(d->dev);
++ if (ret)
++  goto out;
++ for (i = 0; i < d->num_srsts; i++) {
++  ret = rknpu_reset_assert(d->srsts[i]);
++  if (ret) goto out;
++ }
++ udelay(10);
++ for (i = 0; i < d->num_srsts; i++) {
++  ret = rknpu_reset_deassert(d->srsts[i]);
++  if (ret) goto out;
++ }
++ udelay(10);
++ ret = rockchip_iommu_enable(d->dev);
++ if (ret)
++  goto out;
++ if (d->config->state_init)
++  d->config->state_init(d);
++out:
++ if (ret) {
++  d->native_reset_failed = true;
++  dev_err(d->dev, "NPU/IOMMU reset failed: %d; rejecting new jobs\n", ret);
++ }
++ d->soft_reseting = false;
++ mutex_unlock(&d->reset_lock);
++ return ret;
+ }

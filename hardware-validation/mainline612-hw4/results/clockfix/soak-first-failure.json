@@ -1,0 +1,23 @@
+{
+  "result": "FAIL_INCOMPLETE",
+  "requested_seconds": 300,
+  "last_progress_seconds": 95.38,
+  "observed": [
+    "panthor [drm] job timeout at boot monotonic173.853946",
+    "Vulkan vkCreateDevice failed -3",
+    "RGA last positive 12 checks PASS",
+    "Test harness child cleanup raised TimeoutExpired before persisting failure result"
+  ],
+  "cause": "GPU failure observed; causal connection to RGA clock change not established",
+  "counts_only_from_last_progress_snapshot": {
+    "rga3": 234,
+    "opencl": 67,
+    "vulkan": 241,
+    "npu": 14,
+    "crypto": 74,
+    "hevc": 184,
+    "main10": 155,
+    "h264-encode": 83,
+    "hevc-encode": 85
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "only_changes": "disable CPU OPPs above existing1800/1200MHz caps, retaining all lower thermal-throttling OPPs; all voltages and every other property unchanged",
+  "changed_nodes": [
+    "/opp-table-cluster1/opp-1416000000",
+    "/opp-table-cluster1/opp-1608000000",
+    "/opp-table-cluster1/opp-1800000000",
+    "/opp-table-cluster1/opp-2016000000",
+    "/opp-table-cluster1/opp-2208000000",
+    "/opp-table-cluster1/opp-2400000000",
+    "/opp-table-cluster2/opp-1416000000",
+    "/opp-table-cluster2/opp-1608000000",
+    "/opp-table-cluster2/opp-1800000000",
+    "/opp-table-cluster2/opp-2016000000",
+    "/opp-table-cluster2/opp-2208000000",
+    "/opp-table-cluster2/opp-2400000000"
+  ],
+  "cpu_tables_caps_hz": {
+    "/opp-table-cluster0": 1800000000,
+    "/opp-table-cluster1": 1200000000,
+    "/opp-table-cluster2": 1200000000
+  },
+  "raw_parser_roundtrip_all_properties_exact": true,
+  "independent_dtc_decode": "PASS",
+  "reservations_exact": true,
+  "boot_cpu_phys_exact": true,
+  "sha256": "a648efcccab0a8526d2cf31cffca5849d82d484aa683fbea9ec1d50c9ec8e173"
+}

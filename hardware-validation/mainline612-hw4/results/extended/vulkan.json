@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "device": "Mali-G610",
+  "vendor_id": "0x13b5",
+  "width": 64,
+  "height": 64,
+  "verified_rgba_pixels": 4096,
+  "red_triangle_pixels": 1352,
+  "blue_clear_pixels": 2744,
+  "cpu_edge_reference_exact": true,
+  "panthor_job_irq_delta": 27,
+  "new_kernel_faults": false,
+  "scope": "offscreen Vulkan graphics render pass/readback; no display cable/presentation"
+}

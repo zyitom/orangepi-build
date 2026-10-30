@@ -1,0 +1,14 @@
+matmul_create OK ctx=741758144  A(2 dims: 16 64) B( 64 32) C( 16 32) C.size=2048
+matmul_set_core_mask core2 OK
+[iter0/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter1/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter2/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter3/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter4/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter5/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter6/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter7/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter8/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter9/core2] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+matmul_destroy OK
+RESULT: PASS (core=core2 repeat=10)

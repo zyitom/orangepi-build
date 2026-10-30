@@ -1,0 +1,19 @@
+{
+  "entry": "source ~/deepseek.sh",
+  "focused_review_finished": true,
+  "previous_broad_review": "Reached maximum number of turns 14; not accepted as a completed review",
+  "accepted": [
+    "Direct code match to Armbian revert",
+    "LGC bit2 distinct from RAM bit8 and frame end reset bit11",
+    "A/B/A/B paired control needed",
+    "Original low-voltage rationale means follow-up load/PM regression needed",
+    "Single board does not certify physical silicon state"
+  ],
+  "corrected": [
+    "Armbian downstream revert is not evidence Rockchip upstream later adopted the change",
+    "Do not change governor or voltage for this experiment; preserve accepted controls",
+    "Use module/profile recovery rather than exposing production runtime diagnostic switches",
+    "Do not deliberately undervolt for validation",
+    "A supported single-bit intervention can establish a driver-level trigger without proving internal circuit mechanism"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+  "results": [
+    {
+      "kind": "c",
+      "core": 0,
+      "exit": 0,
+      "irq_delta": [
+        30,
+        0,
+        0
+      ],
+      "seconds": 0.12787133399999107,
+      "log": "c-core0.log"
+    },
+    {
+      "kind": "python",
+      "core": 0,
+      "exit": 0,
+      "irq_delta": [
+        20,
+        0,
+        0
+      ],
+      "seconds": 2.084554835000006,
+      "log": "python-core0.log"
+    },
+    {
+      "kind": "matmul",
+      "core": 0,
+      "exit": 0,
+      "irq_delta": [
+        20,
+        0,
+        0
+      ],
+      "seconds": 0.11639541600000314,
+      "log": "matmul-core0.log"
+    },
+    {
+      "kind": "c",
+      "core": 1,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        30,
+        0
+      ],
+      "seconds": 0.11823145799999679,
+      "log": "c-core1.log"
+    },
+    {
+      "kind": "python",
+      "core": 1,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        20,
+        0
+      ],
+      "seconds": 1.3765634180000035,
+      "log": "python-core1.log"
+    },
+    {
+      "kind": "matmul",
+      "core": 1,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        20,
+        0
+      ],
+      "seconds": 0.1168072499999937,
+      "log": "matmul-core1.log"
+    },
+    {
+      "kind": "c",
+      "core": 2,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        0,
+        30
+      ],
+      "seconds": 0.11842162499999631,
+      "log": "c-core2.log"
+    },
+    {
+      "kind": "python",
+      "core": 2,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        0,
+        20
+      ],
+      "seconds": 1.376550875999996,
+      "log": "python-core2.log"
+    },
+    {
+      "kind": "matmul",
+      "core": 2,
+      "exit": 0,
+      "irq_delta": [
+        0,
+        0,
+        20
+      ],
+      "seconds": 0.11664158300000338,
+      "log": "matmul-core2.log"
+    },
+    {
+      "kind": "concurrent-3-contexts",
+      "cores": [
+        0,
+        1,
+        2
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "irq_delta": [
+        100,
+        100,
+        100
+      ],
+      "inferences_each": 100
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+obj-m += rocket.o
+rocket-y := rocket_core.o rocket_device.o rocket_drv.o rocket_gem.o rocket_job.o
+ccflags-y += -I$(src)/include -I$(srctree)/include/uapi/drm

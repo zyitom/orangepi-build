@@ -1,0 +1,248 @@
+{
+  "updated_at": "2026-10-28T23:37:07.205842+08:00",
+  "result": "PASS_BOUNDED_DRIVER_FIX_AND_REGRESSIONS_WITH_EXPLICIT_LIMITS",
+  "all_soc_functions_passed": false,
+  "kernel": "Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+  "boot_id": "6f33c2cf-ba98-4f85-907b-911eca30e240",
+  "image_sha256": "19b0c598a4ffea6efd1af5db5a105c6f0ce6b9b1f85f23575f8ca5426667af84",
+  "source_sha256": "0ca7e1b1106b53e346576e090d8f3633b3d3e3b500e54b2b08346abeaca72042",
+  "upstream_commits": [
+    "345c5b7cc0f85cc20e166f97ac2ff219add55707",
+    "ac5b392a8c355001c4c3f230a0e4b1f904e359ca",
+    "6f53bcb4fe66967fd4a82547062e2ae98058eea6",
+    "657803cbcafde8caf11d207b042384577a3d5f17"
+  ],
+  "changes": "Panthor per-queue locked timer, running-timer progress reset, failed-termination slot cleanup, safe synchronous cancel without false free-time WARN; same config/export CRCs; real5s protection retained",
+  "baseline_gpu_only_failure": {
+    "result": "FAIL",
+    "boot_id": "194a0ea9-5dbd-4697-9da7-9ed070bbae72",
+    "requested_seconds": 300,
+    "elapsed_seconds": 247.571,
+    "counts": {
+      "vulkan0": 2265,
+      "vulkan1": 2263,
+      "opencl0": 421,
+      "opencl1": 413
+    },
+    "errors": {
+      "vulkan0": "Traceback (most recent call last):\n  File \"/home/orangepi/hw-verify-20261027/rga-gpu-repair/gpu-churn.py\", line 35, in worker\n    if not good:(d/'failed.log').write_text(out);raise RuntimeError('GPU result validation failure rc='+str(p.returncode))\nRuntimeError: GPU result validation failure rc=2\n",
+      "kernel_final": "[  329.617890] panthor fb000000.gpu: [drm] job timeout"
+    },
+    "rga_irq_delta": 0,
+    "cpu_caps_and_thermal_trips_unchanged": true,
+    "max_temperature_mC": 51769,
+    "cyclictest_max_us": 5,
+    "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+  },
+  "final12_gpu_only": {
+    "result": "PASS",
+    "boot_id": "8e9aaa7c-2004-4ec2-8557-973913a02f00",
+    "requested_seconds": 300,
+    "elapsed_seconds": 303.735,
+    "counts": {
+      "vulkan0": 2762,
+      "vulkan1": 2755,
+      "opencl0": 510,
+      "opencl1": 506
+    },
+    "errors": {},
+    "rga_irq_delta": 0,
+    "cpu_caps_and_thermal_trips_unchanged": true,
+    "max_temperature_mC": 55461,
+    "cyclictest_max_us": 7,
+    "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+  },
+  "final12_production_mixed": {
+    "result": "PASS",
+    "requested_seconds": 300,
+    "elapsed_seconds": 302.16,
+    "counts": {
+      "rga3": 480,
+      "opencl": 111,
+      "vulkan": 606,
+      "npu": 25,
+      "crypto": 121,
+      "hevc": 367,
+      "main10": 304,
+      "h264-encode": 155,
+      "hevc-encode": 160
+    },
+    "failures": {},
+    "cyclictest_cpu": 4,
+    "cyclictest_priority": 95,
+    "cyclictest_interval_us": 1000,
+    "cyclictest_max_us": 7,
+    "maximum_temperature_mC": 54538,
+    "frequency_caps_and_thermal_trips_unchanged": true,
+    "scope": "bounded mixed load; data checked each task; no24h or EtherCATT1 qualification"
+  },
+  "final12_combined": {
+    "returncode": 0,
+    "result": "PASS",
+    "boot_id": "6f33c2cf-ba98-4f85-907b-911eca30e240",
+    "kernel": "#12",
+    "all_checks_retained": true,
+    "guards": "exact #12 plus verified main CPU-profile root UUID/Image/DT guard; #10 fixture scripts preserved"
+  },
+  "final_state": {
+    "result": "PASS",
+    "boot_id": "6f33c2cf-ba98-4f85-907b-911eca30e240",
+    "kernel": "Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "boot_links": {
+      "Image": "vmlinuz-6.12.114-hw4-panthor12",
+      "dtb": "dtb-6.12.114-hw4-iep2-rga3-mpp",
+      "uInitrd": "uInitrd-6.12.114-hw4"
+    },
+    "verified_installed_files": 1374,
+    "identity_failures": {},
+    "policies": {
+      "policy6": {
+        "scaling_min_freq": "1200000",
+        "scaling_max_freq": "1200000",
+        "scaling_governor": "ondemand"
+      },
+      "policy4": {
+        "scaling_min_freq": "1200000",
+        "scaling_max_freq": "1200000",
+        "scaling_governor": "ondemand"
+      },
+      "policy0": {
+        "scaling_min_freq": "1008000",
+        "scaling_max_freq": "1800000",
+        "scaling_governor": "ondemand"
+      }
+    },
+    "services": [
+      "active",
+      "active",
+      "active",
+      "active"
+    ],
+    "kernel_taint": 4096,
+    "new_kernel_faults": false,
+    "diagnostic_parameters": [],
+    "workers": [],
+    "own_trace_instance_present": false,
+    "ethercat_modules": [],
+    "ethernet_driver": "rk_gmac-dwmac",
+    "temperatures_mC": {
+      "bigcore2-thermal": 45307,
+      "package-thermal": 46230,
+      "gpu-thermal": 44384,
+      "littlecore-thermal": 46230,
+      "bigcore0-thermal": 45307,
+      "npu-thermal": 45307,
+      "center-thermal": 45307
+    }
+  },
+  "rga_bicubic_diagnostic": {
+    "boot_id": "4c36582f-936e-48bd-9515-59dfb67a1b32",
+    "uname": "Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "module_sha256": "7f9237e6ed7474359b2cede11bc732bc711a3a52bb2d4a38c0bad619ff8adce3",
+    "controls_before": {
+      "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "1800000\n",
+      "/sys/class/thermal/thermal_zone2/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone2/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone0/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone6/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_1_temp": "75000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_0_temp": "115000\n"
+    },
+    "modes": {
+      "0": {
+        "name": "Precise",
+        "returncode": 0,
+        "cases": 210,
+        "integrity_failures": 0,
+        "seconds": 2.162
+      },
+      "1": {
+        "name": "Spline",
+        "returncode": 0,
+        "cases": 210,
+        "integrity_failures": 0,
+        "seconds": 2.153
+      },
+      "2": {
+        "name": "Catrom",
+        "returncode": 0,
+        "cases": 210,
+        "integrity_failures": 0,
+        "seconds": 2.17
+      },
+      "3": {
+        "name": "Mitchell",
+        "returncode": 0,
+        "cases": 210,
+        "integrity_failures": 0,
+        "seconds": 2.161
+      }
+    },
+    "qualification": "Characterization only; integrity pass is not geometry qualification",
+    "diagnostic_parameters_restored": true,
+    "controls_unchanged": true,
+    "irq_counters": {
+      "diagnostic_irq_cmd_only": "0",
+      "diagnostic_irq_frame": "840",
+      "diagnostic_irq_other": "0"
+    }
+  },
+  "rga_bicubic_geometry_qualified": false,
+  "rga_legacy_bilinear_oracle_valid_for_upscale": false,
+  "rga_production": "Unchanged ca877 clockfix module; all upscale remains rejected pending exact Bicubic phase/quantization contract",
+  "recovery": {
+    "current": "restore-accepted-extended.sh",
+    "previous": "restore-accepted-prepanthor.sh",
+    "MPP_service_condition_restored": true,
+    "preflight_both_profiles": "PASS; exact hashes/root UUID; --check-only",
+    "mode": "Select next ordinary boot; no hot unload/forced reboot"
+  },
+  "subagent": {
+    "entry": "source ~/deepseek.sh",
+    "fresh_sessions": [
+      {
+        "entry": "source ~/deepseek.sh",
+        "status": "failed",
+        "returncode": 1,
+        "limit_seconds": 600,
+        "at": "2026-10-28T22:32:48.137474+08:00",
+        "task": "gpu-port-status.json",
+        "subtype": "error_max_turns",
+        "turns": 36,
+        "result_file": "gpu-port-result.json"
+      },
+      {
+        "entry": "source ~/deepseek.sh",
+        "status": "finished",
+        "returncode": 0,
+        "limit_seconds": 300,
+        "at": "2026-10-28T23:00:30.681649+08:00",
+        "task": "gpu-review-status.json",
+        "subtype": "success",
+        "turns": 2,
+        "result_file": "gpu-review-result.json"
+      }
+    ],
+    "completed_review_count": 1,
+    "incomplete_edit_attempt_count": 1,
+    "coordinator_completed_port_and_all_hardware_work": true,
+    "old_GLM_ZCode_resumed": false,
+    "adjudication": "gpu-review-adjudication.md",
+    "no_credentials_in_artifacts": true
+  },
+  "limits": [
+    "Finite test windows; no24h/highest-clock/CTS claim",
+    "No deliberately hung GPU job; exceptional reset branches not empirically injected",
+    "No full RAM/storage or new unattached-endpoint tests",
+    "RGA exact filter/coordinate quantization remains unqualified; no tolerance widening"
+  ],
+  "evidence_root": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-gpu-repair-20261028-2220"
+}

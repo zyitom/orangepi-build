@@ -1,0 +1,2 @@
+Removed /etc/systemd/system/timers.target.wants/rk3588-driver-trial.timer.
+{"result": "PASS", "boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60", "checks": {"gles": "PASS", "vulkan": "PASS", "opencl": "PASS", "npu0": "PASS", "npu1": "PASS", "npu2": "PASS", "hevc": "PASS", "rgaformats": "PASS", "rga10": "PASS", "rgaexisting": "PASS"}, "vdec_module_version": "7.3-native-backport-hw4.2", "firmware_log": ["[    1.496819] panthor fb000000.gpu: [drm] CSF FW v1.5.0, Features 0x0 Instrumentation features 0x71"], "taint": 4096, "new_kernel_faults": false, "trial_timer_disabled": true}

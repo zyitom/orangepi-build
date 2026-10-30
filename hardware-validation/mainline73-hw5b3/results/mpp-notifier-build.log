@@ -1,0 +1,15 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'
+make[1]: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920/mpp73-fault-notifier'
+  CC [M]  mpp_service.o
+  CC [M]  mpp_common.o
+  CC [M]  mpp_iommu.o
+  CC [M]  mpp_rkvenc2.o
+  CC [M]  mpp_iep2.o
+  CC [M]  mpp_jpgdec.o
+  LD [M]  rk_vcodec.o
+  MODPOST Module.symvers
+  CC [M]  rk_vcodec.mod.o
+  CC [M]  .module-common.o
+  LD [M]  rk_vcodec.ko
+make[1]: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920/mpp73-fault-notifier'
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'

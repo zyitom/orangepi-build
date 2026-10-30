@@ -1,0 +1,15 @@
+[Unit]
+Description=Verified RK3588S RKVENC2 encoder for exact hw4 bridge kernel
+ConditionKernelVersion=6.12.114-hw4
+After=rk3588-extra-hw4.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+# The exact build and real symbol guard also protect the other same-release kernels.
+ExecCondition=/bin/sh -c 'test "$(uname -v)" = "#13 SMP PREEMPT_RT Thu Oct 29 00:17:29 CST 2026"'
+ExecStart=/usr/local/lib/rk3588-mpp-hw4/load-mpp-hw4.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

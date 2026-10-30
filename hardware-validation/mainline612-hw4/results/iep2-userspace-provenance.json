@@ -1,0 +1,9 @@
+{
+  "source": "rockchip-linux/mpp1.1.0 commitc08762ebfadeb4e986d2fed993bc7a54862d3ebe",
+  "core_source_patch": "mpp/vproc/iep2/iep2.c: propagate param/start/wait errors, normalize errno negative, avoid iep2_done after failure",
+  "test_patch": "explicit CPU sync, distinct outputprefill, RUNerrorprop and I1O1T negativecaseenv",
+  "prefix": "/home/orangepi/mpp-iep-iso",
+  "old_encoder_jpeg_prefix_untouched": "/home/orangepi/mpp-native-iso",
+  "archive_sha256": "66edd31aedcca3301e6d87cb3569a7cf150e473ef41c989bdf23efd7bc04c5e9",
+  "initial_negative_result": "Kernel rejected beforehardware withIRQ0, originalIEPapiignoredpollerroranddumpedunchangedprefill; no negativepass claimed"
+}

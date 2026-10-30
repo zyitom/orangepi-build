@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "controllers": 3,
+  "tested_channels": 9,
+  "verified_copies": 9000,
+  "buffer_bytes": 65536,
+  "channels": [
+    [
+      "dma0chan0",
+      "1000",
+      "0"
+    ],
+    [
+      "dma0chan1",
+      "1000",
+      "0"
+    ],
+    [
+      "dma0chan2",
+      "1000",
+      "0"
+    ],
+    [
+      "dma1chan2",
+      "1000",
+      "0"
+    ],
+    [
+      "dma1chan1",
+      "1000",
+      "0"
+    ],
+    [
+      "dma1chan0",
+      "1000",
+      "0"
+    ],
+    [
+      "dma2chan2",
+      "1000",
+      "0"
+    ],
+    [
+      "dma2chan0",
+      "1000",
+      "0"
+    ],
+    [
+      "dma2chan1",
+      "1000",
+      "0"
+    ]
+  ],
+  "parallel_memory_load": "memtester1024MiB running simultaneously",
+  "harness_correction": "Initial FAILURE substring accidentally matched the success phrase 0 failures; all nine raw summaries verified 1000 tests/0 failures. No hardware rerun needed."
+}

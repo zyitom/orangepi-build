@@ -1,0 +1,233 @@
+{
+  "base_dtb_sha256": "05c07cabe255c30f8519f0932dac02b7b5b54af3465f31f70c34121c3e422669",
+  "audio_dtb_sha256": "39f6489c2143773abb6423bedfa561ef417cb8e81bc193efba95131984899665",
+  "changes": [
+    {
+      "node": "/analog-sound",
+      "property": "compatible",
+      "before": null,
+      "after": "73696d706c652d617564696f2d6361726400"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "pinctrl-0",
+      "before": null,
+      "after": "0000011f"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "pinctrl-names",
+      "before": null,
+      "after": "64656661756c7400"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,bitclock-master",
+      "before": null,
+      "after": "00000120"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,format",
+      "before": null,
+      "after": "69327300"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,frame-master",
+      "before": null,
+      "after": "00000120"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,hp-det-gpios",
+      "before": null,
+      "after": "000001020000001d00000000"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,mclk-fs",
+      "before": null,
+      "after": "00000100"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,name",
+      "before": null,
+      "after": "726f636b636869702c65733833383800"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,routing",
+      "before": null,
+      "after": "4865616470686f6e6573004c4f555431004865616470686f6e657300524f555431004c494e50555431004d6963726f70686f6e65204a61636b0052494e50555431004d6963726f70686f6e65204a61636b004c494e50555432004f6e626f617264204d6963726f70686f6e650052494e50555432004f6e626f617264204d6963726f70686f6e6500"
+    },
+    {
+      "node": "/analog-sound",
+      "property": "simple-audio-card,widgets",
+      "before": null,
+      "after": "4d6963726f70686f6e65004d6963726f70686f6e65204a61636b004d6963726f70686f6e65004f6e626f617264204d6963726f70686f6e65004865616470686f6e65004865616470686f6e657300"
+    },
+    {
+      "node": "/analog-sound/simple-audio-card,codec",
+      "property": "phandle",
+      "before": null,
+      "after": "00000120"
+    },
+    {
+      "node": "/analog-sound/simple-audio-card,codec",
+      "property": "sound-dai",
+      "before": null,
+      "after": "0000011e"
+    },
+    {
+      "node": "/analog-sound/simple-audio-card,codec",
+      "property": "system-clock-frequency",
+      "before": null,
+      "after": "00bb8000"
+    },
+    {
+      "node": "/analog-sound/simple-audio-card,cpu",
+      "property": "sound-dai",
+      "before": null,
+      "after": "00000121"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "#sound-dai-cells",
+      "before": null,
+      "after": "00000000"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "AVDD-supply",
+      "before": null,
+      "after": "0000011c"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "DVDD-supply",
+      "before": null,
+      "after": "0000011d"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "HPVDD-supply",
+      "before": null,
+      "after": "0000011c"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "PVDD-supply",
+      "before": null,
+      "after": "0000011c"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "assigned-clock-rates",
+      "before": null,
+      "after": "00bb8000"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "assigned-clocks",
+      "before": null,
+      "after": "0000001f0000027e"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "clocks",
+      "before": null,
+      "after": "0000001f0000027e"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "compatible",
+      "before": null,
+      "after": "657665726573742c65733833383800657665726573742c65733833323800"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "phandle",
+      "before": null,
+      "after": "0000011e"
+    },
+    {
+      "node": "/i2c@fec80000/audio-codec@10",
+      "property": "reg",
+      "before": null,
+      "after": "00000010"
+    },
+    {
+      "node": "/i2s@fe480000",
+      "property": "phandle",
+      "before": null,
+      "after": "00000121"
+    },
+    {
+      "node": "/i2s@fe480000",
+      "property": "pinctrl-0",
+      "before": "00000095000000960000009700000098000000990000009a0000009b0000009c0000009d0000009e",
+      "after": "000000960000012200000095000000980000009e"
+    },
+    {
+      "node": "/i2s@fe480000",
+      "property": "rockchip,i2s-rx-route",
+      "before": null,
+      "after": "00000001000000030000000200000000"
+    },
+    {
+      "node": "/i2s@fe480000",
+      "property": "rockchip,i2s-tx-route",
+      "before": null,
+      "after": "00000003000000020000000100000000"
+    },
+    {
+      "node": "/i2s@fe480000",
+      "property": "status",
+      "before": "64697361626c656400",
+      "after": "6f6b617900"
+    },
+    {
+      "node": "/pinctrl/i2s1/i2s1m0-mclk",
+      "property": "phandle",
+      "before": null,
+      "after": "00000122"
+    },
+    {
+      "node": "/pinctrl/i2s1/i2s1m0-mclk",
+      "property": "rockchip,pins",
+      "before": null,
+      "after": "000000040000000000000003000000f9"
+    },
+    {
+      "node": "/pinctrl/sound/hp-detect",
+      "property": "phandle",
+      "before": null,
+      "after": "0000011f"
+    },
+    {
+      "node": "/pinctrl/sound/hp-detect",
+      "property": "rockchip,pins",
+      "before": null,
+      "after": "000000010000001d00000000000000f9"
+    },
+    {
+      "node": "/spi@feb20000/pmic@0/regulators/pldo-reg2",
+      "property": "phandle",
+      "before": null,
+      "after": "0000011d"
+    },
+    {
+      "node": "/spi@feb20000/pmic@0/regulators/pldo-reg4",
+      "property": "phandle",
+      "before": null,
+      "after": "0000011c"
+    }
+  ],
+  "reserved_memory_unchanged": true,
+  "cpu_npu_thermal_voltage_and_network_unchanged": true,
+  "audio_i2s_resource": "fe480000 (I2S1, not fe470000 I2S0)",
+  "source": "official Linux7.3 rk3588s-orangepi-5-5b.dtsi and base-pinctrl.dtsi",
+  "source_phandles_remapped_by_full_node_path": true
+}

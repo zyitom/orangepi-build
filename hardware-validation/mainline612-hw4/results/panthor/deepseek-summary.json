@@ -1,0 +1,33 @@
+{
+  "entry": "source ~/deepseek.sh",
+  "fresh_sessions": [
+    {
+      "entry": "source ~/deepseek.sh",
+      "status": "failed",
+      "returncode": 1,
+      "limit_seconds": 600,
+      "at": "2026-10-28T22:32:48.137474+08:00",
+      "task": "gpu-port-status.json",
+      "subtype": "error_max_turns",
+      "turns": 36,
+      "result_file": "gpu-port-result.json"
+    },
+    {
+      "entry": "source ~/deepseek.sh",
+      "status": "finished",
+      "returncode": 0,
+      "limit_seconds": 300,
+      "at": "2026-10-28T23:00:30.681649+08:00",
+      "task": "gpu-review-status.json",
+      "subtype": "success",
+      "turns": 2,
+      "result_file": "gpu-review-result.json"
+    }
+  ],
+  "completed_review_count": 1,
+  "incomplete_edit_attempt_count": 1,
+  "coordinator_completed_port_and_all_hardware_work": true,
+  "old_GLM_ZCode_resumed": false,
+  "adjudication": "gpu-review-adjudication.md",
+  "no_credentials_in_artifacts": true
+}

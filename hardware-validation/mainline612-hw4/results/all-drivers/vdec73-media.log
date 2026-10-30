@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/orangepi/all-drivers-tests/media-extended.py", line 117, in <module>
+    execute()
+  File "/home/orangepi/all-drivers-tests/media-extended.py", line 90, in execute
+    assert x == y, name+' pixels mismatch'
+AssertionError: hantro-h264-1080-b30 pixels mismatch

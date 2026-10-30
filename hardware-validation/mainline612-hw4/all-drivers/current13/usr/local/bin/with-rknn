@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+P=/home/orangepi/rknn250-iso
+export PYTHONNOUSERSITE=1
+export PYTHONPATH="$P/python:/home/orangepi/npu-python-iso"
+export LD_LIBRARY_PATH="$P/lib"
+exec "$@"

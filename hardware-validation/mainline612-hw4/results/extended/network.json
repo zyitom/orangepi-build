@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "link": "native stmmac1Gb/s",
+  "payload_each_direction_bytes": 67108864,
+  "sha256_payloads": {
+    "result": "PASS",
+    "role": "board",
+    "host_to_board_bytes": 67108864,
+    "board_to_host_bytes": 67108864,
+    "host_to_board_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+    "board_to_host_sha256": "ffb99928e0963a7c3f31a4826346da4f69bd99485e2d04149398e1495ffb4e56",
+    "elapsed_seconds": 1.2888983340017148
+  },
+  "counter_deltas": {
+    "rx_bytes": 1290682674,
+    "tx_bytes": 1240823148,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 0,
+    "tx_dropped": 0
+  },
+  "iperf_bidir_test_seconds": 10,
+  "receiver_streams_Mbit_s": [
+    506.949103681507,
+    427.1748547357612,
+    460.0909048920873,
+    459.7764203364536
+  ],
+  "scope": "existing direct Ethernet cable; TCP payload integrity and short full-duplex load, no EtherCAT or PHY compliance claim"
+}

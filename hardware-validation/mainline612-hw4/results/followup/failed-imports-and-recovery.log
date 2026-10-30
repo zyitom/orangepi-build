@@ -1,0 +1,23 @@
+rga_api version 1.9.3_[2]
+{"case":"flip-h","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"flip-v","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rotate180","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rotate270","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rgba-to-bgra","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"virtual-gup-output","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"virtual-gup-input","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"async-fence","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"linear-scale-96x80","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"gradient-linear-scale-96x80","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":1,"different_bytes":6527,"declared_tolerance":1,"guard_untouched":true,"result":"PASS"}
+{"case":"nv12-copy","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"premultiplied-src-over","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":1,"different_bytes":36864,"declared_tolerance":1,"guard_untouched":true,"result":"PASS"}
+RGA3_EXTENDED_TOTAL=12 FAILED=0
+{"case":"ratio-544-to68","returncode":0,"errno":0,"irq_delta":1,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-545-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-551-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-552-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+N
+N
+N
+N
+N

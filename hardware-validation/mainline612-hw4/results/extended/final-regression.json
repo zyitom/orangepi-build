@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "boot_id": "28ce3a0a-c093-41a0-861e-bc31d419111b",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/cpu-persistence/final-combined-runtime.log",
+  "services_active": [
+    "rk3588-extra-hw4",
+    "rk3588-mpp-hw4",
+    "rk3588-rga3-hw4",
+    "rk3588-tested-cpu-hw4"
+  ],
+  "runtime": {
+    "result": "PASS",
+    "base": "GStreamer1.28.8",
+    "fuzz": 0,
+    "plugin_sha256": "f58d5db7d3cbc648e8005459115ede72961679ebbce6aa8f8f6ab105722b6e8c",
+    "prefix": "/home/orangepi/v4l2-crop-v3-iso",
+    "fixes": [
+      "non-DMA_DRM visible/coded size distinction preserving codedDPB",
+      "H264 nonzeroSPS x/y via existing GStreamer crop conversion",
+      "NV15 packed10bit x/y ROI copy retaining allbits and rowstride",
+      "propagate output-copy errors; correct map/unmap/buffer references; free cached converter on allocation reset",
+      "H264 base class drains oldpictures/notifies subclass whenSPS crop changes withsamecoded dimensions",
+      "nativeVDPU381 SPS controlflags appliedafter6.12 standard-IDfill; queryflags0x300; same-contextH2646/Main1024frame test exactownIRQs"
+    ],
+    "limits": "CPU-readable surfaces; DMADRM offsetcrop explicitly rejected; no universalformat/CTS/throughputclaim",
+    "base_codecs_library_sha256": "dc60c8df5655933551754c32309e9cbaf305cf899e9722ee1d753cc2e06d6085",
+    "all3_source_files_exact": true
+  },
+  "kernel_taint": 4096,
+  "new_kernel_faults_or_warnings": false,
+  "base_jobs": [
+    "8 CPU stress workers with verification",
+    "GLES pixel readback",
+    "3 NPU workers x10",
+    "23 CryptoV2 hardware requests",
+    "H264/HEVC encode CPU quality",
+    "dedicated JPEG exact and autosuspend/resume",
+    "RGA3 copy/90 exact",
+    "IEP2 I5O2 exact",
+    "AV1 exact3",
+    "HEVC exact30 I/P/B",
+    "HEVC Main10 exact12 all bits",
+    "illegal HEVC RPS flags rejected",
+    "Vulkan compute exact1024",
+    "RNG65536",
+    "original four boot files unchanged"
+  ],
+  "cyclictest": {
+    "seconds": 20,
+    "cpu": 4,
+    "priority": 95,
+    "interval_us": 1000,
+    "max_us": 6
+  },
+  "prior_boot_same_accelerator_binaries": {
+    "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc",
+    "media_cases": 6,
+    "static_crop_cases": 5,
+    "same_context_crop_switch_cases": 3,
+    "SPS_flags": "0x300",
+    "RGA2": "copy and90 exact",
+    "OpenCL": "four kernels exact",
+    "Vulkan_graphics": "4096 exact pixels",
+    "HEVC422": "explicit rejection before IRQ"
+  },
+  "latest_installed_files_verified": 1349,
+  "cpu_limits_persisted": true,
+  "scope": "Bounded function/data validation; separate versions and boots retain distinct evidence. No universal SoC/CTS/24h/EtherCAT T1 claim."
+}

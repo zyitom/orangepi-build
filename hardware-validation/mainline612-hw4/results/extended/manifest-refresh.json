@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "path": "/home/orangepi/hw-verify-20261027/remaining/restore-main-extended.sh",
+      "previous_sha256": "9d384053cf242c4c8a05dd4a4c4e49b589332485e449a616cde3a87662289e08",
+      "final_sha256": "2cfce26f6afd52d2e0623020d07ac2ffcf8081cb9325ff8fada8f47ec3a21cb2",
+      "reason": "Known local recovery-helper edit adds CPU profile restoration, independently equal to installed board file"
+    }
+  ],
+  "other_entries": "unchanged",
+  "hardware_test_rerun": "not needed for a known script identity update"
+}

@@ -1,0 +1,17 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'
+make[1]: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920/published73-final-build/rknpu'
+  CC [M]  rknpu_drv.o
+  CC [M]  rknpu_reset.o
+  CC [M]  rknpu_job.o
+  CC [M]  rknpu_debugger.o
+  CC [M]  rknpu_iommu.o
+  CC [M]  rknpu_devfreq.o
+  CC [M]  rknpu_fence.o
+  CC [M]  rknpu_gem.o
+  LD [M]  rknpu.o
+  MODPOST Module.symvers
+  CC [M]  rknpu.mod.o
+  CC [M]  .module-common.o
+  LD [M]  rknpu.ko
+make[1]: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920/published73-final-build/rknpu'
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'

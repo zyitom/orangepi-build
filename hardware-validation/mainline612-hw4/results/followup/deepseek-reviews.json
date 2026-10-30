@@ -1,0 +1,37 @@
+[
+  {
+    "phase": "rga-registers",
+    "entry": "source ~/deepseek.sh",
+    "status": "completed_read_only",
+    "scope": "See report and coordinator adjudication; not a hardware pass",
+    "report": "rga-registers-report.md"
+  },
+  {
+    "phase": "rga-memory",
+    "entry": "source ~/deepseek.sh",
+    "status": "completed_read_only",
+    "scope": "See report and coordinator adjudication; not a hardware pass",
+    "report": "rga-memory-report.md"
+  },
+  {
+    "phase": "rga-boundary",
+    "entry": "source ~/deepseek.sh",
+    "status": "completed_read_only",
+    "scope": "See report and coordinator adjudication; not a hardware pass",
+    "report": "rga-boundary-report.md"
+  },
+  {
+    "phase": "vdec-iep-errorpaths",
+    "entry": "source ~/deepseek.sh",
+    "status": "completed_read_only",
+    "scope": "See report and coordinator adjudication; not a hardware pass",
+    "report": "vdec-iep-errorpaths-report.md"
+  },
+  {
+    "phase": "vdec-layout-review",
+    "entry": "source ~/deepseek.sh",
+    "status": "completed_read_only",
+    "scope": "See report and coordinator adjudication; not a hardware pass",
+    "report": "vdec-layout-review-report.md"
+  }
+]

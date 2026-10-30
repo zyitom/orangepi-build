@@ -1,0 +1,652 @@
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -6,6 +6,8 @@
+  *			Daniel Kurtz <djkurtz@chromium.org>
+  */
+ 
++
++#include <soc/rockchip/rk_iommu.h>
+ #include <linux/clk.h>
+ #include <linux/compiler.h>
+ #include <linux/delay.h>
+@@ -23,6 +25,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/pm_domain.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/string_choices.h>
+@@ -106,12 +109,17 @@
+ 
+ struct rk_iommu {
+ 	struct device *dev;
++	struct dev_pm_domain_list *power_domains;
++	struct atomic_notifier_head fault_notifiers;
+ 	void __iomem **bases;
+ 	int num_mmu;
+ 	int num_irq;
+ 	struct clk_bulk_data *clocks;
+ 	int num_clocks;
+ 	bool reset_disabled;
++	bool shootdown_entire;
++	/* Conservative PM guard: false only after every MMU stopped paging. */
++	bool paging_may_be_enabled;
+ 	struct iommu_device iommu;
+ 	struct list_head node; /* entry in rk_iommu_domain.iommus */
+ 	struct iommu_domain *domain; /* domain to which iommu is attached */
+@@ -359,6 +367,14 @@
+ {
+ 	int i;
+ 	dma_addr_t iova_end = iova_start + size;
++
++ /* RK3588 vendor codec domains request whole-TLB invalidation. */
++ if (iommu->shootdown_entire) {
++  for (i = 0; i < iommu->num_mmu; i++)
++   rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
++  return;
++ }
++
+ 	/*
+ 	 * TODO(djkurtz): Figure out when it is more efficient to shootdown the
+ 	 * entire iotlb rather than iterate over individual iovas.
+@@ -393,6 +409,16 @@
+ 					   RK_MMU_STATUS_PAGING_ENABLED);
+ 
+ 	return enable;
++}
++
++static bool rk_iommu_is_any_paging_enabled(struct rk_iommu *iommu)
++{
++ int i;
++ for (i = 0; i < iommu->num_mmu; i++)
++  if (rk_iommu_read(iommu->bases[i], RK_MMU_STATUS) &
++      RK_MMU_STATUS_PAGING_ENABLED)
++   return true;
++ return false;
+ }
+ 
+ static bool rk_iommu_is_reset_done(struct rk_iommu *iommu)
+@@ -491,12 +517,12 @@
+ 	int ret, i;
+ 	bool val;
+ 
+-	if (!rk_iommu_is_paging_enabled(iommu))
++	if (!rk_iommu_is_any_paging_enabled(iommu))
+ 		return 0;
+ 
+ 	rk_iommu_command(iommu, RK_MMU_CMD_DISABLE_PAGING);
+ 
+-	ret = readx_poll_timeout(rk_iommu_is_paging_enabled, iommu, val,
++	ret = readx_poll_timeout(rk_iommu_is_any_paging_enabled, iommu, val,
+ 				 !val, RK_MMU_POLL_PERIOD_US,
+ 				 RK_MMU_POLL_TIMEOUT_US);
+ 	if (ret)
+@@ -649,6 +675,13 @@
+ 			dev_err(iommu->dev, "unexpected int_status: %#08x\n",
+ 				int_status);
+ 
++  if (int_status & RK_MMU_IRQ_MASK) {
++   struct rockchip_iommu_fault fault = {
++    .domain = iommu->domain, .iommu_dev = iommu->dev,
++    .iova = iova, .status = int_status,
++   };
++   atomic_notifier_call_chain(&iommu->fault_notifiers, int_status, &fault);
++  }
+ 		rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
+ 	}
+ 
+@@ -918,21 +951,52 @@
+ 	return data ? data->iommu : NULL;
+ }
+ 
++/* Per-provider IRQ notification: no access to an IOMMU DMA-domain cookie.
++ * Atomic notifier unregister synchronizes against callbacks before module exit.
++ */
++int rockchip_iommu_register_fault_notifier(struct device *dev, struct notifier_block *nb)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ if (!iommu)
++  return -ENODEV;
++ return atomic_notifier_chain_register(&iommu->fault_notifiers, nb);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_register_fault_notifier);
++
++int rockchip_iommu_unregister_fault_notifier(struct device *dev, struct notifier_block *nb)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ if (!iommu)
++  return -ENODEV;
++ return atomic_notifier_chain_unregister(&iommu->fault_notifiers, nb);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_unregister_fault_notifier);
++
+ /* Must be called with iommu powered on and attached */
+ static void rk_iommu_disable(struct rk_iommu *iommu)
+ {
+-	int i;
+-
+-	/* Ignore error while disabling, just keep going */
+-	WARN_ON(clk_bulk_enable(iommu->num_clocks, iommu->clocks));
+-	rk_iommu_enable_stall(iommu);
+-	rk_iommu_disable_paging(iommu);
+-	for (i = 0; i < iommu->num_mmu; i++) {
+-		rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
+-		rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
+-	}
+-	rk_iommu_disable_stall(iommu);
+-	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ int i, ret;
++ bool stopped = false;
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (WARN_ON(ret))
++  return;
++ ret = rk_iommu_enable_stall(iommu);
++ if (!ret)
++  ret = rk_iommu_disable_paging(iommu);
++ if (WARN_ON(ret))
++  goto disable_clocks;
++ for (i = 0; i < iommu->num_mmu; i++) {
++  rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++  rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
++ }
++ ret = rk_iommu_disable_stall(iommu);
++ if (!ret && !rk_iommu_is_any_paging_enabled(iommu))
++  stopped = true;
++ WARN_ON(ret);
++disable_clocks:
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ if (stopped)
++  smp_store_release(&iommu->paging_may_be_enabled, false);
+ }
+ 
+ /* Must be called with iommu powered on and attached */
+@@ -967,6 +1031,7 @@
+ 		rk_iommu_write(iommu->bases[i], RK_MMU_AUTO_GATING, auto_gate);
+ 	}
+ 
++	WRITE_ONCE(iommu->paging_may_be_enabled, true);
+ 	ret = rk_iommu_enable_paging(iommu);
+ 
+ out_disable_stall:
+@@ -975,6 +1040,92 @@
+ 	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
+ 	return ret;
+ }
++
++/* Compatibility for a quiesced MPP master using this canonical provider.
++ * Runtime PM and the caller's reset/IOMMU locks keep the domain stable.
++ * The disabled-reset property and all hardware polling/error paths are retained.
++ */
++int rockchip_iommu_disable(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ int i, ret, stall_ret;
++
++ if (!iommu || !iommu->domain)
++  return -ENODEV;
++ if (!(iommu->domain->type & __IOMMU_DOMAIN_PAGING))
++  return -EINVAL;
++ if (!pm_runtime_active(iommu->dev))
++  return -EHOSTDOWN;
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (ret)
++  return ret;
++ ret = rk_iommu_enable_stall(iommu);
++ if (ret)
++  goto disable_clocks;
++ ret = rk_iommu_disable_paging(iommu);
++ if (!ret) {
++  for (i = 0; i < iommu->num_mmu; i++) {
++   rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++   rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
++  }
++ }
++ stall_ret = rk_iommu_disable_stall(iommu);
++ if (!ret)
++  ret = stall_ret;
++disable_clocks:
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ if (!ret)
++  smp_store_release(&iommu->paging_may_be_enabled, false);
++ return ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_disable);
++
++int rockchip_iommu_enable(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++
++ if (!iommu || !iommu->domain)
++  return -ENODEV;
++ if (!(iommu->domain->type & __IOMMU_DOMAIN_PAGING))
++  return -EINVAL;
++ if (!pm_runtime_active(iommu->dev))
++  return -EHOSTDOWN;
++ return rk_iommu_enable(iommu);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_enable);
++
++/* RKNPU holds all three NPU domains while polling this PM guard. It must
++ * not touch MMIO here: the provider may already have suspended. The flag
++ * stays true on any clock/stall/paging failure, preventing unsafe power-off.
++ */
++bool rockchip_iommu_is_enabled(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ return iommu && smp_load_acquire(&iommu->paging_may_be_enabled);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_is_enabled);
++
++void rockchip_iommu_mask_irq(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ int i, ret;
++
++ if (!iommu || !iommu->domain ||
++     !(iommu->domain->type & __IOMMU_DOMAIN_PAGING) ||
++     !pm_runtime_active(iommu->dev)) {
++  dev_err_ratelimited(dev, "MPP tried to mask an inactive IOMMU\n");
++  return;
++ }
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (ret) {
++  dev_err_ratelimited(dev, "MPP IOMMU clock enable failed: %d\n", ret);
++  return;
++ }
++ for (i = 0; i < iommu->num_mmu; i++)
++  rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_mask_irq);
+ 
+ static int rk_iommu_identity_attach(struct iommu_domain *identity_domain,
+ 				    struct device *dev,
+@@ -1220,7 +1371,7 @@
+ 	struct rk_iommu *iommu;
+ 	struct resource *res;
+ 	int num_res = pdev->num_resources;
+-	int err, i;
++	int err, i, num_power_domains;
+ 
+ 	iommu = devm_kzalloc(dev, sizeof(*iommu), GFP_KERNEL);
+ 	if (!iommu)
+@@ -1230,6 +1381,7 @@
+ 
+ 	platform_set_drvdata(pdev, iommu);
+ 	iommu->dev = dev;
++	ATOMIC_INIT_NOTIFIER_HEAD(&iommu->fault_notifiers);
+ 	iommu->num_mmu = 0;
+ 
+ 	iommu->rk_ops = of_device_get_match_data(dev);
+@@ -1257,6 +1409,8 @@
+ 	if (iommu->num_irq < 0)
+ 		return iommu->num_irq;
+ 
++	iommu->shootdown_entire = device_property_read_bool(dev,
++					"rockchip,shootdown-entire");
+ 	iommu->reset_disabled = device_property_read_bool(dev,
+ 					"rockchip,disable-mmu-reset");
+ 
+@@ -1274,6 +1428,29 @@
+ 		return err;
+ 	else
+ 		iommu->num_clocks = err;
++	if (device_property_read_bool(dev, "rockchip,all-iommu-clocks") &&
++	    iommu->num_clocks != 6)
++		return dev_err_probe(dev, -EINVAL, "NPU IOMMU requires six clocks\n");
++
++ /* A combined RK3588 NPU provider maps banks in all three domains.
++  * Runtime-PM suppliers may resume this device before the NPU master probes.
++  * Attach every domain here so no bank is accessed while its power is off.
++  */
++ num_power_domains = of_count_phandle_with_args(dev->of_node, "power-domains",
++                                               "#power-domain-cells");
++ if (device_property_read_bool(dev, "rockchip,all-iommu-clocks") &&
++     num_power_domains != 3)
++  return dev_err_probe(dev, -EINVAL, "Combined NPU IOMMU requires three power domains\n");
++ /* Multi-domain DTs do not get automatic single-domain attachment, even
++  * if the legacy combined-NPU clock marker was omitted.
++  */
++ if (num_power_domains > 1) {
++  err = devm_pm_domain_attach_list(dev, NULL, &iommu->power_domains);
++  if (err < 0)
++   return dev_err_probe(dev, err, "Failed to attach IOMMU power domains\n");
++  if (err != num_power_domains)
++   return dev_err_probe(dev, -ENODEV, "Incomplete IOMMU power domains\n");
++ }
+ 
+ 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
+ 	if (err)
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -13,6 +13,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_clock.h>
+ #include <linux/pm_domain.h>
++#include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+@@ -742,6 +743,32 @@
+ 	rockchip_pd_regulator_disable(pd);
+ 	return ret;
+ }
++
++/* MPP reset coordination: caller holds the device runtime-PM reference.
++ * Use this provider's existing PMU handshake and mutex, never a dummy fallback.
++ */
++int rockchip_pmu_idle_request(struct device *dev, bool idle)
++{
++ struct generic_pm_domain *genpd;
++ struct rockchip_pm_domain *pd;
++ int ret;
++
++ if (!dev || IS_ERR_OR_NULL(dev->pm_domain))
++  return -ENODEV;
++ if (!pm_runtime_active(dev))
++  return -EHOSTDOWN;
++ genpd = pd_to_genpd(dev->pm_domain);
++ if (genpd->power_on != rockchip_pd_power_on ||
++     genpd->power_off != rockchip_pd_power_off)
++  return -EOPNOTSUPP;
++ pd = to_rockchip_pd(genpd);
++ mutex_lock(&pd->pmu->mutex);
++ ret = rockchip_pmu_set_idle_request(pd, idle);
++ mutex_unlock(&pd->pmu->mutex);
++ return ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_pmu_idle_request);
++
+ 
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+ 				  struct device *dev)
+--- /dev/null
++++ b/include/soc/rockchip/rk_iommu.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __SOC_ROCKCHIP_RK_IOMMU_H
++#define __SOC_ROCKCHIP_RK_IOMMU_H
++#include <linux/types.h>
++#include <linux/notifier.h>
++struct device;
++struct iommu_domain;
++struct rockchip_iommu_fault {
++ struct iommu_domain *domain;
++ struct device *iommu_dev;
++ unsigned long iova;
++ u32 status; /* raw Rockchip page-fault/bus-error bits, not access flags */
++};
++int rockchip_iommu_register_fault_notifier(struct device *, struct notifier_block *);
++int rockchip_iommu_unregister_fault_notifier(struct device *, struct notifier_block *);
++/* Caller must quiesce the master and hold its runtime-PM and reset locks. */
++int rockchip_iommu_disable(struct device *dev);
++int rockchip_iommu_enable(struct device *dev);
++void rockchip_iommu_mask_irq(struct device *dev);
++#endif
+--- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
++++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+@@ -11,6 +11,8 @@
+  */
+ 
+ #include <linux/dma-buf.h>
++#include <linux/atomic.h>
++#include <linux/iommu.h>
+ #include <linux/module.h>
+ #include <linux/refcount.h>
+ #include <linux/scatterlist.h>
+@@ -268,6 +270,32 @@
+ 	buf->handler.arg = buf;
+ 
+ 	refcount_set(&buf->refcount, 1);
++
++	/*
++	 * Debug-only, read-only observation of the coherent DMA allocation
++	 * path used by vb2 MMAP buffers: logs the actual dma_addr_t returned
++	 * by dma_alloc_attrs() and cross-checks it against the iommu domain
++	 * software page tables via iommu_iova_to_phys(). No allocation,
++	 * mapping or attribute is changed. Bounded log volume: first 32
++	 * allocations per boot, then every 128th.
++	 */
++	{
++		static atomic_t vb2_dc_dbg_allocs;
++		struct iommu_domain *dom;
++		dma_addr_t phys;
++		int n = atomic_inc_return(&vb2_dc_dbg_allocs);
++
++		if (n <= 32 || (n % 128) == 0) {
++			dom = iommu_get_domain_for_dev(buf->dev);
++			phys = dom ? iommu_iova_to_phys(dom, buf->dma_addr) : 0;
++			dev_info(buf->dev,
++				 "vb2-dc-dbg alloc#%d dev=%s q_type=%d size=%zu dma_addr=%pad attrs=0x%lx non_coh=%d domain=%px dom_type=%d iova_to_phys=%pad mapped=%d",
++				 n, dev_name(buf->dev), buf->vb->vb2_queue->type,
++				 buf->size, &buf->dma_addr, buf->attrs,
++				 buf->non_coherent_mem, dom,
++				 dom ? dom->type : -1, &phys, phys != 0);
++		}
++	}
+ 
+ 	return buf;
+ }
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@ -10,7 +10,9 @@
+  * Copyright (C) 2011 Samsung Electronics Co., Ltd.
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/clk.h>
++#include <linux/iommu.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+@@ -179,6 +181,28 @@
+ 	ret = pm_runtime_resume_and_get(ctx->dev->dev);
+ 	if (ret < 0)
+ 		goto err_cancel_job;
++
++	/*
++	 * Debug-only, read-only observation point for the run path: shows the
++	 * PM resume result and the iommu domain the DMA device is attached to
++	 * at the moment a job is programmed. Does not alter DMA/PM semantics.
++	 * Bounded: first 8 runs per boot, then every 64th.
++	 */
++	{
++		static atomic_t hantro_dbg_runs;
++		struct iommu_domain *dom;
++		int n = atomic_inc_return(&hantro_dbg_runs);
++
++		if (n <= 8 || (n % 64) == 0) {
++			dom = iommu_get_domain_for_dev(ctx->dev->dev);
++			dev_info(ctx->dev->dev,
++				 "hantro-dbg device_run#%d dev=%s mode=%d is_encoder=%d pm_resume_rc=%d rt_status=%d domain=%px dom_type=%d",
++				 n, dev_name(ctx->dev->dev),
++				 ctx->vpu_src_fmt->codec_mode, ctx->is_encoder,
++				 ret, ctx->dev->dev->power.runtime_status,
++				 dom, dom ? dom->type : -1);
++		}
++	}
+ 
+ 	ret = clk_bulk_enable(ctx->dev->variant->num_clocks, ctx->dev->clocks);
+ 	if (ret)
+@@ -1154,6 +1178,13 @@
+ 	vpu->enc_base = vpu->reg_bases[0] + vpu->variant->enc_offset;
+ 	vpu->dec_base = vpu->reg_bases[0] + vpu->variant->dec_offset;
+ 
++	/* One-shot debug observation of the resolved register window layout. */
++	dev_info(vpu->dev,
++		 "hantro-dbg probe regs[0]=%px enc_base=%px dec_base=%px enc_offset=0x%x dec_offset=0x%x clocks=%d irqs=%d",
++		 vpu->reg_bases[0], vpu->enc_base, vpu->dec_base,
++		 vpu->variant->enc_offset, vpu->variant->dec_offset,
++		 vpu->variant->num_clocks, vpu->variant->num_irqs);
++
+ 	/**
+ 	 * TODO: Eventually allow taking advantage of full 64-bit address space.
+ 	 * Until then we assume the MSB portion of buffers' base addresses is
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -456,8 +456,9 @@
+ 		return -EINVAL;
+ 
+ 	if (ctx->is_encoder) {
++		/* hantro_try_fmt() needs the initial source format. */
++		ctx->vpu_src_fmt = raw_vpu_fmt;
+ 		encoded_fmt = &ctx->dst_fmt;
+-		ctx->vpu_src_fmt = raw_vpu_fmt;
+ 	} else {
+ 		encoded_fmt = &ctx->src_fmt;
+ 	}
+@@ -593,11 +594,10 @@
+ static int hantro_set_fmt_cap(struct hantro_ctx *ctx,
+ 			      struct v4l2_pix_format_mplane *pix_mp)
+ {
++	struct vb2_queue *peer_vq = NULL;
+ 	int ret;
+ 
+ 	if (ctx->is_encoder) {
+-		struct vb2_queue *peer_vq;
+-
+ 		/*
+ 		 * Since format change on the CAPTURE queue will reset
+ 		 * the OUTPUT queue, we can't allow doing so
+@@ -631,8 +631,12 @@
+ 	 * Note that hantro_reset_raw_fmt() also propagates size
+ 	 * changes to the raw format.
+ 	 */
+-	if (ctx->is_encoder)
+-		hantro_reset_raw_fmt(ctx, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
++	if (ctx->is_encoder && !vb2_is_busy(peer_vq)) {
++		ret = hantro_reset_raw_fmt(ctx, HANTRO_DEFAULT_BIT_DEPTH,
++					 HANTRO_AUTO_POSTPROC);
++		if (ret)
++			return ret;
++	}
+ 
+ 	/* Colorimetry information are always propagated. */
+ 	ctx->src_fmt.colorspace = pix_mp->colorspace;
+--- a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_jpeg_enc.c
++++ b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_jpeg_enc.c
+@@ -22,6 +22,8 @@
+  * zigzag, nor linear.
+  */
+ 
++#include <linux/atomic.h>
++#include <linux/iommu.h>
+ #include <linux/unaligned.h>
+ #include <media/v4l2-mem2mem.h>
+ #include "hantro_jpeg.h"
+@@ -31,6 +33,83 @@
+ #include "rockchip_vpu2_regs.h"
+ 
+ #define VEPU_JPEG_QUANT_TABLE_COUNT 16
++
++/*
++ * Debug-only observability for the vepu121 JPEG encoder DMA path
++ * (rk3588-vepu121 -> rk3568_vepu_variant -> rockchip_vpu2_jpeg_enc_run).
++ *
++ * Strictly read-only: it does not modify any DMA address, allocation,
++ * mapping, PM state or register write performed by the run path; it only
++ * logs them plus the iommu domain software-page-table view
++ * (iommu_iova_to_phys) of every address handed to the hardware, and
++ * reads back the address registers after they were written.
++ * An address of 0 or an unmapped IOVA is reported as-is, it is NOT
++ * treated as an error here.
++ *
++ * Log volume is bounded: first VEPU_JPEG_DBG_RUNS runs, then every 64th.
++ */
++#define VEPU_JPEG_DBG_RUNS 8
++static void rockchip_vpu2_jpeg_enc_dma_debug(struct hantro_dev *vpu,
++					     struct hantro_ctx *ctx,
++					     struct vb2_buffer *src_buf,
++					     struct vb2_buffer *dst_buf,
++					     dma_addr_t stream_addr,
++					     u32 size_left)
++{
++	static atomic_t dbg_runs;
++	struct iommu_domain *dom;
++	dma_addr_t addr, phys;
++	u32 f;
++	int n, i;
++
++	n = atomic_inc_return(&dbg_runs);
++	if (n > VEPU_JPEG_DBG_RUNS && (n % 64) != 0)
++		return;
++
++	dom = iommu_get_domain_for_dev(vpu->dev);
++
++	f = ctx->src_fmt.pixelformat;
++	dev_info(vpu->dev,
++		 "hantro-dbg run#%d dev=%s queue_dev=%s dma_mask=0x%016llx domain=%px dom_type=%d src=%c%c%c%c %ux%u num_planes=%u",
++		 n, dev_name(vpu->dev),
++		 dev_name(ctx->dev->v4l2_dev.dev),
++		 vpu->dev->dma_mask ? (unsigned long long)*vpu->dev->dma_mask : 0ULL,
++		 dom, dom ? dom->type : -1,
++		 f & 0xff, (f >> 8) & 0xff, (f >> 16) & 0xff, (f >> 24) & 0xff,
++		 ctx->src_fmt.width, ctx->src_fmt.height,
++		 ctx->src_fmt.num_planes);
++
++	for (i = 0; i < ctx->src_fmt.num_planes && i < 3; i++) {
++		addr = vb2_dma_contig_plane_dma_addr(src_buf, i);
++		phys = dom ? iommu_iova_to_phys(dom, addr) : 0;
++		dev_info(vpu->dev,
++			 "hantro-dbg run#%d src plane%d dma_addr=%pad size=%zu iova_to_phys=%pad mapped=%d",
++			 n, i, &addr, vb2_plane_size(src_buf, i), &phys,
++			 phys != 0);
++	}
++
++	addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0);
++	phys = dom ? iommu_iova_to_phys(dom, addr) : 0;
++	dev_info(vpu->dev,
++		 "hantro-dbg run#%d dst plane0 dma_addr=%pad hdr_size=%u stream_reg_val=%pad size=%zu size_left=%u iova_to_phys=%pad mapped=%d",
++		 n, &addr, ctx->vpu_dst_fmt->header_size, &stream_addr,
++		 vb2_plane_size(dst_buf, 0), size_left, &phys, phys != 0);
++
++	/* Read back the address registers exactly as the hardware sees them. */
++	dev_info(vpu->dev,
++		 "hantro-dbg run#%d reg_rdback ADDR_IN_PLANE_0(0x0c0)=0x%08x PLANE_1(0x0c4)=0x%08x PLANE_2(0x0c8)=0x%08x OUT_STREAM(0x134)=0x%08x STR_BUF_LIMIT(0x0d4)=0x%08x",
++		 n,
++		 vepu_read(vpu, VEPU_REG_ADDR_IN_PLANE_0),
++		 vepu_read(vpu, VEPU_REG_ADDR_IN_PLANE_1),
++		 vepu_read(vpu, VEPU_REG_ADDR_IN_PLANE_2),
++		 vepu_read(vpu, VEPU_REG_ADDR_OUTPUT_STREAM),
++		 vepu_read(vpu, VEPU_REG_STR_BUF_LIMIT));
++	dev_info(vpu->dev,
++		 "hantro-dbg run#%d input_fmt=%u ENC_CTRL1=0x%08x LUMA_INFO=0x%08x",
++		 n, ctx->vpu_src_fmt->enc_fmt,
++		 vepu_read(vpu, VEPU_REG_ENC_CTRL1),
++		 vepu_read(vpu, VEPU_REG_INPUT_LUMA_INFO));
++}
+ 
+ static void rockchip_vpu2_set_src_img_ctrl(struct hantro_dev *vpu,
+ 					   struct hantro_ctx *ctx)
+@@ -71,6 +150,7 @@
+ {
+ 	struct v4l2_pix_format_mplane *pix_fmt = &ctx->src_fmt;
+ 	dma_addr_t src[3];
++	dma_addr_t stream_addr;
+ 	u32 size_left;
+ 
+ 	size_left = vb2_plane_size(dst_buf, 0) - ctx->vpu_dst_fmt->header_size;
+@@ -79,9 +159,9 @@
+ 
+ 	WARN_ON(pix_fmt->num_planes > 3);
+ 
+-	vepu_write_relaxed(vpu, vb2_dma_contig_plane_dma_addr(dst_buf, 0) +
+-				ctx->vpu_dst_fmt->header_size,
+-			   VEPU_REG_ADDR_OUTPUT_STREAM);
++	stream_addr = vb2_dma_contig_plane_dma_addr(dst_buf, 0) +
++			ctx->vpu_dst_fmt->header_size;
++	vepu_write_relaxed(vpu, stream_addr, VEPU_REG_ADDR_OUTPUT_STREAM);
+ 	vepu_write_relaxed(vpu, size_left, VEPU_REG_STR_BUF_LIMIT);
+ 
+ 	if (pix_fmt->num_planes == 1) {
+@@ -100,6 +180,9 @@
+ 		vepu_write_relaxed(vpu, src[1], VEPU_REG_ADDR_IN_PLANE_1);
+ 		vepu_write_relaxed(vpu, src[2], VEPU_REG_ADDR_IN_PLANE_2);
+ 	}
++
++	rockchip_vpu2_jpeg_enc_dma_debug(vpu, ctx, src_buf, dst_buf,
++					 stream_addr, size_left);
+ }
+ 
+ static void

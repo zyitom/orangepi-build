@@ -1,0 +1,32 @@
+[
+  {
+    "name": "kernel-develop61",
+    "url": "https://api.github.com/repos/rockchip-linux/kernel/branches/develop-6.1",
+    "sha": "77168c8d5ab82399f65a80e9f807b50ba37cf483",
+    "response_sha256": "e5f1533d66d27bef6eb665b42ebf303414368b834b1e7529c6f8eba80c544e61"
+  },
+  {
+    "name": "kernel-develop612",
+    "url": "https://api.github.com/repos/rockchip-linux/kernel/branches/develop-6.12",
+    "sha": "470f9dccbdc42e7b8a824d0a5c5640a10e9457d2",
+    "response_sha256": "0fc84779f960e0deedb62844844926f5db857d7e4f2de19af16332dc6cdb1154"
+  },
+  {
+    "name": "rknn-toolkit2",
+    "url": "https://api.github.com/repos/airockchip/rknn-toolkit2/commits/master",
+    "sha": "2c723177a94fac65cbc036d722907ddbc91980cf",
+    "response_sha256": "e7760d25f562a06a71ea81ee2d259f8e2960913498a4807b7e31b4167e23ed23"
+  },
+  {
+    "name": "librga",
+    "url": "https://api.github.com/repos/airockchip/librga/commits/main",
+    "sha": "2b32edcb97b601b25683e2941d888c8515da6d55",
+    "response_sha256": "0a21eeb0d188d1c2eadc608da1661a1006c5c7447250fd587fbc8b6033b140f6"
+  },
+  {
+    "name": "mpp",
+    "url": "https://api.github.com/repos/rockchip-linux/mpp/commits/develop",
+    "sha": "7916c3cc000fefc0bdf96636b7d54fe174724f44",
+    "response_sha256": "ade198cef740be9e57aee1ffa3683fc626d9437217244d7ae7c72cafd5f8f4b9"
+  }
+]

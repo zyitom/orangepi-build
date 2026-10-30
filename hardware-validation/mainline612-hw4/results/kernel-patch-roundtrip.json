@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "files": 10,
+  "sha256": {
+    "arch/arm64/boot/dts/rockchip/rk3588-base.dtsi": "5558952e2d4cdd9a1243584a63308678490913ce0258beb4d3f3997c3b5e7694",
+    "arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts": "0780d4bdd2a93398781fe69db9d4fa10884e84d6ab51fa57a1ceeb6c0a4f24a5",
+    "drivers/media/common/videobuf2/videobuf2-dma-contig.c": "de1cfa286298c47dfa833bf3527bddabfe44b6e6673f429c368619dee92b25dd",
+    "drivers/media/platform/verisilicon/hantro_drv.c": "5fb1ab00a80e749a9b950b68348061af2242764d180419005b59b9dff564abad",
+    "drivers/media/platform/verisilicon/hantro_v4l2.c": "bc72b2ef8320720013b584c79bee1a05b0f11439d33519128223e8bec1f1427d",
+    "drivers/media/platform/verisilicon/rockchip_vpu2_hw_jpeg_enc.c": "0729db43760467b8964ebb513009038d6a28bc6a8198097c9ef3f7156bb1ec69",
+    "drivers/iommu/rockchip-iommu.c": "88f595769ded1b30c59133ead465f444c957f83abcd60826df2d5224f03c0bd7",
+    "drivers/pmdomain/rockchip/pm-domains.c": "24d6686b6fc0f436afa031678f1d2058ec71164207072ee4c89477049f21e915",
+    "include/soc/rockchip/pm_domains.h": "6b6510faf828a4132b755e4b6868950876a5c7e2729645b1af912798b564ffd4",
+    "include/soc/rockchip/rk_iommu.h": "f9849970498e0d6004958823f7de9e89740a69c8bb65ea8e86c1503ca0722330"
+  }
+}

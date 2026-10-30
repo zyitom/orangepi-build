@@ -1,0 +1,218 @@
+{
+  "0": {
+    "integrity_cases": 210,
+    "integrity_failures": 0,
+    "requested_filter_outputs_identical": true,
+    "best_2x_random": {
+      "size": [
+        256,
+        256
+      ],
+      "best_hypotheses": [
+        {
+          "kernel": "Keys_A_minus_075_hypothesis",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 0.7360243055555555,
+          "max_abs": 4.0,
+          "rmse": 0.9875527412076109
+        },
+        {
+          "kernel": "Keys_A_minus_075_hypothesis",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 0.6680902777777777,
+          "max_abs": 33.0,
+          "rmse": 1.2988643543923712
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 3.8800347222222222,
+          "max_abs": 27.0,
+          "rmse": 4.9402506402903175
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 3.904375,
+          "max_abs": 25.0,
+          "rmse": 4.969465794004199
+        },
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 11.839809027777777,
+          "max_abs": 47.0,
+          "rmse": 14.391853043572178
+        }
+      ],
+      "not_acceptance": true
+    }
+  },
+  "1": {
+    "integrity_cases": 210,
+    "integrity_failures": 0,
+    "requested_filter_outputs_identical": true,
+    "best_2x_random": {
+      "size": [
+        256,
+        256
+      ],
+      "best_hypotheses": [
+        {
+          "kernel": "Spline",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 0.4523784722222222,
+          "max_abs": 3.0,
+          "rmse": 0.6923064310292404
+        },
+        {
+          "kernel": "Spline",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 0.66578125,
+          "max_abs": 3.0,
+          "rmse": 0.8802520945729128
+        },
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 15.872708333333334,
+          "max_abs": 71.0,
+          "rmse": 19.445121317583894
+        },
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 15.871944444444445,
+          "max_abs": 72.0,
+          "rmse": 19.448072776556092
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 25.18706597222222,
+          "max_abs": 118.0,
+          "rmse": 30.902451527616165
+        }
+      ],
+      "not_acceptance": true
+    }
+  },
+  "2": {
+    "integrity_cases": 210,
+    "integrity_failures": 0,
+    "requested_filter_outputs_identical": true,
+    "best_2x_random": {
+      "size": [
+        256,
+        256
+      ],
+      "best_hypotheses": [
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 0.6061284722222222,
+          "max_abs": 23.0,
+          "rmse": 0.9725307050279812
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 0.7462326388888889,
+          "max_abs": 4.0,
+          "rmse": 0.9996614010086948
+        },
+        {
+          "kernel": "Keys_A_minus_075_hypothesis",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 3.9800694444444447,
+          "max_abs": 25.0,
+          "rmse": 5.072994951483569
+        },
+        {
+          "kernel": "Keys_A_minus_075_hypothesis",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 4.065677083333333,
+          "max_abs": 29.0,
+          "rmse": 5.216325534639622
+        },
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 9.228090277777778,
+          "max_abs": 45.0,
+          "rmse": 11.416961675020588
+        }
+      ],
+      "not_acceptance": true
+    }
+  },
+  "3": {
+    "integrity_cases": 210,
+    "integrity_failures": 0,
+    "requested_filter_outputs_identical": true,
+    "best_2x_random": {
+      "size": [
+        256,
+        256
+      ],
+      "best_hypotheses": [
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 0.52140625,
+          "max_abs": 10.0,
+          "rmse": 0.7790998188793127
+        },
+        {
+          "kernel": "Mitchell",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 0.7123090277777778,
+          "max_abs": 3.0,
+          "rmse": 0.9488937272189946
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 9.355590277777777,
+          "max_abs": 46.0,
+          "rmse": 11.582221169629866
+        },
+        {
+          "kernel": "Catrom",
+          "phase": "driver_minus_one",
+          "rounding": "nearest_final",
+          "mae": 9.382291666666667,
+          "max_abs": 46.0,
+          "rmse": 11.617106041427778
+        },
+        {
+          "kernel": "Keys_A_minus_075_hypothesis",
+          "phase": "driver_minus_one",
+          "rounding": "floor_each",
+          "mae": 11.890746527777777,
+          "max_abs": 46.0,
+          "rmse": 14.461383563937904
+        }
+      ],
+      "not_acceptance": true
+    }
+  }
+}

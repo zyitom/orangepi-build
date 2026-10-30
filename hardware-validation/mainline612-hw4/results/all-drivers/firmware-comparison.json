@@ -1,0 +1,7 @@
+{
+  "url": "https://gitlab.com/api/v4/projects/kernel-firmware%2Flinux-firmware/repository/files/arm%2Fmali%2Farch10.8%2Fmali_csffw.bin/raw?ref=d0039fd797d7776d89f00c22c45754914a96706e",
+  "upstream_sha256": "a27847ea11f8efb3136340c3ba8aab413ae25145eeb4a7f64ff5edd829a2405b",
+  "bytes": 282624,
+  "board": "43c3c36b914c031d88ae152fd89019d8f99ad41d9879fb5ab7496ed13f7b378b  /lib/firmware/arm/mali/arch10.8/mali_csffw.bin",
+  "matches": false
+}

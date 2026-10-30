@@ -1,0 +1,16 @@
+[Unit]
+Description=Verified RK3588 RNG, NPU, crypto and native HEVC modules for hardware kernel
+ConditionKernelVersion=6.12.114-hw4
+After=systemd-modules-load.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/modprobe rk3588_rng
+ExecStart=/sbin/modprobe sm3_generic
+ExecStart=/sbin/modprobe rk_crypto2
+ExecStart=/sbin/modprobe rockchip_vdec7
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

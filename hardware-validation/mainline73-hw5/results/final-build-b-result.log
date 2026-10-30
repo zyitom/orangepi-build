@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "kernel_release": "7.3.0-hw5b",
+  "uts_version": "#define UTS_VERSION \"#2 SMP PREEMPT_RT Thu Oct 29 03:43:34 CST 2026\"\n",
+  "external_modules": [
+    {
+      "component": "rknpu",
+      "file": "lib/modules/7.3.0-hw5b/extra/rknpu.ko",
+      "sha256": "122ee6156f1a4c2339c381831b885df6bfb060bae48f2856f338856e93c8b25b"
+    },
+    {
+      "component": "rga3",
+      "file": "lib/modules/7.3.0-hw5b/extra/rga3.ko",
+      "sha256": "cf0ca3b5475b3821358aa97c206ac0456d04da8f8933a788364e090e32eee2ef"
+    },
+    {
+      "component": "mpp",
+      "file": "lib/modules/7.3.0-hw5b/extra/rk_vcodec.ko",
+      "sha256": "4e5c748207924d5b9d83fb6ff7704ffcf10295b4579131fc86d5598bf80aec7d"
+    },
+    {
+      "component": "crypto2",
+      "file": "lib/modules/7.3.0-hw5b/extra/rk_crypto2.ko",
+      "sha256": "9108b709da5d9ee749f2b48cdb366e14c586a300897a5f89002054dfe551ed20"
+    },
+    {
+      "component": "rkvdec7",
+      "file": "lib/modules/7.3.0-hw5b/extra/rockchip-vdec7.ko",
+      "sha256": "a4b4266d9472666149132339de227c46ece80c2d85c0e67e6106ef66d0d4855e"
+    }
+  ]
+}
+FILES 756
+FIXED_CANDIDATE_BUILD_PASS_NOT_HARDWARE_VALIDATED

@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "case": "420-640",
+      "returncode": 0,
+      "hardware_irq_delta": 1,
+      "output_bytes": 460800,
+      "reference_bytes": 460800,
+      "result": "PASS",
+      "comparisons": [
+        {
+          "plane": "Y",
+          "max_abs": 1,
+          "mse": 0.018889973958333334
+        },
+        {
+          "plane": "Cb",
+          "max_abs": 1,
+          "mse": 0.016458333333333332
+        },
+        {
+          "plane": "Cr",
+          "max_abs": 1,
+          "mse": 0.0186328125
+        }
+      ],
+      "declared_limit": {
+        "max_abs": 2,
+        "mse": 1
+      }
+    },
+    {
+      "case": "420-1536",
+      "returncode": 0,
+      "hardware_irq_delta": 1,
+      "output_bytes": 2359296,
+      "reference_bytes": 2359296,
+      "result": "PASS",
+      "comparisons": [
+        {
+          "plane": "Y",
+          "max_abs": 1,
+          "mse": 0.0185699462890625
+        },
+        {
+          "plane": "Cb",
+          "max_abs": 1,
+          "mse": 0.01654052734375
+        },
+        {
+          "plane": "Cr",
+          "max_abs": 1,
+          "mse": 0.0189208984375
+        }
+      ],
+      "declared_limit": {
+        "max_abs": 2,
+        "mse": 1
+      }
+    },
+    {
+      "case": "422-640",
+      "returncode": 0,
+      "hardware_irq_delta": 1,
+      "output_bytes": 614400,
+      "reference_bytes": 614400,
+      "result": "PASS",
+      "comparisons": [
+        {
+          "plane": "Y",
+          "max_abs": 1,
+          "mse": 0.018889973958333334
+        },
+        {
+          "plane": "Cb",
+          "max_abs": 1,
+          "mse": 0.017571614583333332
+        },
+        {
+          "plane": "Cr",
+          "max_abs": 1,
+          "mse": 0.0169921875
+        }
+      ],
+      "declared_limit": {
+        "max_abs": 2,
+        "mse": 1
+      },
+      "output_format": "mpi_dec_test dumps native NV16/NV24 as planar YUV422P/YUV444P per utils.c; independent CPU native planar reference"
+    },
+    {
+      "case": "444-640",
+      "returncode": 0,
+      "hardware_irq_delta": 1,
+      "output_bytes": 921600,
+      "reference_bytes": 921600,
+      "result": "PASS",
+      "comparisons": [
+        {
+          "plane": "Y",
+          "max_abs": 1,
+          "mse": 0.018889973958333334
+        },
+        {
+          "plane": "Cb",
+          "max_abs": 1,
+          "mse": 0.016904296875
+        },
+        {
+          "plane": "Cr",
+          "max_abs": 1,
+          "mse": 0.01833984375
+        }
+      ],
+      "declared_limit": {
+        "max_abs": 2,
+        "mse": 1
+      },
+      "output_format": "mpi_dec_test dumps native NV16/NV24 as planar YUV422P/YUV444P per utils.c; independent CPU native planar reference"
+    },
+    {
+      "case": "progressive-jpeg-rejection",
+      "returncode": 0,
+      "hardware_irq_delta": 0,
+      "output_bytes": 0,
+      "parser_explicit_reject": true,
+      "result": "UNSUPPORTED_REJECTED",
+      "cli_timeout": false
+    },
+    {
+      "case": "HEVC422-rejection",
+      "returncode": 1,
+      "hardware_irq_delta": 0,
+      "result": "UNSUPPORTED_REJECTED"
+    }
+  ],
+  "result": "PASS",
+  "harness_correction": "Initial 422/444 reference assumed semiplanar file; upstream test utility explicitly dumps these formats as planar. Rechecked original captured bytes with documented layout, no rerun."
+}

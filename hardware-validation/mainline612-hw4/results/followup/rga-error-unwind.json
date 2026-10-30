@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "failed_fd_imports": 128,
+  "fd_exporter_objects_all_destroyed_while_rga_fd_open": true,
+  "failed_gup_imports": 1000,
+  "expected_errno": "ENOMEM",
+  "post_failure_supported_cases": 12,
+  "ratio_cases": "544->68 exact IRQ1; 545/551/552->68 EINVAL IRQ0 and destination untouched; production tests on both physical cores",
+  "memory_trend": "MemAvailable decreased824KiB across1000x64KiB GUP plus128FD tests; supplementary only, no kmemleak claim",
+  "scope": "Root-only allocation-failure injection in diagnostic build; no forced hardware reset; injection absent from production"
+}

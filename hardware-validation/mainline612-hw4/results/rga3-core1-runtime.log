@@ -1,0 +1,14 @@
+rga_api version 1.9.3_[2]
+{"result":"PASS","physical_core":1,"format":"RGBA8888","copy_bytes":49152,"rotate90_bytes":49152,"comparison":"byte-exact CPU references; padding untouched","copy_irq_delta":1,"rotate_irq_delta":1,"memory":"DMA_HEAP file descriptors, explicit CPU cache sync"}
+--- /home/orangepi/hw-verify-20261027/rga3/core1-v2/dmesg-before.txt	2026-10-28 02:19:57.700425991 +0800
++++ /home/orangepi/hw-verify-20261027/rga3/core1-v2/dmesg-after.txt	2026-10-28 02:19:57.782425991 +0800
+@@ -664,3 +664,7 @@
+ [    9.511261] rk_gmac-dwmac fe1c0000.ethernet eth0: configuring for phy/rgmii-rxid link mode
+ [   12.583328] rk_gmac-dwmac fe1c0000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+ [   31.716290] vcc3v3_pcie20: disabling
++[   71.546530] rga3 fdb70000.rga: Adding to iommu group 11
++[   71.547710] rga3 fdb70000.rga: probe successfully, irq = 53, hw_version:3.0.76831
++[   71.548117] rga: IOMMU binding successfully, default mapping core[0x2]
++[   71.548330] rga: Module initialized. v1.3.13
+{"result": "PASS", "physical_core": 1, "format": "RGBA8888", "copy_bytes": 49152, "rotate90_bytes": 49152, "comparison": "byte-exact CPU references; padding untouched", "copy_irq_delta": 1, "rotate_irq_delta": 1, "memory": "DMA_HEAP file descriptors, explicit CPU cache sync", "kernel": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux", "boot_id": "0ef298ec-c7af-4233-a4bd-2cde5d53f3f1", "actual_core_clock_hz": 198000000, "normal_user": true, "new_kernel_faults": false, "scope": "one physical core per diagnostic boot, native IOMMU provider; no simultaneous dualcore scheduling or additional import/format qualification"}
+RGA3_PHYSICAL_CORE_COPY_ROTATE_PASS

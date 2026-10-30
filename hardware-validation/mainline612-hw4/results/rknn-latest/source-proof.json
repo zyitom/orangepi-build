@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "rknpu_source_files_roundtrip_equal": 26,
+  "native_IOMMU_patch_roundtrip_equal": true,
+  "source_rebuild_pass": true,
+  "machine_code_data_and_runtime_relocations_equal": true,
+  "differences": "DWARF/source filename strings, symbol metadata and derived GNU build ID; source-filename strings normalized and equal",
+  "installed_reviewed_module_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+  "published_source_rebuild_sha256": "0dd4a9097d850a1d09408925ee757a0251bd9f50b94f349af45c8e36461b8623"
+}

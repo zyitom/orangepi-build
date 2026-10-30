@@ -1,0 +1,15 @@
+mpp[3150]: mpp_platform: client 1 driver is not ready!
+mpp[3150]: mpp_platform: client 3 driver is not ready!
+mpp[3150]: mpp_platform: client 4 driver is not ready!
+mpp[3150]: mpp_platform: client 9 driver is not ready!
+mpp[3150]: mpp_platform: client 12 driver is not ready!
+mpp[3150]: mpp_platform: client 18 driver is not ready!
+mpp[3150]: mpp_platform: client 19 driver is not ready!
+mpp[3150]: iep2_test: format yuv420sp
+mpp[3150]: iep2_test: format yuv420sp
+mpp[3150]: iep2_test: input filename: /home/orangepi/hw-verify-20261027/iep2/input-three.nv12
+mpp[3150]: iep2_test: output filename: /home/orangepi/hw-verify-20261027/iep2/test-after-api-rejection/hardware.nv12
+mpp[3150]: iep2_test: src fmt 3, 0 dst fmt 3, 0
+mpp[3150]: iep2_test: source exhaused
+{"result": "PASS", "hardware": "IEP2 fdbb0000", "mode": "I5O2, three input frames / five fields -> two progressive outputs", "fixture": "stationary fields, nonconstant Y/Cb/Cr columns, identical rows and time; deinterlacing must preserve them exactly", "width": 128, "height": 96, "format": "NV12", "input_frames": 3, "output_frames": 2, "output_bytes": 36864, "comparison": "both frames byte-exact CPU reference; outputs initialized with distinct0xa5/0x5a patterns before submission", "output_sha256": "f7b6cd9e58ddb71e8047c18598fad971e281e1f3d2c4f9ee8e480012eb6b6b90", "iep_irq_delta": 1, "actual_core_clock_hz": 198000000, "normal_user": true, "kernel": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux", "boot_id": "e328d0b0-4db5-4560-8065-62a12ded1f1b", "new_kernel_faults": false, "scope": "basic stationary-field processing only; moving/comb quality, field detection and other modes unqualified; I1O1T explicitly unsupported"}
+IEP2_I5O2_STATIONARY_FIELDS_BYTE_EXACT_PASS

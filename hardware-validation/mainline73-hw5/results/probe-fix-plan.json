@@ -1,0 +1,12 @@
+{
+  "status": "SOURCE_PREPARED_NOT_HARDWARE_VALIDATED",
+  "changes": [
+    "/iommu@fdab9000/power-domain-names",
+    "/iommu@fdab9000/power-domains"
+  ],
+  "npu": "Four MMU banks span NPUTOP/NPU1/NPU2; attach all three via runtime-PM device links before register accesses",
+  "rga": "Per-provider atomic fault notifier; native DMA cookie untouched, native page fault logs/report/ACK retained, raw status passed to job error/reset",
+  "mpp": "Actual hard handler queues work; devm_request_irq(flags0) uses supported RT forced threading, no ONESHOT with null thread",
+  "first_failed_candidate_retained": true,
+  "new_dtb_sha256": "05c07cabe255c30f8519f0932dac02b7b5b54af3465f31f70c34121c3e422669"
+}

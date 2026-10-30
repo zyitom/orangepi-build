@@ -1,0 +1,16 @@
+PM_TEST_START freezer
+Traceback (most recent call last):
+  File "/home/orangepi/all-drivers-tests/pm-test-callbacks.py", line 11, in <module>
+    assert not re.search(r'Oops:|BUG:|WARNING:|external abort|Page fault|Some devices failed|failed to suspend|failed to resume|PM:.*error',added,re.I),added
+AssertionError: [ 1170.288569] PM: suspend entry (deep)
+[ 1170.288655] Filesystems sync: 0.000 seconds
+[ 1170.301132] Freezing user space processes
+[ 1170.302958] Freezing user space processes completed (elapsed 0.001 seconds)
+[ 1170.302966] OOM killer disabled.
+[ 1170.302968] Freezing remaining freezable tasks
+[ 1170.304220] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1170.304226] PM: suspend debug: Waiting for 5 second(s).
+[ 1175.304970] OOM killer enabled.
+[ 1175.304973] Restarting tasks ... done.
+[ 1175.306747] random: crng reseeded on system resumption
+[ 1175.306820] PM: suspend exit

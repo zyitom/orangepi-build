@@ -1,0 +1,9 @@
+{
+  "status": "BUILD_AND_LINK_PASS_ONLY_NOT_DEPLOYED",
+  "official_7_3_patch_zero_fuzz": true,
+  "original_source_sha256": "4a3ef52a1005cadf76752376daba666af09a00f8709bebab36168faf980e996f",
+  "patched_source_sha256": "0a363a2338b00a4ad4715d697dbe497f59d8df6caea4b33f7fbcad8c59e61f17",
+  "module_sha256": "bec6d6e0248fd9a266cb0f3a7adfbca824ef11358eb95ea48dcbb19ba64a3319",
+  "root_cause_proof": "hardwareIRQ increment1 at target but no /dev/rtc event; source handler ACKs AF but never calls rtc_update_irq",
+  "scope": "fix addresses missing RTC core event notification, not claiming first-test IRQabsence or full wake-from-suspend is solved"
+}

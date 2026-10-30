@@ -1,0 +1,30 @@
+{
+  "source_sha256": {
+    "extra/rkvdec7/rkvdec.h": "09e6e023f0c014669e2871c3cc9c4b8cc58975e6d8ecc0bedd82aacf8d3b08ae",
+    "extra/rkvdec7/rkvdec-vdpu381-h264.c": "e985f493be89f24343903b62889221bebf7598da51ab6aca3561c2cd6f09bd3b",
+    "extra/rkvdec7/rkvdec-vdpu383-hevc.c": "f7f2bf50768a16eed037568dc0279958f5ef0a5520758139b18d7bd9051ecc6e",
+    "extra/rkvdec7/rkvdec-compat.h": "8ad2948dc08da66385a60c7086b0fa14535d5b7fe0e9ee80a86cdf7dac955dd5",
+    "extra/rkvdec7/rkvdec-h264-common.c": "bb83f83fd72e1bfbc217aef0baa1cf9ff9693fe788341ed912504da212290007",
+    "extra/rkvdec7/rkvdec-rcb.c": "92812145bb7fccea76112a132ffb3182409d44836c89a05f15d39e5afb9539d4",
+    "extra/rkvdec7/rkvdec-regs.h": "5e0efa94888196060dc0e7baa286ec0b30bda466fb6dd4be11ba9b6fa46a988b",
+    "extra/rkvdec7/rkvdec-vdpu381-hevc.c": "c8bd066b6b2f8423c26f07986da0a64e17c3e1cf72b3afd600c7b23e23c91491",
+    "extra/rkvdec7/rkvdec-h264.c": "ae645a3bf78b0bef644e6ca4fd76606a85e034311cb9a2e2dc096d25d47c3af3",
+    "extra/rkvdec7/rkvdec-cabac.h": "8bd70311b6e846d509ee68cece164a49c334c7b9f125d4ea5ad25ee201f337a0",
+    "extra/rkvdec7/rkvdec-vdpu383-regs.h": "4bfec8d37d0737150576816a390b41631c7971ba9f71d3b843c4203886cfa919",
+    "extra/rkvdec7/rkvdec-hevc.c": "dbfa5a3e3ca2c96dcbaed72fd377ce0fc9bd23821bc25b69b28925c74a6c5dfa",
+    "extra/rkvdec7/rkvdec-cabac.c": "5e3fbcd5e454f9215e357beaa3280a8da568f664c7af8a319fff1185a54c3e3a",
+    "extra/rkvdec7/rkvdec-vdpu383-h264.c": "3173e522ee7c7a351e295613f9aed266ea2ad538894907420a71d7850bb5f645",
+    "extra/rkvdec7/rkvdec.c": "f9ad353b474e835eda52730ff1d3d69f42d17f24f8f316a2ac01173f99e81a7a",
+    "extra/rkvdec7/rkvdec-h264-common.h": "39bc5be6248099695a5f039a28ada97ec3ae4d2af6f9dbc7b2ef13910a3faa87",
+    "extra/rkvdec7/rkvdec-hevc-common.c": "6711707a8b85ffb90d48f53e98025eb9d75c56f7dbcb98160aedb54dd42d9544",
+    "extra/rkvdec7/Makefile": "7e6884f441350eda9fbd9360c5b329c1b55640cd19acf8f650c6e01787326f3d",
+    "extra/rkvdec7/rkvdec-hevc-common.h": "ab57504583bc58e4b07247bdf07706d873de29bfdfcb372b056c8c1b2ab99b60",
+    "extra/rkvdec7/rkvdec-vp9.c": "bbd0e4f4929a202a8bc2f96a2b642c32a01bb969c763f5cc6d3683761bc2ad4c",
+    "extra/rkvdec7/rkvdec-rcb.h": "5a7bf008d0062f6cac7c5e05ab041bbb304e4b0b72c01a4250162480c2ba0b85",
+    "extra/rkvdec7/rkvdec-vdpu381-regs.h": "ba50f70b2454830de5a272ac85ee650e7d439847673363c522e6717ea4abc2ed",
+    "extra/rkvdec7/include/linux/hw_bitfield.h": "9f213344a2e19cde900d6b87163ac91b6bb4ec7964b3f661453f1c83b778e911"
+  },
+  "build": "PASS",
+  "patch_roundtrip": "PASS, final followup source exact with zero fuzz",
+  "active_module_sha256": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92"
+}

@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "api": "Vulkan offscreen graphics",
+  "device": "Mali-G610",
+  "vendor": 5045,
+  "width": 64,
+  "height": 64,
+  "red_pixels": 1352,
+  "blue_pixels": 2744,
+  "all_4096_RGBA_pixels_exact_CPU_triangle_edges": true,
+  "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/final-vulkan-runtime.log"
+}

@@ -1,0 +1,164 @@
+0:00:00.008617291 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:342:gst_v4l2_codec_find_devices:[00m Analysing media device '/dev/media0'
+0:00:00.008670666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:358:gst_v4l2_codec_find_devices:[00m Found CODEC entities
+0:00:00.008689916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:368:gst_v4l2_codec_find_devices:[00m Analysing entity rockchip,rk3568-vpu-dec-proc
+0:00:00.008697500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:373:gst_v4l2_codec_find_devices:[00m Found source and sink pads
+0:00:00.008704208 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:381:gst_v4l2_codec_find_devices:[00m Found source and sink V4L IO entities
+0:00:00.008831958 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs gstv4l2codecdevice.c:399:gst_v4l2_codec_find_devices:[00m Found decoder device rockchip,rk3568-vpu-dec-proc
+0:00:00.008951541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:342:gst_v4l2_codec_find_devices:[00m Analysing media device '/dev/media1'
+0:00:00.008976625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:358:gst_v4l2_codec_find_devices:[00m Found CODEC entities
+0:00:00.008986250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:368:gst_v4l2_codec_find_devices:[00m Analysing entity rockchip,rk3588-vepu121-enc-proc
+0:00:00.008992958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:373:gst_v4l2_codec_find_devices:[00m Found source and sink pads
+0:00:00.008999666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:381:gst_v4l2_codec_find_devices:[00m Found source and sink V4L IO entities
+0:00:00.009119833 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs gstv4l2codecdevice.c:399:gst_v4l2_codec_find_devices:[00m Found encoder device rockchip,rk3588-vepu121-enc-proc
+0:00:00.009229500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:342:gst_v4l2_codec_find_devices:[00m Analysing media device '/dev/media3'
+0:00:00.009249916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:358:gst_v4l2_codec_find_devices:[00m Found CODEC entities
+0:00:00.009259250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:368:gst_v4l2_codec_find_devices:[00m Analysing entity rkvdec-proc
+0:00:00.009266250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:373:gst_v4l2_codec_find_devices:[00m Found source and sink pads
+0:00:00.009272375 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:381:gst_v4l2_codec_find_devices:[00m Found source and sink V4L IO entities
+0:00:00.009430458 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs gstv4l2codecdevice.c:399:gst_v4l2_codec_find_devices:[00m Found decoder device rkvdec-proc
+0:00:00.009544208 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:342:gst_v4l2_codec_find_devices:[00m Analysing media device '/dev/media2'
+0:00:00.009568708 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:358:gst_v4l2_codec_find_devices:[00m Found CODEC entities
+0:00:00.009578916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:368:gst_v4l2_codec_find_devices:[00m Analysing entity rockchip,rk3588-av1-vpu-dec-proc
+0:00:00.009585625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:373:gst_v4l2_codec_find_devices:[00m Found source and sink pads
+0:00:00.009592333 [35m      3532[00m       3532 [37mDEBUG  [00m [00m          v4l2codecs gstv4l2codecdevice.c:381:gst_v4l2_codec_find_devices:[00m Found source and sink V4L IO entities
+0:00:00.009715416 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs gstv4l2codecdevice.c:399:gst_v4l2_codec_find_devices:[00m Found decoder device rockchip,rk3588-av1-vpu-dec-proc
+0:00:00.009965958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder0>[00m Found format S264 (H.264 Parsed Slice Data)
+0:00:00.009983166 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:76:register_video_decoder:<v4l2decoder0>[00m Registering rockchip,rk3568-vpu-dec-proc as H264 Decoder
+0:00:00.010024000 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.010076500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.010098958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.010149416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.010169833 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.010184416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.010375750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder0>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.010400250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.010415125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.010438166 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.010477250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.010492416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.010507000 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.010924666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder0>[00m Found format MG2S (MPEG-2 Parsed Slice Data)
+0:00:00.010942166 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:95:register_video_decoder:<v4l2decoder0>[00m Registering rockchip,rk3568-vpu-dec-proc as Mpeg2 Decoder
+0:00:00.010966958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.010981833 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.010996416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011034916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011049791 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011063791 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011194750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder0>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.011218083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011232958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011247833 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011284875 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011299750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011314333 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011575375 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder0>[00m Found format VP8F (VP8 Frame)
+0:00:00.011592583 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:89:register_video_decoder:<v4l2decoder0>[00m Registering rockchip,rk3568-vpu-dec-proc as VP8 Decoder
+0:00:00.011616500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011631083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011646250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011683583 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011698750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011713041 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011848083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder0>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.011870541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011885125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011900291 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.011936458 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m enumerate size for NV12
+0:00:00.011951625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder0>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.011965625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder0>[00m enumerate size index 0 for NV12
+0:00:00.012425875 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder1>[00m Found format S265 (HEVC Parsed Slice Data)
+0:00:00.012442791 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:82:register_video_decoder:<v4l2decoder1>[00m Registering rkvdec-proc as H265 Decoder
+0:00:00.012466416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.012481291 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.012497041 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.012534375 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.012549541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.012564125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.012602916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV15
+0:00:00.012618083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12_10LE40 DRM NV15:0x0000000000000000
+0:00:00.012632666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV15
+0:00:00.012796291 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder1>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV15, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12_10LE40, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.012820500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.012835958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.012850541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.012911791 [35m      3532[00m       3532 [33;01mWARN   [00m [00m  v4l2codecs-h265dec gstv4l2codech265dec.c:231:gst_v4l2_decoder_h265_api_check:[00m V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS control size mismatch: got 4 bytes but 80 expected.
+0:00:00.012920833 [35m      3532[00m       3532 [33;01mWARN   [00m [00m  v4l2codecs-h265dec gstv4l2codech265dec.c:1967:gst_v4l2_codec_h265_dec_register:[00m Not registering H265 decoder as it failed ABI check.
+0:00:00.012940375 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder1>[00m Found format S264 (H.264 Parsed Slice Data)
+0:00:00.012950000 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:76:register_video_decoder:<v4l2decoder1>[00m Registering rkvdec-proc as H264 Decoder
+0:00:00.012966041 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.012980041 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.012994041 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.013028750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.013042750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.013056750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.013094083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV15
+0:00:00.013108666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12_10LE40 DRM NV15:0x0000000000000000
+0:00:00.013122666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV15
+0:00:00.013158833 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV16
+0:00:00.013173416 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV16 DRM NV16:0x0000000000000000
+0:00:00.013187125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV16
+0:00:00.013224750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV20
+0:00:00.013239625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV16_10LE40 DRM NV20:0x0000000000000000
+0:00:00.013253916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV20
+0:00:00.013497750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder1>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV15, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV16, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV20, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12_10LE40, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV16, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV16_10LE40, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.013521958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m enumerate size for NV12
+0:00:00.013536541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder1>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.013551125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder1>[00m enumerate size index 0 for NV12
+0:00:00.013815375 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:363:gst_v4l2_decoder_enum_sink_fmt:<v4l2decoder2>[00m Found format AV1F (AV1 Frame)
+0:00:00.013831708 [35m      3532[00m       3532 [36mINFO   [00m [00m          v4l2codecs plugin.c:107:register_video_decoder:<v4l2decoder2>[00m Registering rockchip,rk3588-av1-vpu-dec-proc as AV1 Decoder
+0:00:00.013854166 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for VT12
+0:00:00.013868750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_4L4 DRM NV12:0x0600000000000001
+0:00:00.013883916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for VT12
+0:00:00.013922125 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for VT12
+0:00:00.013936708 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_4L4 DRM NV12:0x0600000000000001
+0:00:00.013951291 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for VT12
+0:00:00.013990666 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for NV12
+0:00:00.014004958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.014019250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for NV12
+0:00:00.014173541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:618:gst_v4l2_decoder_enum_src_formats_full:<v4l2decoder2>[00m Probed caps: video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12:0x0600000000000001, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw(memory:DMABuf), format=(string)DMA_DRM, drm-format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12_4L4, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]; video/x-raw, format=(string)NV12, width=(int)320, height=(int)240, framerate=(fraction)[ 0/1, 2147483647/1 ]
+0:00:00.014196000 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for VT12
+0:00:00.014210875 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_4L4 DRM NV12:0x0600000000000001
+0:00:00.014225750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for VT12
+0:00:00.014261916 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for VT12
+0:00:00.014276791 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_4L4 DRM NV12:0x0600000000000001
+0:00:00.014291083 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for VT12
+0:00:00.014330458 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for VT15
+0:00:00.014365458 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_10LE40_4L4 DRM NV15:0x0600000000000001
+0:00:00.014383250 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for VT15
+0:00:00.014423500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for NV12
+0:00:00.014438958 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12 DRM NV12:0x0000000000000000
+0:00:00.014453541 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for NV12
+0:00:00.014491458 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for NV15
+0:00:00.014506625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format NV12_10LE40 DRM NV15:0x0000000000000000
+0:00:00.014521500 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for NV15
+0:00:00.014566708 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:462:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m enumerate size for P010
+0:00:00.014582750 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:471:gst_v4l2_decoder_probe_caps_for_format:<v4l2decoder2>[00m got format P010_10LE DRM P010:0x0000000000000000
+0:00:00.014597625 [35m      3532[00m       3532 [37mDEBUG  [00m [00m  v4l2codecs-decoder gstv4l2decoder.c:421:gst_v4l2_decoder_enum_size_for_format:<v4l2decoder2>[00m enumerate size index 0 for P010
+Plugin Details:
+  Name                     v4l2codecs
+  Description              V4L2 CODEC Accelerators plugin
+  Filename                 /home/orangepi/v4l2-crop-v3-iso/lib/gstreamer-1.0/libgstv4l2codecs.so
+  Version                  1.28.8
+  License                  LGPL
+  Source module            gst-plugins-bad
+  Documentation            https://gstreamer.freedesktop.org/documentation/v4l2codecs/
+  Source release date      2026-10-08
+  Binary package           GStreamer Bad Plug-ins source release
+  Origin URL               Unknown package origin
+
+  v4l2slav1dec: V4L2 Stateless AV1 Video Decoder
+  v4l2slh264dec: V4L2 Stateless H.264 Video Decoder
+  v4l2slmpeg2dec: V4L2 Stateless Mpeg2 Video Decoder
+  v4l2slvideo4h264dec: V4L2 Stateless H.264 Video Decoder
+  v4l2slvp8alphadecodebin: VP8 Alpha Decoder
+  v4l2slvp8dec: V4L2 Stateless VP8 Video Decoder
+
+  6 features:
+  +-- 6 elements
+
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'S265' (HEVC Parsed Slice Data, compressed)
+	[1]: 'S264' (H.264 Parsed Slice Data, compressed)

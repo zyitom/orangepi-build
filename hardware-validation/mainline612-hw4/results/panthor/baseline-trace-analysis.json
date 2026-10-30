@@ -1,0 +1,9 @@
+{
+  "fault_timestamp": 329.61789,
+  "analysis_window_start": 319.61789,
+  "GPU_run_events_last_10_seconds": 1909,
+  "GPU_completions_last_10_seconds": 1909,
+  "run_without_observed_completion_at_fault": [],
+  "last_event_before_fault": "   kworker/u32:1-90      [000] ....1   329.614655: drm_sched_process_job: fence=0000000074ff7e8b signaled",
+  "caveat": "scheduler trace has perCPU ring-buffer overwrite before retained window; hashed fence addresses may be reused; absence of unmatched runs corroborates but alone does not prove stale timer"
+}

@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "files": 758,
+  "bytes": 67103354,
+  "sha256": "0c96547e21ece41a425d6e968c2c5cbb6198bcd86d655383707adb7c7055891e",
+  "source": "tested snapshot files exactly match board gate manifest",
+  "manifest": "final-install73b3-manifest.json",
+  "archive_member_hashes_verified": 758
+}

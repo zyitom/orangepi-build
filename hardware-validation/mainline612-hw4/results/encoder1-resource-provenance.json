@@ -1,0 +1,26 @@
+{
+  "source_dts": "output/develop612/kernel/arch/arm64/boot/dts/rockchip/rk3588s.dtsi:4955",
+  "source_commit": "470f9dccbdc42e7b8a824d0a5c5640a10e9457d2",
+  "linux612_bindings": {
+    "clocks": [
+      443,
+      442,
+      444
+    ],
+    "resets": [
+      382,
+      381,
+      383
+    ],
+    "power_domain": 17
+  },
+  "IRQ_GIC_SPI": [
+    104,
+    102,
+    103
+  ],
+  "encoding_core": "fdbe0000",
+  "iommu": "fdbef000/fdbef040",
+  "mode": "core1 alone; core0/MMU0 disabled; no cross-group domain sharing or concurrent dualcore claim",
+  "dtb_sha256": "d1c9b7e674b21513aed0e47f34be66b585b409aae90d1602b7180488a0bd55af"
+}

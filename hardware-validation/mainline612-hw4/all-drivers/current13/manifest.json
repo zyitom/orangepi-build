@@ -1,0 +1,392 @@
+{
+  "kernel": "6.12.114-hw4 #13",
+  "boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60",
+  "restore_files": [
+    {
+      "path": "/etc/systemd/system/rk3588-extra-hw4.service",
+      "sha256": "8a188a43e2b78d7a03d643d90a8d3024761f7c58ab37a55f3559cd537be0185d",
+      "mode": 420
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-mpp-hw4.service",
+      "sha256": "a19a52dee939a6706247209e6b7a57ed2e75ea692457adf956f8a076487d0720",
+      "mode": 420
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-rga3-hw4.service",
+      "sha256": "bda83146447b1c44dc1659de09a0819c0424794d1dc136673c653b1f020ea724",
+      "mode": 420
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-rknn-hw4.service",
+      "sha256": "1cb68641067fb1d7b15317fdc478abe142a6f2d68aff7f42df573074e6ad6787",
+      "mode": 420
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-tested-cpu-hw4.service",
+      "sha256": "000796a4cd51ce37b39faa0fbc1405b7f68d29bd32aa4960ab4af65364e95c92",
+      "mode": 420
+    },
+    {
+      "path": "/lib/firmware/arm/mali/arch10.8/mali_csffw.bin",
+      "sha256": "a27847ea11f8efb3136340c3ba8aab413ae25145eeb4a7f64ff5edd829a2405b",
+      "mode": 420
+    },
+    {
+      "path": "/usr/lib/modules/6.12.114-hw4/extra/rockchip-vdec7.ko",
+      "sha256": "d04152d8b9d42dcfae24e86c11588e4288206a6d5fe37d87139b23188a185ea1",
+      "mode": 420
+    },
+    {
+      "path": "/usr/local/bin/with-iep2",
+      "sha256": "0e9acc81b7d1ee3d896cbfc3527aa598bdcdcbc9221cca111852ba16f550978e",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-mpp",
+      "sha256": "0e9acc81b7d1ee3d896cbfc3527aa598bdcdcbc9221cca111852ba16f550978e",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-panthor",
+      "sha256": "6c6362f71464d19595dc67e7c1aee55a1dba6ad006ee92736e444f041e411e53",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-panvk",
+      "sha256": "bbd5307e4fcb8fa583c7473213bd97da3aa9b4e5641bec34c60e40b96a94434e",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-rga",
+      "symlink": "with-rga1106"
+    },
+    {
+      "path": "/usr/local/bin/with-rga1106",
+      "sha256": "bfad34c9db6cee031cc283ebd7f91f24095372ada2396188c46335fbf847e976",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-rknn",
+      "sha256": "ccf733cc6e51a5ec18bbbda1dc9aba6e8b66b94a1588db249383f7c47da4e19d",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-rocket",
+      "sha256": "bd0103ef6bfae45b6958fea3c251abcd2d1a917862bcd0e8fe8f3619c10031cd",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-rusticl",
+      "sha256": "c568d90c4b40e04228080492ba5a766bf900f6b7d85641b40a8588839896b858",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-v4l2-crop",
+      "sha256": "004bdfe906b64e10c64e664dfa566ed2f1032ae01c2eb9979dcd0f0e01714702",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/bin/with-v4l2-request",
+      "sha256": "f67c84aa9216ce523a3a0876d545099fb5b10022675d623552799ff2082538dd",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/apply-tested-cpu-profile.sh",
+      "sha256": "882eaceebe94bad4c091b06a2ce623c77f272736d752aed65c92ebaf73545e41",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/matches-tested-cpu-profile.sh",
+      "sha256": "11824a1dd05839e380325caea5fde22ae3787ab291742e7c61c106e8214db492",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/restore-accepted-extended.sh",
+      "sha256": "99207b740cc7da678721052e5b43dfaadba5babefc3f74b670ff51859c924057",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/restore-accepted-prepanthor.sh",
+      "sha256": "45ffc0db418bf078975b3096b8f6ba54c82e2845b310274c6032eece9a46d95d",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-mpp-hw4/load-mpp-hw4.sh",
+      "sha256": "3372fc6cff86a253cedfbae49be77ba3adc9af8f7655a3da322d8615d1991e6d",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-mpp-hw4/rk_vcodec.ko",
+      "sha256": "940b5a51b5944a1c0815b26928ce688a352d4c33bcecd176c404bb64e31ba5de",
+      "mode": 420
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rga3-hw4/load-rga3-hw4.sh",
+      "sha256": "7c6a6cd7ecbaf25fb6211834c2bbe7ff8c31c189fbec84d5f2fc3c376d7c96d3",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rga3-hw4/matches-rga3-hw4.sh",
+      "sha256": "bea54a1d40e72d5f72dcc195683197f855426609be0db7c8defb8bbeb47cc075",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rga3-hw4/rga3.ko",
+      "sha256": "db930be1ebc48283df538573dd28b24cfaef041a87f30a1550cff7e8182b85b3",
+      "mode": 420
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/load-rknpu.sh",
+      "sha256": "712b513c4fe126f8e9f4eab78b6be990591537d6cc77c507261820e3cc177b1c",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/matches-rknn-profile.sh",
+      "sha256": "12ad139f7c77dcd55d2ec0773f0a460cea94608070b60f8ee27b5b53d4a30181",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/profile-manifest.json",
+      "sha256": "c7fb584dd4f44e59c7e2657397a755093149874e9c1c6ea224f23578d39b4b7d",
+      "mode": 420
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/restore-accepted-rknn.sh",
+      "sha256": "71348b6ff843e114205a1256afcfde6fd875d9d3d74ac7e8d181c27380314483",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/restore-pre-rknn.sh",
+      "sha256": "6603cf4a565a082cf11f9eb0eb709c49d152af0c12ac17fc54154e2d9ede869c",
+      "mode": 493
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/rknpu.ko",
+      "sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+      "mode": 420
+    }
+  ],
+  "validate_in_place": [
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/iep2_test",
+      "sha256": "7093193458e4db956666e5d8f68b98668ad06892f59e7465360e94e446ec3b47"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/kmpp_ctrl_test",
+      "sha256": "8a1f40ac5951ffae7c547d204444857a1ac18aa9cd7ad2a644d2a6fdab5b5164"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/kmpp_vdec_test",
+      "sha256": "95e14f4c648882a9a8711921f1b19e049001a59d12ce264b5e82ab083f892102"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/kmpp_venc_test",
+      "sha256": "7a26bb5eb67bcd3aad436eff4dcbcbfdec9b75c8941c94fb891a162c3e225b35"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_dec_mt_test",
+      "sha256": "2c327fd1984aac22867c264eff36b058de9c0c24c1bd3c109bcad793a4b8d458"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_dec_multi_test",
+      "sha256": "60ae5e9bb5cb03a7a2f14468040412e490b577dcfba5477156d5bb3fbc82800b"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_dec_nt_test",
+      "sha256": "79649c25c1b8379dd3ad8ef72fc2cd63978b379bf903fe91d1cbdc195518d09e"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_dec_test",
+      "sha256": "a078d3aa5d7681f1160f4e8a998ee199d898ea2b2fdc25ef74f021334ce1e069"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_enc_mt_test",
+      "sha256": "cf616289b93e9da538931a7969a27cd68d0cee1eea94ab161998780bb1968e97"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_enc_test",
+      "sha256": "af0d808ade55344bd18c0bb601d74aef692488f33e6a85d4b9293e87bb3688dc"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpi_rc2_test",
+      "sha256": "a0058ca3e854d8911a86bbf53abd6b80c7eeb35122125978dce9e259df76f5bf"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpp_enc_frm_cfg_test",
+      "sha256": "3c15dafe7aab601333ca65b21c868ad51c2fd2ca836654f8e78cc1b9f9fce2a5"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/mpp_info_test",
+      "sha256": "e43787f8e2b8e4e500503e9b4e2fa0c41784515096d5e875315407f27844c6e7"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/bin/vpu_api_test",
+      "sha256": "a778c59daaad6d77005227d306afb3c4c532cf4c1271c47168617662faa0be96"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_bit.h",
+      "sha256": "75d841425b25d78d433b87b3111b0a34ecf6d30b48eb3e0c744f905f53d81826"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_buffer.h",
+      "sha256": "c9d7e42030dae2c88dbede35da31e9f2bd4d8847a9a276f02ee2397df5dd75b3"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_compat.h",
+      "sha256": "b590b63591ce2bf673f714cc9911ec00b2cb3d274fcb45fc8906923702e3a09c"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_err.h",
+      "sha256": "ba479121d90eb86724c52ce941b232bcdfed63cabec68927e41376cb3078eaca"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_frame.h",
+      "sha256": "81acdadbe66791a5d82094954f86af6c3ce10b581b7888d3d1145ab36d78bf74"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_log.h",
+      "sha256": "671bb15cf3981735e14f1f4262a7c454193ba3f8d63c644257615f05af0c4967"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_log_def.h",
+      "sha256": "14dcd69e876b1cae2a1af21e0d98c44a3109240e54f1bf965e15443d22c2ce76"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_meta.h",
+      "sha256": "e963e70203bedc162767cd7e14cef2a72ed9a4e13c9e9a9c45810b3a22e35315"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_packet.h",
+      "sha256": "75654c948549c12f4c974896006eecb2133b874366299bb2d8db73fa9c645e18"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_rc_api.h",
+      "sha256": "3b501d74a95c6cf6672d97d49af4d49a50cb80addc85f1f7f0a9e64e55f477c1"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_rc_defs.h",
+      "sha256": "cae56c322e5f5fa47b2f5bca1479e5d303353f27fb472bb6e80f13797bed9dec"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_sys_cfg.h",
+      "sha256": "ec4895df7b8cbff00f64d963ef11b5f735fa3d2f65b08d4da86b9f2468fd4808"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_sys_cfg_st.h",
+      "sha256": "243f719ba3319f64238c9e776d1e4625c8c035e1d8508cc3e07413faeedb524d"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/mpp_task.h",
+      "sha256": "eda5e6b1052bd5d0141450562373ac4b75c6b43eef165df9c4fec762b7001e9f"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_hdr_meta_com.h",
+      "sha256": "ce9b7b5a788a6cf85d6fcea94e02ad4c9a3f1565ede90b684f314a8300ad769b"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_mpi.h",
+      "sha256": "96dbae7d90e91baaac38821fc06c74a327cac888007841fe5937798259193646"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_mpi_cmd.h",
+      "sha256": "4f35750f6ad5b18fdaee5b097f315c85e826037785340f0f7fa7cc72ae03cc3b"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_mpp_cfg.h",
+      "sha256": "2ca41b2ac652acd48ff6fe593c0f5aa282ca18dc66e2a9b553a99dcb18d1c1d0"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_type.h",
+      "sha256": "3188bef219bd70cc498ca4f0a486ce9b0d809c92d217a11da96d7ea95ff06f3f"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_vdec_cfg.h",
+      "sha256": "8b678a1f5df8905470a27d04cfedc7dfa6b927b8fd93b73bbcdf4ae5046486b6"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_vdec_cmd.h",
+      "sha256": "b75bb3fcc55843503b65937ca6b3a8e34f4e1719066fb8c498eab5b0e6342867"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_vdec_kcfg.h",
+      "sha256": "8c4a750898097ef7b62b4f56269e6b8f26fb94fe59cd34460297bdc17eb53678"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_venc_cfg.h",
+      "sha256": "a89a68e3c3e3a303d9f7b46e95e118e868526a3acf7113bbcedfa4c2aa8ee4e5"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_venc_cmd.h",
+      "sha256": "e46597acfbe40a0d06d25df1f1cd017ea1af4d3e18c52a33111058c04e5f7fc6"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_venc_kcfg.h",
+      "sha256": "5ba889724509c74a4d02d37c71edf75273e81ef247b6102d7867f05e808945bb"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_venc_rc.h",
+      "sha256": "ee933d283efbc8c1cc259709c37525ebb72384a2f44e5e4c66dcd08dde3f6977"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/rk_venc_ref.h",
+      "sha256": "7070cfaa1b561d82e789525db76e7880c804e946b5ddb0b9fcba8c98fe0d17ec"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/vpu.h",
+      "sha256": "1d1b35b553401a48bb4f55d8a673f66a0e2c2baff59fb7f797752515e9dcc1e4"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/include/rockchip/vpu_api.h",
+      "sha256": "29e7c2263849a365b0b475c109a2df8b37e1f5d79c41f5f5b12e13acc85cf05f"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_mpp.a",
+      "sha256": "7d3607317f2432b72917868b09b8977f9eb6a8607e0b81f1ddec5710e8811568"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_mpp.so",
+      "sha256": "ee4411c32287a29a1cad00e61ef7463da19acc4a11e1c39ef8c69a7683878a0a"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_mpp.so.0",
+      "sha256": "ee4411c32287a29a1cad00e61ef7463da19acc4a11e1c39ef8c69a7683878a0a"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_mpp.so.1",
+      "sha256": "ee4411c32287a29a1cad00e61ef7463da19acc4a11e1c39ef8c69a7683878a0a"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_vpu.so",
+      "sha256": "3229fe91bcd73ea1cea633a0f70a25a94339639b0b71c4430a00656cda163c5d"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_vpu.so.0",
+      "sha256": "3229fe91bcd73ea1cea633a0f70a25a94339639b0b71c4430a00656cda163c5d"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/librockchip_vpu.so.1",
+      "sha256": "3229fe91bcd73ea1cea633a0f70a25a94339639b0b71c4430a00656cda163c5d"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/pkgconfig/rockchip_mpp.pc",
+      "sha256": "94fecb27feb96e6f5edf37077d646107fe92943a57eddae297c835c725b21ef2"
+    },
+    {
+      "path": "/home/orangepi/mpp-7916-iso/lib/pkgconfig/rockchip_vpu.pc",
+      "sha256": "d82f99578f05708f71886249fcd5f8a94b25baac947ed8495efbd7f2d9ac6369"
+    },
+    {
+      "path": "/boot/vmlinuz-6.12.114-hw4-rknn13",
+      "sha256": "2577c0f6c4ef7aab0328cf571e69f4854abf7265dcfd5084e8e3a0f5e2b01b98"
+    },
+    {
+      "path": "/boot/dtb-6.12.114-hw4-rknn13/rockchip/rk3588s-orangepi-5.dtb",
+      "sha256": "18c2805fec1fd3d73f2a057ac87b1e5d09227d516ea603015bfb1d6072d76d5d"
+    },
+    {
+      "path": "/boot/uInitrd-6.12.114-hw4-gpufw-current",
+      "sha256": "c06180453fe6673e758d6ac80efb4578f1ce5f0102423a2daef0e1dfa7c5071f"
+    }
+  ]
+}

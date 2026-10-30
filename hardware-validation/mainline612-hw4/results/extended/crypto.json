@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "simultaneous_processes": 8,
+  "hardware_requests": 184,
+  "irq_delta": 184,
+  "fallbacks": 0,
+  "all_outputs_cpu_exact": true,
+  "new_kernel_faults": false,
+  "harness_correction": "actual IRQ label rk-crypto rather than platform-address name; same raw capture verified, no rerun"
+}

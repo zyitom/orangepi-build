@@ -1,0 +1,81 @@
+{
+  "result": "PASS",
+  "hardware": "dedicated JPEG decoder fdb90000, separate from Hantro JPEG encoder",
+  "input": "128x96 8bit JPEG420, existing Hantro quadrant fixture",
+  "frames": 3,
+  "criterion": "predeclared max absolute error<=2 and per-plane MSE<=1, native full-range samples; independent CPU decoder",
+  "comparisons": [
+    {
+      "trial": 1,
+      "plane": "Y",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 1,
+      "plane": "Cb",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 1,
+      "plane": "Cr",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 2,
+      "plane": "Y",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 2,
+      "plane": "Cb",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 2,
+      "plane": "Cr",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 3,
+      "plane": "Y",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 3,
+      "plane": "Cb",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "trial": 3,
+      "plane": "Cr",
+      "maximum_absolute_error": 0,
+      "mse": 0.0
+    }
+  ],
+  "jpeg_decoder_irq_delta": 3,
+  "normal_user": true,
+  "runtime_autosuspend_resume_interval_seconds": 3,
+  "runtime_status_before_second_decode": "suspended",
+  "new_kernel_faults": false,
+  "input_sha256": "136226374e7e0126f3ea7f08ac8e235d151560ec1adafff0ef2811152b02f07a",
+  "accepted_at": "2026-10-28T01:46:04.104116+08:00",
+  "kernel": "6.12.114-hw4 #10 PREEMPT_RT",
+  "boot_id": "bdaeb039-c112-492a-85fc-ce67c29069e5",
+  "artifacts": {
+    "dtb_sha256": "9d8abef3e526d09c421b2d58d973e82734bd42ddf1f84cf7ced54bb4f2470f3b",
+    "module_sha256": "ed0eea1a4d4b17c97907d95ee5e148b87ec452ad34701302d74b57d03374518e",
+    "kernel_image": "same accepted#10/6654e62a",
+    "jpeg_resources_source": "local vendorDTS at commit470f9dcc, rk3588s.dtsi:4715; current6.12clock/reset bindings confirmed",
+    "claim": "H264/H265 encode+dedicated JPEG decode combined accepted after ordinaryreboot"
+  },
+  "clean_reboot_autoload_and_combined_regression": "PASS",
+  "limits": "128x96 8bit baseline420 fixture; no progressive/other subsampling/large images or malformed-image qualification"
+}

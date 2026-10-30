@@ -1,0 +1,41 @@
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -425,8 +425,9 @@
+ 		return -EINVAL;
+ 
+ 	if (ctx->is_encoder) {
++		/* hantro_try_fmt() needs the initial source format. */
++		ctx->vpu_src_fmt = raw_vpu_fmt;
+ 		encoded_fmt = &ctx->dst_fmt;
+-		ctx->vpu_src_fmt = raw_vpu_fmt;
+ 	} else {
+ 		encoded_fmt = &ctx->src_fmt;
+ 	}
+@@ -562,11 +563,10 @@
+ static int hantro_set_fmt_cap(struct hantro_ctx *ctx,
+ 			      struct v4l2_pix_format_mplane *pix_mp)
+ {
++	struct vb2_queue *peer_vq = NULL;
+ 	int ret;
+ 
+ 	if (ctx->is_encoder) {
+-		struct vb2_queue *peer_vq;
+-
+ 		/*
+ 		 * Since format change on the CAPTURE queue will reset
+ 		 * the OUTPUT queue, we can't allow doing so
+@@ -597,8 +597,12 @@
+ 	 * Note that hantro_reset_raw_fmt() also propagates size
+ 	 * changes to the raw format.
+ 	 */
+-	if (ctx->is_encoder)
+-		hantro_reset_raw_fmt(ctx, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
++	if (ctx->is_encoder && !vb2_is_busy(peer_vq)) {
++		ret = hantro_reset_raw_fmt(ctx, HANTRO_DEFAULT_BIT_DEPTH,
++					 HANTRO_AUTO_POSTPROC);
++		if (ret)
++			return ret;
++	}
+ 
+ 	/* Colorimetry information are always propagated. */
+ 	ctx->src_fmt.colorspace = pix_mp->colorspace;

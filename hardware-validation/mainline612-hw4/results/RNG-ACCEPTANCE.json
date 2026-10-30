@@ -1,0 +1,11 @@
+{
+  "time": "2026-10-27T22:05:43.179865+08:00",
+  "bytes": 65536,
+  "sha256": "1dcc226070837ed408613e457abf91dc68fd2caf65922dc2848de13346625dfe",
+  "byte_entropy": 7.996978450393569,
+  "one_bit_fraction": 0.5008144378662109,
+  "distinct_32byte_blocks": 2048,
+  "provider": "rk3588-rng",
+  "note": "Real hardware read and basic sanity checks; not cryptographic certification",
+  "result": "PASS"
+}

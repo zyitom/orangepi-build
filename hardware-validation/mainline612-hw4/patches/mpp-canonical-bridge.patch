@@ -1,0 +1,194 @@
+--- a/drivers/iommu/rockchip-iommu.c
++++ b/drivers/iommu/rockchip-iommu.c
+@@ -6,6 +6,8 @@
+  *			Daniel Kurtz <djkurtz@chromium.org>
+  */
+ 
++
++#include <soc/rockchip/rk_iommu.h>
+ #include <linux/clk.h>
+ #include <linux/compiler.h>
+ #include <linux/delay.h>
+@@ -114,6 +116,7 @@
+ 	struct clk_bulk_data *clocks;
+ 	int num_clocks;
+ 	bool reset_disabled;
++	bool shootdown_entire;
+ 	struct iommu_device iommu;
+ 	struct list_head node; /* entry in rk_iommu_domain.iommus */
+ 	struct iommu_domain *domain; /* domain to which iommu is attached */
+@@ -362,6 +365,14 @@
+ {
+ 	int i;
+ 	dma_addr_t iova_end = iova_start + size;
++
++ /* RK3588 vendor codec domains request whole-TLB invalidation. */
++ if (iommu->shootdown_entire) {
++  for (i = 0; i < iommu->num_mmu; i++)
++   rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
++  return;
++ }
++
+ 	/*
+ 	 * TODO(djkurtz): Figure out when it is more efficient to shootdown the
+ 	 * entire iotlb rather than iterate over individual iovas.
+@@ -964,6 +975,79 @@
+ 	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
+ 	return ret;
+ }
++
++/* Compatibility for a quiesced MPP master using this canonical provider.
++ * Runtime PM and the caller's reset/IOMMU locks keep the domain stable.
++ * The disabled-reset property and all hardware polling/error paths are retained.
++ */
++int rockchip_iommu_disable(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ int i, ret, stall_ret;
++
++ if (!iommu || !iommu->domain)
++  return -ENODEV;
++ if (!(iommu->domain->type & __IOMMU_DOMAIN_PAGING))
++  return -EINVAL;
++ if (!pm_runtime_active(iommu->dev))
++  return -EHOSTDOWN;
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (ret)
++  return ret;
++ ret = rk_iommu_enable_stall(iommu);
++ if (ret)
++  goto disable_clocks;
++ ret = rk_iommu_disable_paging(iommu);
++ if (!ret) {
++  for (i = 0; i < iommu->num_mmu; i++) {
++   rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++   rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
++  }
++ }
++ stall_ret = rk_iommu_disable_stall(iommu);
++ if (!ret)
++  ret = stall_ret;
++disable_clocks:
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ return ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_disable);
++
++int rockchip_iommu_enable(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++
++ if (!iommu || !iommu->domain)
++  return -ENODEV;
++ if (!(iommu->domain->type & __IOMMU_DOMAIN_PAGING))
++  return -EINVAL;
++ if (!pm_runtime_active(iommu->dev))
++  return -EHOSTDOWN;
++ return rk_iommu_enable(iommu);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_enable);
++
++void rockchip_iommu_mask_irq(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ int i, ret;
++
++ if (!iommu || !iommu->domain ||
++     !(iommu->domain->type & __IOMMU_DOMAIN_PAGING) ||
++     !pm_runtime_active(iommu->dev)) {
++  dev_err_ratelimited(dev, "MPP tried to mask an inactive IOMMU\n");
++  return;
++ }
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (ret) {
++  dev_err_ratelimited(dev, "MPP IOMMU clock enable failed: %d\n", ret);
++  return;
++ }
++ for (i = 0; i < iommu->num_mmu; i++)
++  rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_mask_irq);
+ 
+ static int rk_iommu_identity_attach(struct iommu_domain *identity_domain,
+ 				    struct device *dev)
+@@ -1237,6 +1321,8 @@
+ 	if (iommu->num_irq < 0)
+ 		return iommu->num_irq;
+ 
++	iommu->shootdown_entire = device_property_read_bool(dev,
++					"rockchip,shootdown-entire");
+ 	iommu->reset_disabled = device_property_read_bool(dev,
+ 					"rockchip,disable-mmu-reset");
+ 
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -12,6 +12,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_clock.h>
+ #include <linux/pm_domain.h>
++#include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+@@ -623,6 +624,32 @@
+ 
+ 	return rockchip_pd_power(pd, false);
+ }
++
++/* MPP reset coordination: caller holds the device runtime-PM reference.
++ * Use this provider's existing PMU handshake and mutex, never a dummy fallback.
++ */
++int rockchip_pmu_idle_request(struct device *dev, bool idle)
++{
++ struct generic_pm_domain *genpd;
++ struct rockchip_pm_domain *pd;
++ int ret;
++
++ if (!dev || IS_ERR_OR_NULL(dev->pm_domain))
++  return -ENODEV;
++ if (!pm_runtime_active(dev))
++  return -EHOSTDOWN;
++ genpd = pd_to_genpd(dev->pm_domain);
++ if (genpd->power_on != rockchip_pd_power_on ||
++     genpd->power_off != rockchip_pd_power_off)
++  return -EOPNOTSUPP;
++ pd = to_rockchip_pd(genpd);
++ mutex_lock(&pd->pmu->mutex);
++ ret = rockchip_pmu_set_idle_request(pd, idle);
++ mutex_unlock(&pd->pmu->mutex);
++ return ret;
++}
++EXPORT_SYMBOL_GPL(rockchip_pmu_idle_request);
++
+ 
+ static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+ 				  struct device *dev)
+--- a/include/soc/rockchip/pm_domains.h
++++ b/include/soc/rockchip/pm_domains.h
+@@ -6,10 +6,13 @@
+ #ifndef __SOC_ROCKCHIP_PM_DOMAINS_H__
+ #define __SOC_ROCKCHIP_PM_DOMAINS_H__
+ 
++struct device;
++
+ #ifdef CONFIG_ROCKCHIP_PM_DOMAINS
+ 
+ int rockchip_pmu_block(void);
+ void rockchip_pmu_unblock(void);
++int rockchip_pmu_idle_request(struct device *dev, bool idle);
+ 
+ #else /* CONFIG_ROCKCHIP_PM_DOMAINS */
+ 
+--- /dev/null
++++ b/include/soc/rockchip/rk_iommu.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __SOC_ROCKCHIP_RK_IOMMU_H
++#define __SOC_ROCKCHIP_RK_IOMMU_H
++struct device;
++/* Caller must quiesce the master and hold its runtime-PM and reset locks. */
++int rockchip_iommu_disable(struct device *dev);
++int rockchip_iommu_enable(struct device *dev);
++void rockchip_iommu_mask_irq(struct device *dev);
++#endif

@@ -1,0 +1,8 @@
+patching file drivers/video/rockchip/rga3/Makefile
+patching file drivers/video/rockchip/rga3/include/rga_drv.h
+patching file drivers/video/rockchip/rga3/include/rga_fence.h
+patching file drivers/video/rockchip/rga3/rga3_reg_info.c
+patching file drivers/video/rockchip/rga3/rga_drv.c
+patching file drivers/video/rockchip/rga3/rga_fence.c
+patching file drivers/video/rockchip/rga3/rga_job.c
+patching file drivers/video/rockchip/rga3/rga_mm.c

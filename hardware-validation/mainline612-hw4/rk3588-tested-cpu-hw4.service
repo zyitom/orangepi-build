@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore tested RK3588 hw4 CPU frequency limits
+ConditionKernelVersion=6.12.114-hw4
+After=cpufrequtils.service orangepi-hardware-optimize.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/local/lib/rk3588-hw4/matches-tested-cpu-profile.sh
+ExecStart=/usr/local/lib/rk3588-hw4/apply-tested-cpu-profile.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

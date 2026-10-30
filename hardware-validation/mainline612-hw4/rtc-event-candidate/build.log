@@ -1,0 +1,7 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'
+  CC [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix/rtc_hym8563_hw4.o
+  MODPOST /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix/Module.symvers
+  CC [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix/rtc_hym8563_hw4.mod.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix/.module-common.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix/rtc_hym8563_hw4.ko
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'

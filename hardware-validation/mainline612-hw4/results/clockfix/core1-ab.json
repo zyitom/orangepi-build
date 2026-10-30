@@ -1,0 +1,168 @@
+{
+  "status": "DIAGNOSTIC_MEASUREMENTS",
+  "summaries": [
+    {
+      "variant": "A1-forced-logic",
+      "workers": 2,
+      "iterations_each_case": 100,
+      "hardware_jobs": 400,
+      "irq_delta": 400,
+      "elapsed_seconds": 8.53,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 400,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 200,
+          "pixel_failures": 2,
+          "worst_abs_difference": 255
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 200,
+          "pixel_failures": 1,
+          "worst_abs_difference": 181
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "clear_logic": false,
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "B1-gated-logic",
+      "workers": 2,
+      "iterations_each_case": 500,
+      "hardware_jobs": 2000,
+      "irq_delta": 2000,
+      "elapsed_seconds": 42.306,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 2000,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 1000,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 1000,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "clear_logic": true,
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "A2-forced-logic",
+      "workers": 2,
+      "iterations_each_case": 100,
+      "hardware_jobs": 400,
+      "irq_delta": 400,
+      "elapsed_seconds": 8.566,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 400,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 200,
+          "pixel_failures": 2,
+          "worst_abs_difference": 255
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 200,
+          "pixel_failures": 2,
+          "worst_abs_difference": 181
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "clear_logic": false,
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "B2-gated-logic",
+      "workers": 2,
+      "iterations_each_case": 500,
+      "hardware_jobs": 2000,
+      "irq_delta": 2000,
+      "elapsed_seconds": 42.775,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 2000,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 1000,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 1000,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "clear_logic": true,
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "B3-gated-uncached",
+      "workers": 2,
+      "iterations_each_case": 250,
+      "hardware_jobs": 1000,
+      "irq_delta": 1000,
+      "elapsed_seconds": 70.149,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 1000,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 500,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 500,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "clear_logic": true,
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "RGA_RUN_AS_ROOT": "1",
+        "RGA_HEAP": "/dev/dma_heap/cma-uncached"
+      }
+    }
+  ],
+  "scope": "Pixel failures deliberately measured; diagnostic results are not production acceptance. All switches restored false; native IOMMU and error guards retained."
+}

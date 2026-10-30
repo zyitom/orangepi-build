@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "candidate_payload_files": 756,
+  "candidate_source_files": 113,
+  "accepted13_snapshot_files": 33,
+  "candidate_build_only": true,
+  "hardware_tests_not_completed": true
+}

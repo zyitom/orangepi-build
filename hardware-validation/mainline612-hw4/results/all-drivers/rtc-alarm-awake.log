@@ -1,0 +1,5 @@
+{"phase": "alarm_armed_while_awake", "target": 1793215620, "wait_seconds": 19}
+Traceback (most recent call last):
+  File "/home/orangepi/all-drivers-tests/rtc-alarm-awake.py", line 14, in <module>
+    assert events is not None and events&0x20 and events&0x80,events
+AssertionError: None

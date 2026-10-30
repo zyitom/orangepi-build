@@ -1,0 +1,24 @@
+matmul_create OK ctx=780784832  A(2 dims: 16 64) B( 64 32) C( 16 32) C.size=2048
+matmul_set_core_mask core1 OK
+[iter0/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter1/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter2/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter3/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter4/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter5/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter6/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter7/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter8/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter9/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter10/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter11/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter12/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter13/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter14/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter15/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter16/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter17/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter18/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+[iter19/core1] max_abs_err=2.38419e-06 max_rel_err=1.39531e-05 (atol=0.02 rtol=0.02) OK
+matmul_destroy OK
+RESULT: PASS (core=core1 repeat=20)

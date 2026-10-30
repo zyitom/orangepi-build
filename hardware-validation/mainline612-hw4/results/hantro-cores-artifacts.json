@@ -1,0 +1,27 @@
+{
+  "1": {
+    "address": "fdba4000",
+    "clock_id": 415,
+    "dtb_sha256": "94daa009e78f2498476bb48f5bf2adf10d1ed805a0b3bfdab9e63d004474fc2d",
+    "unchanged_kernel_image": "6654e62a... #10",
+    "mpp_module_unchanged": "ed0eea1a... combined profile",
+    "measured_aclk_hz": 396000000,
+    "clock_note": "Per-gate200MHz request is rounded to native396MHz. No lower-clock claim. Gate has noCLK_SET_RATE_PARENT, sharedaclk_vdpu_low_root remainsstock."
+  },
+  "2": {
+    "address": "fdba8000",
+    "clock_id": 417,
+    "dtb_sha256": "b80fe65b1133a4c43e93ca73e866ac5677b15c5710061ea854c894b111673304",
+    "unchanged_kernel_image": "6654e62a... #10",
+    "mpp_module_unchanged": "ed0eea1a... combined profile",
+    "clock_policy": "unchanged native shared clock, no ineffective per-gate rate request"
+  },
+  "3": {
+    "address": "fdbac000",
+    "clock_id": 419,
+    "dtb_sha256": "32bcf3d6c209aa27cc208da0c9fbcbeb8b0f330d6761fb05e53136432aa0daf9",
+    "unchanged_kernel_image": "6654e62a... #10",
+    "mpp_module_unchanged": "ed0eea1a... combined profile",
+    "clock_policy": "unchanged native shared clock, no ineffective per-gate rate request"
+  }
+}

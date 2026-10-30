@@ -1,0 +1,460 @@
+{
+  "status": "BUILD_AND_LINK_PASS_ONLY",
+  "files": [
+    {
+      "path": "extra/crypto2/Makefile",
+      "sha256": "c8bf589b8250b0953565e33169e2505b86db30c7eab4552fb5a4908cd42659b8"
+    },
+    {
+      "path": "extra/crypto2/rk2_crypto.c",
+      "sha256": "3492a5a1e44ce3778ef3c0893e3230447de824a7927df63d65b874d1080f3045"
+    },
+    {
+      "path": "extra/crypto2/rk2_crypto.h",
+      "sha256": "0b2d8d285484a1fcdcbbe08c598195c52e12be8286c1b3e36c2d5b1ef3098681"
+    },
+    {
+      "path": "extra/crypto2/rk2_crypto_ahash.c",
+      "sha256": "7a04240c4041bc6146a160aed7af2780d0d046eca4d07a0abca9f528290c54db"
+    },
+    {
+      "path": "extra/crypto2/rk2_crypto_skcipher.c",
+      "sha256": "707b97939d031ce5aa334e775268753a17141adcf8ef907a85a9b354e337bd4e"
+    },
+    {
+      "path": "extra/crypto2/sm3.c",
+      "sha256": "e8610934e5c8fbc584e46c3b4158f495b56f560c501c9e092bb51ad6895e048e"
+    },
+    {
+      "path": "extra/crypto2/sm3_generic.c",
+      "sha256": "d747a69615c7f8c9f7307a77b686d8163b9b02ccd19eadee7c73b0ae95a3f4d2"
+    },
+    {
+      "path": "extra/mpp/Makefile",
+      "sha256": "ec1555ba52297267a3e4561dc1c11c5762597bf6490270431f548cf7fb3c595e"
+    },
+    {
+      "path": "extra/mpp/devfreq/event/exynos-nocp.h",
+      "sha256": "bd53b089d534fbefa0c471e3a7f6964bd573fd0666b9fb5147adeb5cc0805cd1"
+    },
+    {
+      "path": "extra/mpp/devfreq/event/exynos-ppmu.h",
+      "sha256": "20b84f941364f89b1ce653085d4c1e160bbe10d86f573bdf7bedc826f3454739"
+    },
+    {
+      "path": "extra/mpp/devfreq/governor.h",
+      "sha256": "c7cbcd63ac874d2e2c9237ffc06e0384d54f1ce5d40c8184472ae4a93dfcf2e1"
+    },
+    {
+      "path": "extra/mpp/hack/mpp_hack_px30.h",
+      "sha256": "9df1397a6370ff8ec198dfcfc06ceb6871082b57568fbf89b900ec6127c37b09"
+    },
+    {
+      "path": "extra/mpp/hack/mpp_hack_rk3576.h",
+      "sha256": "2dacc2292aa920278a84a08208fa037884c7c6dfa6ae8665550d45930b622662"
+    },
+    {
+      "path": "extra/mpp/include/linux/dma-buf-cache.h",
+      "sha256": "026c1b20c49f7f47abe8d9a8e78d47445451fe7b18f9df9b774cc9394b34f200"
+    },
+    {
+      "path": "extra/mpp/include/linux/rockchip/rockchip_sip.h",
+      "sha256": "93b6528b09705cffe585e83c3a75e73a469b7c61749cf3c5cc0f84296b71d412"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/pm_domains.h",
+      "sha256": "1eab7c0492add0435cb488c645c5463774b466b2164f18d152795f56d232a284"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/pm_domains_ext.h",
+      "sha256": "974690fe916d09314b8b57e8728b18afda30c252bba7032c4a8a8332707faf0d"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/rockchip_dmc.h",
+      "sha256": "8ef28c93defa0130b8eb593fad5ba81d3cbe49cdcdb8c6f3879a869133497daa"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/rockchip_iommu.h",
+      "sha256": "fea6f31732b5c6c06f5d03f688f716fd968d76fc8425646264ca7f3d7cbc563e"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/rockchip_ipa.h",
+      "sha256": "4498e240de9fbd5431dc557e111bdaecff91422523f9d9b5db3b81c30b905a07"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/rockchip_opp_select.h",
+      "sha256": "4035ce59748878b2cb602a80b61c986562b10ee8a299ef824b855ecf3061029d"
+    },
+    {
+      "path": "extra/mpp/include/soc/rockchip/rockchip_system_monitor.h",
+      "sha256": "a304097f53e6f9f4fe05a6f32fdc3a46433ac72654f4b201e81e0e65338d680f"
+    },
+    {
+      "path": "extra/mpp/include/uapi/linux/rk-mpp.h",
+      "sha256": "8d01bbf754c60d15660009a35bb55b191b36dd49d438431dc0f56570ccce5860"
+    },
+    {
+      "path": "extra/mpp/mpp_common.c",
+      "sha256": "fe3e87425072318fffa6f98702bb224771e0fb7405d36108d03628b25b8c2c85"
+    },
+    {
+      "path": "extra/mpp/mpp_common.h",
+      "sha256": "2bdf647c49476601ee19399d0cd9869e065c6d3c52cbbeef1270dcf9a1761df8"
+    },
+    {
+      "path": "extra/mpp/mpp_debug.h",
+      "sha256": "32f17b2b6fe9492fb097708021a15098c27696e5831a319fb61fc1672a8512b2"
+    },
+    {
+      "path": "extra/mpp/mpp_iep2.c",
+      "sha256": "a918fc617427b3955734825d77f4b82a2311e1d7f5da01538338b0b6ebbd335f"
+    },
+    {
+      "path": "extra/mpp/mpp_iommu.c",
+      "sha256": "d7302ccae950bd12ab3901eaf30d6ff13bce1f5e1f39e3b557f2b7f1e0954e30"
+    },
+    {
+      "path": "extra/mpp/mpp_iommu.h",
+      "sha256": "1c0ca9c1b44a6d97f284a371594068e82a0fecc415a696b392e426b248e1bf9b"
+    },
+    {
+      "path": "extra/mpp/mpp_jpgdec.c",
+      "sha256": "9cc65186fe77a3b151a196753c06aab93ea804881de52abbbac1a2f4df6113ac"
+    },
+    {
+      "path": "extra/mpp/mpp_rkvdec2.h",
+      "sha256": "5e9b36352cfb38ca05a5316881881ddf6753e5f3607539f7b63a4783e4126e0c"
+    },
+    {
+      "path": "extra/mpp/mpp_rkvdec2_link.h",
+      "sha256": "7425fc1f3957d567668024bed215c2fb108401c8ce5ab83b47c86cfd4fe89f0a"
+    },
+    {
+      "path": "extra/mpp/mpp_rkvenc2.c",
+      "sha256": "dd5c161f4aa9377fa9c3a57b4cf5b61c2bef2c5907054395c3b5e325f98c55ec"
+    },
+    {
+      "path": "extra/mpp/mpp_service.c",
+      "sha256": "e37716784b46d1cb89bc559060a747dd94b0c8bca8dfea90da73b0e0de01991e"
+    },
+    {
+      "path": "extra/mpp/rockchip_iep2_regs.h",
+      "sha256": "679d53a315d0d71661e6942769a1319b5290ad43a9705ed182aa8301d64047c9"
+    },
+    {
+      "path": "extra/rga3/Kconfig",
+      "sha256": "2e0124b65afe21f31a3a7ecebe3bb09d470ff3a15f80a6acfcbf9bc456f315e3"
+    },
+    {
+      "path": "extra/rga3/Makefile",
+      "sha256": "b77bdff828313263250219062b1539c9bb106837126bb001984d4d9292b09b00"
+    },
+    {
+      "path": "extra/rga3/include/rga.h",
+      "sha256": "8fc26113bce39cc52a087756d90fc7adb220f65d1d05f673abc2bfb7901cb800"
+    },
+    {
+      "path": "extra/rga3/include/rga2_reg_info.h",
+      "sha256": "9427a134c9ff78cfc71e2ad93c253ed0d686455a8ddea080e8974e98cfc9af27"
+    },
+    {
+      "path": "extra/rga3/include/rga3_reg_info.h",
+      "sha256": "733b001c9f861075f456445730edc5e06949881fa5fff225f8d58f8a052ad64b"
+    },
+    {
+      "path": "extra/rga3/include/rga_common.h",
+      "sha256": "46567bb41c503ac2bde2e8e06dbf506981c38ab0b22e973f05c698e85cd3b51a"
+    },
+    {
+      "path": "extra/rga3/include/rga_debugger.h",
+      "sha256": "b42a6772b60a5c17e065d5e63eb132740ca3fd7f0cb5f3c245c61db63bfca081"
+    },
+    {
+      "path": "extra/rga3/include/rga_dma_buf.h",
+      "sha256": "7c9c1b5e8593dbf86f107c1341ce8d6131368e005b32677bbfd3554e3ccc6617"
+    },
+    {
+      "path": "extra/rga3/include/rga_drv.h",
+      "sha256": "06b72f80bb3eb1ecfed51b38626413810602e83ed8753aa629237960ba903dc8"
+    },
+    {
+      "path": "extra/rga3/include/rga_fence.h",
+      "sha256": "123c4fe90c6b2a251172a19601e3fcc47f7ae6465df3cbeeb8d983fd4d8b4e66"
+    },
+    {
+      "path": "extra/rga3/include/rga_hw_config.h",
+      "sha256": "fa3c23924aaaf8f07b1b04368da127002bc1ced845bb05951ebd8225a9b774de"
+    },
+    {
+      "path": "extra/rga3/include/rga_iommu.h",
+      "sha256": "7b97fb4efd07e02ee373c0bf31a0196bf4aacd56fc97e14c21ae36850710b61b"
+    },
+    {
+      "path": "extra/rga3/include/rga_job.h",
+      "sha256": "b265b545ac154ee35ddd88649b4569f5080394a93a0eaa4fc811f343439cee99"
+    },
+    {
+      "path": "extra/rga3/include/rga_mm.h",
+      "sha256": "2e661c727d3a646cfc2ab26a3cb26c5138b72579f757e536253e1b75519cbcbd"
+    },
+    {
+      "path": "extra/rga3/rga2_reg_info.c",
+      "sha256": "bc19f97a38ce6cfb535e6c28c1dd000c4e57365f694d4904d3028dabd779af3d"
+    },
+    {
+      "path": "extra/rga3/rga3_reg_info.c",
+      "sha256": "d0b61f03824dc424513b3de0e87a9c9c6338c4ff3294ecc58567051ec6547177"
+    },
+    {
+      "path": "extra/rga3/rga_common.c",
+      "sha256": "a415de49063deb4d684ceaf92bf42381869078330291ba8efa37ad74ebefea4b"
+    },
+    {
+      "path": "extra/rga3/rga_debugger.c",
+      "sha256": "2fbf300d41314df9e0254787751a2ccd673763786a0a04b04aa9f97f1635e9d2"
+    },
+    {
+      "path": "extra/rga3/rga_dma_buf.c",
+      "sha256": "628800df29bb0f665e52ddee856e25b065c8b55c72a726b9fd553844e7bf9a03"
+    },
+    {
+      "path": "extra/rga3/rga_drv.c",
+      "sha256": "4d083178cb75ff8cac73ff6008fa83b7e99b4b5a7becf9f5123883845b63045e"
+    },
+    {
+      "path": "extra/rga3/rga_fence.c",
+      "sha256": "730756e320de2e5cf08ea384b83339eb1a7733f9c71a0250c632fd694f23ee52"
+    },
+    {
+      "path": "extra/rga3/rga_hw_config.c",
+      "sha256": "637457f117ffe964f4b16e5d247b409729bb1efe6103e5732fd488f8dc9c3662"
+    },
+    {
+      "path": "extra/rga3/rga_iommu.c",
+      "sha256": "665ce9d942d7967be4446cfc9fd5e0a335a57b2137b8f14d376177a389a84a59"
+    },
+    {
+      "path": "extra/rga3/rga_job.c",
+      "sha256": "8a06c280082cd7e22c69c8e5417a4ce741f9b446e6ded4382a32bd2b59aadb7a"
+    },
+    {
+      "path": "extra/rga3/rga_mm.c",
+      "sha256": "3f5f10dea26572f798059549aa5e5835acd3469c9b203c436f607f1033c38749"
+    },
+    {
+      "path": "extra/rga3/rga_policy.c",
+      "sha256": "0aa4f8cb8dff1ad7bcadfef9af5442980d8d9bb9be7ad2145e724e6e386aa1f6"
+    },
+    {
+      "path": "extra/rknpu/Kconfig",
+      "sha256": "6923ceafaf4c24aced712da2c5ccfa4d1d1326bb6193b9b1c7351f3c1cea457b"
+    },
+    {
+      "path": "extra/rknpu/Makefile",
+      "sha256": "9c45d59bbdfe08a95d7a2a16f909c754a109a34362b39c39423ff53c2c00d0fd"
+    },
+    {
+      "path": "extra/rknpu/include/devfreq/governor.h",
+      "sha256": "c7cbcd63ac874d2e2c9237ffc06e0384d54f1ce5d40c8184472ae4a93dfcf2e1"
+    },
+    {
+      "path": "extra/rknpu/include/linux/version_compat_defs.h",
+      "sha256": "e4101a0167b228b69a012ed5b67b56f9bb8aa853aa4f811c78429bfad931db7c"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_debugger.h",
+      "sha256": "f52f00e1c1c485d85b5f3adea2a69b80ef22b1bbc877a055a925375a7f759030"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_devfreq.h",
+      "sha256": "0ca359944e926d31d5cb11ddc88aad61a4bb5378b8a786b6b63dc8d5ffe01773"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_drv.h",
+      "sha256": "0e71c9cd80537af94ad7aaeecf5bf9b97bd7cb6bff4a563c18d912169cd7f1a1"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_fence.h",
+      "sha256": "beeb1729370425862b7fbb95e89177a7fe9fffef2620771faba6a2974a6f53d3"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_gem.h",
+      "sha256": "cb6b61558adf0a7df641508842c871eec93a23cde84927a70a37a3e10096bc78"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_ioctl.h",
+      "sha256": "82d256752bfadf6569688cd5054c2b08525fdddc4eb421547f83347cdbd7a4f5"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_iommu.h",
+      "sha256": "d4dd33430b77c3509899b305c8c9071e3ecb196938f16533abd97b17ce93d436"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_job.h",
+      "sha256": "dd927edf55d682e1e591370ed88b0c4916c62d57cc27c58451c6118c12bb70d0"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_mem.h",
+      "sha256": "edf29af98e99a127d441e514a153d6381009e5f916ba6d64fb4ec2b18b07c25d"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_mm.h",
+      "sha256": "7c3b9aa3cfd74bed5e7dcf27ac0b4f13e8618bee6c063ca5ca6760346f13ac4a"
+    },
+    {
+      "path": "extra/rknpu/include/rknpu_reset.h",
+      "sha256": "34b7c852b564b59202178123d7625ab5097e21181eb37bcbaa6ad14bccb68dde"
+    },
+    {
+      "path": "extra/rknpu/include/soc/rockchip/rockchip_iommu.h",
+      "sha256": "d2bffc6e69185ab70978e71524496e86a2044dbfce472eb384a8c6e83f83939c"
+    },
+    {
+      "path": "extra/rknpu/rknpu_debugger.c",
+      "sha256": "2bcc920eba94c14762475e1e765f26663f6d0b36b940501d18c3f592ab73cd70"
+    },
+    {
+      "path": "extra/rknpu/rknpu_devfreq.c",
+      "sha256": "83723a3e9eaf68ecacf82ad915b6a4b5f269b7eb617e1e6d9893c183d4d7a7f6"
+    },
+    {
+      "path": "extra/rknpu/rknpu_drv.c",
+      "sha256": "31afc91a843ed28512c2f25691b99c531e42e3daea4be616a4b4760c3459a468"
+    },
+    {
+      "path": "extra/rknpu/rknpu_fence.c",
+      "sha256": "2e8708b9e3812ea17bb111769f1d1add41148d5b5fe3db55f3bca2f9fd51b2b9"
+    },
+    {
+      "path": "extra/rknpu/rknpu_gem.c",
+      "sha256": "13b83ad3bbeda8a50094253ec711f065a3c4f7bfd1a766d1127a4a1a1efd4120"
+    },
+    {
+      "path": "extra/rknpu/rknpu_iommu.c",
+      "sha256": "a3b37a8946c503445c8bed67b2628d827c632a35cdf4e2e422e1621be6bc67fd"
+    },
+    {
+      "path": "extra/rknpu/rknpu_job.c",
+      "sha256": "c27afe7cf309cc02367046dbaa892163821a8bc6558f8d16fe6846a2b0af5f15"
+    },
+    {
+      "path": "extra/rknpu/rknpu_mem.c",
+      "sha256": "7bfcad4251e238a5289b973a745afa341f2ac257b1d3f2b322ed317038995a8d"
+    },
+    {
+      "path": "extra/rknpu/rknpu_mm.c",
+      "sha256": "b85541bb081d5cec0a428178705938c59e102a02c5883874d6382fa2213db5f5"
+    },
+    {
+      "path": "extra/rknpu/rknpu_reset.c",
+      "sha256": "9acc7ea54584618cdde9273e355d37868e0d1e73c0bbf4cb75698d4caa1c85ef"
+    },
+    {
+      "path": "extra/rkvdec7/Kconfig",
+      "sha256": "bc11ecb0ff0b28b75a2ba4dc753800f71ef9df348455c51dd70deed4b016c84f"
+    },
+    {
+      "path": "extra/rkvdec7/Makefile",
+      "sha256": "7e6884f441350eda9fbd9360c5b329c1b55640cd19acf8f650c6e01787326f3d"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-bitwriter.h",
+      "sha256": "6c112ecf5fce2c1ed83a4dd54bbdc2d03a741524f1c91bf337cd7ab06b0f9c31"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-cabac.c",
+      "sha256": "5e3fbcd5e454f9215e357beaa3280a8da568f664c7af8a319fff1185a54c3e3a"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-cabac.h",
+      "sha256": "8bd70311b6e846d509ee68cece164a49c334c7b9f125d4ea5ad25ee201f337a0"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-h264-common.c",
+      "sha256": "48dc234c5f3b6ce54f23127dc4cdb22a78f397d94d1d6a860dcc77ecc9de1d2b"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-h264-common.h",
+      "sha256": "063265e96e4739b719e6dde8aae33436b862213a71650a8716f5c261e05ad83d"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-h264.c",
+      "sha256": "0a32a624a493c1a7c94807ee786309dc6c90c0d36beab6efa81918fd590130c1"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-hevc-common.c",
+      "sha256": "c9ab0690fd04d05541e952f8ceaf628cb28d01082467b3c4e7d189413cdf3430"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-hevc-common.h",
+      "sha256": "57df59b1c31790dce79ae29b1e3ab1893ba216930bada129defc3913fb44298c"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-hevc.c",
+      "sha256": "fa026fd83ad93b7c49e23c1ed07aa1a01f595f981d6d7ced184ce9a0531de96d"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-rcb.c",
+      "sha256": "92812145bb7fccea76112a132ffb3182409d44836c89a05f15d39e5afb9539d4"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-rcb.h",
+      "sha256": "5a7bf008d0062f6cac7c5e05ab041bbb304e4b0b72c01a4250162480c2ba0b85"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-regs.h",
+      "sha256": "5e0efa94888196060dc0e7baa286ec0b30bda466fb6dd4be11ba9b6fa46a988b"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu381-h264.c",
+      "sha256": "40a44d7292a216d59ebded41679e8e5093ea1a61d578b34d8f91c9974f0e03ce"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu381-hevc.c",
+      "sha256": "3addcedf0f8abe542853b8ba684ed13799a4640c9362df198d2f5404438e0ec2"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu381-regs.h",
+      "sha256": "ba50f70b2454830de5a272ac85ee650e7d439847673363c522e6717ea4abc2ed"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu383-h264.c",
+      "sha256": "9b9b7021b3616e0e2a0d2e55ca50c578892501cb63bb3e3f41e0b82d6a26090a"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu383-hevc.c",
+      "sha256": "9def7ea3035ba841f38abcdbf3b44e536a636d57877640c18636ff804b8c232a"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vdpu383-regs.h",
+      "sha256": "4bfec8d37d0737150576816a390b41631c7971ba9f71d3b843c4203886cfa919"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec-vp9.c",
+      "sha256": "efaa00f4fb1304377997f973f2dd862c4b29d73a56046514271f4feee2f83e87"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec.c",
+      "sha256": "c2e194c7f1a3eb4830e70d17bf481f39bf4a09ea965620530e4ee8142b9fc27b"
+    },
+    {
+      "path": "extra/rkvdec7/rkvdec.h",
+      "sha256": "9c59e78d32ead0e9f7f5740776bd0379038f44e95b1a160336cfefae5a41f10e"
+    },
+    {
+      "path": "kernel.config",
+      "sha256": "8fa4a134cdea3211d256b005a91c7919017d269905dcdf9bad9bc6f9d1cc5ce0"
+    },
+    {
+      "path": "rtc-event-candidate/Makefile",
+      "sha256": "369abc768c1496a429b8687bf53ccb8ca6419fc556648ede351e2ad4f7b5b564"
+    },
+    {
+      "path": "rtc-event-candidate/rtc_hym8563_hw5.c",
+      "sha256": "4fa10485c850dd20dd5f2ecf0e9346000045f79e39274206f4acc69d96418d85"
+    }
+  ],
+  "kernel_source_files_patch": "patches/linux-7.3-hw5b.patch",
+  "optional_rtc_not_in_hw5b_image": true,
+  "generated_module_metadata_not_published": true
+}

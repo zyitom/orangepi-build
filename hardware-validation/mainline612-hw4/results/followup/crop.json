@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "case": "h264-offset-v4l2slh264dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 44352,
+      "reference_bytes": 44352,
+      "all_bits_exact": true,
+      "sha256": "ab3c6d1d6f6e2350b800cebe060eb803b3b13448e1ae1a6a82fd2908a4cdb285",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "explicit hardware element, exact CPU active-sample reference; separate same-context tests gate own hardware IRQs"
+    },
+    {
+      "case": "h264-offset-v4l2slvideo4h264dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 44352,
+      "reference_bytes": 44352,
+      "all_bits_exact": true,
+      "sha256": "ab3c6d1d6f6e2350b800cebe060eb803b3b13448e1ae1a6a82fd2908a4cdb285",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "explicit hardware element, exact CPU active-sample reference; separate same-context tests gate own hardware IRQs"
+    },
+    {
+      "case": "hevc-offset-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 443520,
+      "reference_bytes": 443520,
+      "all_bits_exact": true,
+      "sha256": "721ac7fbc4de4eecff7b86b1ff5739c7c9345f2123d5557ee5f517a4f66b5fd8",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "explicit hardware element, exact CPU active-sample reference; separate same-context tests gate own hardware IRQs"
+    },
+    {
+      "case": "main10-offset2-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 7881984,
+      "reference_bytes": 7881984,
+      "all_bits_exact": true,
+      "sha256": "9a56de4eb85dd58713ccbaa1d14c66bfd65ff8b7f017babdabb510cc85a2aaf6",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "explicit hardware element, exact CPU active-sample reference; separate same-context tests gate own hardware IRQs"
+    },
+    {
+      "case": "main10-offset-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 7907328,
+      "reference_bytes": 7907328,
+      "all_bits_exact": true,
+      "sha256": "658063151d1377ec88f7e01b84047fd369933a6d29b289f9806119097e68a8e2",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "explicit hardware element, exact CPU active-sample reference; separate same-context tests gate own hardware IRQs"
+    }
+  ],
+  "result": "PASS"
+}

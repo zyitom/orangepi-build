@@ -1,0 +1,15 @@
+{
+  "reviews": "both read-only reviews completed through source ~/deepseek.sh; no prior session resumed",
+  "not_accepted_as_bugs": [
+    "win0 and win1 CSC masks/shifts numerically identical",
+    "rga_write uses ordered writel; missing explicit wmb is not established fault",
+    "command DMA pool zalloc already zeroes holes",
+    "normal path unmap precedes request_release_signal"
+  ],
+  "candidate_tests": [
+    "frame-done-only versus original OR completion",
+    "same buffers with cma-uncached versus cached system heap",
+    "writeback/readback timing, one parameter at a time"
+  ],
+  "all_hypotheses": "not hardware conclusions"
+}

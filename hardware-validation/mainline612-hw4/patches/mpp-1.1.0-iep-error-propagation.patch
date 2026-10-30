@@ -1,0 +1,53 @@
+--- a/mpp/vproc/iep2/iep2.c
++++ b/mpp/vproc/iep2/iep2.c
+@@ -398,7 +398,7 @@
+     if (ret) {
+         mpp_err_f("ioctl SET_REG failed ret %d errno %d %s\n",
+                   ret, errno, strerror(errno));
+-        ret = errno;
++        ret = ret < 0 ? -errno : -ret;
+     }
+ 
+     return ret;
+@@ -414,6 +414,8 @@
+     mpp_req.flag |= MPP_FLAGS_LAST_MSG;
+ 
+     ret = (RK_S32)ioctl(ctx->fd, MPP_IOC_CFG_V1, &mpp_req);
++    if (ret)
++        ret = ret < 0 ? -errno : -ret;
+ 
+     return ret;
+ }
+@@ -454,17 +456,24 @@
+     case IEP_CMD_RUN_SYNC: {
+         struct iep2_api_info *inf = (struct iep2_api_info*)iparam;
+ 
+-        if (0 > iep2_param_check(ctx))
+-            break;
+-        if (0 > iep2_start(ctx))
+-            return MPP_NOK;
+-        iep2_wait(ctx);
++        MPP_RET ret = iep2_param_check(ctx);
++        if (ret)
++            return ret;
++        ret = iep2_start(ctx);
++        if (ret)
++            return ret;
++        ret = iep2_wait(ctx);
++        if (ret)
++            return ret;
+ 
+         if (ctx->params.dil_mode == IEP2_DIL_MODE_PD) {
+             ctx->params.dil_mode = IEP2_DIL_MODE_DECT;
+-            if (0 > iep2_start(ctx))
+-                return MPP_NOK;
+-            iep2_wait(ctx);
++            ret = iep2_start(ctx);
++            if (ret)
++                return ret;
++            ret = iep2_wait(ctx);
++            if (ret)
++                return ret;
+         }
+ 
+         // store current pd mode;

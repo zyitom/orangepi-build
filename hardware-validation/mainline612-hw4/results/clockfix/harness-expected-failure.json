@@ -1,0 +1,27 @@
+{
+  "result": "FAIL",
+  "requested_seconds": 30,
+  "elapsed_seconds": 5.15,
+  "counts": {
+    "rga3": 1,
+    "opencl": 1,
+    "vulkan": 0,
+    "npu": 1,
+    "crypto": 1,
+    "hevc": 1,
+    "main10": 1,
+    "h264-encode": 1,
+    "hevc-encode": 0
+  },
+  "failures": {
+    "vulkan": "Traceback (most recent call last):\n  File \"/home/orangepi/hw-verify-20261027/rga-clockfix/forced-harness-failure.py\", line 52, in worker\n    task(name)\n  File \"/home/orangepi/hw-verify-20261027/rga-clockfix/forced-harness-failure.py\", line 31, in task\n    if name=='vulkan':raise RuntimeError('COORDINATOR_EXPECTED_HARNESS_FAILURE_ONLY')\nRuntimeError: COORDINATOR_EXPECTED_HARNESS_FAILURE_ONLY\n",
+    "stress_returncode": 2
+  },
+  "cyclictest_cpu": 4,
+  "cyclictest_priority": 95,
+  "cyclictest_interval_us": 1000,
+  "cyclictest_max_us": 6,
+  "maximum_temperature_mC": null,
+  "frequency_caps_and_thermal_trips_unchanged": true,
+  "scope": "bounded mixed load; data checked each task; no24h or EtherCATT1 qualification"
+}

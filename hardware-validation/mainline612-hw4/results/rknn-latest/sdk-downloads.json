@@ -1,0 +1,50 @@
+[
+  {
+    "path": "rknpu2/runtime/Linux/librknn_api/aarch64/librknnrt.so",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknpu2/runtime/Linux/librknn_api/aarch64/librknnrt.so",
+    "bytes": 8189368,
+    "sha256": "4b6cc575bedf8952b13db4b1190fa3b3d2ac213f00be774ff6ccd19d651970c0"
+  },
+  {
+    "path": "rknpu2/runtime/Linux/librknn_api/include/rknn_api.h",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknpu2/runtime/Linux/librknn_api/include/rknn_api.h",
+    "bytes": 36524,
+    "sha256": "2d4160cd868efd7b83a72587e411c16d6972da5876e067bd73665cea778ce666"
+  },
+  {
+    "path": "rknpu2/runtime/Linux/librknn_api/include/rknn_matmul_api.h",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknpu2/runtime/Linux/librknn_api/include/rknn_matmul_api.h",
+    "bytes": 18598,
+    "sha256": "aaadd9a7118de30a06b222996b6731db77095d00f5931a7a98c83a67f14a4d42"
+  },
+  {
+    "path": "rknn-toolkit2/packages/x86_64/requirements_cp312.txt",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknn-toolkit2/packages/x86_64/requirements_cp312.txt",
+    "bytes": 360,
+    "sha256": "f9584c915abe001737c02293ce088f12114c1e64bf07c8dfd022e7404f68f74e"
+  },
+  {
+    "path": "rknn-toolkit-lite2/packages/rknn_toolkit_lite2-2.5.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknn-toolkit-lite2/packages/rknn_toolkit_lite2-2.5.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "bytes": 582416,
+    "sha256": "1f1ef5df21d0abf9c8d6d582e21fb8226c2f7ffc17d7744cd18260a7343d503f"
+  },
+  {
+    "path": "rknn-toolkit2/packages/x86_64/rknn_toolkit2-2.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/rknn-toolkit2/packages/x86_64/rknn_toolkit2-2.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 37028532,
+    "sha256": "037765a9051df0031679b853698da11f36d28333e1d65f0c87516d06ee39eb33"
+  },
+  {
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/README.md",
+    "bytes": 4128,
+    "sha256": "d7d8f2c3b66919ef2970db6404e28eee28be56b71061374978a2edc33f55a860"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "url": "https://raw.githubusercontent.com/airockchip/rknn-toolkit2/2c723177a94fac65cbc036d722907ddbc91980cf/CHANGELOG.md",
+    "bytes": 6284,
+    "sha256": "a053ff3a1a628fea184442557dce4eab420bdf980b35d8ff5bcb03b1dd8bfc97"
+  }
+]

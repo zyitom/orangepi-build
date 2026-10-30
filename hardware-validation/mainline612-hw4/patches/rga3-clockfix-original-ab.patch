@@ -1,0 +1,132 @@
+--- a/extra/rga3/rga3_reg_info.c
++++ b/extra/rga3/rga3_reg_info.c
+@@ -11,6 +11,26 @@
+ #include "rga_common.h"
+ #include "rga_debugger.h"
+ #include "rga_hw_config.h"
++
++/* Diagnostic-only switches; default remains the accepted fail-closed profile. */
++static bool diagnostic_clear_logic;
++module_param(diagnostic_clear_logic, bool, 0600);
++static bool diagnostic_ram_clock;
++module_param(diagnostic_ram_clock, bool, 0600);
++static bool diagnostic_no_auto_reset;
++module_param(diagnostic_no_auto_reset, bool, 0600);
++static bool diagnostic_upscale;
++module_param(diagnostic_upscale, bool, 0600);
++static bool diagnostic_frame_only;
++module_param(diagnostic_frame_only, bool, 0600);
++static bool diagnostic_readback;
++module_param(diagnostic_readback, bool, 0600);
++static unsigned long diagnostic_irq_frame;
++module_param(diagnostic_irq_frame, ulong, 0444);
++static unsigned long diagnostic_irq_cmd_only;
++module_param(diagnostic_irq_cmd_only, ulong, 0444);
++static unsigned long diagnostic_irq_other;
++module_param(diagnostic_irq_other, ulong, 0444);
+ 
+ #define FACTOR_MAX ((int)(2 << 15))
+ 
+@@ -1824,15 +1844,15 @@
+ 		}
+ 	}
+ 
+-	/* Clock gating fixes intermittent upscale corruption, but gradient
+-	 * enlargement still exceeds the qualified CPU-reference tolerance.
+-	 * Reject enlargement until its sampling phase is validated. Downscale,
++	/* Native-IOMMU port qualification found intermittent wrong pixels on
++	 * enlargement, including padded raster ROIs. Reject every enlargement
++	 * before hardware submission until the cause is understood. Downscale,
+ 	 * equal-size copy/rotation and blending remain available. */
+-	if (win0_daw > win0_saw || win0_dah > win0_sah) {
++	if (!diagnostic_upscale && (win0_daw > win0_saw || win0_dah > win0_sah)) {
+ 		rga_job_log(job, "win0 native RGA3 enlargement is disabled after pixel-integrity failures\n");
+ 		return -EINVAL;
+ 	}
+-	if (req->win1.yrgb_addr &&
++	if (!diagnostic_upscale && req->win1.yrgb_addr &&
+ 	    (win1_daw > win1_saw || win1_dah > win1_sah)) {
+ 		rga_job_log(job, "win1 native RGA3 enlargement is disabled after pixel-integrity failures\n");
+ 		return -EINVAL;
+@@ -2176,16 +2196,22 @@
+ 		rga3_dump_read_back_iommu_reg(job, scheduler);
+ 	}
+ 
+-	/* Forced LGC_CLK_ON corrupts upscale edge pixels on RK3588.
+-	 * Follow Armbian 62cb19df4666; retain normal frame-end reset.
+-	 */
+-	sys_ctrl = m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
++	sys_ctrl = m_RGA3_SYS_CTRL_RGA_LGC_CLK_ON | m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
++	/* Armbian 62cb19df: forced logic clock can corrupt upscale edges. */
++	if (diagnostic_clear_logic)
++		sys_ctrl &= ~m_RGA3_SYS_CTRL_RGA_LGC_CLK_ON;
++	if (diagnostic_ram_clock)
++		sys_ctrl |= m_RGA3_SYS_CTRL_RGA_RAM_CLK_ON;
++	if (diagnostic_no_auto_reset)
++		sys_ctrl &= ~m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
+ 
+ 	/* All CMD finish int */
+ 	if (master_mode_en)
+ 		int_en = m_RGA3_INT_CMD_LINE_FINISH | m_RGA3_INT_ERROR_MASK;
+ 	else
+ 		int_en = m_RGA3_INT_FRM_DONE | m_RGA3_INT_CMD_LINE_FINISH | m_RGA3_INT_ERROR_MASK;
++	if (diagnostic_frame_only && !master_mode_en)
++		int_en = m_RGA3_INT_FRM_DONE | m_RGA3_INT_ERROR_MASK;
+ 	rga_write(int_en, RGA3_INT_EN, scheduler);
+ 
+ 	if (master_mode_en) {
+@@ -2206,6 +2232,9 @@
+ 		for (i = 0; i < scheduler->data->cmd_reg_size; i++)
+ 			rga_write(cmd[i], 0x100 + i * 4, scheduler);
+ 
++		if (diagnostic_readback)
++			rga_read(RGA3_CMD_REG_BASE + (scheduler->data->cmd_reg_size - 1) * 4, scheduler);
++
+ 		rga_write(sys_ctrl |
+ 			  s_RGA3_SYS_CTRL_CMD_MODE(0) |
+ 			  m_RGA3_SYS_CTRL_RGA_SART, RGA3_SYS_CTRL, scheduler);
+@@ -2290,6 +2319,18 @@
+ 	}
+ 
+ 	scheduler->ops->read_status(job, scheduler);
++	if (job->intr_status & m_RGA3_INT_FRM_DONE)
++		diagnostic_irq_frame++;
++	else if (job->intr_status & m_RGA3_INT_CMD_LINE_FINISH)
++		diagnostic_irq_cmd_only++;
++	else
++		diagnostic_irq_other++;
++	if (diagnostic_frame_only && job->task_count == 1 &&
++	    v_RGA3_SYS_CTRL_CMD_MODE(rga_read(RGA3_SYS_CTRL, scheduler)) == 0 &&
++	    !(job->intr_status & (m_RGA3_INT_FRM_DONE | m_RGA3_INT_ERROR_MASK))) {
++		rga3_clear_intr(scheduler);
++		return IRQ_HANDLED;
++	}
+ 	if (v_RGA3_SYS_CTRL_CMD_MODE(rga_read(RGA3_SYS_CTRL, scheduler)) == 0)
+ 		cmd_cur_num = 1;
+ 	else
+--- a/extra/rga3/rga_mm.c
++++ b/extra/rga3/rga_mm.c
+@@ -22,6 +22,9 @@
+ 	size_t len;
+ 	struct list_head node;
+ };
++
++static unsigned int diagnostic_import_failures;
++module_param(diagnostic_import_failures, uint, 0600);
+ 
+ static void rga_shadow_list_init(struct rga_virt_addr *virt_addr)
+ {
+@@ -2676,7 +2679,12 @@
+ 	 * allocation under our spinlock.
+ 	 */
+ 	idr_preload(GFP_KERNEL);
+-	new_id = idr_alloc_cyclic(&mm->memory_idr, internal_buffer, 1, 0, GFP_NOWAIT);
++	if (diagnostic_import_failures) {
++		diagnostic_import_failures--;
++		new_id = -ENOMEM;
++	} else {
++		new_id = idr_alloc_cyclic(&mm->memory_idr, internal_buffer, 1, 0, GFP_NOWAIT);
++	}
+ 	idr_preload_end();
+ 	if (new_id < 0) {
+ 		rga_err("internal_buffer alloc id failed!\n");

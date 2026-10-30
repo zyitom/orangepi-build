@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "controls": [
+    {
+      "control": "H264_SPS",
+      "flags": "0x300",
+      "execute_on_write": true
+    },
+    {
+      "control": "HEVC_SPS",
+      "flags": "0x300",
+      "execute_on_write": true
+    }
+  ],
+  "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/final-state/sps-flags.json"
+}

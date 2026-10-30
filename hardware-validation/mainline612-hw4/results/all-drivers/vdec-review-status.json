@@ -1,0 +1,7 @@
+{
+  "entry": "source /home/zyi/zcode.sh",
+  "status": "bounded_timeout",
+  "returncode": 143,
+  "limit_seconds": 540,
+  "at": "2026-10-29T02:06:41.144990+08:00"
+}

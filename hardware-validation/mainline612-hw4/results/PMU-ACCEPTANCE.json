@@ -1,0 +1,90 @@
+{
+  "result": "PASS",
+  "boot_id": "2a92953c-6b2b-4e7b-84c9-daa4a443beca",
+  "cpu_pmu": [
+    {
+      "cpu": 0,
+      "pmu": "armv8_cortex_a55",
+      "cycles": 381470978,
+      "instructions": 367950186,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 1,
+      "pmu": "armv8_cortex_a55",
+      "cycles": 383154902,
+      "instructions": 367948518,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 2,
+      "pmu": "armv8_cortex_a55",
+      "cycles": 384378279,
+      "instructions": 367948520,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 3,
+      "pmu": "armv8_cortex_a55",
+      "cycles": 373241036,
+      "instructions": 367948511,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 4,
+      "pmu": "armv8_cortex_a76",
+      "cycles": 105119731,
+      "instructions": 367948253,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 5,
+      "pmu": "armv8_cortex_a76",
+      "cycles": 105093725,
+      "instructions": 367948177,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 6,
+      "pmu": "armv8_cortex_a76",
+      "cycles": 105110479,
+      "instructions": 367948177,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    },
+    {
+      "cpu": 7,
+      "pmu": "armv8_cortex_a76",
+      "cycles": 105194720,
+      "instructions": 367948177,
+      "work_checksum": 4117386144,
+      "result": "PASS"
+    }
+  ],
+  "ddr_pmu": {
+    "cycles": {
+      "raw_count": 203990898
+    },
+    "read-bytes": {
+      "raw_count": 534244032,
+      "scale": 9.536743164e-07,
+      "unit": "MB",
+      "scaled_value": 509.4948120083797
+    },
+    "write-bytes": {
+      "raw_count": 540700640,
+      "scale": 9.536743164e-07,
+      "unit": "MB",
+      "scaled_value": 515.6523132290424
+    }
+  },
+  "ddr_counter_cpu": 3,
+  "scope": "Hardware counting sanity under known CPU and memory workloads; no counter accuracy calibration or throughput benchmark.",
+  "harness_note": "Explicit MIDR-selected PMU types for A55/A76; generic type0 task counters can select the other cluster and have running_ns=0. No firmware/protection changes."
+}

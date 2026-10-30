@@ -1,0 +1,9 @@
+patching file drivers/iommu/rockchip-iommu.c
+patching file drivers/pmdomain/rockchip/pm-domains.c
+patching file include/soc/rockchip/rk_iommu.h
+patching file drivers/media/common/videobuf2/videobuf2-dma-contig.c
+patching file drivers/media/platform/verisilicon/hantro_drv.c
+patching file drivers/media/platform/verisilicon/hantro_v4l2.c
+patching file drivers/media/platform/verisilicon/rockchip_vpu2_hw_jpeg_enc.c
+patching file drivers/rtc/rtc-hym8563.c
+Hunk #1 succeeded at 428 (offset 5 lines).

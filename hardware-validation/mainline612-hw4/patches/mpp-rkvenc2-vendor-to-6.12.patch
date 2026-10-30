@@ -1,0 +1,1404 @@
+--- a/drivers/video/rockchip/mpp/Makefile
++++ b/drivers/video/rockchip/mpp/Makefile
+@@ -29,4 +29,12 @@
+ rk_vcodec-$(CONFIG_CPU_PX30) += hack/mpp_hack_px30.o
+ rk_vcodec-$(CONFIG_CPU_RK3576) += hack/mpp_hack_rk3576.o
+ 
++ccflags-y += -DCONFIG_ROCKCHIP_MPP_PROC_FS -DCONFIG_CPU_RK3588
++ccflags-y += -I$(src)/include -I$(src)/g/i/n -I$(srctree)/drivers/video/rockchip
+ obj-$(CONFIG_ROCKCHIP_MPP_SERVICE) += rk_vcodec.o
++# External combined module: select its actual registered encoder component.
++ccflags-y += -DCONFIG_ROCKCHIP_MPP_RKVENC2=1
++
++ccflags-y += -DCONFIG_ROCKCHIP_MPP_JPGDEC=1
++
++ccflags-y += -DCONFIG_ROCKCHIP_MPP_IEP2=1
+--- a/drivers/video/rockchip/mpp/mpp_common.c
++++ b/drivers/video/rockchip/mpp/mpp_common.c
+@@ -181,13 +181,19 @@
+ 
+ int mpp_power_on(struct mpp_dev *mpp)
+ {
+-	pm_runtime_get_sync(mpp->dev);
+-	pm_stay_awake(mpp->dev);
+-
+-	if (mpp->hw_ops->clk_on)
+-		mpp->hw_ops->clk_on(mpp);
+-
+-	return 0;
++ int ret = pm_runtime_resume_and_get(mpp->dev);
++
++ if (ret < 0)
++  return ret;
++ if (mpp->hw_ops->clk_on) {
++  ret = mpp->hw_ops->clk_on(mpp);
++  if (ret) {
++   pm_runtime_put(mpp->dev);
++   return ret;
++  }
++ }
++ pm_stay_awake(mpp->dev);
++ return 0;
+ }
+ 
+ int mpp_power_off(struct mpp_dev *mpp)
+@@ -688,46 +694,44 @@
+ 
+ int mpp_dev_reset(struct mpp_dev *mpp)
+ {
+-	dev_info(mpp->dev, "resetting...\n");
+-
+-	disable_irq(mpp->irq);
+-	if (mpp->iommu_info && mpp->iommu_info->got_irq)
+-		disable_irq(mpp->iommu_info->irq);
+-	/*
+-	 * before running, we have to switch grf ctrl bit to ensure
+-	 * working in current hardware
+-	 */
+-	if (mpp->hw_ops->set_grf)
+-		mpp->hw_ops->set_grf(mpp);
+-	else
+-		mpp_set_grf(mpp->grf_info);
+-
+-	if (mpp->auto_freq_en && mpp->hw_ops->reduce_freq)
+-		mpp->hw_ops->reduce_freq(mpp);
+-	/* FIXME lock resource lock of the other devices in combo */
+-	mpp_iommu_down_write(mpp->iommu_info);
+-	mpp_reset_down_write(mpp->reset_group);
+-	atomic_set(&mpp->reset_request, 0);
+-
+-	if (mpp->hw_ops->reset)
+-		mpp->hw_ops->reset(mpp);
+-
+-	/* Note: if the domain does not change, iommu attach will be return
+-	 * as an empty operation. Therefore, force to close and then open,
+-	 * will be update the domain. In this way, domain can really attach.
+-	 */
+-	mpp_iommu_refresh(mpp->iommu_info, mpp->dev);
+-
+-	mpp_reset_up_write(mpp->reset_group);
+-	mpp_iommu_up_write(mpp->iommu_info);
+-
+-	enable_irq(mpp->irq);
+-	if (mpp->iommu_info && mpp->iommu_info->got_irq)
+-		enable_irq(mpp->iommu_info->irq);
+-
+-	dev_info(mpp->dev, "reset done\n");
+-
+-	return 0;
++ int ret = 0;
++
++ if (READ_ONCE(mpp->reset_error))
++  return READ_ONCE(mpp->reset_error);
++ atomic_set(&mpp->reset_request, 0);
++ dev_info(mpp->dev, "resetting...\n");
++ disable_irq(mpp->irq);
++ mpp_iommu_disable_irq(mpp->iommu_info);
++ if (mpp->hw_ops->set_grf)
++  ret = mpp->hw_ops->set_grf(mpp);
++ else
++  mpp_set_grf(mpp->grf_info);
++ if (ret)
++  goto fail_before_locks;
++ if (mpp->auto_freq_en && mpp->hw_ops->reduce_freq)
++  mpp->hw_ops->reduce_freq(mpp);
++ mpp_iommu_down_write(mpp->iommu_info);
++ mpp_reset_down_write(mpp->reset_group);
++ atomic_set(&mpp->reset_request, 0);
++ if (mpp->hw_ops->reset)
++  ret = mpp->hw_ops->reset(mpp);
++ if (!ret)
++  ret = mpp_iommu_refresh(mpp->iommu_info, mpp->dev);
++ mpp_reset_up_write(mpp->reset_group);
++ mpp_iommu_up_write(mpp->iommu_info);
++fail_before_locks:
++ WRITE_ONCE(mpp->reset_error, ret);
++ if (ret) {
++  /* Keep interrupts masked and refuse further jobs until driver recovery.
++   * A failed power/reset/MMU operation must never be treated as success.
++   */
++  dev_err(mpp->dev, "reset/MMU restore failed (%d); new submissions blocked\n", ret);
++  return ret;
++ }
++ enable_irq(mpp->irq);
++ mpp_iommu_enable_irq(mpp->iommu_info);
++ dev_info(mpp->dev, "reset done\n");
++ return 0;
+ }
+ 
+ void mpp_task_run_begin(struct mpp_task *task, u32 timing_en, u32 timeout)
+@@ -764,6 +768,9 @@
+ {
+ 	int ret;
+ 	struct mpp_session *session = task->session;
++
++ if (READ_ONCE(mpp->reset_error))
++  return READ_ONCE(mpp->reset_error);
+ 
+ 	mpp_debug_enter();
+ 
+@@ -802,17 +809,36 @@
+ 		return -ENODATA;
+ 	}
+ 
+-	mpp_power_on(mpp);
++ ret = mpp_power_on(mpp);
++ if (ret) {
++  dev_err(mpp->dev, "power-on failed, task not submitted: %d\n", ret);
++  mpp_reset_up_read(mpp->reset_group);
++  return ret;
++ }
+ 	mpp_debug_func(DEBUG_TASK_INFO, "%s session %d:%d task %d state 0x%lx\n",
+ 		       dev_name(mpp->dev), session->device_type,
+ 		       session->index, task->task_index, task->state);
+ 
+-	if (mpp->auto_freq_en && mpp->hw_ops->set_freq)
+-		mpp->hw_ops->set_freq(mpp, task);
++	if (mpp->auto_freq_en && mpp->hw_ops->set_freq) {
++  ret = mpp->hw_ops->set_freq(mpp, task);
++  if (ret) {
++   mpp_power_off(mpp);
++   mpp_reset_up_read(mpp->reset_group);
++   return ret;
++  }
++ }
+ 
+ 	mpp_iommu_dev_activate(mpp->iommu_info, mpp);
+-	if (mpp->dev_ops->run)
+-		mpp->dev_ops->run(mpp, task);
++	if (mpp->dev_ops->run) {
++		ret = mpp->dev_ops->run(mpp, task);
++		if (ret) {
++			/* A failed run callback has not started hardware. */
++			mpp_iommu_dev_deactivate(mpp->iommu_info, mpp);
++			mpp_power_off(mpp);
++			mpp_reset_up_read(mpp->reset_group);
++			return ret;
++		}
++	}
+ 
+ 	mpp_debug_leave();
+ 
+@@ -1675,9 +1701,10 @@
+ 	}
+ }
+ 
+-static void mpp_msgs_wait(struct list_head *msgs_list)
++static int mpp_msgs_wait(struct list_head *msgs_list)
+ {
+ 	struct mpp_task_msgs *msgs, *n;
++	int first_error = 0;
+ 
+ 	/* poll and release each task */
+ 	list_for_each_entry_safe(msgs, n, msgs_list, list) {
+@@ -1687,6 +1714,8 @@
+ 			int ret = mpp_wait_result(session, msgs);
+ 
+ 			if (ret) {
++				if (!first_error)
++					first_error = ret;
+ 				mpp_err("session %d wait result ret %d\n",
+ 					session->index, ret);
+ 			}
+@@ -1695,6 +1724,7 @@
+ 		put_task_msgs(msgs);
+ 
+ 	}
++	return first_error;
+ }
+ 
+ static long mpp_dev_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+@@ -1702,7 +1732,7 @@
+ 	struct mpp_service *srv;
+ 	struct mpp_session *session = (struct mpp_session *)filp->private_data;
+ 	struct list_head msgs_list;
+-	int ret = 0;
++	int ret = 0, wait_ret;
+ 
+ 	mpp_debug_enter();
+ 
+@@ -1730,7 +1760,9 @@
+ 
+ 	mpp_msgs_trigger(&msgs_list);
+ 
+-	mpp_msgs_wait(&msgs_list);
++	wait_ret = mpp_msgs_wait(&msgs_list);
++	if (!ret)
++		ret = wait_ret;
+ 
+ 	mpp_debug_leave();
+ 
+@@ -2235,7 +2267,9 @@
+ 	mpp->iommu_info = mpp_iommu_probe(dev);
+ 	if (IS_ERR(mpp->iommu_info)) {
+ 		dev_err(dev, "failed to attach iommu\n");
++		ret = PTR_ERR(mpp->iommu_info);
+ 		mpp->iommu_info = NULL;
++		goto failed;
+ 	} else {
+ 		mpp->iommu_info->queue = mpp->queue;
+ 	}
+@@ -2246,20 +2280,29 @@
+ 			goto failed;
+ 	}
+ 
+-	/* read hardware id */
+-	if (hw_info->reg_id >= 0) {
+-		pm_runtime_get_sync(dev);
+-		if (mpp->hw_ops->clk_on)
+-			mpp->hw_ops->clk_on(mpp);
+-
+-		hw_info->hw_id = mpp_read(mpp, hw_info->reg_id * sizeof(u32));
+-		if (mpp->hw_ops->clk_off)
+-			mpp->hw_ops->clk_off(mpp);
+-		pm_runtime_put_sync(dev);
+-	}
+-
+-	return ret;
++	/* read hardware id only after successful power and clock enable */
++ if (hw_info->reg_id >= 0) {
++  ret = pm_runtime_resume_and_get(dev);
++  if (ret < 0)
++   goto failed_after_init;
++  ret = mpp->hw_ops->clk_on ? mpp->hw_ops->clk_on(mpp) : 0;
++  if (ret) {
++   pm_runtime_put_sync(dev);
++   goto failed_after_init;
++  }
++  hw_info->hw_id = mpp_read(mpp, hw_info->reg_id * sizeof(u32));
++  if (mpp->hw_ops->clk_off)
++   mpp->hw_ops->clk_off(mpp);
++  pm_runtime_put_sync(dev);
++ }
++ return 0;
++failed_after_init:
++ if (mpp->hw_ops->exit)
++  mpp->hw_ops->exit(mpp);
++ goto failed;
+ failed:
++	mpp_iommu_remove(mpp->iommu_info);
++	mpp->iommu_info = NULL;
+ 	mpp_detach_workqueue(mpp);
+ 	device_init_wakeup(dev, false);
+ 	pm_runtime_disable(dev);
+--- a/drivers/video/rockchip/mpp/mpp_common.h
++++ b/drivers/video/rockchip/mpp/mpp_common.h
+@@ -24,6 +24,7 @@
+ #include <linux/poll.h>
+ #include <linux/platform_device.h>
+ #include <soc/rockchip/pm_domains.h>
++#include <soc/rockchip/pm_domains_ext.h>
+ #include <uapi/linux/rk-mpp.h>
+ 
+ #define MHZ				(1000 * 1000)
+@@ -312,6 +313,7 @@
+ 	resource_size_t io_base;
+ 
+ 	atomic_t reset_request;
++	int reset_error; /* latch failed reset/MMU recovery: never submit another job */
+ 	atomic_t session_index;
+ 	atomic_t task_count;
+ 	atomic_t task_index;
+@@ -775,7 +777,7 @@
+ static inline int mpp_clk_safe_enable(struct clk *clk)
+ {
+ 	if (clk)
+-		clk_prepare_enable(clk);
++		return clk_prepare_enable(clk);
+ 
+ 	return 0;
+ }
+--- a/drivers/video/rockchip/mpp/mpp_iommu.h
++++ b/drivers/video/rockchip/mpp/mpp_iommu.h
+@@ -1,3 +1,4 @@
++#include <linux/platform_device.h>
+ /* SPDX-License-Identifier: (GPL-2.0+ OR MIT) */
+ /*
+  * Copyright (c) 2019 Fuzhou Rockchip Electronics Co., Ltd
+@@ -180,14 +181,28 @@
+ 
+ static inline void mpp_iommu_enable_irq(struct mpp_iommu_info *info)
+ {
+-	if (info && info->got_irq)
+-		enable_irq(info->irq);
++ int i, count;
++ if (!info || !info->got_irq)
++  return;
++ count = platform_irq_count(info->pdev);
++ for (i = 0; i < count; i++) {
++  int irq = platform_get_irq(info->pdev, i);
++  if (irq >= 0)
++   enable_irq(irq);
++ }
+ }
+ 
+ static inline void mpp_iommu_disable_irq(struct mpp_iommu_info *info)
+ {
+-	if (info && info->got_irq)
+-		disable_irq(info->irq);
++ int i, count;
++ if (!info || !info->got_irq)
++  return;
++ count = platform_irq_count(info->pdev);
++ for (i = 0; i < count; i++) {
++  int irq = platform_get_irq(info->pdev, i);
++  if (irq >= 0)
++   disable_irq(irq);
++ }
+ }
+ 
+ #endif
+--- a/drivers/video/rockchip/mpp/mpp_jpgdec.c
++++ b/drivers/video/rockchip/mpp/mpp_jpgdec.c
+@@ -412,8 +412,17 @@
+ 	 */
+ 	if (!(task->irq_status & JPGDEC_SOFT_RSET_READY) &&
+ 	    (mpp->var->hw_info->hw_id < JPGDEC_HWID_VPU720) &&
+-	    !atomic_read(&mpp->reset_request))
+-		jpgdec_reset(mpp);
++	    !atomic_read(&mpp->reset_request)) {
++		int ret = jpgdec_soft_reset(mpp);
++		/* IRQ completion must not disable its own IRQ or reset the MMU.
++		 * A failed handshake blocks further submissions until recovery.
++		 */
++		if (ret) {
++			WRITE_ONCE(mpp->reset_error, ret);
++			dev_err(mpp->dev, "JPEG completion reset failed: %d; submissions blocked\n", ret);
++			return ret;
++		}
++	}
+ 
+ 	mpp_debug(DEBUG_REGISTER,
+ 		  "dec_get %08x dec_length %d\n", dec_get, dec_length);
+@@ -537,38 +546,32 @@
+ 
+ static int jpgdec_init(struct mpp_dev *mpp)
+ {
+-	int ret;
+-	struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
+-
+-	/* Get clock info from dtsi */
+-	ret = mpp_get_clk_info(mpp, &dec->aclk_info, "aclk_vcodec");
+-	if (ret)
+-		mpp_err("failed on clk_get aclk_vcodec\n");
+-	ret = mpp_get_clk_info(mpp, &dec->hclk_info, "hclk_vcodec");
+-	if (ret)
+-		mpp_err("failed on clk_get hclk_vcodec\n");
+-	/* Set default rates */
+-	mpp_set_clk_info_rate_hz(&dec->aclk_info, CLK_MODE_DEFAULT, 300 * MHZ);
+-
+-	/* Get reset control from dtsi */
+-	dec->rst_a = mpp_reset_control_get(mpp, RST_TYPE_A, "video_a");
+-	if (!dec->rst_a)
+-		mpp_err("No aclk reset resource define\n");
+-	dec->rst_h = mpp_reset_control_get(mpp, RST_TYPE_H, "video_h");
+-	if (!dec->rst_h)
+-		mpp_err("No hclk reset resource define\n");
+-
+-	return 0;
++ struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
++ int ret;
++ ret = mpp_get_clk_info(mpp, &dec->aclk_info, "aclk_vcodec");
++ if (ret) return ret;
++ if (IS_ERR_OR_NULL(dec->aclk_info.clk))
++  return dec->aclk_info.clk ? PTR_ERR(dec->aclk_info.clk) : -ENODEV;
++ ret = mpp_get_clk_info(mpp, &dec->hclk_info, "hclk_vcodec");
++ if (ret) return ret;
++ if (IS_ERR_OR_NULL(dec->hclk_info.clk))
++  return dec->hclk_info.clk ? PTR_ERR(dec->hclk_info.clk) : -ENODEV;
++ mpp_set_clk_info_rate_hz(&dec->aclk_info, CLK_MODE_DEFAULT, 200 * MHZ);
++ dec->rst_a = devm_reset_control_get_exclusive(mpp->dev, "video_a");
++ if (IS_ERR(dec->rst_a)) return PTR_ERR(dec->rst_a);
++ dec->rst_h = devm_reset_control_get_exclusive(mpp->dev, "video_h");
++ if (IS_ERR(dec->rst_h)) return PTR_ERR(dec->rst_h);
++ return 0;
+ }
+ 
+ static int jpgdec_clk_on(struct mpp_dev *mpp)
+ {
+-	struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
+-
+-	mpp_clk_safe_enable(dec->aclk_info.clk);
+-	mpp_clk_safe_enable(dec->hclk_info.clk);
+-
+-	return 0;
++ struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
++ int ret = clk_prepare_enable(dec->aclk_info.clk);
++ if (ret) return ret;
++ ret = clk_prepare_enable(dec->hclk_info.clk);
++ if (ret) clk_disable_unprepare(dec->aclk_info.clk);
++ return ret;
+ }
+ 
+ static int jpgdec_clk_off(struct mpp_dev *mpp)
+@@ -581,15 +584,18 @@
+ 	return 0;
+ }
+ 
+-static int jpgdec_set_freq(struct mpp_dev *mpp,
+-			 struct mpp_task *mpp_task)
+-{
+-	struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
+-	struct jpgdec_task *task = to_jpgdec_task(mpp_task);
+-
+-	mpp_clk_set_rate(&dec->aclk_info, task->clk_mode);
+-
+-	return 0;
++static int jpgdec_set_freq(struct mpp_dev *mpp, struct mpp_task *mpp_task)
++{
++ struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
++ struct jpgdec_task *task = to_jpgdec_task(mpp_task);
++ unsigned long rate = mpp_get_clk_info_rate_hz(&dec->aclk_info, task->clk_mode);
++ int ret;
++ if (!rate || rate > 200000000) return -ERANGE;
++ ret = clk_set_rate(dec->aclk_info.clk, rate);
++ if (ret) return ret;
++ dec->aclk_info.used_rate_hz = rate;
++ dec->aclk_info.real_rate_hz = clk_get_rate(dec->aclk_info.clk);
++ return 0;
+ }
+ 
+ static int jpgdec_irq(struct mpp_dev *mpp)
+@@ -689,55 +695,35 @@
+ 	return IRQ_HANDLED;
+ }
+ 
++static int jpgdec_hard_reset(struct mpp_dev *mpp)
++{
++ struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
++ int ret, tmp;
++ ret = mpp_pmu_idle_request(mpp, true);
++ if (ret) return ret;
++ ret = reset_control_assert(dec->rst_a);
++ if (!ret) ret = reset_control_assert(dec->rst_h);
++ if (!ret) udelay(5);
++ tmp = reset_control_deassert(dec->rst_a);
++ if (!ret) ret = tmp;
++ tmp = reset_control_deassert(dec->rst_h);
++ if (!ret) ret = tmp;
++ tmp = mpp_pmu_idle_request(mpp, false);
++ if (!ret) ret = tmp;
++ return ret;
++}
++
+ static int jpgdec_reset(struct mpp_dev *mpp)
+ {
+-	struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
+-	int ret = 0;
+-
+-	ret = jpgdec_soft_reset(mpp);
+-
+-	if (ret && dec->rst_a && dec->rst_h) {
+-		mpp_debug(DEBUG_RESET, "reset in\n");
+-
+-		/* Don't skip this or iommu won't work after reset */
+-		mpp_pmu_idle_request(mpp, true);
+-		mpp_safe_reset(dec->rst_a);
+-		mpp_safe_reset(dec->rst_h);
+-		udelay(5);
+-		mpp_safe_unreset(dec->rst_a);
+-		mpp_safe_unreset(dec->rst_h);
+-		mpp_pmu_idle_request(mpp, false);
+-
+-		mpp_debug(DEBUG_RESET, "reset out\n");
+-	}
+-	mpp_write(mpp, JPGDEC_REG_INT_EN_BASE, 0);
+-
+-	return 0;
++ int ret = jpgdec_soft_reset(mpp);
++ if (ret) ret = jpgdec_hard_reset(mpp);
++ if (!ret) mpp_write(mpp, JPGDEC_REG_INT_EN_BASE, 0);
++ return ret;
+ }
+ 
+ static int jpgdec_vpu730_reset(struct mpp_dev *mpp)
+ {
+-	struct jpgdec_dev *dec = to_jpgdec_dev(mpp);
+-
+-	mpp_debug_enter();
+-
+-	if (dec->rst_a && dec->rst_h) {
+-		mpp_debug(DEBUG_RESET, "reset in\n");
+-
+-		/* Don't skip this or iommu won't work after reset */
+-		mpp_pmu_idle_request(mpp, true);
+-		mpp_safe_reset(dec->rst_a);
+-		mpp_safe_reset(dec->rst_h);
+-		udelay(5);
+-		mpp_safe_unreset(dec->rst_a);
+-		mpp_safe_unreset(dec->rst_h);
+-		mpp_pmu_idle_request(mpp, false);
+-
+-		mpp_debug(DEBUG_RESET, "reset out\n");
+-	}
+-
+-	mpp_debug_leave();
+-	return 0;
++ return jpgdec_hard_reset(mpp);
+ }
+ 
+ static struct mpp_hw_ops jpgdec_v1_hw_ops = {
+@@ -830,7 +816,7 @@
+ 	ret = mpp_dev_probe(mpp, pdev);
+ 	if (ret) {
+ 		dev_err(dev, "probe sub driver failed\n");
+-		return -EINVAL;
++		return ret;
+ 	}
+ 
+ 	ret = devm_request_threaded_irq(dev, mpp->irq,
+@@ -840,7 +826,8 @@
+ 					dev_name(dev), mpp);
+ 	if (ret) {
+ 		dev_err(dev, "register interrupter runtime failed\n");
+-		return -EINVAL;
++		mpp_dev_remove(mpp);
++		return ret;
+ 	}
+ 
+ 	mpp->session_max_buffers = JPGDEC_SESSION_MAX_BUFFERS;
+--- a/drivers/video/rockchip/mpp/mpp_rkvenc2.c
++++ b/drivers/video/rockchip/mpp/mpp_rkvenc2.c
+@@ -22,6 +22,8 @@
+ #include <linux/seq_file.h>
+ #include <linux/uaccess.h>
+ #include <linux/regmap.h>
++#include <linux/mfd/syscon.h>
++#include <linux/pm_opp.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/proc_fs.h>
+ #include <linux/pm_runtime.h>
+@@ -338,6 +340,12 @@
+ 
+ #ifdef CONFIG_PM_DEVFREQ
+ 	struct devfreq *devfreq;
++#ifndef CONFIG_ROCKCHIP_OPP
++ struct devfreq_dev_profile native_profile;
++ struct regulator *native_supply;
++ struct regmap *native_grf;
++ struct thermal_cooling_device *native_cooling;
++#endif
+ 	unsigned long core_rate_hz;
+ 	unsigned long core_current_rate_hz;
+ 	struct rockchip_opp_info opp_info;
+@@ -2239,18 +2247,67 @@
+ #endif
+ 
+ #ifdef CONFIG_PM_DEVFREQ
++#ifndef CONFIG_ROCKCHIP_OPP
++/* Fixed-voltage bring-up profile. Both OPPs retain the measured 750mV rail.
++ * Reject any other rail voltage and retain RK3588's voltage-to-margin table (750mV selects RM=3).
++ */
++static int rkvenc_mainline_check_margin(struct rkvenc_dev *enc, bool initialize)
++{
++ static const u32 regs[] = { 0x214, 0x218, 0x220, 0x224 };
++ static const u32 masks[] = { 0x1c, 0x1c, 0x3c, 0x3c };
++ int i, ret, voltage;
++ unsigned int value;
++
++ voltage = regulator_get_voltage(enc->native_supply);
++ if (voltage != 750000) {
++  dev_err(enc->mpp.dev, "VENC rail must remain 750mV, got %d\n", voltage);
++  return voltage < 0 ? voltage : -ERANGE;
++ }
++ for (i = 0; i < ARRAY_SIZE(regs); i++) {
++  ret = regmap_read(enc->native_grf, regs[i], &value);
++  if (ret)
++   return ret;
++  if ((value & masks[i]) == (3 << 2))
++   continue;
++  /* Set initial margin before any encoder task exists; runtime DVFS only
++   * verifies it. Never change a memory timing field under an active job.
++   */
++  if (!initialize)
++   return -EIO;
++  ret = regmap_write(enc->native_grf, regs[i], (masks[i] << 16) | (3 << 2));
++  if (ret)
++   return ret;
++  ret = regmap_read(enc->native_grf, regs[i], &value);
++  if (ret)
++   return ret;
++  if ((value & masks[i]) != (3 << 2))
++   return -EIO;
++ }
++
++ return 0;
++}
++#endif
++
+ static int rkvenc_devfreq_target(struct device *dev,
+ 				 unsigned long *freq, u32 flags)
+ {
+ 	struct mpp_dev *mpp = dev_get_drvdata(dev);
+ 	struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
+ 	struct devfreq *devfreq = enc->devfreq;
+-	struct rockchip_opp_info *opp_info = &enc->opp_info;
++#ifdef CONFIG_ROCKCHIP_OPP
++ struct rockchip_opp_info *opp_info = &enc->opp_info;
++#endif
+ 	struct dev_pm_opp *opp;
+ 	int ret = 0;
+ 
+-	if (!opp_info->is_rate_volt_checked)
+-		return -EINVAL;
++#ifdef CONFIG_ROCKCHIP_OPP
++ if (!opp_info->is_rate_volt_checked)
++  return -EINVAL;
++#else
++ ret = rkvenc_mainline_check_margin(enc, false);
++ if (ret)
++  return ret;
++#endif
+ 
+ 	opp = devfreq_recommended_opp(dev, freq, flags);
+ 	if (IS_ERR(opp))
+@@ -2260,17 +2317,22 @@
+ 	if (*freq == enc->core_current_rate_hz)
+ 		return 0;
+ 
++#ifdef CONFIG_ROCKCHIP_OPP
+ 	rockchip_opp_dvfs_lock(opp_info);
+ 	if (pm_runtime_active(dev))
+ 		opp_info->is_runtime_active = true;
+ 	else
+ 		opp_info->is_runtime_active = false;
++#endif
+ 	ret = dev_pm_opp_set_rate(dev, *freq);
+ 	if (!ret) {
+ 		enc->core_current_rate_hz = *freq;
+-		devfreq->last_status.current_frequency = *freq;
+-	}
++		if (devfreq)
++			devfreq->last_status.current_frequency = *freq;
++	}
++#ifdef CONFIG_ROCKCHIP_OPP
+ 	rockchip_opp_dvfs_unlock(opp_info);
++#endif
+ 
+ 	return ret;
+ }
+@@ -2323,6 +2385,7 @@
+ 	.event_handler = devfreq_venc_ondemand_handler,
+ };
+ 
++#ifdef CONFIG_ROCKCHIP_OPP
+ static int rk3588_venc_set_read_margin(struct device *dev,
+ 				       struct rockchip_opp_info *opp_info,
+ 				       u32 rm)
+@@ -2454,6 +2517,108 @@
+ 
+ 	return 0;
+ }
++#else
++static int rkvenc_devfreq_init(struct mpp_dev *mpp)
++{
++ struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
++ struct device *dev = mpp->dev;
++ struct device_node *grf_node;
++ const char * const supplies[] = { "venc", NULL };
++ int ret;
++
++ if ((!of_machine_is_compatible("rockchip,rk3588") &&
++      !of_machine_is_compatible("rockchip,rk3588s")) ||
++     !device_property_present(dev, "venc-supply"))
++  return -ENODEV;
++ enc->native_supply = devm_regulator_get_optional(dev, "venc");
++ if (IS_ERR(enc->native_supply))
++  return PTR_ERR(enc->native_supply);
++ grf_node = of_parse_phandle(dev->of_node, "rockchip,grf", 0);
++ if (!grf_node)
++  return -ENODEV;
++ ret = of_device_is_compatible(grf_node, "rockchip,rk3588-sys-grf");
++ of_node_put(grf_node);
++ if (!ret)
++  return -EINVAL;
++ enc->native_grf = syscon_regmap_lookup_by_phandle(dev->of_node, "rockchip,grf");
++ if (IS_ERR(enc->native_grf))
++  return PTR_ERR(enc->native_grf);
++ ret = rkvenc_mainline_check_margin(enc, true);
++ if (ret)
++  return ret;
++ ret = devm_pm_opp_set_clkname(dev, "clk_core");
++ if (ret < 0)
++  return ret;
++ ret = devm_pm_opp_set_regulators(dev, supplies);
++ if (ret < 0)
++  return ret;
++ ret = devm_pm_opp_of_add_table(dev);
++ if (ret)
++  return ret;
++ /* Establish the real 750mV regulator vote and the nominal 200MHz OPP.
++  * The clock provider rounds this to 198MHz; statistics use OPP frequencies.
++  */
++ ret = dev_pm_opp_set_rate(dev, 200000000);
++ if (ret)
++  return ret;
++ mutex_lock(&venc_governor_mutex);
++ ret = venc_governor_count ? 0 : devfreq_add_governor(&devfreq_venc_ondemand);
++ if (!ret)
++  venc_governor_count++;
++ mutex_unlock(&venc_governor_mutex);
++ if (ret)
++  return ret;
++ enc->native_profile = rkvenc_devfreq_profile;
++ enc->native_profile.initial_freq = 200000000;
++ enc->core_current_rate_hz = enc->native_profile.initial_freq;
++ enc->core_rate_hz = 200000000;
++ enc->devfreq = devm_devfreq_add_device(dev, &enc->native_profile, "venc_ondemand", enc);
++ if (IS_ERR(enc->devfreq)) {
++  ret = PTR_ERR(enc->devfreq);
++  enc->devfreq = NULL;
++  goto remove_governor;
++ }
++ ret = devfreq_register_opp_notifier(dev, enc->devfreq);
++ if (ret)
++  goto remove_devfreq;
++ enc->native_cooling = enc->devfreq->cdev; /* owned by the mainline devfreq core */
++ if (IS_ERR_OR_NULL(enc->native_cooling)) {
++  ret = enc->native_cooling ? PTR_ERR(enc->native_cooling) : -ENODEV;
++  enc->native_cooling = NULL;
++  goto remove_notifier;
++ }
++ dev_info(dev, "native OPP/thermal enabled: 100/200MHz, 750mV, checked RM=3\n");
++ return 0;
++remove_notifier:
++ devfreq_unregister_opp_notifier(dev, enc->devfreq);
++remove_devfreq:
++ devm_devfreq_remove_device(dev, enc->devfreq);
++ enc->devfreq = NULL;
++remove_governor:
++ mutex_lock(&venc_governor_mutex);
++ if (--venc_governor_count == 0)
++  devfreq_remove_governor(&devfreq_venc_ondemand);
++ mutex_unlock(&venc_governor_mutex);
++ return ret;
++}
++
++static int rkvenc_devfreq_remove(struct mpp_dev *mpp)
++{
++ struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
++
++ if (!enc->devfreq)
++  return 0;
++ devfreq_unregister_opp_notifier(mpp->dev, enc->devfreq);
++ devm_devfreq_remove_device(mpp->dev, enc->devfreq);
++ enc->devfreq = NULL;
++ mutex_lock(&venc_governor_mutex);
++ if (--venc_governor_count == 0)
++  devfreq_remove_governor(&devfreq_venc_ondemand);
++ mutex_unlock(&venc_governor_mutex);
++ return 0;
++}
++#endif
++
+ #endif
+ 
+ static int rkvenc_init(struct mpp_dev *mpp)
+@@ -2465,14 +2630,20 @@
+ 
+ 	/* Get clock info from dtsi */
+ 	ret = mpp_get_clk_info(mpp, &enc->aclk_info, "aclk_vcodec");
+-	if (ret)
++	if (ret) {
+ 		mpp_err("failed on clk_get aclk_vcodec\n");
++		return ret;
++	}
+ 	ret = mpp_get_clk_info(mpp, &enc->hclk_info, "hclk_vcodec");
+-	if (ret)
++	if (ret) {
+ 		mpp_err("failed on clk_get hclk_vcodec\n");
++		return ret;
++	}
+ 	ret = mpp_get_clk_info(mpp, &enc->core_clk_info, "clk_core");
+-	if (ret)
++	if (ret) {
+ 		mpp_err("failed on clk_get clk_core\n");
++		return ret;
++	}
+ 	/* Get normal max workload from dtsi */
+ 	of_property_read_u32(mpp->dev->of_node,
+ 			     "rockchip,default-max-load",
+@@ -2483,19 +2654,27 @@
+ 
+ 	/* Get reset control from dtsi */
+ 	enc->rst_a = mpp_reset_control_get(mpp, RST_TYPE_A, "video_a");
+-	if (!enc->rst_a)
++	if (!enc->rst_a) {
+ 		mpp_err("No aclk reset resource define\n");
++		return -ENODEV;
++	}
+ 	enc->rst_h = mpp_reset_control_get(mpp, RST_TYPE_H, "video_h");
+-	if (!enc->rst_h)
++	if (!enc->rst_h) {
+ 		mpp_err("No hclk reset resource define\n");
++		return -ENODEV;
++	}
+ 	enc->rst_core = mpp_reset_control_get(mpp, RST_TYPE_CORE, "video_core");
+-	if (!enc->rst_core)
++	if (!enc->rst_core) {
+ 		mpp_err("No core reset resource define\n");
++		return -ENODEV;
++	}
+ 
+ #ifdef CONFIG_PM_DEVFREQ
+ 	ret = rkvenc_devfreq_init(mpp);
+-	if (ret)
++	if (ret) {
+ 		mpp_err("failed to add venc devfreq\n");
++		return ret;
++	}
+ #endif
+ 
+ 	return 0;
+@@ -2538,65 +2717,77 @@
+ 
+ static int rkvenc_reset(struct mpp_dev *mpp)
+ {
+-	int ret = 0;
+-	unsigned long flags;
+-	struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
+-	struct mpp_taskqueue *queue = mpp->queue;
+-	struct rkvenc_ccu *ccu = enc->ccu;
+-
+-	mpp_debug_enter();
++ int ret, tmp;
++ unsigned long flags;
++ struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
++ struct mpp_taskqueue *queue = mpp->queue;
++ struct rkvenc_ccu *ccu = enc->ccu;
+ 
+ #ifdef CONFIG_PM_DEVFREQ
+-	if (enc->devfreq)
+-		mutex_lock(&enc->devfreq->lock);
++ if (enc->devfreq)
++  mutex_lock(&enc->devfreq->lock);
+ #endif
+-	/* safe reset first*/
+-	ret = rkvenc_soft_reset(mpp);
+-
+-	/* cru reset */
+-	if (ret && enc->rst_a && enc->rst_h && enc->rst_core) {
+-		mpp_err("soft reset timeout, use cru reset\n");
+-		mpp_pmu_idle_request(mpp, true);
+-		mpp_safe_reset(enc->rst_a);
+-		mpp_safe_reset(enc->rst_h);
+-		mpp_safe_reset(enc->rst_core);
+-		udelay(5);
+-		mpp_safe_unreset(enc->rst_a);
+-		mpp_safe_unreset(enc->rst_h);
+-		mpp_safe_unreset(enc->rst_core);
+-		mpp_pmu_idle_request(mpp, false);
+-	}
+-
+-	set_bit(mpp->core_id, &queue->core_idle);
+-
+-	if (ccu) {
+-		spin_lock_irqsave(&ccu->lock_dchs, flags);
+-		ccu->dchs[mpp->core_id].val[0] = 0;
+-		ccu->dchs[mpp->core_id].val[1] = 0;
+-		spin_unlock_irqrestore(&ccu->lock_dchs, flags);
+-	}
+-
+-	mpp_dbg_core("core %d reset idle %lx\n", mpp->core_id, queue->core_idle);
+-
++ ret = rkvenc_soft_reset(mpp);
++ if (ret) {
++  if (!enc->rst_a || !enc->rst_h || !enc->rst_core)
++   goto out;
++  ret = mpp_pmu_idle_request(mpp, true);
++  if (ret)
++   goto out;
++  ret = reset_control_assert(enc->rst_a);
++  if (!ret)
++   ret = reset_control_assert(enc->rst_h);
++  if (!ret)
++   ret = reset_control_assert(enc->rst_core);
++  if (!ret)
++   udelay(5);
++  /* Release all reset lines even if an assert failed, keeping first error.
++   * Preserve vendor order and the board's skip-PMU-idle property.
++   */
++  tmp = reset_control_deassert(enc->rst_a);
++  if (!ret) ret = tmp;
++  tmp = reset_control_deassert(enc->rst_h);
++  if (!ret) ret = tmp;
++  tmp = reset_control_deassert(enc->rst_core);
++  if (!ret) ret = tmp;
++  tmp = mpp_pmu_idle_request(mpp, false);
++  if (!ret) ret = tmp;
++ }
++ if (ret)
++  goto out;
++ set_bit(mpp->core_id, &queue->core_idle);
++ if (ccu) {
++  spin_lock_irqsave(&ccu->lock_dchs, flags);
++  ccu->dchs[mpp->core_id].val[0] = 0;
++  ccu->dchs[mpp->core_id].val[1] = 0;
++  spin_unlock_irqrestore(&ccu->lock_dchs, flags);
++ }
++out:
+ #ifdef CONFIG_PM_DEVFREQ
+-	if (enc->devfreq)
+-		mutex_unlock(&enc->devfreq->lock);
++ if (enc->devfreq)
++  mutex_unlock(&enc->devfreq->lock);
+ #endif
+-
+-	mpp_debug_leave();
+-
+-	return 0;
++ return ret;
+ }
+ 
+ static int rkvenc_clk_on(struct mpp_dev *mpp)
+ {
+-	struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
+-
+-	mpp_clk_safe_enable(enc->aclk_info.clk);
+-	mpp_clk_safe_enable(enc->hclk_info.clk);
+-	mpp_clk_safe_enable(enc->core_clk_info.clk);
+-
+-	return 0;
++ struct rkvenc_dev *enc = to_rkvenc_dev(mpp);
++ int ret;
++
++ ret = mpp_clk_safe_enable(enc->aclk_info.clk);
++ if (ret)
++  return ret;
++ ret = mpp_clk_safe_enable(enc->hclk_info.clk);
++ if (ret)
++  goto disable_aclk;
++ ret = mpp_clk_safe_enable(enc->core_clk_info.clk);
++ if (!ret)
++  return 0;
++ clk_disable_unprepare(enc->hclk_info.clk);
++disable_aclk:
++ clk_disable_unprepare(enc->aclk_info.clk);
++ return ret;
+ }
+ 
+ static int rkvenc_clk_off(struct mpp_dev *mpp)
+@@ -2623,18 +2814,11 @@
+ 
+ 		mutex_lock(&enc->devfreq->lock);
+ 		core_rate_hz = mpp_get_clk_info_rate_hz(&enc->core_clk_info, task->clk_mode);
+-		if (enc->core_rate_hz != core_rate_hz) {
+-			enc->core_rate_hz = core_rate_hz;
+-			update_devfreq(enc->devfreq);
+-		} else {
+-			/*
+-			 * Restore frequency when frequency is changed by
+-			 * rkvenc_reduce_freq()
+-			 */
+-			clk_set_rate(enc->core_clk_info.clk, enc->core_current_rate_hz);
+-		}
++        int ret;
++        enc->core_rate_hz = core_rate_hz;
++        ret = update_devfreq(enc->devfreq);
+ 		mutex_unlock(&enc->devfreq->lock);
+-		return 0;
++		return ret;
+ 	}
+ #endif
+ 	mpp_clk_set_rate(&enc->core_clk_info, task->clk_mode);
+@@ -3220,6 +3404,7 @@
+ 	ret = rkvenc_attach_ccu(dev, enc);
+ 	if (ret) {
+ 		dev_err(dev, "attach ccu failed\n");
++		mpp_dev_remove(mpp);
+ 		return ret;
+ 	}
+ 	rkvenc2_alloc_rcbbuf(pdev, enc);
+@@ -3231,7 +3416,8 @@
+ 					dev_name(dev), mpp);
+ 	if (ret) {
+ 		dev_err(dev, "register interrupter runtime failed\n");
+-		return -EINVAL;
++		mpp_dev_remove(mpp);
++		return ret;
+ 	}
+ 	mpp->session_max_buffers = RKVENC_SESSION_MAX_BUFFERS;
+ 	enc->hw_info = to_rkvenc_info(mpp->var->hw_info);
+--- a/drivers/video/rockchip/mpp/mpp_iep2.c
++++ b/drivers/video/rockchip/mpp/mpp_iep2.c
+@@ -21,7 +21,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/proc_fs.h>
+ #include <soc/rockchip/pm_domains.h>
+-#include <soc/rockchip/rockchip_iommu.h>
++#include <soc/rockchip/rk_iommu.h>
+ 
+ #include "rockchip_iep2_regs.h"
+ #include "mpp_debug.h"
+@@ -230,12 +230,7 @@
+ 	struct reset_control *rst_s;
+ 
+ 	struct mpp_dma_buffer roi;
+-	/* for iommu pagefault handle */
+-	struct work_struct iommu_work;
+-	struct workqueue_struct *iommu_wq;
+-	struct page *aux_page;
+-	unsigned long aux_iova;
+-	unsigned long fault_iova;
++	bool faulted; /* reject further jobs after an actual IOMMU fault */
+ };
+ 
+ static int iep2_addr_rnum[] = {
+@@ -347,6 +342,8 @@
+ 
+ 	mpp_debug_enter();
+ 
++	if (READ_ONCE(to_iep2_dev(session->mpp)->faulted))
++		return NULL;
+ 	task = kzalloc(sizeof(*task), GFP_KERNEL);
+ 	if (!task)
+ 		return NULL;
+@@ -356,6 +353,10 @@
+ 	ret = iep2_extract_task_msg(task, msgs);
+ 	if (ret)
+ 		goto fail;
++	if (task->params.dil_mode == ROCKCHIP_IEP2_DIL_MODE_I1O1T) {
++		mpp_err("I1O1T auxiliary-fault workaround is unsupported with native IOMMU\n");
++		goto fail;
++	}
+ 	/* process fd in register */
+ 	if (!(msgs->flags & MPP_FLAGS_REG_FD_NO_TRANS)) {
+ 		ret = iep2_process_reg_fd(session, task, msgs);
+@@ -609,6 +610,9 @@
+ 	struct iep_task *task = NULL;
+ 	u32 timing_en = mpp->srv->timing_en;
+ 
++	if (READ_ONCE(to_iep2_dev(mpp)->faulted))
++		return -EIO;
++
+ 	mpp_debug_enter();
+ 
+ 	task = to_iep_task(mpp_task);
+@@ -840,156 +844,77 @@
+ #define IEP2_TILE_W_MAX		120
+ #define IEP2_TILE_H_MAX		272
+ 
+-static void iep2_iommu_handle_work(struct work_struct *work_s)
+-{
+-	int ret = 0;
+-	struct iep2_dev *iep = container_of(work_s, struct iep2_dev, iommu_work);
+-	struct mpp_dev *mpp = &iep->mpp;
+-	unsigned long page_iova = 0;
+-
+-	mpp_debug_enter();
+-
+-	/* avoid another page fault occur after page fault */
+-	mpp_iommu_down_write(mpp->iommu_info);
+-
+-	if (iep->aux_iova != -1) {
+-		iommu_unmap(mpp->iommu_info->domain, iep->aux_iova, AUX_PAGE_SIZE);
+-		iep->aux_iova = -1;
+-	}
+-
+-	page_iova = round_down(iep->fault_iova, AUX_PAGE_SIZE);
+-	ret = iommu_map(mpp->iommu_info->domain, page_iova,
+-			page_to_phys(iep->aux_page), AUX_PAGE_SIZE,
+-			IOMMU_READ, GFP_KERNEL);
+-	if (ret)
+-		mpp_err("iommu_map iova %lx error.\n", page_iova);
+-	else
+-		iep->aux_iova = page_iova;
+-
+-	rockchip_iommu_unmask_irq(mpp->dev);
+-	mpp_iommu_up_write(mpp->iommu_info);
+-
+-	mpp_debug_leave();
+-}
+-
++/* The native IOMMU provider owns normal IRQ setup and rearm. The vendor
++ * auxiliary-page I1O1T workaround depends on a vendor-specific fault bus ID;
++ * this port rejects that mode and never maps a dummy page after a fault.
++ */
+ static int iep2_iommu_fault_handle(struct iommu_domain *iommu,
+-				     struct device *iommu_dev,
+-				     unsigned long iova, int status, void *arg)
+-{
+-	struct mpp_dev *mpp = (struct mpp_dev *)arg;
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-	struct mpp_task *mpp_task = mpp->cur_task;
+-	struct iep_task *task = to_iep_task(mpp_task);
+-
+-	mpp_debug_enter();
+-	mpp_debug(DEBUG_IOMMU, "IOMMU_GET_BUS_ID(status)=%d\n", IOMMU_GET_BUS_ID(status));
+-	rockchip_iommu_mask_irq(mpp->dev);
+-	if (IOMMU_GET_BUS_ID(status) &&
+-	    task->params.dil_mode == ROCKCHIP_IEP2_DIL_MODE_I1O1T &&
+-	    task->src_iova_end == iova) {
+-		iep->fault_iova = iova;
+-		queue_work(iep->iommu_wq, &iep->iommu_work);
+-	} else {
+-		mpp_task_dump_mem_region(mpp, mpp_task);
+-		atomic_inc(&mpp->reset_request);
+-	}
+-
+-	mpp_debug_leave();
+-
+-	return 0;
++                                 struct device *iommu_dev,
++                                 unsigned long iova, int status, void *arg)
++{
++ struct mpp_dev *mpp = arg;
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ WRITE_ONCE(iep->faulted, true);
++ rockchip_iommu_mask_irq(mpp->dev);
++ atomic_inc(&mpp->reset_request);
++ dev_err(mpp->dev, "IEP native IOMMU fault at %#lx flags %#x; new jobs blocked\n", iova, status);
++ /* Keep the common real reset/MMU restore path available to quiesce this job.
++  * The separate faulted flag blocks allocation/submission after cleanup.
++  */
++ return 0;
+ }
+ 
+ static int iep2_init(struct mpp_dev *mpp)
+ {
+-	int ret;
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-
+-	mpp->grf_info = &mpp->srv->grf_infos[MPP_DRIVER_IEP2];
+-
+-	/* Get clock info from dtsi */
+-	ret = mpp_get_clk_info(mpp, &iep->aclk_info, "aclk");
+-	if (ret)
+-		mpp_err("failed on clk_get aclk\n");
+-	ret = mpp_get_clk_info(mpp, &iep->hclk_info, "hclk");
+-	if (ret)
+-		mpp_err("failed on clk_get hclk\n");
+-	ret = mpp_get_clk_info(mpp, &iep->sclk_info, "sclk");
+-	if (ret)
+-		mpp_err("failed on clk_get sclk\n");
+-	/* Set default rates */
+-	mpp_set_clk_info_rate_hz(&iep->aclk_info, CLK_MODE_DEFAULT, 300 * MHZ);
+-
+-	iep->rst_a = mpp_reset_control_get(mpp, RST_TYPE_A, "rst_a");
+-	if (!iep->rst_a)
+-		mpp_err("No aclk reset resource define\n");
+-	iep->rst_h = mpp_reset_control_get(mpp, RST_TYPE_H, "rst_h");
+-	if (!iep->rst_h)
+-		mpp_err("No hclk reset resource define\n");
+-	iep->rst_s = mpp_reset_control_get(mpp, RST_TYPE_CORE, "rst_s");
+-	if (!iep->rst_s)
+-		mpp_err("No sclk reset resource define\n");
+-
+-	iep->roi.size = IEP2_TILE_W_MAX * IEP2_TILE_H_MAX;
+-	iep->roi.vaddr = dma_alloc_coherent(mpp->dev, iep->roi.size,
+-					    &iep->roi.iova,
+-					    GFP_KERNEL);
+-	if (!iep->roi.vaddr) {
+-		dev_err(mpp->dev, "allocate roi buffer failed\n");
+-		return -ENOMEM;
+-	}
+-
+-	/* for mmu pagefault */
+-	iep->aux_page = alloc_page(GFP_KERNEL | GFP_DMA32);
+-	if (!iep->aux_page) {
+-		dev_err(mpp->dev, "allocate a page for auxiliary usage\n");
+-		return -ENOMEM;
+-	}
+-	iep->aux_iova = -1;
+-
+-	iep->iommu_wq = create_singlethread_workqueue("iommu_wq");
+-	if (!iep->iommu_wq) {
+-		mpp_err("failed to create workqueue\n");
+-		return -ENOMEM;
+-	}
+-	INIT_WORK(&iep->iommu_work, iep2_iommu_handle_work);
+-
+-	mpp->fault_handler = iep2_iommu_fault_handle;
+-
+-	return 0;
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ struct mpp_clk_info *info[] = { &iep->aclk_info, &iep->hclk_info, &iep->sclk_info };
++ const char *names[] = { "aclk", "hclk", "sclk" };
++ int i, ret;
++ mpp->grf_info = &mpp->srv->grf_infos[MPP_DRIVER_IEP2];
++ for (i = 0; i < ARRAY_SIZE(info); i++) {
++  ret = mpp_get_clk_info(mpp, info[i], names[i]);
++  if (ret) return ret;
++  if (IS_ERR_OR_NULL(info[i]->clk))
++   return info[i]->clk ? PTR_ERR(info[i]->clk) : -ENODEV;
++ }
++ mpp_set_clk_info_rate_hz(&iep->aclk_info, CLK_MODE_DEFAULT, 200 * MHZ);
++ iep->rst_a = devm_reset_control_get_exclusive(mpp->dev, "rst_a");
++ if (IS_ERR(iep->rst_a)) return PTR_ERR(iep->rst_a);
++ iep->rst_h = devm_reset_control_get_exclusive(mpp->dev, "rst_h");
++ if (IS_ERR(iep->rst_h)) return PTR_ERR(iep->rst_h);
++ iep->rst_s = devm_reset_control_get_exclusive(mpp->dev, "rst_s");
++ if (IS_ERR(iep->rst_s)) return PTR_ERR(iep->rst_s);
++ iep->roi.size = IEP2_TILE_W_MAX * IEP2_TILE_H_MAX;
++ iep->roi.vaddr = dma_alloc_coherent(mpp->dev, iep->roi.size,
++                                     &iep->roi.iova, GFP_KERNEL);
++ if (!iep->roi.vaddr) return -ENOMEM;
++ mpp->fault_handler = iep2_iommu_fault_handle;
++ return 0;
+ }
+ 
+ static int iep2_exit(struct mpp_dev *mpp)
+ {
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-
+-	if (iep->iommu_wq) {
+-		destroy_workqueue(iep->iommu_wq);
+-		iep->iommu_wq = NULL;
+-	}
+-
+-	if (iep->aux_iova != -1) {
+-		iommu_unmap(mpp->iommu_info->domain, iep->aux_iova, AUX_PAGE_SIZE);
+-		iep->aux_iova = -1;
+-	}
+-
+-	if (iep->aux_page) {
+-		__free_page(iep->aux_page);
+-		iep->aux_page = NULL;
+-	}
+-
+-
+-	return 0;
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ if (iep->roi.vaddr) {
++  dma_free_coherent(mpp->dev, iep->roi.size, iep->roi.vaddr, iep->roi.iova);
++  iep->roi.vaddr = NULL;
++ }
++ return 0;
+ }
+ 
+ static int iep2_clk_on(struct mpp_dev *mpp)
+ {
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-
+-	mpp_clk_safe_enable(iep->aclk_info.clk);
+-	mpp_clk_safe_enable(iep->hclk_info.clk);
+-	mpp_clk_safe_enable(iep->sclk_info.clk);
+-
+-	return 0;
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ int ret = clk_prepare_enable(iep->aclk_info.clk);
++ if (ret) return ret;
++ ret = clk_prepare_enable(iep->hclk_info.clk);
++ if (ret) goto disable_a;
++ ret = clk_prepare_enable(iep->sclk_info.clk);
++ if (!ret) return 0;
++ clk_disable_unprepare(iep->hclk_info.clk);
++disable_a:
++ clk_disable_unprepare(iep->aclk_info.clk);
++ return ret;
+ }
+ 
+ static int iep2_clk_off(struct mpp_dev *mpp)
+@@ -1003,47 +928,45 @@
+ 	return 0;
+ }
+ 
+-static int iep2_set_freq(struct mpp_dev *mpp,
+-			 struct mpp_task *mpp_task)
+-{
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-	struct iep_task *task = to_iep_task(mpp_task);
+-
+-	mpp_clk_set_rate(&iep->aclk_info, task->clk_mode);
+-
+-	return 0;
++static int iep2_set_freq(struct mpp_dev *mpp, struct mpp_task *mpp_task)
++{
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ struct iep_task *task = to_iep_task(mpp_task);
++ unsigned long rate;
++ int ret;
++ if (READ_ONCE(iep->faulted)) return -EIO;
++ ret = clk_set_rate(iep->sclk_info.clk, 200000000);
++ if (ret) return ret;
++ if (clk_get_rate(iep->sclk_info.clk) > 200000000) return -ERANGE;
++ rate = mpp_get_clk_info_rate_hz(&iep->aclk_info, task->clk_mode);
++ if (!rate || rate > 200000000) return -ERANGE;
++ ret = clk_set_rate(iep->aclk_info.clk, rate);
++ if (ret) return ret;
++ iep->aclk_info.used_rate_hz = rate;
++ iep->aclk_info.real_rate_hz = clk_get_rate(iep->aclk_info.clk);
++ return 0;
+ }
+ 
+ static int iep2_reset(struct mpp_dev *mpp)
+ {
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-
+-	int ret = 0;
+-	u32 rst_status = 0;
+-
+-	/* soft rest first */
+-	mpp_write(mpp, IEP2_REG_IEP_CONFIG0, IEP2_REG_ACLK_SRESET_P);
+-	ret = readl_relaxed_poll_timeout(mpp->reg_base + IEP2_REG_STATUS,
+-					 rst_status,
+-					 rst_status & IEP2_REG_ARST_FINISH_DONE,
+-					 0, 5);
+-	if (ret) {
+-		mpp_err("soft reset timeout, use cru reset\n");
+-		if (iep->rst_a && iep->rst_h && iep->rst_s) {
+-			/* Don't skip this or iommu won't work after reset */
+-			mpp_pmu_idle_request(mpp, true);
+-			mpp_safe_reset(iep->rst_a);
+-			mpp_safe_reset(iep->rst_h);
+-			mpp_safe_reset(iep->rst_s);
+-			udelay(5);
+-			mpp_safe_unreset(iep->rst_a);
+-			mpp_safe_unreset(iep->rst_h);
+-			mpp_safe_unreset(iep->rst_s);
+-			mpp_pmu_idle_request(mpp, false);
+-		}
+-	}
+-
+-	return 0;
++ struct iep2_dev *iep = to_iep2_dev(mpp);
++ int ret, tmp;
++ u32 status;
++ mpp_write(mpp, IEP2_REG_IEP_CONFIG0, IEP2_REG_ACLK_SRESET_P);
++ ret = readl_relaxed_poll_timeout(mpp->reg_base + IEP2_REG_STATUS,
++                                status, status & IEP2_REG_ARST_FINISH_DONE, 0, 5);
++ if (!ret) return 0;
++ ret = mpp_pmu_idle_request(mpp, true);
++ if (ret) return ret;
++ ret = reset_control_assert(iep->rst_a);
++ if (!ret) ret = reset_control_assert(iep->rst_h);
++ if (!ret) ret = reset_control_assert(iep->rst_s);
++ if (!ret) udelay(5);
++ tmp = reset_control_deassert(iep->rst_a); if (!ret) ret = tmp;
++ tmp = reset_control_deassert(iep->rst_h); if (!ret) ret = tmp;
++ tmp = reset_control_deassert(iep->rst_s); if (!ret) ret = tmp;
++ tmp = mpp_pmu_idle_request(mpp, false); if (!ret) ret = tmp;
++ return ret;
+ }
+ 
+ static struct mpp_hw_ops iep_v2_hw_ops = {
+@@ -1115,7 +1038,7 @@
+ 	ret = mpp_dev_probe(mpp, pdev);
+ 	if (ret) {
+ 		dev_err(dev, "probe sub driver failed\n");
+-		return -EINVAL;
++		return ret;
+ 	}
+ 
+ 	ret = devm_request_threaded_irq(dev, mpp->irq,
+@@ -1125,7 +1048,8 @@
+ 					dev_name(dev), mpp);
+ 	if (ret) {
+ 		dev_err(dev, "register interrupter runtime failed\n");
+-		return -EINVAL;
++		mpp_dev_remove(mpp);
++		return ret;
+ 	}
+ 
+ 	mpp->session_max_buffers = IEP2_SESSION_MAX_BUFFERS;
+@@ -1141,9 +1065,7 @@
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct mpp_dev *mpp = dev_get_drvdata(dev);
+-	struct iep2_dev *iep = to_iep2_dev(mpp);
+-
+-	dma_free_coherent(dev, iep->roi.size, iep->roi.vaddr, iep->roi.iova);
++
+ 
+ 	dev_info(dev, "remove device\n");
+ 	mpp_dev_remove(mpp);

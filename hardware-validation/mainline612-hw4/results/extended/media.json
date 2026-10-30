@@ -1,0 +1,113 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "result": "PASS",
+      "case": "hantro-h264-1080-b30",
+      "decoder": "v4l2slh264dec",
+      "device": "fdb50000.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "output_sha256": "637aabfb3428113344787c3000c30290c8a3e9d46b9bb3beaaca79823e12bd51"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-h264-1080-b30",
+      "decoder": "v4l2slvideo4h264dec",
+      "device": "fdc38100.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "output_sha256": "637aabfb3428113344787c3000c30290c8a3e9d46b9bb3beaaca79823e12bd51"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-hevc-1080-b12",
+      "decoder": "v4l2slh265dec",
+      "device": "fdc38100.video-codec",
+      "width": 1920,
+      "height": 1080,
+      "frames": 12,
+      "format": "I420",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 12,
+      "normal_user": true,
+      "output_sha256": "cc9259fb3ba274b884fdfdf09de892ef2b4529dae2a5f0310c8fbd5946c060ec"
+    },
+    {
+      "result": "PASS",
+      "case": "vdpu381-main10-640-b12",
+      "decoder": "v4l2slh265dec",
+      "device": "fdc38100.video-codec",
+      "width": 640,
+      "height": 360,
+      "frames": 12,
+      "format": "I420_10LE",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 12,
+      "normal_user": true,
+      "output_sha256": "42e96f165f3080829ce7ef4a14788da47135b2e604cadc87b0733733df3f5eff"
+    },
+    {
+      "result": "PASS",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "input": "NV12 limited",
+      "qp": 10,
+      "requested_gop": 12,
+      "I_frames": 3,
+      "max_per_frame_plane_mse": 0.026427469135802472,
+      "declared_mse_limit": 25,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "scope": "quality/function at existing200MHz request; no realtime1080p30 throughput claim"
+    },
+    {
+      "result": "PASS",
+      "codec": "hevc",
+      "width": 1920,
+      "height": 1080,
+      "frames": 30,
+      "input": "NV12 limited",
+      "qp": 10,
+      "requested_gop": 12,
+      "I_frames": 3,
+      "max_per_frame_plane_mse": 0.04298804012345679,
+      "declared_mse_limit": 25,
+      "hardware_irq_delta": 30,
+      "normal_user": true,
+      "scope": "quality/function at existing200MHz request; no realtime1080p30 throughput claim"
+    }
+  ],
+  "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/final-media-raw/result.json",
+  "runtime": {
+    "result": "PASS",
+    "base": "GStreamer1.28.8",
+    "fuzz": 0,
+    "plugin_sha256": "f58d5db7d3cbc648e8005459115ede72961679ebbce6aa8f8f6ab105722b6e8c",
+    "prefix": "/home/orangepi/v4l2-crop-v3-iso",
+    "fixes": [
+      "non-DMA_DRM visible/coded size distinction preserving codedDPB",
+      "H264 nonzeroSPS x/y via existing GStreamer crop conversion",
+      "NV15 packed10bit x/y ROI copy retaining allbits and rowstride",
+      "propagate output-copy errors; correct map/unmap/buffer references; free cached converter on allocation reset",
+      "H264 base class drains oldpictures/notifies subclass whenSPS crop changes withsamecoded dimensions",
+      "nativeVDPU381 SPS controlflags appliedafter6.12 standard-IDfill; queryflags0x300; same-contextH2646/Main1024frame test exactownIRQs"
+    ],
+    "limits": "CPU-readable surfaces; DMADRM offsetcrop explicitly rejected; no universalformat/CTS/throughputclaim",
+    "base_codecs_library_sha256": "dc60c8df5655933551754c32309e9cbaf305cf899e9722ee1d753cc2e06d6085",
+    "all3_source_files_exact": true
+  }
+}

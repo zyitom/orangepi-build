@@ -1,0 +1,12 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/mpp_service.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/mpp_common.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/mpp_iommu.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/mpp_rkvenc2.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/mpp_jpgdec.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/rk_vcodec.o
+  MODPOST /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/Module.symvers
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/rk_vcodec.mod.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/.module-common.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/mpp/rk_vcodec.ko
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'

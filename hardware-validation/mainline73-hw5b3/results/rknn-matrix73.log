@@ -1,0 +1,10 @@
+{"kind": "c", "core": 0, "exit": 0, "irq_delta": [30, 0, 0], "seconds": 0.12058433300035176, "log": "c-core0.log"}
+{"kind": "python", "core": 0, "exit": 0, "irq_delta": [20, 0, 0], "seconds": 2.019339000999935, "log": "python-core0.log"}
+{"kind": "matmul", "core": 0, "exit": 0, "irq_delta": [20, 0, 0], "seconds": 0.12939324999979362, "log": "matmul-core0.log"}
+{"kind": "c", "core": 1, "exit": 0, "irq_delta": [0, 30, 0], "seconds": 0.11899358300024687, "log": "c-core1.log"}
+{"kind": "python", "core": 1, "exit": 0, "irq_delta": [0, 20, 0], "seconds": 1.3794310840003163, "log": "python-core1.log"}
+{"kind": "matmul", "core": 1, "exit": 0, "irq_delta": [0, 20, 0], "seconds": 0.11703241700024591, "log": "matmul-core1.log"}
+{"kind": "c", "core": 2, "exit": 0, "irq_delta": [0, 0, 30], "seconds": 0.11860654200017962, "log": "c-core2.log"}
+{"kind": "python", "core": 2, "exit": 0, "irq_delta": [0, 0, 20], "seconds": 1.3782186260000344, "log": "python-core2.log"}
+{"kind": "matmul", "core": 2, "exit": 0, "irq_delta": [0, 0, 20], "seconds": 0.11731970900018496, "log": "matmul-core2.log"}
+API_MATRIX_PASS

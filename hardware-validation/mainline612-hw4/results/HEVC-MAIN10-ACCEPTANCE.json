@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "codec": "HEVC Main10",
+  "physical_core": 0,
+  "frames": 12,
+  "width": 128,
+  "height": 96,
+  "format": "I420_10LE",
+  "bytes": 442368,
+  "samples": 221184,
+  "contains_I_P_B": true,
+  "comparison": "all 16-bit stored samples byte-exact CPU decode; low two sample bits exercised",
+  "irq_delta": 12,
+  "sha256": "dce89268a109b1b7daf7d189cdada7e6a75baa4d1ba20733b6a326072fb1f28a",
+  "normal_user": true,
+  "boot_id": "a859d6c4-9f03-4362-9a21-fc454429b29e",
+  "new_kernel_faults": false,
+  "scope": "core0, small 4:2:0 10-bit fixture; no 4:2:2, high-resolution, throughput or core1 Main10 qualification",
+  "updated_at": "2026-10-28T03:41:46.171979+08:00",
+  "module_sha256": "4e0cfc59415a4f200379f2b258162f08494c30cdcb3cc2583997c14d0d9fb55f",
+  "source": "Linux v7.0 native rkvdec, local6.12 compatibility; new local NV15/NV20 size calculation, global V4L2 core unchanged",
+  "format_layout_reference": "https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/pixfmt-yuv-planar.html#nv15",
+  "fixture_sha256": {
+    "input.yuv420p10le": "596ff2f301c0466e52bb7b112133cd091da94741408112c84101bb4e4c22e312",
+    "main10.h265": "2d0c777e332edf5f11fb913efe73ba74c4e7310c3ca59a0fa592c0ff50d6163a",
+    "cpu.i420-10le": "dce89268a109b1b7daf7d189cdada7e6a75baa4d1ba20733b6a326072fb1f28a"
+  },
+  "first_trial": "6.12 v4l2_fill_pixfmt_mp lacks NV15/20 -> zero planes/CREATE_BUFS EINVAL, no hardware job. Local format computation fixed.",
+  "conversion": "GStreamer default Bayer dither changed some samples +1; explicitly dither=none, exact comparison retained. Both standalone and combined passes.",
+  "normal_reboot_and_autoload": "PASS",
+  "combined_regression": "hevc-main10/final-combined-runtime.log",
+  "recovery": "restore-vdec7-8bit.sh restores exact old8bit module for next normalboot; restore-accepted-main10.sh selects new module+IEP/RGA/MPP profile. Never live-unload."
+}

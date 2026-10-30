@@ -1,0 +1,2 @@
+DEVICE=Mali-G610 MC4 VENDOR=0x13b5 API=1.4.354
+{"result":"PASS","api":"Vulkan compute","words":1024,"device":"Mali-G610 MC4","vendor":5045}

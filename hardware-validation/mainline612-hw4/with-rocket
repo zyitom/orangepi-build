@@ -1,0 +1,5 @@
+#!/bin/sh
+P=/home/orangepi/mesa-rocket-iso/lib
+export LD_LIBRARY_PATH="$P${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PYTHONPATH="/home/orangepi/npu-python-iso${PYTHONPATH:+:$PYTHONPATH}"
+exec "$@"

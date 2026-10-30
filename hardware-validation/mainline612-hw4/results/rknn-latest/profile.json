@@ -1,0 +1,17 @@
+{
+  "kernel_version": "#13 SMP PREEMPT_RT Thu Oct 29 00:17:29 CST 2026",
+  "image_sha256": "2577c0f6c4ef7aab0328cf571e69f4854abf7265dcfd5084e8e3a0f5e2b01b98",
+  "dt_sha256": "18c2805fec1fd3d73f2a057ac87b1e5d09227d516ea603015bfb1d6072d76d5d",
+  "rknpu_sha256": "9acb351333a9447f21b8ebaade97de5a7c15990cb240ae8d80039086df7690b8",
+  "rknn_runtime": "2.5.0",
+  "rknpu_driver": "0.9.8",
+  "native_dma_domains": [
+    0
+  ],
+  "unsupported_domains": "nonzero ids fail EOPNOTSUPP; no alias",
+  "NPU_OPP_Hz": [
+    100000000,
+    200000000
+  ],
+  "NPU_OPP_uV": 750000
+}

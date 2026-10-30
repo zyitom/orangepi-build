@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 302.927,
+  "counts": {
+    "rga3": 369,
+    "opencl": 119,
+    "vulkan": 346,
+    "npu": 552,
+    "crypto": 252,
+    "hevc": 291,
+    "main10": 227,
+    "h264-encode": 127,
+    "hevc-encode": 127
+  },
+  "failures": {},
+  "cyclictest_cpu": 4,
+  "cyclictest_priority": 95,
+  "cyclictest_interval_us": 1000,
+  "cyclictest_max_us": 7,
+  "maximum_temperature_mC": 49923,
+  "frequency_caps_and_thermal_trips_unchanged": true,
+  "scope": "RKNN2.5 three concurrent contexts + librga1.10.6 + Mesa26.2.5 + codec/crypto/CPU/VM/RT; data checked each task; bounded test"
+}

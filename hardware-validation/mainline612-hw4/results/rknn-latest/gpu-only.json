@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "boot_id": "d881a7f2-e06a-45ae-90d5-e5a47d7cddf6",
+  "requested_seconds": 300,
+  "elapsed_seconds": 303.457,
+  "counts": {
+    "vulkan0": 2106,
+    "vulkan1": 2087,
+    "opencl0": 505,
+    "opencl1": 507
+  },
+  "errors": {},
+  "rga_irq_delta": 0,
+  "cpu_caps_and_thermal_trips_unchanged": true,
+  "max_temperature_mC": 47153,
+  "cyclictest_max_us": 7,
+  "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+}

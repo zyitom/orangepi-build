@@ -1,0 +1,8 @@
+{
+  "max_abs_error": 0.019023984670639038,
+  "mean_abs_error": 0.004754380322992802,
+  "cosine": 0.9999957084655762,
+  "cpu_top1": 446,
+  "npu_top1": 446,
+  "elements_failing_original_contract": 2
+}

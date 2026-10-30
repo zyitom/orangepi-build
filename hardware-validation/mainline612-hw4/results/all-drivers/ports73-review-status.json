@@ -1,0 +1,7 @@
+{
+  "entry": "source /home/zyi/zcode.sh",
+  "status": "failed",
+  "returncode": 1,
+  "limit_seconds": 480,
+  "at": "2026-10-29T03:26:15.504467+08:00"
+}

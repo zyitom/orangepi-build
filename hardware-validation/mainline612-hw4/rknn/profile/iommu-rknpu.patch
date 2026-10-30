@@ -1,0 +1,169 @@
+--- output/completion-20261027-205839/rknn-latest-20261028-235550/kernel12-backup/drivers/iommu/rockchip-iommu.c	2026-10-28 00:33:06.261412936 +0800
++++ output/mainline612/linux-6.12.114/drivers/iommu/rockchip-iommu.c	2026-10-29 00:10:44.979741865 +0800
+@@ -117,6 +117,8 @@
+ 	int num_clocks;
+ 	bool reset_disabled;
+ 	bool shootdown_entire;
++	/* Conservative PM guard: false only after every MMU stopped paging. */
++	bool paging_may_be_enabled;
+ 	struct iommu_device iommu;
+ 	struct list_head node; /* entry in rk_iommu_domain.iommus */
+ 	struct iommu_domain *domain; /* domain to which iommu is attached */
+@@ -409,6 +411,16 @@
+ 	return enable;
+ }
+ 
++static bool rk_iommu_is_any_paging_enabled(struct rk_iommu *iommu)
++{
++ int i;
++ for (i = 0; i < iommu->num_mmu; i++)
++  if (rk_iommu_read(iommu->bases[i], RK_MMU_STATUS) &
++      RK_MMU_STATUS_PAGING_ENABLED)
++   return true;
++ return false;
++}
++
+ static bool rk_iommu_is_reset_done(struct rk_iommu *iommu)
+ {
+ 	bool done = true;
+@@ -492,12 +504,12 @@
+ 	int ret, i;
+ 	bool val;
+ 
+-	if (!rk_iommu_is_paging_enabled(iommu))
++	if (!rk_iommu_is_any_paging_enabled(iommu))
+ 		return 0;
+ 
+ 	rk_iommu_command(iommu, RK_MMU_CMD_DISABLE_PAGING);
+ 
+-	ret = readx_poll_timeout(rk_iommu_is_paging_enabled, iommu, val,
++	ret = readx_poll_timeout(rk_iommu_is_any_paging_enabled, iommu, val,
+ 				 !val, RK_MMU_POLL_PERIOD_US,
+ 				 RK_MMU_POLL_TIMEOUT_US);
+ 	if (ret)
+@@ -921,18 +933,28 @@
+ /* Must be called with iommu powered on and attached */
+ static void rk_iommu_disable(struct rk_iommu *iommu)
+ {
+-	int i;
+-
+-	/* Ignore error while disabling, just keep going */
+-	WARN_ON(clk_bulk_enable(iommu->num_clocks, iommu->clocks));
+-	rk_iommu_enable_stall(iommu);
+-	rk_iommu_disable_paging(iommu);
+-	for (i = 0; i < iommu->num_mmu; i++) {
+-		rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
+-		rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
+-	}
+-	rk_iommu_disable_stall(iommu);
+-	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ int i, ret;
++ bool stopped = false;
++ ret = clk_bulk_enable(iommu->num_clocks, iommu->clocks);
++ if (WARN_ON(ret))
++  return;
++ ret = rk_iommu_enable_stall(iommu);
++ if (!ret)
++  ret = rk_iommu_disable_paging(iommu);
++ if (WARN_ON(ret))
++  goto disable_clocks;
++ for (i = 0; i < iommu->num_mmu; i++) {
++  rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
++  rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
++ }
++ ret = rk_iommu_disable_stall(iommu);
++ if (!ret && !rk_iommu_is_any_paging_enabled(iommu))
++  stopped = true;
++ WARN_ON(ret);
++disable_clocks:
++ clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ if (stopped)
++  WRITE_ONCE(iommu->paging_may_be_enabled, false);
+ }
+ 
+ /* Must be called with iommu powered on and attached */
+@@ -967,6 +989,7 @@
+ 		rk_iommu_write(iommu->bases[i], RK_MMU_AUTO_GATING, auto_gate);
+ 	}
+ 
++	WRITE_ONCE(iommu->paging_may_be_enabled, true);
+ 	ret = rk_iommu_enable_paging(iommu);
+ 
+ out_disable_stall:
+@@ -1009,6 +1032,8 @@
+   ret = stall_ret;
+ disable_clocks:
+  clk_bulk_disable(iommu->num_clocks, iommu->clocks);
++ if (!ret)
++  WRITE_ONCE(iommu->paging_may_be_enabled, false);
+  return ret;
+ }
+ EXPORT_SYMBOL_GPL(rockchip_iommu_disable);
+@@ -1027,6 +1052,17 @@
+ }
+ EXPORT_SYMBOL_GPL(rockchip_iommu_enable);
+ 
++/* RKNPU holds all three NPU domains while polling this PM guard. It must
++ * not touch MMIO here: the provider may already have suspended. The flag
++ * stays true on any clock/stall/paging failure, preventing unsafe power-off.
++ */
++bool rockchip_iommu_is_enabled(struct device *dev)
++{
++ struct rk_iommu *iommu = rk_iommu_from_dev(dev);
++ return iommu && READ_ONCE(iommu->paging_may_be_enabled);
++}
++EXPORT_SYMBOL_GPL(rockchip_iommu_is_enabled);
++
+ void rockchip_iommu_mask_irq(struct device *dev)
+ {
+  struct rk_iommu *iommu = rk_iommu_from_dev(dev);
+@@ -1326,25 +1362,30 @@
+ 	iommu->reset_disabled = device_property_read_bool(dev,
+ 					"rockchip,disable-mmu-reset");
+ 
+-	iommu->num_clocks = ARRAY_SIZE(rk_iommu_clocks);
+-	iommu->clocks = devm_kcalloc(iommu->dev, iommu->num_clocks,
+-				     sizeof(*iommu->clocks), GFP_KERNEL);
+-	if (!iommu->clocks)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < iommu->num_clocks; ++i)
+-		iommu->clocks[i].id = rk_iommu_clocks[i];
+-
+-	/*
+-	 * iommu clocks should be present for all new devices and devicetrees
+-	 * but there are older devicetrees without clocks out in the wild.
+-	 * So clocks as optional for the time being.
+-	 */
+-	err = devm_clk_bulk_get(iommu->dev, iommu->num_clocks, iommu->clocks);
+-	if (err == -ENOENT)
+-		iommu->num_clocks = 0;
+-	else if (err)
+-		return err;
++ /* A monolithic RK3588 NPU has four MMUs and six clocks. Keep the
++  * legacy two named optional clocks for all other bindings unchanged.
++  */
++ if (device_property_read_bool(dev, "rockchip,all-iommu-clocks")) {
++  err = devm_clk_bulk_get_all(dev, &iommu->clocks);
++  if (err < 0)
++   return err;
++  if (err != 6)
++   return dev_err_probe(dev, -EINVAL, "NPU IOMMU requires six clocks\n");
++  iommu->num_clocks = err;
++ } else {
++  iommu->num_clocks = ARRAY_SIZE(rk_iommu_clocks);
++  iommu->clocks = devm_kcalloc(iommu->dev, iommu->num_clocks,
++                              sizeof(*iommu->clocks), GFP_KERNEL);
++  if (!iommu->clocks)
++   return -ENOMEM;
++  for (i = 0; i < iommu->num_clocks; ++i)
++   iommu->clocks[i].id = rk_iommu_clocks[i];
++  err = devm_clk_bulk_get(iommu->dev, iommu->num_clocks, iommu->clocks);
++  if (err == -ENOENT)
++   iommu->num_clocks = 0;
++  else if (err)
++   return err;
++ }
+ 
+ 	err = clk_bulk_prepare(iommu->num_clocks, iommu->clocks);
+ 	if (err)

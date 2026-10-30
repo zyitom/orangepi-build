@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+P=/home/orangepi/v4l2-crop-v3-iso
+exec /usr/local/bin/with-v4l2-request env \
+ LD_LIBRARY_PATH="$P/lib:/home/orangepi/v4l2-request-iso/lib" \
+ GST_PLUGIN_PATH_1_0="$P/lib/gstreamer-1.0:/home/orangepi/v4l2-request-iso/lib/gstreamer-1.0" \
+ GST_REGISTRY_1_0="$HOME/.cache/gstreamer-1.0/registry-request-crop-v3.aarch64.bin" "$@"

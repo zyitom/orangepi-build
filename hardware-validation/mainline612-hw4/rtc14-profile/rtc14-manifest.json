@@ -1,0 +1,39 @@
+{
+  "kernel_release": "6.12.114-hw4",
+  "uts_version": "#14 SMP PREEMPT_RT Thu Oct 29 12:21:35 CST 2026",
+  "image_sha256": "e0024b75f181a68ddea6a0be239608b504907b048634639dd7d873c4bfb687ea",
+  "dt_unchanged_sha256": "18c2805fec1fd3d73f2a057ac87b1e5d09227d516ea603015bfb1d6072d76d5d",
+  "initrd_unchanged_sha256": "c06180453fe6673e758d6ac80efb4578f1ce5f0102423a2daef0e1dfa7c5071f",
+  "files": [
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/matches-rknn-profile.sh",
+      "old_sha256": "12ad139f7c77dcd55d2ec0773f0a460cea94608070b60f8ee27b5b53d4a30181",
+      "sha256": "09da0eaba0fa3b8b2c3f18a12b5eaf7f3c66e1bee5f25325011169696e445263"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rga3-hw4/matches-rga3-hw4.sh",
+      "old_sha256": "bea54a1d40e72d5f72dcc195683197f855426609be0db7c8defb8bbeb47cc075",
+      "sha256": "2a492ba2e337d4a7e8a7dd08bdaa2fc697c81a029c619570ed858840c9a267f7"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/matches-tested-cpu-profile.sh",
+      "old_sha256": "11824a1dd05839e380325caea5fde22ae3787ab291742e7c61c106e8214db492",
+      "sha256": "a81166e8672e04a734f2ce7b0cbf2144f26e314767da3cd545169089a896fce9"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-mpp-hw4/load-mpp-hw4.sh",
+      "old_sha256": "3372fc6cff86a253cedfbae49be77ba3adc9af8f7655a3da322d8615d1991e6d",
+      "sha256": "14b29d786a7909c0b67412496d16ee1e59fcc937013b7de32d9f6ce61b7074ab"
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-mpp-hw4.service",
+      "old_sha256": "a19a52dee939a6706247209e6b7a57ed2e75ea692457adf956f8a076487d0720",
+      "sha256": "5d16112ce7dfa86a0b63443801ce1849ad4726ae70e69565422f0c8bcd03ae18"
+    },
+    {
+      "path": "/boot/vmlinuz-6.12.114-hw4-rtc14",
+      "sha256": "e0024b75f181a68ddea6a0be239608b504907b048634639dd7d873c4bfb687ea"
+    }
+  ],
+  "change": "RTC real alarm notification only; no DT/ABI/module change"
+}

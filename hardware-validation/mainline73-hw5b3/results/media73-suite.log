@@ -1,0 +1,16 @@
+MEDIA_START controls
+{"test": "controls", "returncode": 0, "elapsed_seconds": 0.115, "result": "PASS"}
+MEDIA_START extended
+{"test": "extended", "returncode": 0, "elapsed_seconds": 50.857, "result": "PASS"}
+MEDIA_START crop-offset
+{"test": "crop-offset", "returncode": 0, "elapsed_seconds": 4.931, "result": "PASS"}
+MEDIA_START crop-switch
+{"test": "crop-switch", "returncode": 0, "elapsed_seconds": 3.929, "result": "PASS"}
+MEDIA_START edge
+{"test": "edge", "returncode": 0, "elapsed_seconds": 10.897, "result": "PASS"}
+MEDIA_START iep-positive
+{"test": "iep-positive", "returncode": 1, "elapsed_seconds": 0.818, "result": "FAIL"}
+Traceback (most recent call last):
+  File "/home/orangepi/all-drivers-tests/media73-suite.py", line 8, in <module>
+    assert r.returncode==0,name
+AssertionError: iep-positive

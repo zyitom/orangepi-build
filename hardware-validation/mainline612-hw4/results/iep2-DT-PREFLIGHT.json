@@ -1,0 +1,22 @@
+{
+  "result": "PASS_static_only",
+  "dtb_sha256": "b60389dcc54c9abe9695064123534b819a788a473ae48e03c6f264ee7f9a5373",
+  "module_sha256": "c768a59833bdbd6bbd86eaf7dce939976a5754164b9c348d578351d60f20c11b",
+  "changed_existing_properties": [],
+  "added_properties": 27,
+  "unique_phandles": true,
+  "vendor_resource_source": "localcommit470f9dcc rk3588s.dtsi:4883..4914 plusnative clock/reset bindings",
+  "shared_IRQ_SPI": 117,
+  "clocks": [
+    411,
+    410,
+    412
+  ],
+  "resets": [
+    366,
+    365,
+    367
+  ],
+  "power_domain": 21,
+  "intentional_deviation": "vendor disable-auto-freq omitted so checkedfixed200MHz core callback and faulted-job rejection run; canonical IOMMU faultbus flags used, I1O1T unsupported rather thanauxpage mapping"
+}

@@ -1,0 +1,14 @@
+{
+  "prior_installed_files": 1354,
+  "current_installed_files": 1357,
+  "changed_existing": {
+    "/usr/local/lib/rk3588-rga3-hw4/rga3.ko": "ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d",
+    "/usr/local/lib/rk3588-rga3-hw4/load-rga3-hw4.sh": "f8887de8412a324d3b2af2bb95c8d9eafdd56ce61c5592912e19e26b6a2ac2e7",
+    "/home/orangepi/hw-verify-20261027/remaining/restore-main-extended.sh": "f218ef885e35c611b5e6f4b407a46d02d79a9c9c04fa956f3b301b6117dc6aca"
+  },
+  "added_profile_files": {
+    "/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/rga3.ko": "ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d",
+    "/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/load-rga3-hw4.sh": "f8887de8412a324d3b2af2bb95c8d9eafdd56ce61c5592912e19e26b6a2ac2e7",
+    "/usr/local/lib/rk3588-rga3-hw4/profiles/clockfix-20261028/matches-rga3-hw4.sh": "e5b21cde0773feed90c01e9a791636906353f3bbd6cc3d97a41acfc5ab222ab3"
+  }
+}

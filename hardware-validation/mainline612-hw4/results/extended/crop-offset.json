@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "case": "h264-offset-v4l2slh264dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 44352,
+      "reference_bytes": 44352,
+      "all_bits_exact": true,
+      "sha256": "ab3c6d1d6f6e2350b800cebe060eb803b3b13448e1ae1a6a82fd2908a4cdb285",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "Explicit hardware decoder; active samples exact against CPU -flags +unaligned; exclusive final static-crop run on boot 60ac2b55-b73c-4da7-912f-b68d904170fc"
+    },
+    {
+      "case": "h264-offset-v4l2slvideo4h264dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 44352,
+      "reference_bytes": 44352,
+      "all_bits_exact": true,
+      "sha256": "ab3c6d1d6f6e2350b800cebe060eb803b3b13448e1ae1a6a82fd2908a4cdb285",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "Explicit hardware decoder; active samples exact against CPU -flags +unaligned; exclusive final static-crop run on boot 60ac2b55-b73c-4da7-912f-b68d904170fc"
+    },
+    {
+      "case": "hevc-offset-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 443520,
+      "reference_bytes": 443520,
+      "all_bits_exact": true,
+      "sha256": "721ac7fbc4de4eecff7b86b1ff5739c7c9345f2123d5557ee5f517a4f66b5fd8",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "Explicit hardware decoder; active samples exact against CPU -flags +unaligned; exclusive final static-crop run on boot 60ac2b55-b73c-4da7-912f-b68d904170fc"
+    },
+    {
+      "case": "main10-offset2-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 7881984,
+      "reference_bytes": 7881984,
+      "all_bits_exact": true,
+      "sha256": "9a56de4eb85dd58713ccbaa1d14c66bfd65ff8b7f017babdabb510cc85a2aaf6",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "Explicit hardware decoder; active samples exact against CPU -flags +unaligned; exclusive final static-crop run on boot 60ac2b55-b73c-4da7-912f-b68d904170fc"
+    },
+    {
+      "case": "main10-offset-v4l2slh265dec",
+      "result": "PASS",
+      "returncode": 0,
+      "bytes": 7907328,
+      "reference_bytes": 7907328,
+      "all_bits_exact": true,
+      "sha256": "658063151d1377ec88f7e01b84047fd369933a6d29b289f9806119097e68a8e2",
+      "wrapper": "/usr/local/bin/with-v4l2-crop",
+      "scope": "Explicit hardware decoder; active samples exact against CPU -flags +unaligned; exclusive final static-crop run on boot 60ac2b55-b73c-4da7-912f-b68d904170fc"
+    }
+  ],
+  "result": "PASS",
+  "boot_id": "60ac2b55-b73c-4da7-912f-b68d904170fc",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/final-state/result-with-v4l2-crop.json",
+  "metadata_correction": "Raw harness retained an earlier mixed-soak IRQ scope string; no aggregate IRQ claim is made for this exclusive static-crop run."
+}

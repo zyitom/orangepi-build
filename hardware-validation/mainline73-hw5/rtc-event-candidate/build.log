@@ -1,0 +1,9 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'
+make[1]: Entering directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix73'
+  CC [M]  rtc_hym8563_hw5.o
+  MODPOST Module.symvers
+  CC [M]  rtc_hym8563_hw5.mod.o
+  CC [M]  .module-common.o
+  LD [M]  rtc_hym8563_hw5.ko
+make[1]: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/rtc-event-fix73'
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/all-drivers-20261029-014524/linux73/linux-7.3'

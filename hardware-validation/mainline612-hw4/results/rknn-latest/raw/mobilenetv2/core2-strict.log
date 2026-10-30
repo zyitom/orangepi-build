@@ -1,0 +1,11 @@
+rknn_init OK (ctx=916656800, model 7665009 bytes)
+sdk_version: api=2.5.0 (74ea630ce8@2026-09-30T09:41:17) driver=0.9.8
+io_num: in=1 out=1
+input[0]: name=input n_dims=4 dims=[1,224,224,3] n_elems=150528 size=301056 type=FP16 qnt=AFFINE_ASYM
+output[0]: name=output n_dims=2 n_elems=1000 size=2000 type=FP16
+set_core_mask core2 OK
+[iter0/core2] FAIL tolerance at [149]: got -0.0300598 ref -0.0414979 (abs 0.0114381)
+[iter1/core2] FAIL tolerance at [149]: got -0.0300598 ref -0.0414979 (abs 0.0114381)
+[iter2/core2] FAIL tolerance at [149]: got -0.0300598 ref -0.0414979 (abs 0.0114381)
+rknn_destroy OK
+RESULT: FAIL (core=core2 repeat=3)

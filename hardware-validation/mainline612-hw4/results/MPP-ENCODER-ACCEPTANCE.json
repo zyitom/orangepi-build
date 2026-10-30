@@ -1,0 +1,822 @@
+{
+  "result": "PASS_bounded_real_hardware",
+  "accepted_at": "2026-10-28T01:28:11.762154+08:00",
+  "kernel": "6.12.114-hw4 #10 SMP PREEMPT_RT",
+  "boot_id": "3155977e-6262-484c-9a8f-44867416f2f5",
+  "core0": {
+    "h264": {
+      "result": "PASS",
+      "codec": "h264",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.060872395833333336,
+          "psnr_db": 60.286599656908855
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.035319010416666664,
+          "psnr_db": 62.65071834042836
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.0244140625,
+          "psnr_db": 64.25440308835685
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1489,
+      "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 0,
+      "new_kernel_faults": false
+    },
+    "hevc": {
+      "result": "PASS",
+      "codec": "hevc",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.10066731770833333,
+          "psnr_db": 58.101918639262266
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.08260091145833333,
+          "psnr_db": 58.960955213061155
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.06974283854166667,
+          "psnr_db": 59.69580741632149
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1525,
+      "bitstream_sha256": "8256f8ee69e9a9bfe8b27e24f32940d5dfffc64eb7394ed27187ebab11281aba",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 0,
+      "new_kernel_faults": false
+    }
+  },
+  "thermal": {
+    "result": "PASS",
+    "core": 0,
+    "governor": "step_wise",
+    "trigger": "temporarily lowered passive trip 75C to30C with actual sensor above30C; no emulation or forced cdev state",
+    "critical_trip_preserved_c": 115,
+    "passive_trip_restored_c": 75,
+    "active_clock_hz": 100000000,
+    "recovered_clock_hz": 198000000,
+    "hardware_encoding_under_cooling": {
+      "h264": {
+        "result": "PASS",
+        "codec": "h264",
+        "frames": 3,
+        "width": 128,
+        "height": 96,
+        "input": "NV12; CPU reference original I420",
+        "qp": 10,
+        "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+        "planes": [
+          {
+            "frame": 0,
+            "plane": "Y",
+            "mse": 0.060872395833333336,
+            "psnr_db": 60.286599656908855
+          },
+          {
+            "frame": 0,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 0,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Y",
+            "mse": 0.035319010416666664,
+            "psnr_db": 62.65071834042836
+          },
+          {
+            "frame": 1,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Y",
+            "mse": 0.0244140625,
+            "psnr_db": 64.25440308835685
+          },
+          {
+            "frame": 2,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          }
+        ],
+        "encoder_irq_delta": 3,
+        "encoded_bytes": 1489,
+        "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+        "frame_types": [
+          "I",
+          "P",
+          "P"
+        ],
+        "normal_user": true,
+        "core": 0,
+        "new_kernel_faults": false
+      },
+      "hevc": {
+        "result": "PASS",
+        "codec": "hevc",
+        "frames": 3,
+        "width": 128,
+        "height": 96,
+        "input": "NV12; CPU reference original I420",
+        "qp": 10,
+        "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+        "planes": [
+          {
+            "frame": 0,
+            "plane": "Y",
+            "mse": 0.10066731770833333,
+            "psnr_db": 58.101918639262266
+          },
+          {
+            "frame": 0,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 0,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Y",
+            "mse": 0.08260091145833333,
+            "psnr_db": 58.960955213061155
+          },
+          {
+            "frame": 1,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Y",
+            "mse": 0.06974283854166667,
+            "psnr_db": 59.69580741632149
+          },
+          {
+            "frame": 2,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          }
+        ],
+        "encoder_irq_delta": 3,
+        "encoded_bytes": 1525,
+        "bitstream_sha256": "8256f8ee69e9a9bfe8b27e24f32940d5dfffc64eb7394ed27187ebab11281aba",
+        "frame_types": [
+          "I",
+          "P",
+          "P"
+        ],
+        "normal_user": true,
+        "core": 0,
+        "new_kernel_faults": false
+      }
+    },
+    "recovered_h264": {
+      "result": "PASS",
+      "codec": "h264",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.060872395833333336,
+          "psnr_db": 60.286599656908855
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.035319010416666664,
+          "psnr_db": 62.65071834042836
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.0244140625,
+          "psnr_db": 64.25440308835685
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1489,
+      "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 0,
+      "new_kernel_faults": false
+    },
+    "limitation": "Functional path test; no sustained heating to75C or thermal power calibration"
+  },
+  "combined_regression_log": "output/completion-20261027-205839/mpp-rkvenc-only/final-restored-core0-runtime.log",
+  "rt_max_us": 6,
+  "module_sha256": "bf870724fdc043559a8970d0e4c16d48c17456de4dbf459e9dfffb406d9d4354",
+  "image_sha256": "6654e62a623627139092ef9d60c722195aac96b38c13655f256c3eb010f26802",
+  "dtb_sha256": "f3b9ccfc14f1e6c6c57450b8fba0c44bf26d06dad47df2e71879258551c1f331",
+  "limits": [
+    "128x96 NV12 limited-range input, 3 frames I/P/P per codec, fixed QP10",
+    "core0 production selection only; two-core concurrent domain sharing not accepted",
+    "thermal functional path passed with lowered passive threshold, no sustained75C heating",
+    "vendor MPP adaptation with 4 genuine canonical IOMMU/PMU exports; not upstream driver",
+    "userspace MPP1.1.0 isolated; testfixture color range adjustment only"
+  ],
+  "core1_independent": {
+    "h264": {
+      "result": "PASS",
+      "codec": "h264",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.060872395833333336,
+          "psnr_db": 60.286599656908855
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.035319010416666664,
+          "psnr_db": 62.65071834042836
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.0244140625,
+          "psnr_db": 64.25440308835685
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1489,
+      "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 1,
+      "new_kernel_faults": false
+    },
+    "hevc": {
+      "result": "PASS",
+      "codec": "hevc",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.10066731770833333,
+          "psnr_db": 58.101918639262266
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.08260091145833333,
+          "psnr_db": 58.960955213061155
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.06974283854166667,
+          "psnr_db": 59.69580741632149
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1525,
+      "bitstream_sha256": "8256f8ee69e9a9bfe8b27e24f32940d5dfffc64eb7394ed27187ebab11281aba",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 1,
+      "new_kernel_faults": false
+    }
+  },
+  "core1_thermal": {
+    "result": "PASS",
+    "core": 1,
+    "governor": "step_wise",
+    "trigger": "temporarily lowered passive trip 75C to30C with actual sensor above30C; no emulation or forced cdev state",
+    "critical_trip_preserved_c": 115,
+    "passive_trip_restored_c": 75,
+    "active_clock_hz": 100000000,
+    "recovered_clock_hz": 198000000,
+    "hardware_encoding_under_cooling": {
+      "h264": {
+        "result": "PASS",
+        "codec": "h264",
+        "frames": 3,
+        "width": 128,
+        "height": 96,
+        "input": "NV12; CPU reference original I420",
+        "qp": 10,
+        "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+        "planes": [
+          {
+            "frame": 0,
+            "plane": "Y",
+            "mse": 0.060872395833333336,
+            "psnr_db": 60.286599656908855
+          },
+          {
+            "frame": 0,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 0,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Y",
+            "mse": 0.035319010416666664,
+            "psnr_db": 62.65071834042836
+          },
+          {
+            "frame": 1,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Y",
+            "mse": 0.0244140625,
+            "psnr_db": 64.25440308835685
+          },
+          {
+            "frame": 2,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          }
+        ],
+        "encoder_irq_delta": 3,
+        "encoded_bytes": 1489,
+        "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+        "frame_types": [
+          "I",
+          "P",
+          "P"
+        ],
+        "normal_user": true,
+        "core": 1,
+        "new_kernel_faults": false
+      },
+      "hevc": {
+        "result": "PASS",
+        "codec": "hevc",
+        "frames": 3,
+        "width": 128,
+        "height": 96,
+        "input": "NV12; CPU reference original I420",
+        "qp": 10,
+        "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+        "planes": [
+          {
+            "frame": 0,
+            "plane": "Y",
+            "mse": 0.10066731770833333,
+            "psnr_db": 58.101918639262266
+          },
+          {
+            "frame": 0,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 0,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Y",
+            "mse": 0.08260091145833333,
+            "psnr_db": 58.960955213061155
+          },
+          {
+            "frame": 1,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 1,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Y",
+            "mse": 0.06974283854166667,
+            "psnr_db": 59.69580741632149
+          },
+          {
+            "frame": 2,
+            "plane": "Cb",
+            "mse": 0.0,
+            "psnr_db": null
+          },
+          {
+            "frame": 2,
+            "plane": "Cr",
+            "mse": 0.0,
+            "psnr_db": null
+          }
+        ],
+        "encoder_irq_delta": 3,
+        "encoded_bytes": 1525,
+        "bitstream_sha256": "8256f8ee69e9a9bfe8b27e24f32940d5dfffc64eb7394ed27187ebab11281aba",
+        "frame_types": [
+          "I",
+          "P",
+          "P"
+        ],
+        "normal_user": true,
+        "core": 1,
+        "new_kernel_faults": false
+      }
+    },
+    "recovered_h264": {
+      "result": "PASS",
+      "codec": "h264",
+      "frames": 3,
+      "width": 128,
+      "height": 96,
+      "input": "NV12; CPU reference original I420",
+      "qp": 10,
+      "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding",
+      "planes": [
+        {
+          "frame": 0,
+          "plane": "Y",
+          "mse": 0.060872395833333336,
+          "psnr_db": 60.286599656908855
+        },
+        {
+          "frame": 0,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 0,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Y",
+          "mse": 0.035319010416666664,
+          "psnr_db": 62.65071834042836
+        },
+        {
+          "frame": 1,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 1,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Y",
+          "mse": 0.0244140625,
+          "psnr_db": 64.25440308835685
+        },
+        {
+          "frame": 2,
+          "plane": "Cb",
+          "mse": 0.0,
+          "psnr_db": null
+        },
+        {
+          "frame": 2,
+          "plane": "Cr",
+          "mse": 0.0,
+          "psnr_db": null
+        }
+      ],
+      "encoder_irq_delta": 3,
+      "encoded_bytes": 1489,
+      "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0",
+      "frame_types": [
+        "I",
+        "P",
+        "P"
+      ],
+      "normal_user": true,
+      "core": 1,
+      "new_kernel_faults": false
+    },
+    "limitation": "Functional path test; no sustained heating to75C or thermal power calibration"
+  },
+  "core1_boot_id": "edc7a5db-2248-4469-918b-2295f5c6bc85",
+  "core1_mode": "Independent diagnostic boot; core0 disabled. No two-core simultaneous claim.",
+  "core1_dtb_sha256": "d1c9b7e674b21513aed0e47f34be66b585b409aae90d1602b7180488a0bd55af",
+  "source_snapshot_build": "PASS"
+}

@@ -1,0 +1,8 @@
+prefix=/home/orangepi/rknn250-iso
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: RKNN
+Description: Rockchip RKNN API 2.5.0, verified RK3588 profile
+Version: 2.5.0
+Libs: -L${libdir} -Wl,-rpath,${libdir} -lrknnrt
+Cflags: -I${includedir}

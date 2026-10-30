@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "boot_id": "c3216884-1bb9-4394-af2c-847e6c1dfeaf",
+  "srcversion": "86976170F7DAEED3C4082D3",
+  "cycles": [
+    {
+      "cycle": 0,
+      "reset_return": 0,
+      "post_reset_cores": [
+        0,
+        1,
+        2
+      ],
+      "fp16_matmul_each": 10
+    },
+    {
+      "cycle": 1,
+      "reset_return": 0,
+      "post_reset_cores": [
+        0,
+        1,
+        2
+      ],
+      "fp16_matmul_each": 10
+    },
+    {
+      "cycle": 2,
+      "reset_return": 0,
+      "post_reset_cores": [
+        0,
+        1,
+        2
+      ],
+      "fp16_matmul_each": 10
+    }
+  ],
+  "scope": "quiesced NPU-only reset and real IOMMU restore; no whole-board reset or error injection"
+}

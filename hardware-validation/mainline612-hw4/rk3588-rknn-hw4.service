@@ -1,0 +1,12 @@
+[Unit]
+Description=Verified RKNN 2.5 / RKNPU 0.9.8 on guarded RK3588 NPU boot profile
+ConditionKernelVersion=6.12.114-hw4
+After=rk3588-extra-hw4.service
+Before=multi-user.target
+[Service]
+Type=oneshot
+ExecCondition=/usr/local/lib/rk3588-rknn-hw4/matches-rknn-profile.sh
+ExecStart=/usr/local/lib/rk3588-rknn-hw4/load-rknpu.sh
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

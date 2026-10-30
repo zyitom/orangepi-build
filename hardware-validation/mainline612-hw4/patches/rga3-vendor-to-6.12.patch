@@ -1,0 +1,491 @@
+--- a/Makefile
++++ b/Makefile
+@@ -7,6 +7,7 @@
+ endif
+ 
+ ccflags-y += -I$(SRC_PATH)/include
++ccflags-y += -DCONFIG_ROCKCHIP_RGA_ASYNC=1
+ 
+ rga3-y	:= rga_drv.o rga_common.o rga3_reg_info.o rga_iommu.o rga_dma_buf.o rga_job.o rga_hw_config.o rga2_reg_info.o rga_policy.o rga_mm.o
+ rga3-$(CONFIG_ROCKCHIP_RGA_ASYNC) += rga_fence.o
+--- a/include/rga_drv.h
++++ b/include/rga_drv.h
+@@ -358,6 +358,8 @@
+ };
+ 
+ struct rga_scheduler_t {
++	/* irq_lock: completion cleanup still owns the hardware/PM state. */
++	bool finishing;
+ 	struct device *dev;
+ 	void __iomem *rga_base;
+ 	struct rga_iommu_info *iommu_info;
+@@ -366,6 +368,7 @@
+ 	int num_clks;
+ 
+ 	enum rga_scheduler_status status;
++	int reset_error; /* fail closed after any hardware reset/error */
+ 	int pd_refcount;
+ 
+ 	struct rga_job *running_job;
+--- a/include/rga_fence.h
++++ b/include/rga_fence.h
+@@ -9,8 +9,8 @@
+ #define __LINUX_RGA_FENCE_H_
+ 
+ struct rga_fence_context {
+-	unsigned int context;
+-	unsigned int seqno;
++	u64 context;
++	atomic64_t seqno;
+ 	spinlock_t spinlock;
+ };
+ 
+--- a/rga3_reg_info.c
++++ b/rga3_reg_info.c
+@@ -1737,6 +1737,11 @@
+ 	u32 i;
+ 	u32 iommu_dte_addr = 0;
+ 
++	/* Reset is entered for an aborted/failed job, not normal frame end.
++	 * Quiesce hardware as usual, but never submit more jobs after an error.
++	 * Recovery remains an explicit module/ordinary reboot operation.
++	 */
++	WRITE_ONCE(scheduler->reset_error, -EIO);
+ 	if (scheduler->data->mmu == RGA_IOMMU)
+ 		iommu_dte_addr = rga_read(RGA_IOMMU_DTE_ADDR, scheduler);
+ 
+@@ -1819,24 +1824,38 @@
+ 		}
+ 	}
+ 
+-	if (((win0_saw >> 3) > win0_daw) || ((win0_sah >> 3) > win0_dah)) {
++	/* Clock gating fixes intermittent upscale corruption, but gradient
++	 * enlargement still exceeds the qualified CPU-reference tolerance.
++	 * Reject enlargement until its sampling phase is validated. Downscale,
++	 * equal-size copy/rotation and blending remain available. */
++	if (win0_daw > win0_saw || win0_dah > win0_sah) {
++		rga_job_log(job, "win0 native RGA3 enlargement is disabled after pixel-integrity failures\n");
++		return -EINVAL;
++	}
++	if (req->win1.yrgb_addr &&
++	    (win1_daw > win1_saw || win1_dah > win1_sah)) {
++		rga_job_log(job, "win1 native RGA3 enlargement is disabled after pixel-integrity failures\n");
++		return -EINVAL;
++	}
++
++	if (((u64)win0_saw > (u64)win0_daw * 8) || ((u64)win0_sah > (u64)win0_dah * 8)) {
+ 		rga_job_log(job, "win0 unsupported to scaling less than 1/8 times. src[%d, %d], dst[%d, %d]\n",
+ 			win0_saw, win0_sah, win0_daw, win0_dah);
+ 		return -EINVAL;
+ 	}
+-	if (((win0_daw >> 3) > win0_saw) || ((win0_dah >> 3) > win0_sah)) {
++	if (((u64)win0_daw > (u64)win0_saw * 8) || ((u64)win0_dah > (u64)win0_sah * 8)) {
+ 		rga_job_log(job, "win0 unsupported to scaling more than 8 times. src[%d, %d], dst[%d, %d]\n",
+ 			win0_saw, win0_sah, win0_daw, win0_dah);
+ 		return -EINVAL;
+ 	}
+ 
+ 	if (req->win1.yrgb_addr != 0) {
+-		if (((win1_saw >> 3) > win1_daw) || ((win1_sah >> 3) > win1_dah)) {
++		if (((u64)win1_saw > (u64)win1_daw * 8) || ((u64)win1_sah > (u64)win1_dah * 8)) {
+ 			rga_job_log(job, "win1 unsupported to scaling less than 1/8 times. src[%d, %d], dst[%d, %d]\n",
+ 				win1_saw, win1_sah, win1_daw, win1_dah);
+ 			return -EINVAL;
+ 		}
+-		if (((win1_daw >> 3) > win1_saw) || ((win1_dah >> 3) > win1_sah)) {
++		if (((u64)win1_daw > (u64)win1_saw * 8) || ((u64)win1_dah > (u64)win1_sah * 8)) {
+ 			rga_job_log(job, "win1 unsupported to scaling more than 8 times. src[%d, %d], dst[%d, %d]\n",
+ 				win1_saw, win1_sah, win1_daw, win1_dah);
+ 			return -EINVAL;
+@@ -2157,7 +2176,10 @@
+ 		rga3_dump_read_back_iommu_reg(job, scheduler);
+ 	}
+ 
+-	sys_ctrl = m_RGA3_SYS_CTRL_RGA_LGC_CLK_ON | m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
++	/* Forced LGC_CLK_ON corrupts upscale edge pixels on RK3588.
++	 * Follow Armbian 62cb19df4666; retain normal frame-end reset.
++	 */
++	sys_ctrl = m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
+ 
+ 	/* All CMD finish int */
+ 	if (master_mode_en)
+--- a/rga_drv.c
++++ b/rga_drv.c
+@@ -424,7 +424,9 @@
+ 	int ret = -EINVAL;
+ 	unsigned long flags;
+ 
+-	pm_runtime_get_sync(scheduler->dev);
++	ret = pm_runtime_resume_and_get(scheduler->dev);
++	if (ret < 0)
++		return ret;
+ 	pm_stay_awake(scheduler->dev);
+ 
+ 	ret = clk_bulk_prepare_enable(scheduler->num_clks, scheduler->clks);
+@@ -1249,6 +1251,7 @@
+ 	irqreturn_t irq_ret = IRQ_NONE;
+ 	struct rga_scheduler_t *scheduler = data;
+ 	struct rga_job *job;
++	unsigned long flags;
+ 
+ 	job = rga_job_done(scheduler);
+ 	if (job == NULL) {
+@@ -1261,9 +1264,11 @@
+ 
+ 	rga_request_release_signal(scheduler, job);
+ 
++	rga_power_disable(scheduler);
++	spin_lock_irqsave(&scheduler->irq_lock, flags);
++	scheduler->finishing = false;
++	spin_unlock_irqrestore(&scheduler->irq_lock, flags);
+ 	rga_job_next(scheduler);
+-
+-	rga_power_disable(scheduler);
+ 
+ 	return irq_ret;
+ }
+@@ -1363,6 +1368,13 @@
+ 		return -EINVAL;
+ 	}
+ 
++	/* Legacy compatibles identify physical core1 even when it is the only
++	 * available node. Probe-count numbering would incorrectly call it core0.
++	 */
++	if (match_data->device_type == RGA_DEVICE_RGA3 &&
++	    of_device_is_compatible(dev->of_node, "rockchip,rga3_core1"))
++		scheduler->core = RGA3_SCHEDULER_CORE1;
++
+ 	scheduler->ops = match_data->ops;
+ 	scheduler->dev = dev;
+ 
+@@ -1459,7 +1471,7 @@
+ 	device_init_wakeup(dev, true);
+ 	pm_runtime_enable(scheduler->dev);
+ 
+-	ret = pm_runtime_get_sync(scheduler->dev);
++	ret = pm_runtime_resume_and_get(scheduler->dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "failed to get pm runtime, ret = %d\n", ret);
+ 		goto pm_disable;
+@@ -1468,11 +1480,22 @@
+ 	ret = clk_bulk_prepare_enable(scheduler->num_clks, scheduler->clks);
+ 	if (ret < 0) {
+ 		dev_err(dev, "failed to enable clk\n");
++		pm_runtime_put_sync(dev);
+ 		goto pm_disable;
+ 	}
+ #endif /* #ifndef RGA_DISABLE_PM */
+ 
+-	scheduler->ops->get_version(scheduler);
++	ret = scheduler->ops->get_version(scheduler);
++	if (!ret && match_data->device_type == RGA_DEVICE_RGA3 &&
++	    scheduler->version.major != 3)
++		ret = -ENODEV;
++	if (ret) {
++#ifndef RGA_DISABLE_PM
++		clk_bulk_disable_unprepare(scheduler->num_clks, scheduler->clks);
++		pm_runtime_put_sync(dev);
++#endif
++		goto pm_disable;
++	}
+ 
+ 	/* TODO: get by hw version, Currently only supports judgment 1106. */
+ 	if (scheduler->core == RGA3_SCHEDULER_CORE0 ||
+@@ -1509,29 +1532,47 @@
+ 		}
+ 	}
+ 
++#ifndef RGA_DISABLE_PM
++	clk_bulk_disable_unprepare(scheduler->num_clks, scheduler->clks);
++
++	pm_runtime_put_sync(dev);
++#endif /* #ifndef RGA_DISABLE_PM */
++
++	if (scheduler->data->mmu == RGA_IOMMU) {
++		scheduler->iommu_info = rga_iommu_probe(dev);
++		if (IS_ERR(scheduler->iommu_info)) {
++			ret = PTR_ERR(scheduler->iommu_info);
++			dev_err(dev, "failed to attach iommu: %d\n", ret);
++			scheduler->iommu_info = NULL;
++			goto pm_disable;
++		}
++
++		ret = dma_set_mask(dev, DMA_BIT_MASK(40));
++	} else {
++		ret = dma_set_mask(dev, DMA_BIT_MASK(32));
++	}
++	if (!ret)
++		ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
++	if (ret) {
++		rga_iommu_remove(scheduler->iommu_info);
++		scheduler->iommu_info = NULL;
++		goto pm_disable;
++	}
++	/* A raster plane needs one contiguous IOVA. The default 64 KiB DMA
++	 * segment limit otherwise splits a correctly mapped GUP scatterlist.
++	 * Keep the native DMA/IOMMU mapping and its error checks intact.
++	 */
++	if (!dev->dma_parms) {
++		ret = -ENODEV;
++		rga_iommu_remove(scheduler->iommu_info);
++		scheduler->iommu_info = NULL;
++		goto pm_disable;
++	}
++	dma_set_max_seg_size(dev, UINT_MAX);
++	/* Publish only after mandatory DMA/IOMMU initialization succeeds. */
+ 	data->scheduler[data->num_of_scheduler] = scheduler;
+ 	data->num_of_scheduler++;
+ 	data->device_count[match_data->device_type]++;
+-
+-#ifndef RGA_DISABLE_PM
+-	clk_bulk_disable_unprepare(scheduler->num_clks, scheduler->clks);
+-
+-	pm_runtime_put_sync(dev);
+-#endif /* #ifndef RGA_DISABLE_PM */
+-
+-	if (scheduler->data->mmu == RGA_IOMMU) {
+-		scheduler->iommu_info = rga_iommu_probe(dev);
+-		if (IS_ERR(scheduler->iommu_info)) {
+-			dev_err(dev, "failed to attach iommu\n");
+-			scheduler->iommu_info = NULL;
+-		}
+-
+-		dma_set_mask(dev, DMA_BIT_MASK(40));
+-		dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+-	} else {
+-		dma_set_mask(dev, DMA_BIT_MASK(32));
+-		dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+-	}
+ 
+ 	platform_set_drvdata(pdev, scheduler);
+ 
+@@ -1631,6 +1672,17 @@
+ 		goto err_unregister_rga3;
+ 	}
+ 
++	/* This bounded port qualifies one RGA3 physical core per boot. Do not
++	 * enter the vendor cross-group shared-domain branch without its audit.
++	 */
++	if (rga_drvdata->num_of_scheduler != 1 ||
++	    rga_drvdata->scheduler[0]->data->mmu != RGA_IOMMU ||
++	    (rga_drvdata->scheduler[0]->core != RGA3_SCHEDULER_CORE0 &&
++	     rga_drvdata->scheduler[0]->core != RGA3_SCHEDULER_CORE1)) {
++		ret = -EOPNOTSUPP;
++		pr_err("This port requires exactly one IOMMU-backed RGA3 core\n");
++		goto err_unregister_rga2;
++	}
+ 	ret = rga_iommu_bind();
+ 	if (ret < 0) {
+ 		pr_err("rga iommu bind failed!\n");
+--- a/rga_fence.c
++++ b/rga_fence.c
+@@ -34,6 +34,7 @@
+ 	}
+ 
+ 	fence_ctx->context = dma_fence_context_alloc(1);
++	atomic64_set(&fence_ctx->seqno, 0);
+ 	spin_lock_init(&fence_ctx->spinlock);
+ 
+ 	*ctx = fence_ctx;
+@@ -65,7 +66,7 @@
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	dma_fence_init(fence, &rga_fence_ops, &fence_ctx->spinlock,
+-		       fence_ctx->context, ++fence_ctx->seqno);
++		       fence_ctx->context, atomic64_inc_return(&fence_ctx->seqno));
+ 
+ 	return fence;
+ }
+--- a/rga_job.c
++++ b/rga_job.c
+@@ -163,6 +163,10 @@
+ {
+ 	int ret = 0;
+ 
++	ret = READ_ONCE(scheduler->reset_error);
++	if (ret)
++		return ret;
++
+ 	/* enable power */
+ 	ret = rga_power_enable(scheduler);
+ 	if (ret < 0) {
+@@ -191,7 +195,7 @@
+ next_job:
+ 	spin_lock_irqsave(&scheduler->irq_lock, flags);
+ 
+-	if (scheduler->running_job ||
++	if (scheduler->running_job || scheduler->finishing ||
+ 		list_empty(&scheduler->todo_list)) {
+ 		spin_unlock_irqrestore(&scheduler->irq_lock, flags);
+ 		return;
+@@ -255,6 +259,7 @@
+ 		return NULL;
+ 	}
+ 
++	scheduler->finishing = true;
+ 	scheduler->running_job = NULL;
+ 
+ 	scheduler->timer.busy_time +=
+@@ -393,15 +398,14 @@
+ 		rga_job_scheduler_timeout_clean(scheduler);
+ 	}
+ 
+-	if (rga_drvdata->num_of_scheduler > 1) {
+-		job->core = rga_job_assign(job);
+-		if (job->core <= 0) {
+-			rga_job_err(job, "job assign failed");
+-			return ERR_PTR(-EINVAL);
+-		}
+-	} else {
+-		job->core = rga_drvdata->scheduler[0]->core;
+-		job->scheduler = rga_drvdata->scheduler[0];
++	/* Eligibility checks are required even with one physical engine.
++	 * Skipping policy accepts unsupported output formats and programs
++	 * the backend's zero/default write format, corrupting output.
++	 */
++	job->core = rga_job_assign(job);
++	if (job->core <= 0) {
++		rga_job_err(job, "job assign failed");
++		return ERR_PTR(-EINVAL);
+ 	}
+ 
+ 	scheduler = job->scheduler;
+--- a/rga_mm.c
++++ b/rga_mm.c
+@@ -204,85 +204,10 @@
+ #endif
+ }
+ 
+-static int rga_get_user_pages_from_vma(struct page **pages, unsigned long Memory,
+-				       uint32_t pageCount, struct mm_struct *current_mm)
+-{
+-	int ret = 0;
+-	int i;
+-	struct vm_area_struct *vma;
+-	spinlock_t *ptl;
+-	pte_t *pte;
+-	pgd_t *pgd;
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+-	p4d_t *p4d;
+-#endif
+-	pud_t *pud;
+-	pmd_t *pmd;
+-	unsigned long pfn;
+-
+-	for (i = 0; i < pageCount; i++) {
+-		vma = find_vma(current_mm, (Memory + i) << PAGE_SHIFT);
+-		if (!vma) {
+-			rga_err("page[%d] failed to get vma\n", i);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-
+-		pgd = pgd_offset(current_mm, (Memory + i) << PAGE_SHIFT);
+-		if (pgd_none(*pgd) || unlikely(pgd_bad(*pgd))) {
+-			rga_err("page[%d] failed to get pgd\n", i);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+-		/*
+-		 * In the four-level page table,
+-		 * it will do nothing and return pgd.
+-		 */
+-		p4d = p4d_offset(pgd, (Memory + i) << PAGE_SHIFT);
+-		if (p4d_none(*p4d) || unlikely(p4d_bad(*p4d))) {
+-			rga_err("page[%d] failed to get p4d\n", i);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-
+-		pud = pud_offset(p4d, (Memory + i) << PAGE_SHIFT);
+-#else
+-		pud = pud_offset(pgd, (Memory + i) << PAGE_SHIFT);
+-#endif
+-
+-		if (pud_none(*pud) || unlikely(pud_bad(*pud))) {
+-			rga_err("page[%d] failed to get pud\n", i);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-		pmd = pmd_offset(pud, (Memory + i) << PAGE_SHIFT);
+-		if (pmd_none(*pmd) || unlikely(pmd_bad(*pmd))) {
+-			rga_err("page[%d] failed to get pmd\n", i);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-		pte = pte_offset_map_lock(current_mm, pmd,
+-					  (Memory + i) << PAGE_SHIFT, &ptl);
+-		if (pte_none(*pte)) {
+-			rga_err("page[%d] failed to get pte\n", i);
+-			pte_unmap_unlock(pte, ptl);
+-			ret = RGA_OUT_OF_RESOURCES;
+-			break;
+-		}
+-
+-		pfn = pte_pfn(*pte);
+-		pages[i] = pfn_to_page(pfn);
+-		pte_unmap_unlock(pte, ptl);
+-	}
+-
+-	if (ret == RGA_OUT_OF_RESOURCES && i > 0)
+-		rga_err("Only get buffer %d byte from vma, but current image required %d byte",
+-			(int)(i * PAGE_SIZE), (int)(pageCount * PAGE_SIZE));
+-
+-	return ret;
+-}
+-
++/* Only genuinely pinned normal user pages are accepted. The vendor fallback
++ * walked private PTEs without acquiring page references; reserved/PFN mappings
++ * are not accepted by this port. DMA-BUF import remains the preferred path.
++ */
+ static int rga_get_user_pages(struct page **pages, unsigned long Memory,
+ 			      uint32_t pageCount, int writeFlag,
+ 			      struct mm_struct *current_mm)
+@@ -320,8 +245,8 @@
+ 			for (i = 0; i < result; i++)
+ 				put_page(pages[i]);
+ 
+-		ret = rga_get_user_pages_from_vma(pages, Memory, pageCount, current_mm);
+-		if (ret < 0 && result > 0) {
++		ret = result < 0 ? result : -EFAULT;
++		if (result > 0) {
+ 			rga_err("Only get buffer %d byte from user pages, but current image required %d byte\n",
+ 				(int)(result * PAGE_SIZE), (int)(pageCount * PAGE_SIZE));
+ 		}
+@@ -2758,6 +2683,8 @@
+ 		ret = new_id;
+ 
+ 		mutex_unlock(&mm->lock);
++		/* Mapping succeeded, but no ID was published for session cleanup. */
++		rga_mm_unmap_buffer(internal_buffer);
+ 		goto FREE_INTERNAL_BUFFER;
+ 	}
+ 
+--- a/rga_policy.c
++++ b/rga_policy.c
+@@ -254,6 +254,24 @@
+ 				w + img->x_offset,
+ 				h + img->y_offset);
+ 		return false;
++	}
++
++	/* RGA3 register strides and plane offsets use bytes for YUV10.
++	 * A compact row carries four samples in five bytes; the legacy
++	 * format helper deliberately does not multiply vir_w by 10/8.
++	 * Reject a row that cannot hold the active pixels before mapping
++	 * it to a hardware engine, including the single-engine path.
++	 */
++	if (data == &rga3_data && rga_is_yuv10bit_format(img->format)) {
++		u32 samples = (u32)w + img->x_offset;
++		u32 minimum = img->compact_mode == RGA_10BIT_INCOMPACT ?
++			      samples * 2 : DIV_ROUND_UP(samples * 10, 8);
++
++		if (img->vir_w < minimum) {
++			rga_job_err(job, "%s YUV10 byte stride %u below active row %u\n",
++				    name, img->vir_w, minimum);
++			return false;
++		}
+ 	}
+ 
+ 	if (!rga_check_format(data, img->rd_mode, img->format, win_num)) {

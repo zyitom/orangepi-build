@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "listed_files_verified": 1349,
+  "boot_id": "28ce3a0a-c093-41a0-861e-bc31d419111b",
+  "scope": "Identities of listed boot/module/runtime/profile files; not full-OS attestation.",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/cpu-persistence/final-state/integrity.log"
+}

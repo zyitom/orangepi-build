@@ -1,0 +1,13 @@
+{
+  "result": "PASS_for_static_DT_only",
+  "sha256": "f3b9ccfc14f1e6c6c57450b8fba0c44bf26d06dad47df2e71879258551c1f331",
+  "changed_existing_properties": [
+    "/thermal-zones/center-thermal/polling-delay-passive",
+    "/thermal-zones/center-thermal/polling-delay"
+  ],
+  "critical_trip_preserved_celsius": 115.0,
+  "passive_trip_celsius": 75,
+  "cooling_binding": "existing center-thermal sensor4 -> encoder0 100/200MHz OPP",
+  "first_trial_issue": "duplicate sensor zone did not register; encoder module was not loaded; replaced with existing-zone cooling-map",
+  "runtime_encoding_result": "not tested yet"
+}

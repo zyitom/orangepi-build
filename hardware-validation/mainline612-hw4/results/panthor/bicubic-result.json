@@ -1,0 +1,60 @@
+{
+  "boot_id": "4c36582f-936e-48bd-9515-59dfb67a1b32",
+  "uname": "Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+  "module_sha256": "7f9237e6ed7474359b2cede11bc732bc711a3a52bb2d4a38c0bad619ff8adce3",
+  "controls_before": {
+    "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "1200000\n",
+    "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq": "1200000\n",
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "1800000\n",
+    "/sys/class/thermal/thermal_zone2/trip_point_1_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone2/trip_point_0_temp": "85000\n",
+    "/sys/class/thermal/thermal_zone0/trip_point_0_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone5/trip_point_1_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone5/trip_point_0_temp": "85000\n",
+    "/sys/class/thermal/thermal_zone3/trip_point_1_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone3/trip_point_0_temp": "85000\n",
+    "/sys/class/thermal/thermal_zone1/trip_point_1_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone1/trip_point_0_temp": "85000\n",
+    "/sys/class/thermal/thermal_zone6/trip_point_0_temp": "115000\n",
+    "/sys/class/thermal/thermal_zone4/trip_point_1_temp": "75000\n",
+    "/sys/class/thermal/thermal_zone4/trip_point_0_temp": "115000\n"
+  },
+  "modes": {
+    "0": {
+      "name": "Precise",
+      "returncode": 0,
+      "cases": 210,
+      "integrity_failures": 0,
+      "seconds": 2.162
+    },
+    "1": {
+      "name": "Spline",
+      "returncode": 0,
+      "cases": 210,
+      "integrity_failures": 0,
+      "seconds": 2.153
+    },
+    "2": {
+      "name": "Catrom",
+      "returncode": 0,
+      "cases": 210,
+      "integrity_failures": 0,
+      "seconds": 2.17
+    },
+    "3": {
+      "name": "Mitchell",
+      "returncode": 0,
+      "cases": 210,
+      "integrity_failures": 0,
+      "seconds": 2.161
+    }
+  },
+  "qualification": "Characterization only; integrity pass is not geometry qualification",
+  "diagnostic_parameters_restored": true,
+  "controls_unchanged": true,
+  "irq_counters": {
+    "diagnostic_irq_cmd_only": "0",
+    "diagnostic_irq_frame": "840",
+    "diagnostic_irq_other": "0"
+  }
+}

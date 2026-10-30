@@ -1,0 +1,7 @@
+E RKNN: [01:21:00.858] parseRKNN: invalid RKNN_MAGIC!
+E RKNN: [01:21:00.858] parseRKNN from buffer: Invalid RKNN format!
+E RKNN: [01:21:00.858] rknn_init, load model failed!
+[negative] rknn_init on truncated garbage file must fail
+[negative] OK rknn_init rejected invalid model, ret=-6
+[negative] OK rknn_run on zero ctx rejected, ret=-7
+[negative] PASS

@@ -1,0 +1,6 @@
+{
+  "max_npu_vs_simulator_abs_difference": 0.00537109375,
+  "mean_abs_difference": 0.001158971805125475,
+  "equal_elements": 281,
+  "cpu_fp32_strict_failure_reproduced_in_host_only_simulator": true
+}

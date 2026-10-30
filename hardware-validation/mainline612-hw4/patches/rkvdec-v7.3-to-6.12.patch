@@ -1,0 +1,625 @@
+--- a/Makefile
++++ b/Makefile
+@@ -1,6 +1,6 @@
+-obj-$(CONFIG_VIDEO_ROCKCHIP_VDEC) += rockchip-vdec.o
++obj-m += rockchip-vdec7.o
+ 
+-rockchip-vdec-y += \
++rockchip-vdec7-y += \
+ 		   rkvdec.o \
+ 		   rkvdec-cabac.o \
+ 		   rkvdec-h264.o \
+@@ -13,3 +13,5 @@
+ 		   rkvdec-vdpu383-h264.o \
+ 		   rkvdec-vdpu383-hevc.o \
+ 		   rkvdec-vp9.o
++
++ccflags-y += -I$(src)/include
+--- a/include/linux/hw_bitfield.h
++++ b/include/linux/hw_bitfield.h
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (C) 2025, Collabora Ltd.
++ */
++
++#ifndef _LINUX_HW_BITFIELD_H
++#define _LINUX_HW_BITFIELD_H
++
++#include <linux/bitfield.h>
++#include <linux/build_bug.h>
++#include <linux/limits.h>
++
++/**
++ * FIELD_PREP_WM16() - prepare a bitfield element with a mask in the upper half
++ * @_mask: shifted mask defining the field's length and position
++ * @_val:  value to put in the field
++ *
++ * FIELD_PREP_WM16() masks and shifts up the value, as well as bitwise ORs the
++ * result with the mask shifted up by 16.
++ *
++ * This is useful for a common design of hardware registers where the upper
++ * 16-bit half of a 32-bit register is used as a write-enable mask. In such a
++ * register, a bit in the lower half is only updated if the corresponding bit
++ * in the upper half is high.
++ */
++#define FIELD_PREP_WM16(_mask, _val)					     \
++	({								     \
++		typeof(_val) __val = _val;				     \
++		typeof(_mask) __mask = _mask;				     \
++		__BF_FIELD_CHECK(__mask, ((u16)0U), __val,		     \
++				 "HWORD_UPDATE: ");			     \
++		(((typeof(__mask))(__val) << __bf_shf(__mask)) & (__mask)) | \
++		((__mask) << 16);					     \
++	})
++
++/**
++ * FIELD_PREP_WM16_CONST() - prepare a constant bitfield element with a mask in
++ *                           the upper half
++ * @_mask: shifted mask defining the field's length and position
++ * @_val:  value to put in the field
++ *
++ * FIELD_PREP_WM16_CONST() masks and shifts up the value, as well as bitwise ORs
++ * the result with the mask shifted up by 16.
++ *
++ * This is useful for a common design of hardware registers where the upper
++ * 16-bit half of a 32-bit register is used as a write-enable mask. In such a
++ * register, a bit in the lower half is only updated if the corresponding bit
++ * in the upper half is high.
++ *
++ * Unlike FIELD_PREP_WM16(), this is a constant expression and can therefore
++ * be used in initializers. Error checking is less comfortable for this
++ * version.
++ */
++#define FIELD_PREP_WM16_CONST(_mask, _val)				 \
++	(								 \
++		FIELD_PREP_CONST(_mask, _val) |				 \
++		(BUILD_BUG_ON_ZERO(const_true((u64)(_mask) > U16_MAX)) + \
++		 ((_mask) << 16))					 \
++	)
++
++
++#endif /* _LINUX_HW_BITFIELD_H */
+--- a/rkvdec-compat.h
++++ b/rkvdec-compat.h
+@@ -0,0 +1,74 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Linux v7.0 HEVC RPS UAPI, unchanged structures; local to this 6.12 backport. */
++#ifndef RKVDEC_COMPAT_H
++#define RKVDEC_COMPAT_H
++#ifndef V4L2_PIX_FMT_NV15
++#define V4L2_PIX_FMT_NV15 v4l2_fourcc('N', 'V', '1', '5')
++#define V4L2_PIX_FMT_NV20 v4l2_fourcc('N', 'V', '2', '0')
++#endif
++#ifndef V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS
++#define V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS (V4L2_CID_CODEC_STATELESS_BASE + 408)
++#define V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS (V4L2_CID_CODEC_STATELESS_BASE + 409)
++#define V4L2_CTRL_TYPE_HEVC_EXT_SPS_ST_RPS ((enum v4l2_ctrl_type)0x0275)
++#define V4L2_CTRL_TYPE_HEVC_EXT_SPS_LT_RPS ((enum v4l2_ctrl_type)0x0276)
++#define V4L2_HEVC_EXT_SPS_ST_RPS_FLAG_INTER_REF_PIC_SET_PRED	0x1
++
++/*
++ * struct v4l2_ctrl_hevc_ext_sps_st_rps - HEVC short term RPS parameters
++ *
++ * Dynamic size 1-dimension array for short term RPS. The number of elements
++ * is v4l2_ctrl_hevc_sps::num_short_term_ref_pic_sets. It can contain up to 64 elements.
++ *
++ * @delta_idx_minus1: Specifies the delta compare to the index. See details in section 7.4.8
++ *                    "Short-term reference picture set semantics" of the specification.
++ * @delta_rps_sign: Sign of the delta as specified in section 7.4.8 "Short-term reference picture
++ *                  set semantics" of the specification.
++ * @abs_delta_rps_minus1: Absolute delta RPS as specified in section 7.4.8 "Short-term reference
++ *                        picture set semantics" of the specification.
++ * @num_negative_pics: Number of short-term RPS entries that have picture order count values less
++ *                     than the picture order count value of the current picture.
++ * @num_positive_pics: Number of short-term RPS entries that have picture order count values
++ *                     greater than the picture order count value of the current picture.
++ * @used_by_curr_pic: Bit j specifies if short-term RPS j is used by the current picture.
++ * @use_delta_flag: Bit j equals to 1 specifies that the j-th entry in the source candidate
++ *                  short-term RPS is included in this candidate short-term RPS.
++ * @delta_poc_s0_minus1: Specifies the negative picture order count delta for the i-th entry in
++ *                       the short-term RPS. See details in section 7.4.8 "Short-term reference
++ *                       picture set semantics" of the specification.
++ * @delta_poc_s1_minus1: Specifies the positive picture order count delta for the i-th entry in
++ *                       the short-term RPS. See details in section 7.4.8 "Short-term reference
++ *                       picture set semantics" of the specification.
++ * @flags: See V4L2_HEVC_EXT_SPS_ST_RPS_FLAG_{}
++ */
++struct v4l2_ctrl_hevc_ext_sps_st_rps {
++	__u8	delta_idx_minus1;
++	__u8	delta_rps_sign;
++	__u8	num_negative_pics;
++	__u8	num_positive_pics;
++	__u32	used_by_curr_pic;
++	__u32	use_delta_flag;
++	__u16	abs_delta_rps_minus1;
++	__u16	delta_poc_s0_minus1[16];
++	__u16	delta_poc_s1_minus1[16];
++	__u16	flags;
++};
++
++#define V4L2_HEVC_EXT_SPS_LT_RPS_FLAG_USED_LT		0x1
++
++/*
++ * struct v4l2_ctrl_hevc_ext_sps_lt_rps - HEVC long term RPS parameters
++ *
++ * Dynamic size 1-dimension array for long term RPS. The number of elements
++ * is v4l2_ctrl_hevc_sps::num_long_term_ref_pics_sps. It can contain up to 32 elements.
++ *
++ * @lt_ref_pic_poc_lsb_sps: picture order count modulo MaxPicOrderCntLsb of the i-th candidate
++ *                          long-term reference picture.
++ * @flags: See V4L2_HEVC_EXT_SPS_LT_RPS_FLAG_{}
++ */
++struct v4l2_ctrl_hevc_ext_sps_lt_rps {
++	__u16	lt_ref_pic_poc_lsb_sps;
++	__u16	flags;
++};
++
++#endif
++#endif
+--- a/rkvdec-h264.c
++++ b/rkvdec-h264.c
+@@ -354,7 +354,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	h264_ctx = kzalloc_obj(*h264_ctx);
++	h264_ctx = kzalloc(sizeof(*h264_ctx), GFP_KERNEL);
+ 	if (!h264_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-hevc.c
++++ b/rkvdec-hevc.c
+@@ -510,7 +510,7 @@
+ 	struct rkvdec_hevc_priv_tbl *priv_tbl;
+ 	struct rkvdec_hevc_ctx *hevc_ctx;
+ 
+-	hevc_ctx = kzalloc_obj(*hevc_ctx);
++	hevc_ctx = kzalloc(sizeof(*hevc_ctx), GFP_KERNEL);
+ 	if (!hevc_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-vdpu381-h264.c
++++ b/rkvdec-vdpu381-h264.c
+@@ -383,7 +383,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	h264_ctx = kzalloc_obj(*h264_ctx);
++	h264_ctx = kzalloc(sizeof(*h264_ctx), GFP_KERNEL);
+ 	if (!h264_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-vdpu381-hevc.c
++++ b/rkvdec-vdpu381-hevc.c
+@@ -553,7 +553,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	hevc_ctx = kzalloc_obj(*hevc_ctx);
++	hevc_ctx = kzalloc(sizeof(*hevc_ctx), GFP_KERNEL);
+ 	if (!hevc_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-vdpu383-h264.c
++++ b/rkvdec-vdpu383-h264.c
+@@ -376,7 +376,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	h264_ctx = kzalloc_obj(*h264_ctx);
++	h264_ctx = kzalloc(sizeof(*h264_ctx), GFP_KERNEL);
+ 	if (!h264_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-vdpu383-hevc.c
++++ b/rkvdec-vdpu383-hevc.c
+@@ -501,7 +501,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	hevc_ctx = kzalloc_obj(*hevc_ctx);
++	hevc_ctx = kzalloc(sizeof(*hevc_ctx), GFP_KERNEL);
+ 	if (!hevc_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec-vp9.c
++++ b/rkvdec-vp9.c
+@@ -972,7 +972,7 @@
+ 	unsigned char *count_tbl;
+ 	int ret;
+ 
+-	vp9_ctx = kzalloc_obj(*vp9_ctx);
++	vp9_ctx = kzalloc(sizeof(*vp9_ctx), GFP_KERNEL);
+ 	if (!vp9_ctx)
+ 		return -ENOMEM;
+ 
+--- a/rkvdec.c
++++ b/rkvdec.c
+@@ -34,6 +34,36 @@
+ #include "rkvdec-vdpu383-regs.h"
+ #include "rkvdec-rcb.h"
+ 
++/* Preserve v7.0 validation for the two compound controls on the 6.12 core. */
++static int rkvdec_rps_validate(const struct v4l2_ctrl *ctrl, union v4l2_ctrl_ptr ptr)
++{
++ u32 i;
++ for (i = 0; i < ctrl->new_elems; i++) {
++  if ((u32)ctrl->type == (u32)V4L2_CTRL_TYPE_HEVC_EXT_SPS_ST_RPS) {
++   const struct v4l2_ctrl_hevc_ext_sps_st_rps *p = ptr.p;
++   if (p[i].flags & ~V4L2_HEVC_EXT_SPS_ST_RPS_FLAG_INTER_REF_PIC_SET_PRED)
++    return -EINVAL;
++  } else {
++   const struct v4l2_ctrl_hevc_ext_sps_lt_rps *p = ptr.p;
++   if (p[i].flags & ~V4L2_HEVC_EXT_SPS_LT_RPS_FLAG_USED_LT)
++    return -EINVAL;
++  }
++ }
++ return 0;
++}
++static const struct v4l2_ctrl_type_ops rkvdec_rps_type_ops = {
++ .equal = v4l2_ctrl_type_op_equal,
++ .init = v4l2_ctrl_type_op_init,
++ .log = v4l2_ctrl_type_op_log,
++ .validate = rkvdec_rps_validate,
++};
++
++static void rkvdec_disable_clocks(void *data)
++{
++ struct rkvdec_dev *rkvdec = data;
++ clk_bulk_disable_unprepare(rkvdec->num_clocks, rkvdec->clocks);
++}
++
+ static bool rkvdec_image_fmt_match(enum rkvdec_image_fmt fmt1,
+ 				   enum rkvdec_image_fmt fmt2)
+ {
+@@ -98,16 +128,51 @@
+ 	return ALIGN(width, 64) * ALIGN(height, 16);
+ }
+ 
+-static void rkvdec_fill_decoded_pixfmt(struct rkvdec_ctx *ctx,
+-				       struct v4l2_pix_format_mplane *pix_mp)
++/* Compute a candidate layout without changing the active decoder context.
++ * TRY_FMT must not move the colmv area of already allocated CAPTURE buffers.
++ */
++static int rkvdec_fill_decoded_pixfmt(struct rkvdec_ctx *ctx,
++				    struct v4l2_pix_format_mplane *pix_mp,
++				    u32 *colmv_offset)
+ {
+ 	const struct rkvdec_variant *variant = ctx->dev->variant;
+-
+-	v4l2_fill_pixfmt_mp(pix_mp, pix_mp->pixelformat, pix_mp->width, pix_mp->height);
+-
+-	ctx->colmv_offset = pix_mp->plane_fmt[0].sizeimage;
+-
+-	pix_mp->plane_fmt[0].sizeimage += variant->ops->colmv_size(pix_mp->width, pix_mp->height);
++	u64 width = pix_mp->width, height = pix_mp->height;
++	u64 stride, size, colmv_size;
++
++	if (!width || !height || width > U16_MAX || height > U16_MAX)
++		return -EINVAL;
++
++	/* These are all contiguous capture formats exposed by this backport.
++	 * Use wide intermediates before assigning V4L2's u32 sizeimage fields.
++	 */
++	switch (pix_mp->pixelformat) {
++	case V4L2_PIX_FMT_NV15:
++	case V4L2_PIX_FMT_NV20:
++		stride = ALIGN(width, 4) * 5 / 4;
++		size = stride * (height + (pix_mp->pixelformat == V4L2_PIX_FMT_NV15 ?
++					  DIV_ROUND_UP(height, 2) : height));
++		break;
++	case V4L2_PIX_FMT_NV12:
++	case V4L2_PIX_FMT_NV16:
++		stride = width;
++		size = width * height + 2 * DIV_ROUND_UP(width, 2) *
++			(pix_mp->pixelformat == V4L2_PIX_FMT_NV12 ?
++			 DIV_ROUND_UP(height, 2) : height);
++		break;
++	default:
++		return -EINVAL;
++	}
++	colmv_size = variant->ops->colmv_size(pix_mp->width, pix_mp->height);
++	if (stride > U32_MAX || size + colmv_size > U32_MAX)
++		return -EINVAL;
++
++	memset(pix_mp->plane_fmt, 0, sizeof(pix_mp->plane_fmt));
++	pix_mp->num_planes = 1;
++	pix_mp->plane_fmt[0].bytesperline = stride;
++	pix_mp->plane_fmt[0].sizeimage = size + colmv_size;
++	if (colmv_offset)
++		*colmv_offset = size;
++	return 0;
+ }
+ 
+ static void rkvdec_reset_fmt(struct rkvdec_ctx *ctx, struct v4l2_format *f,
+@@ -122,17 +187,23 @@
+ 	f->fmt.pix_mp.xfer_func = V4L2_XFER_FUNC_DEFAULT;
+ }
+ 
+-static void rkvdec_reset_decoded_fmt(struct rkvdec_ctx *ctx)
+-{
+-	struct v4l2_format *f = &ctx->decoded_fmt;
+-	u32 fourcc;
++static int rkvdec_reset_decoded_fmt(struct rkvdec_ctx *ctx)
++{
++	struct v4l2_format f;
++	u32 colmv_offset, fourcc;
++	int ret;
+ 
+ 	fourcc = rkvdec_enum_decoded_fmt(ctx, 0, ctx->image_fmt);
+-	rkvdec_reset_fmt(ctx, f, fourcc);
+-	f->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+-	f->fmt.pix_mp.width = ctx->coded_fmt.fmt.pix_mp.width;
+-	f->fmt.pix_mp.height = ctx->coded_fmt.fmt.pix_mp.height;
+-	rkvdec_fill_decoded_pixfmt(ctx, &f->fmt.pix_mp);
++	rkvdec_reset_fmt(ctx, &f, fourcc);
++	f.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
++	f.fmt.pix_mp.width = ctx->coded_fmt.fmt.pix_mp.width;
++	f.fmt.pix_mp.height = ctx->coded_fmt.fmt.pix_mp.height;
++	ret = rkvdec_fill_decoded_pixfmt(ctx, &f.fmt.pix_mp, &colmv_offset);
++	if (ret)
++		return ret;
++	ctx->decoded_fmt = f;
++	ctx->colmv_offset = colmv_offset;
++	return 0;
+ }
+ 
+ static int rkvdec_try_ctrl(struct v4l2_ctrl *ctrl)
+@@ -152,6 +223,8 @@
+ 	const struct rkvdec_coded_fmt_desc *desc = ctx->coded_fmt_desc;
+ 	enum rkvdec_image_fmt image_fmt;
+ 	struct vb2_queue *vq;
++	enum rkvdec_image_fmt old_image_fmt;
++	int ret;
+ 
+ 	if (ctrl->id == V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS) {
+ 		ctx->has_sps_st_rps |= !!(ctrl->has_changed);
+@@ -174,8 +247,13 @@
+ 		if (vb2_is_busy(vq))
+ 			return -EBUSY;
+ 
++		old_image_fmt = ctx->image_fmt;
+ 		ctx->image_fmt = image_fmt;
+-		rkvdec_reset_decoded_fmt(ctx);
++		ret = rkvdec_reset_decoded_fmt(ctx);
++		if (ret) {
++			ctx->image_fmt = old_image_fmt;
++			return ret;
++		}
+ 	}
+ 
+ 	return 0;
+@@ -277,11 +355,21 @@
+ 	},
+ 	{
+ 		.cfg.id = V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS,
++        .cfg.name = "HEVC Short Term Ref Sets",
++        .cfg.type = V4L2_CTRL_TYPE_HEVC_EXT_SPS_ST_RPS,
++        .cfg.elem_size = sizeof(struct v4l2_ctrl_hevc_ext_sps_st_rps),
++        .cfg.flags = V4L2_CTRL_FLAG_DYNAMIC_ARRAY,
++        .cfg.type_ops = &rkvdec_rps_type_ops,
+ 		.cfg.ops = &rkvdec_ctrl_ops,
+ 		.cfg.dims = { 64 },
+ 	},
+ 	{
+ 		.cfg.id = V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS,
++        .cfg.name = "HEVC Long Term Ref Sets",
++        .cfg.type = V4L2_CTRL_TYPE_HEVC_EXT_SPS_LT_RPS,
++        .cfg.elem_size = sizeof(struct v4l2_ctrl_hevc_ext_sps_lt_rps),
++        .cfg.flags = V4L2_CTRL_FLAG_DYNAMIC_ARRAY,
++        .cfg.type_ops = &rkvdec_rps_type_ops,
+ 		.cfg.ops = &rkvdec_ctrl_ops,
+ 		.cfg.dims = { 32 },
+ 	},
+@@ -669,6 +757,7 @@
+ 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
+ 	struct rkvdec_ctx *ctx = file_to_rkvdec_ctx(file);
+ 	const struct rkvdec_coded_fmt_desc *coded_desc;
++	int ret;
+ 
+ 	/*
+ 	 * The codec context should point to a coded format desc, if the format
+@@ -690,7 +779,9 @@
+ 				       &pix_mp->height,
+ 				       &coded_desc->frmsize);
+ 
+-	rkvdec_fill_decoded_pixfmt(ctx, pix_mp);
++	ret = rkvdec_fill_decoded_pixfmt(ctx, pix_mp, NULL);
++	if (ret)
++		return ret;
+ 	pix_mp->field = V4L2_FIELD_NONE;
+ 
+ 	return 0;
+@@ -746,6 +837,8 @@
+ 		return ret;
+ 
+ 	ctx->decoded_fmt = *f;
++	ctx->colmv_offset = f->fmt.pix_mp.plane_fmt[0].sizeimage -
++		ctx->dev->variant->ops->colmv_size(f->fmt.pix_mp.width, f->fmt.pix_mp.height);
+ 	return 0;
+ }
+ 
+@@ -756,6 +849,8 @@
+ 	struct v4l2_m2m_ctx *m2m_ctx = ctx->fh.m2m_ctx;
+ 	const struct rkvdec_coded_fmt_desc *desc;
+ 	struct v4l2_format *cap_fmt;
++	struct v4l2_format decoded;
++	u32 colmv_offset;
+ 	struct vb2_queue *peer_vq, *vq;
+ 	int ret;
+ 
+@@ -786,6 +881,14 @@
+ 	desc = rkvdec_find_coded_fmt_desc(ctx, f->fmt.pix_mp.pixelformat);
+ 	if (!desc)
+ 		return -EINVAL;
++	/* Prepare the default capture layout before committing the new codec. */
++	rkvdec_reset_fmt(ctx, &decoded, desc->decoded_fmts[0].fourcc);
++	decoded.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
++	decoded.fmt.pix_mp.width = f->fmt.pix_mp.width;
++	decoded.fmt.pix_mp.height = f->fmt.pix_mp.height;
++	ret = rkvdec_fill_decoded_pixfmt(ctx, &decoded.fmt.pix_mp, &colmv_offset);
++	if (ret)
++		return ret;
+ 	ctx->coded_fmt_desc = desc;
+ 	ctx->coded_fmt = *f;
+ 
+@@ -799,7 +902,8 @@
+ 	 * Note that this will propagates any size changes to the decoded format.
+ 	 */
+ 	ctx->image_fmt = RKVDEC_IMG_FMT_ANY;
+-	rkvdec_reset_decoded_fmt(ctx);
++	ctx->decoded_fmt = decoded;
++	ctx->colmv_offset = colmv_offset;
+ 
+ 	/* Propagate colorspace information to capture. */
+ 	cap_fmt = &ctx->decoded_fmt;
+@@ -857,6 +961,15 @@
+ 		return -EINVAL;
+ 
+ 	f->pixelformat = fourcc;
++ /* These v7.0 standard FOURCCs are absent from the 6.12 core description table.
++  * Supply their real descriptions via the supported driver format interface.
++  * Keep all unknown-format checks in the V4L2 core unchanged.
++  */
++ if (f->pixelformat == V4L2_PIX_FMT_NV15)
++  strscpy(f->description, "10-bit Y/UV 4:2:0", sizeof(f->description));
++ else if (f->pixelformat == V4L2_PIX_FMT_NV20)
++  strscpy(f->description, "10-bit Y/UV 4:2:2", sizeof(f->description));
++
+ 	return 0;
+ }
+ 
+@@ -1112,7 +1225,7 @@
+ 	if (src_req)
+ 		v4l2_ctrl_request_setup(src_req, &ctx->ctrl_hdl);
+ 
+-	v4l2_m2m_buf_copy_metadata(run->bufs.src, run->bufs.dst);
++	v4l2_m2m_buf_copy_metadata(run->bufs.src, run->bufs.dst, true);
+ }
+ 
+ void rkvdec_run_postamble(struct rkvdec_ctx *ctx, struct rkvdec_run *run)
+@@ -1239,9 +1352,20 @@
+ 	for (i = 0; i < ctrls->num_ctrls; i++) {
+ 		const struct v4l2_ctrl_config *cfg = &ctrls->ctrls[i].cfg;
+ 
+-		v4l2_ctrl_new_custom(&ctx->ctrl_hdl, cfg, ctx);
++		struct v4l2_ctrl *ctrl;
++
++		ctrl = v4l2_ctrl_new_custom(&ctx->ctrl_hdl, cfg, ctx);
+ 		if (ctx->ctrl_hdl.error)
+ 			return ctx->ctrl_hdl.error;
++
++		/* 6.12 v4l2_ctrl_fill clears cfg.flags for standard IDs.
++		 * S_FMT resets image_fmt, so an identical SPS write must still
++		 * execute s_ctrl and restore the stream's format constraints.
++		 * Set the flag during handler construction, before publication.
++		 */
++		if (ctrl && (ctrl->id == V4L2_CID_STATELESS_H264_SPS ||
++			     ctrl->id == V4L2_CID_STATELESS_HEVC_SPS))
++			ctrl->flags |= V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
+ 	}
+ 
+ 	return 0;
+@@ -1282,13 +1406,15 @@
+ 	struct rkvdec_ctx *ctx;
+ 	int ret;
+ 
+-	ctx = kzalloc_obj(*ctx);
++	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+ 	ctx->dev = rkvdec;
+ 	rkvdec_reset_coded_fmt(ctx);
+-	rkvdec_reset_decoded_fmt(ctx);
++	ret = rkvdec_reset_decoded_fmt(ctx);
++	if (ret)
++		goto err_free_ctx;
+ 	v4l2_fh_init(&ctx->fh, video_devdata(filp));
+ 
+ 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(rkvdec->m2m_dev, ctx,
+@@ -1302,7 +1428,8 @@
+ 	if (ret)
+ 		goto err_cleanup_m2m_ctx;
+ 
+-	v4l2_fh_add(&ctx->fh, filp);
++	filp->private_data = &ctx->fh;
++	v4l2_fh_add(&ctx->fh);
+ 
+ 	return 0;
+ 
+@@ -1318,7 +1445,7 @@
+ {
+ 	struct rkvdec_ctx *ctx = file_to_rkvdec_ctx(filp);
+ 
+-	v4l2_fh_del(&ctx->fh, filp);
++	v4l2_fh_del(&ctx->fh);
+ 	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
+ 	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
+ 	v4l2_fh_exit(&ctx->fh);
+@@ -1788,11 +1915,17 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &rkvdec->clocks);
++	ret = devm_clk_bulk_get_all(&pdev->dev, &rkvdec->clocks);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	rkvdec->num_clocks = ret;
++ ret = clk_bulk_prepare_enable(rkvdec->num_clocks, rkvdec->clocks);
++ if (ret)
++  return ret;
++ ret = devm_add_action_or_reset(&pdev->dev, rkvdec_disable_clocks, rkvdec);
++ if (ret)
++  return ret;
+ 	rkvdec->axi_clk = devm_clk_get(&pdev->dev, "axi");
+ 
+ 	if (rkvdec->variant->has_single_reg_region) {
+@@ -1857,9 +1990,6 @@
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
+ 
+-	if (rkvdec->sram_pool)
+-		gen_pool_destroy(rkvdec->sram_pool);
+-
+ 	return ret;
+ }
+ 
+@@ -1904,7 +2034,7 @@
+ 	.probe = rkvdec_probe,
+ 	.remove = rkvdec_remove,
+ 	.driver = {
+-		   .name = "rkvdec",
++		   .name = "rkvdec7",
+ 		   .of_match_table = of_rkvdec_match,
+ 		   .pm = &rkvdec_pm_ops,
+ 	},
+@@ -1914,3 +2044,5 @@
+ MODULE_AUTHOR("Boris Brezillon <boris.brezillon@collabora.com>");
+ MODULE_DESCRIPTION("Rockchip Video Decoder driver");
+ MODULE_LICENSE("GPL v2");
++
++MODULE_VERSION("7.3-native-backport-hw4.2");
+--- a/rkvdec.h
++++ b/rkvdec.h
+@@ -22,6 +22,9 @@
+ #include <media/v4l2-mem2mem.h>
+ #include <media/videobuf2-core.h>
+ #include <media/videobuf2-dma-contig.h>
++
++/* 6.12 lacks global RPS control descriptors; driver registers exact custom types. */
++#include "rkvdec-compat.h"
+ 
+ #define RKVDEC_QUIRK_DISABLE_QOS	BIT(0)
+ 
+@@ -161,7 +164,7 @@
+ 
+ static inline struct rkvdec_ctx *file_to_rkvdec_ctx(struct file *filp)
+ {
+-	return container_of(file_to_v4l2_fh(filp), struct rkvdec_ctx, fh);
++	return container_of((struct v4l2_fh *)filp->private_data, struct rkvdec_ctx, fh);
+ }
+ 
+ enum rkvdec_alloc_type {

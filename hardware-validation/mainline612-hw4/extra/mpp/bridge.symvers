@@ -1,0 +1,4 @@
+0x00000000	rockchip_pmu_idle_request	vmlinux	EXPORT_SYMBOL_GPL	
+0x00000000	rockchip_iommu_disable	vmlinux	EXPORT_SYMBOL_GPL	
+0x00000000	rockchip_iommu_enable	vmlinux	EXPORT_SYMBOL_GPL	
+0x00000000	rockchip_iommu_mask_irq	vmlinux	EXPORT_SYMBOL_GPL	

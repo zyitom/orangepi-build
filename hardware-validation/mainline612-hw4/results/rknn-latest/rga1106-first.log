@@ -1,0 +1,80 @@
+rga_api version 1.10.6_[3]
+{"result":"PASS","physical_core":0,"format":"RGBA8888","copy_bytes":49152,"rotate90_bytes":49152,"comparison":"byte-exact CPU references; padding untouched","copy_irq_delta":1,"rotate_irq_delta":1,"memory":"DMA_HEAP file descriptors, explicit CPU cache sync"}
+rga_api version 1.10.6_[3]
+{"case":"flip-h","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"flip-v","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rotate180","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rotate270","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"rgba-to-bgra","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"virtual-gup-output","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"virtual-gup-input","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"async-fence","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+48  23729  23729 E im2d_rga_impl: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+48  23729  23729 E   librga: job_handle[0], aquire_fence[-1(0xffffffff)], release_fence_ptr[(nil)]
+48  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+48  23729  23729 E   librga:  Channel  |    Store Mode    |       Rect[x,y,w,h]        |   Image Info[w,h,ws,hs]    |         Format          |     Handle,         Fd,          Virt Addr,          Phys Addr |        Color Space         | Global Alpha 
+48  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+48  23729  23729 E   librga:       src |     raster( 0x1) |     0,     0,     0,     0 |   128,    96,   128,    96 |          rgba8888(   0) |     0x2591,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+48  23729  23729 E   librga:       dst |     raster( 0x1) |     0,     0,     0,     0 |   256,   192,   256,   192 |          rgba8888(   0) |     0x2592,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+48  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+48  23729  23729 E   librga: usage[0x80000]
+48  23729  23729 E   librga: option:
+48  23729  23729 E   librga: 	api_version[0x10a0603]
+48  23729  23729 E   librga: 	set_core[0x0], priority[0]
+48  23729  23729 E   librga: 	job_mode[sync]
+{"case":"linear-scale-256x192","physical_core":0,"irq_delta":0,"api_status":0,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"REJECTED_UNQUALIFIED_UPSCALE"}
+linear-scale-256x192: Fatal error: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+{"case":"linear-scale-96x80","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+65  23729  23729 E im2d_rga_impl: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+65  23729  23729 E   librga: job_handle[0], aquire_fence[-1(0xffffffff)], release_fence_ptr[(nil)]
+65  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+65  23729  23729 E   librga:  Channel  |    Store Mode    |       Rect[x,y,w,h]        |   Image Info[w,h,ws,hs]    |         Format          |     Handle,         Fd,          Virt Addr,          Phys Addr |        Color Space         | Global Alpha 
+65  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+65  23729  23729 E   librga:       src |     raster( 0x1) |     0,     0,     0,     0 |   128,    96,   128,    96 |          rgba8888(   0) |     0x2594,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+65  23729  23729 E   librga:       dst |     raster( 0x1) |     0,     0,     0,     0 |   256,   192,   256,   192 |          rgba8888(   0) |     0x2595,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+65  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+65  23729  23729 E   librga: usage[0x80000]
+65  23729  23729 E   librga: option:
+65  23729  23729 E   librga: 	api_version[0x10a0603]
+65  23729  23729 E   librga: 	set_core[0x0], priority[0]
+65  23729  23729 E   librga: 	job_mode[sync]
+{"case":"gradient-linear-scale-256x192","physical_core":0,"irq_delta":0,"api_status":0,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"REJECTED_UNQUALIFIED_UPSCALE"}
+gradient-linear-scale-256x192: Fatal error: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+{"case":"gradient-linear-scale-96x80","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":1,"different_bytes":6527,"declared_tolerance":1,"guard_untouched":true,"result":"PASS"}
+78  23729  23729 E im2d_rga_impl: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+78  23729  23729 E   librga: job_handle[0], aquire_fence[-1(0xffffffff)], release_fence_ptr[(nil)]
+78  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+78  23729  23729 E   librga:  Channel  |    Store Mode    |       Rect[x,y,w,h]        |   Image Info[w,h,ws,hs]    |         Format          |     Handle,         Fd,          Virt Addr,          Phys Addr |        Color Space         | Global Alpha 
+78  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+78  23729  23729 E   librga:       src |     raster( 0x1) |     0,     0,   128,    96 |   128,    96,   128,    96 |          rgba8888(   0) |     0x2591,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+78  23729  23729 E   librga:       dst |     raster( 0x1) |     0,     0,   256,   192 |   256,   192,   256,   192 |          rgba8888(   0) |     0x2598,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+78  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+{"case":"unpadded-process-upscale","physical_core":0,"irq_delta":0,"api_status":0,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"REJECTED_UNQUALIFIED_UPSCALE"}
+unpadded-process-upscale: Fatal error: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+83  23729  23729 E im2d_rga_impl: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+83  23729  23729 E   librga: job_handle[0], aquire_fence[-1(0xffffffff)], release_fence_ptr[(nil)]
+83  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+83  23729  23729 E   librga:  Channel  |    Store Mode    |       Rect[x,y,w,h]        |   Image Info[w,h,ws,hs]    |         Format          |     Handle,         Fd,          Virt Addr,          Phys Addr |        Color Space         | Global Alpha 
+83  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+83  23729  23729 E   librga:       src |     raster( 0x1) |    16,    16,   128,    96 |   128,    96,   160,   128 |          rgba8888(   0) |     0x2597,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+83  23729  23729 E   librga:       dst |     raster( 0x1) |     0,     0,   256,   192 |   256,   192,   256,   192 |          rgba8888(   0) |     0x2599,          0,                  0,                  0 |             rgb-full(0x100) |         0xff 
+83  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+{"case":"padded-roi-upscale","physical_core":0,"irq_delta":0,"api_status":0,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"REJECTED_UNQUALIFIED_UPSCALE"}
+padded-roi-upscale: Fatal error: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+90  23729  23729 E im2d_rga_impl: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+90  23729  23729 E   librga: job_handle[0], aquire_fence[-1(0xffffffff)], release_fence_ptr[(nil)]
+90  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+90  23729  23729 E   librga:  Channel  |    Store Mode    |       Rect[x,y,w,h]        |   Image Info[w,h,ws,hs]    |         Format          |     Handle,         Fd,          Virt Addr,          Phys Addr |        Color Space         | Global Alpha 
+90  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+90  23729  23729 E   librga:       src |     raster( 0x1) |    16,    16,   128,    96 |   128,    96,   160,   128 |              nv12(0xa00) |     0x259a,          0,                  0,                  0 |     yuv-bt.601-limit(0x300) |         0xff 
+90  23729  23729 E   librga:       dst |     raster( 0x1) |     0,     0,   256,   192 |   256,   192,   256,   192 |              nv12(0xa00) |     0x259b,          0,                  0,                  0 |     yuv-bt.601-limit(0x300) |         0xff 
+90  23729  23729 E   librga: ----------+------------------+----------------------------+----------------------------+-------------------------+----------------------------------------------------------------+----------------------------+--------------
+{"case":"padded-nv12-roi-upscale","physical_core":0,"irq_delta":0,"api_status":0,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"REJECTED_UNQUALIFIED_UPSCALE"}
+padded-nv12-roi-upscale: Fatal error: Failed to call RockChipRga interface, please use 'dmesg' command to view driver error log.
+{"case":"partial-fill","physical_core":0,"irq_delta":0,"api_status":-1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"UNSUPPORTED_CONFIRMED"}
+partial-fill: Unsupported function: The platform does not support color fill featrue. 
+RGA feature           : FBC_mode blend_in_YUV BT.2020 
+
+{"case":"nv12-copy","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":0,"different_bytes":0,"declared_tolerance":0,"guard_untouched":true,"result":"PASS"}
+{"case":"premultiplied-src-over","physical_core":0,"irq_delta":1,"api_status":1,"max_abs_difference":1,"different_bytes":36864,"declared_tolerance":1,"guard_untouched":true,"result":"PASS"}
+RGA3_EXTENDED_TOTAL=18 FAILED=0

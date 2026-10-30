@@ -1,0 +1,14 @@
+{
+  "result": "PASS_CURRENT_BOOT_STATE",
+  "boot_id": "7fa90b40-2031-479d-a412-8da29f264f00",
+  "four_services_active": true,
+  "kernel_taint": 4096,
+  "new_kernel_WARN_or_fault_current_boot": false,
+  "installed_identities_verified": 1357,
+  "background_validation_workers": "none",
+  "sole_original_serial_reader": "retained",
+  "RGA3": "ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d",
+  "diagnostic_parameters_in_production": false,
+  "all_enlargement_enabled": false,
+  "earlier_GPU_timeout_unresolved": true
+}

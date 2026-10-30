@@ -1,0 +1,24 @@
+--- a/drivers/rtc/rtc-hym8563.c
++++ b/drivers/rtc/rtc-hym8563.c
+@@ -423,13 +423,20 @@
+ 		goto out;
+ 	}
+ 
++	/* Acknowledge only a real alarm; schedule the RTC core's timer/IRQ
++	 * processing after a successful ACK so /dev/rtc consumers are notified.
++	 */
++	if (!(data & HYM8563_CTL2_AF))
++		goto out;
+ 	data &= ~HYM8563_CTL2_AF;
+ 
+ 	ret = i2c_smbus_write_byte_data(client, HYM8563_CTL2, data);
+ 	if (ret < 0) {
+ 		dev_err(&client->dev, "%s: error writing i2c data %d\n",
+ 			__func__, ret);
+-	}
++		goto out;
++	}
++	rtc_update_irq(hym8563->rtc, 1, RTC_AF | RTC_IRQF);
+ 
+ out:
+ 	rtc_unlock(hym8563->rtc);

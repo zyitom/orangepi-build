@@ -1,0 +1,45 @@
+{
+  "previous_entries": 1357,
+  "new_entries": 1374,
+  "expected_changes": {
+    "/boot/Image": {
+      "before": "6654e62a623627139092ef9d60c722195aac96b38c13655f256c3eb010f26802",
+      "expected": "19b0c598a4ffea6efd1af5db5a105c6f0ce6b9b1f85f23575f8ca5426667af84"
+    },
+    "/etc/systemd/system/rk3588-mpp-hw4.service": {
+      "before": "3fac1b6c9d16926b6f1901aa05944a3facad2e895575cfd647e7d7e97dbf0d8a",
+      "expected": "63de29a5c500860a50667c2121fac4d0b762cea60a4e6698f4dac79c511fc08f"
+    },
+    "/usr/local/lib/rk3588-hw4/matches-tested-cpu-profile.sh": {
+      "before": "5d89a8eb8f92964d6993b9695a9dc3caf444de93e2a5fd83c1243f92eaf12639",
+      "expected": "cc2a108ae30aef9944762704d272e18323e1653952c7124d4939c2090eb2a6a6"
+    },
+    "/usr/local/lib/rk3588-mpp-hw4/load-mpp-hw4.sh": {
+      "before": "efbed6b284c0376e7931d81a0438a42d2ff58b831d2e83d9c3d372a28a310dcd",
+      "expected": "77cae6e8a2b99e1b8f408a66f33ab2dfcedaf16954ef5ffe62b41d5a83e07c71"
+    },
+    "/usr/local/lib/rk3588-rga3-hw4/matches-rga3-hw4.sh": {
+      "before": "e5b21cde0773feed90c01e9a791636906353f3bbd6cc3d97a41acfc5ab222ab3",
+      "expected": "e9c32561aee8afaa20bd84711c58edaeb90567217764ba34594533d42e6adb4a"
+    }
+  },
+  "new_paths": [
+    "/boot/dtb-6.12.114/rockchip/rk3588s-orangepi-5.dtb",
+    "/boot/orangepiEnv.txt",
+    "/boot/uInitrd-6.12.114",
+    "/boot/vmlinuz-6.12.114",
+    "/boot/vmlinuz-6.12.114-hw4-mpp-bridge10",
+    "/boot/vmlinuz-6.12.114-hw4-panthor11",
+    "/boot/vmlinuz-6.12.114-hw4-panthor12",
+    "/usr/local/lib/rk3588-hw4/profiles/panthor12/load-mpp-hw4.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-rga3-hw4.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/panthor12/matches-tested-cpu-profile.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/panthor12/rk3588-mpp-hw4.service",
+    "/usr/local/lib/rk3588-hw4/profiles/prepanthor10/load-mpp-hw4.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/prepanthor10/matches-rga3-hw4.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/prepanthor10/matches-tested-cpu-profile.sh",
+    "/usr/local/lib/rk3588-hw4/profiles/prepanthor10/rk3588-mpp-hw4.service",
+    "/usr/local/lib/rk3588-hw4/restore-accepted-extended.sh",
+    "/usr/local/lib/rk3588-hw4/restore-accepted-prepanthor.sh"
+  ]
+}

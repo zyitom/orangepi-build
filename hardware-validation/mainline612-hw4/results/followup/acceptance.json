@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "boot_id": "f2df8de5-dd0b-40bd-ae56-d5fa776b24f2",
+  "kernel": "6.12.114-hw4 #10 PREEMPT_RT",
+  "active_modules": {
+    "RGA3": "c92d9a34210a326a3fe41d8095bf781ec8853fb7fe5160957b3002c66c19545f",
+    "VDPU381": "f1bfdb3a66332ba4045117f9c4c30b48cc147207bd5682e2402f3465e0b1da92",
+    "diagnostics_in_production": false,
+    "sources": "hardware-validation/mainline612-hw4/extra; builds completed",
+    "RGA3_loader": "7b53cc5e50bac4e6abbabc902e7a5461e157b3a1b4196c110d17e330de53df54",
+    "restore_current": "a187a7629b0896c49e162772e4b3d6054819e17b372734b6f65c8671a508183c",
+    "restore_previous": "2cfce26f6afd52d2e0623020d07ac2ffcf8081cb9325ff8fada8f47ec3a21cb2"
+  },
+  "normal_reboot_four_services": "PASS",
+  "no_diagnostic_parameters_in_production": true,
+  "cyclictest": {
+    "seconds": 20,
+    "cpu": 4,
+    "priority": 95,
+    "interval_us": 1000,
+    "max_us": 7
+  },
+  "base_combined": "PASS; see final-combined.log for CPU/GLES/NPU/Crypto/encode/JPEG/RGA/IEP/AV1/HEVC/Main10/Vulkan/RNG checks",
+  "main_profile_expanded_regression_boot": "370b08e7-7c8a-4820-99e5-e7187e970869",
+  "separate_core1_boot": "eda9bbc7-ba7a-447d-9f8a-1d8acb59048b",
+  "same_production_binaries_on_all_three_boots": true,
+  "media_cases": 6,
+  "static_crop_cases": 5,
+  "crop_switch_cases_each_boot": 3,
+  "RGA_supported_jobs_each_physical_core": 1200,
+  "capture_TRY_FMT_during_decode": "H26430/HEVC12/Main1012 exact with own IRQ30/12/12",
+  "format_guards": "5 ioctl cases on each native physical core, including overflow rejection and failed S_FMT atomic state",
+  "negative_HEVC422": "rejected before hardware IRQ0",
+  "installed_identities_verified": 1354,
+  "kernel_taint": 4096,
+  "kernel_WARN_bit": false,
+  "new_kernel_faults": false,
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-followup-20261028-2009",
+  "scope": "RGA enlargement remains a known failure; independent error-path/layout fixes verified. No all-SoC/24h/CTS/EtherCAT T1 claim."
+}

@@ -1,0 +1,163 @@
+--- a/rocket_core.c
++++ b/rocket_core.c
+@@ -27,6 +27,12 @@
+ 						    core->resets);
+ 	if (err)
+ 		return dev_err_probe(dev, err, "failed to get resets for core %d\n", core->index);
++
++	/* The binding supplies four distinct clocks; NULL IDs get only clock 0. */
++	core->clks[0].id = "aclk";
++	core->clks[1].id = "hclk";
++	core->clks[2].id = "npu";
++	core->clks[3].id = "pclk";
+ 
+ 	err = devm_clk_bulk_get(dev, ARRAY_SIZE(core->clks), core->clks);
+ 	if (err)
+--- a/rocket_drv.c
++++ b/rocket_drv.c
+@@ -10,6 +10,7 @@
+ #include <linux/err.h>
+ #include <linux/iommu.h>
+ #include <linux/of.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ 
+@@ -24,6 +25,8 @@
+  */
+ static struct platform_device *drm_dev;
+ static struct rocket_device *rdev;
++/* Do not expose a half initialized core through the accel node. */
++static DEFINE_MUTEX(rocket_probe_lock);
+ 
+ static void
+ rocket_iommu_domain_destroy(struct kref *kref)
+@@ -69,12 +72,15 @@
+ }
+ 
+ static int
+-rocket_open(struct drm_device *dev, struct drm_file *file)
++rocket_open_ready(struct drm_device *dev, struct drm_file *file)
+ {
+ 	struct rocket_device *rdev = to_rocket_device(dev);
+ 	struct rocket_file_priv *rocket_priv;
+ 	u64 start, end;
+ 	int ret;
++
++	if (!rdev->num_cores || !rdev->cores[0].dev)
++		return -ENODEV;
+ 
+ 	if (!try_module_get(THIS_MODULE))
+ 		return -EINVAL;
+@@ -113,6 +119,17 @@
+ 	kfree(rocket_priv);
+ err_put_mod:
+ 	module_put(THIS_MODULE);
++	return ret;
++}
++
++static int
++rocket_open(struct drm_device *dev, struct drm_file *file)
++{
++	int ret;
++
++	mutex_lock(&rocket_probe_lock);
++	ret = rocket_open_ready(dev, file);
++	mutex_unlock(&rocket_probe_lock);
+ 	return ret;
+ }
+ 
+@@ -157,7 +174,7 @@
+ 	.desc			= "rocket DRM",
+ };
+ 
+-static int rocket_probe(struct platform_device *pdev)
++static int rocket_probe_locked(struct platform_device *pdev)
+ {
+ 	int ret;
+ 
+@@ -175,6 +192,9 @@
+ 
+ 	unsigned int core = rdev->num_cores;
+ 
++	if (core >= rdev->max_cores)
++		return -EINVAL;
++
+ 	dev_set_drvdata(&pdev->dev, rdev);
+ 
+ 	rdev->cores[core].rdev = rdev;
+@@ -186,6 +206,8 @@
+ 	ret = rocket_core_init(&rdev->cores[core]);
+ 	if (ret) {
+ 		rdev->num_cores--;
++		rdev->cores[core].dev = NULL;
++		dev_set_drvdata(&pdev->dev, NULL);
+ 
+ 		if (rdev->num_cores == 0) {
+ 			rocket_device_fini(rdev);
+@@ -196,13 +218,24 @@
+ 	return ret;
+ }
+ 
++static int rocket_probe(struct platform_device *pdev)
++{
++	int ret;
++
++	mutex_lock(&rocket_probe_lock);
++	ret = rocket_probe_locked(pdev);
++	mutex_unlock(&rocket_probe_lock);
++	return ret;
++}
++
+ static void rocket_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 
+-	for (unsigned int core = 0; core < rdev->num_cores; core++) {
++	for (unsigned int core = 0; core < rdev->max_cores; core++) {
+ 		if (rdev->cores[core].dev == dev) {
+ 			rocket_core_fini(&rdev->cores[core]);
++			rdev->cores[core].dev = NULL;
+ 			rdev->num_cores--;
+ 			break;
+ 		}
+--- a/rocket_gem.c
++++ b/rocket_gem.c
+@@ -16,7 +16,7 @@
+ 	struct rocket_file_priv *rocket_priv = bo->driver_priv;
+ 	size_t unmapped;
+ 
+-	drm_WARN_ON(obj->dev, refcount_read(&bo->base.pages_use_count) > 1);
++	drm_WARN_ON(obj->dev, bo->base.pages_use_count > 1);
+ 
+ 	unmapped = iommu_unmap(bo->domain->domain, bo->mm.start, bo->size);
+ 	drm_WARN_ON(obj->dev, unmapped != bo->size);
+@@ -126,6 +126,8 @@
+ 	mutex_unlock(&rocket_priv->mm_lock);
+ 
+ err:
++	rocket_iommu_domain_put(rkt_obj->domain);
++	rkt_obj->domain = NULL;
+ 	drm_gem_shmem_object_free(gem_obj);
+ 
+ 	return ret;
+--- a/rocket_job.c
++++ b/rocket_job.c
+@@ -391,7 +391,7 @@
+ 	atomic_set(&core->reset.pending, 0);
+ 
+ 	/* Restart the scheduler */
+-	drm_sched_start(&core->sched, 0);
++	drm_sched_start(&core->sched);
+ }
+ 
+ static enum drm_gpu_sched_stat rocket_job_timedout(struct drm_sched_job *sched_job)
+@@ -405,7 +405,7 @@
+ 	atomic_set(&core->reset.pending, 1);
+ 	rocket_reset(core, sched_job);
+ 
+-	return DRM_GPU_SCHED_STAT_RESET;
++	return DRM_GPU_SCHED_STAT_NOMINAL;
+ }
+ 
+ static void rocket_reset_work(struct work_struct *work)

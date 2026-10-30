@@ -1,0 +1,16 @@
+[
+  {
+    "component": "vdec",
+    "result": "PASS",
+    "zero_fuzz": true,
+    "files": 25,
+    "source_bytes_exact": true
+  },
+  {
+    "component": "rga",
+    "result": "PASS",
+    "zero_fuzz": true,
+    "files": 26,
+    "source_bytes_exact": true
+  }
+]

@@ -1,0 +1,62 @@
+mpp[24839]: mpp_platform: client 1 driver is not ready!
+mpp[24839]: mpp_platform: client 3 driver is not ready!
+mpp[24839]: mpp_platform: client 4 driver is not ready!
+mpp[24839]: mpp_platform: client 9 driver is not ready!
+mpp[24839]: mpp_platform: client 12 driver is not ready!
+mpp[24839]: mpp_platform: client 18 driver is not ready!
+mpp[24839]: mpp_platform: client 19 driver is not ready!
+mpp[24839]: kmpp_obj: dump obj MppEncArgs   - 0x1ce74948 at mpi_enc_test:
+mpp[24839]: mpp_log: cmd parse result:
+mpp[24839]: mpp_log: input  file name: /home/orangepi/hw-verify-20261027/mpp-encoder0/input-128x96-3f.nv12
+mpp[24839]: mpp_log: output file name: /home/orangepi/all-drivers-results/mpp7916/h264/hardware.h264
+mpp[24839]: mpp_log: width      : 128
+mpp[24839]: mpp_log: height     : 96
+mpp[24839]: mpp_log: format     : 0
+mpp[24839]: mpp_log: type       : 7
+mpp[24839]: mpi_enc_test: /home/orangepi/mpp-7916-iso/bin/mpi_enc_test start
+mpp[24839]: mpp_info: mpp version: unknown mpp version for missing VCS info
+mpp[24839]: mpi_enc_test: 0x7f84001960 encoder test start w 128 h 96 type 7
+mpp[24839]: mpp_enc: set prep cfg w:h [128:96] stride [128:96] fmt 0 rotate 0 mirror 0
+mpp[24839]: mpp_enc: set rc fixqp bps [46080:2500000:1500000] fps [30:1:fix] - [30:1:fix] gop 60
+mpp[24839]: mpp_enc: mode fixqp bps [1500000:46080:2500000] fps fix [30/1] -> fix [30/1] gop i [60] v [0]
+mpp[24839]: rc: using rc impl default
+mpp[24839]: mpp_enc: mode fixqp bps [1500000:46080:2500000] fps fix [30/1] -> fix [30/1] gop i [60] v [0]
+mpp[24839]: mpi_enc_test: chn 0 encoded frame 0    size 903     qp 10 bps_rt 0 psnr 60.3206
+mpp[24839]: mpi_enc_test: chn 0 encoded frame 1    size 256     qp 10 bps_rt 0 psnr 62.6847
+mpp[24839]: mpi_enc_test: chn 0 encoded frame 2    size 293     qp 10 bps_rt 0 psnr 64.2884
+mpp[24839]: mpi_enc_test: chn 0 encode 3 frames time 2 ms delay   0 ms fps 1367.99 bps 116160
+mpp[24839]: mpi_enc_test: /home/orangepi/mpp-7916-iso/bin/mpi_enc_test average frame rate 1367.99
+{"result": "PASS", "codec": "h264", "frames": 3, "width": 128, "height": 96, "input": "NV12; CPU reference original I420", "qp": 10, "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding", "planes": [{"frame": 0, "plane": "Y", "mse": 0.060872395833333336, "psnr_db": 60.286599656908855}, {"frame": 0, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 0, "plane": "Cr", "mse": 0.0, "psnr_db": null}, {"frame": 1, "plane": "Y", "mse": 0.035319010416666664, "psnr_db": 62.65071834042836}, {"frame": 1, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 1, "plane": "Cr", "mse": 0.0, "psnr_db": null}, {"frame": 2, "plane": "Y", "mse": 0.0244140625, "psnr_db": 64.25440308835685}, {"frame": 2, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 2, "plane": "Cr", "mse": 0.0, "psnr_db": null}], "encoder_irq_delta": 3, "encoded_bytes": 1489, "bitstream_sha256": "95c571e21c835dafd2413b4ebb16478be97062ca246fe8b2a450d78e30c4a0b0", "frame_types": ["I", "P", "P"], "normal_user": true, "core": 0, "new_kernel_faults": false}
+MPP_ENCODER_HARDWARE_ACCEPTANCE_PASS
+mpp[24879]: mpp_platform: client 1 driver is not ready!
+mpp[24879]: mpp_platform: client 3 driver is not ready!
+mpp[24879]: mpp_platform: client 4 driver is not ready!
+mpp[24879]: mpp_platform: client 9 driver is not ready!
+mpp[24879]: mpp_platform: client 12 driver is not ready!
+mpp[24879]: mpp_platform: client 18 driver is not ready!
+mpp[24879]: mpp_platform: client 19 driver is not ready!
+mpp[24879]: kmpp_obj: dump obj MppEncArgs   - 0x28266948 at mpi_enc_test:
+mpp[24879]: mpp_log: cmd parse result:
+mpp[24879]: mpp_log: input  file name: /home/orangepi/hw-verify-20261027/mpp-encoder0/input-128x96-3f.nv12
+mpp[24879]: mpp_log: output file name: /home/orangepi/all-drivers-results/mpp7916/hevc/hardware.hevc
+mpp[24879]: mpp_log: width      : 128
+mpp[24879]: mpp_log: height     : 96
+mpp[24879]: mpp_log: format     : 0
+mpp[24879]: mpp_log: type       : 16777220
+mpp[24879]: mpi_enc_test: /home/orangepi/mpp-7916-iso/bin/mpi_enc_test start
+mpp[24879]: mpp_info: mpp version: unknown mpp version for missing VCS info
+mpp[24879]: mpi_enc_test: 0x7f84001960 encoder test start w 128 h 96 type 16777220
+mpp[24879]: mpp_enc: set prep cfg w:h [128:96] stride [128:96] fmt 0 rotate 0 mirror 0
+mpp[24879]: mpp_enc: set rc fixqp bps [46080:2500000:1500000] fps [30:1:fix] - [30:1:fix] gop 60
+mpp[24879]: mpp_enc: mode fixqp bps [1500000:46080:2500000] fps fix [30/1] -> fix [30/1] gop i [60] v [0]
+mpp[24879]: rc: using rc impl default
+mpp[24879]: mpp_enc: mode fixqp bps [1500000:46080:2500000] fps fix [30/1] -> fix [30/1] gop i [60] v [0]
+mpp[24879]: mpi_enc_test: chn 0 encoded frame 0    size 960     qp  7 bps_rt 0 psnr 57.7821
+mpp[24879]: mpi_enc_test: chn 0 encoded frame 1    size 242     qp  7 bps_rt 0 psnr 58.2103
+mpp[24879]: mpi_enc_test: chn 0 encoded frame 2    size 242     qp  7 bps_rt 0 psnr 59.4835
+mpp[24879]: mpi_enc_test: chn 0 encode 3 frames time 2 ms delay   0 ms fps 1392.76 bps 115520
+mpp[24879]: mpi_enc_test: /home/orangepi/mpp-7916-iso/bin/mpi_enc_test average frame rate 1392.76
+{"result": "PASS", "codec": "hevc", "frames": 3, "width": 128, "height": 96, "input": "NV12; CPU reference original I420", "qp": 10, "quality_criterion": "Each frame and each Y/Cb/Cr plane MSE<=25, declared before first encode; lossy encoding", "planes": [{"frame": 0, "plane": "Y", "mse": 0.10066731770833333, "psnr_db": 58.101918639262266}, {"frame": 0, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 0, "plane": "Cr", "mse": 0.0, "psnr_db": null}, {"frame": 1, "plane": "Y", "mse": 0.08260091145833333, "psnr_db": 58.960955213061155}, {"frame": 1, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 1, "plane": "Cr", "mse": 0.0, "psnr_db": null}, {"frame": 2, "plane": "Y", "mse": 0.06974283854166667, "psnr_db": 59.69580741632149}, {"frame": 2, "plane": "Cb", "mse": 0.0, "psnr_db": null}, {"frame": 2, "plane": "Cr", "mse": 0.0, "psnr_db": null}], "encoder_irq_delta": 3, "encoded_bytes": 1525, "bitstream_sha256": "8256f8ee69e9a9bfe8b27e24f32940d5dfffc64eb7394ed27187ebab11281aba", "frame_types": ["I", "P", "P"], "normal_user": true, "core": 0, "new_kernel_faults": false}
+MPP_ENCODER_HARDWARE_ACCEPTANCE_PASS
+{"result": "PASS", "hardware": "dedicated JPEG decoder fdb90000, separate from Hantro JPEG encoder", "input": "128x96 8bit JPEG420, existing Hantro quadrant fixture", "frames": 3, "criterion": "predeclared max absolute error<=2 and per-plane MSE<=1, native full-range samples; independent CPU decoder", "comparisons": [{"trial": 1, "plane": "Y", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 1, "plane": "Cb", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 1, "plane": "Cr", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 2, "plane": "Y", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 2, "plane": "Cb", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 2, "plane": "Cr", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 3, "plane": "Y", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 3, "plane": "Cb", "maximum_absolute_error": 0, "mse": 0.0}, {"trial": 3, "plane": "Cr", "maximum_absolute_error": 0, "mse": 0.0}], "jpeg_decoder_irq_delta": 3, "normal_user": true, "runtime_autosuspend_resume_interval_seconds": 3, "runtime_status_before_second_decode": "suspended", "new_kernel_faults": false, "input_sha256": "136226374e7e0126f3ea7f08ac8e235d151560ec1adafff0ef2811152b02f07a"}
+DEDICATED_JPEG_DECODER_ACCEPTANCE_PASS

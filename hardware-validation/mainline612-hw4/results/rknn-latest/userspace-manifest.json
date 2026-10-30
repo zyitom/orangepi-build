@@ -1,0 +1,469 @@
+{
+  "mesa": {
+    "libbsd0": {
+      "version": "0.12.2-3",
+      "sha256": "2e4ebe1b975367700ae4a45970e67a6c477043b891827f09c941ea5859f6a8ca",
+      "url": "https://deb.debian.org/debian/pool/main/libb/libbsd/libbsd0_0.12.2-3_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libbsd0_0.12.2-3_arm64.deb"
+    },
+    "libc6": {
+      "version": "2.43-7",
+      "sha256": "2315e75157bf67622bb435724de8be3c4c6f5bb33f3f26e8310842ea66093c74",
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.43-7_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libc6_2.43-7_arm64.deb"
+    },
+    "libdrm-common": {
+      "version": "2.4.134-3",
+      "sha256": "89127ee70fd643f0f1c1fe294bfda51315ea4e92234500211f9956351706363f",
+      "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-common_2.4.134-3_all.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libdrm-common_2.4.134-3_all.deb"
+    },
+    "libdrm2": {
+      "version": "2.4.134-3",
+      "sha256": "1df69d19f0b01148abbd589e80db5b4aa39bf4e0b9409ca1b3fa458acea2baa0",
+      "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm2_2.4.134-3_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libdrm2_2.4.134-3_arm64.deb"
+    },
+    "libegl-mesa0": {
+      "version": "26.2.5-1",
+      "sha256": "e397f8959aeef4388185c080ab2209170f54123f41de779159094d2e4636b4df",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/libegl-mesa0_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libegl-mesa0_26.2.5-1_arm64.deb"
+    },
+    "libegl1": {
+      "version": "1.7.0-3+b1",
+      "sha256": "31f34f7f8759435361bf58393eb43cb302cc374ab2f79a22455ed2fe7b1bc2c1",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libegl1_1.7.0-3+b1_arm64.deb"
+    },
+    "libelf1t64": {
+      "version": "0.196-1",
+      "sha256": "ead8a1244824d982ce51fb82be4904312d5dc44ddc157e589def58c257738476",
+      "url": "https://deb.debian.org/debian/pool/main/e/elfutils/libelf1t64_0.196-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libelf1t64_0.196-1_arm64.deb"
+    },
+    "libexpat1": {
+      "version": "2.9.0-1",
+      "sha256": "810a63c52c8ff78f30f04da8c78f133a34c24504caed3f9e673ddda0c878f53d",
+      "url": "https://deb.debian.org/debian/pool/main/e/expat/libexpat1_2.9.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libexpat1_2.9.0-1_arm64.deb"
+    },
+    "libffi8": {
+      "version": "3.8.0-2",
+      "sha256": "b6e6930ad3b9423237fb64bcf5fb65fdd36890613b7f083094fcf16041c5e851",
+      "url": "https://deb.debian.org/debian/pool/main/libf/libffi/libffi8_3.8.0-2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libffi8_3.8.0-2_arm64.deb"
+    },
+    "libgbm1": {
+      "version": "26.2.5-1",
+      "sha256": "15931bdf1162ec0d1593c272fef5ae228281ed067cf6ec207549583a54f9e106",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/libgbm1_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libgbm1_26.2.5-1_arm64.deb"
+    },
+    "libgcc-s1": {
+      "version": "16.2.0-4",
+      "sha256": "385ea4394ef27e610dfa033ea422dd79b154d88255a9d945de86ece751578b9f",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-16/libgcc-s1_16.2.0-4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libgcc-s1_16.2.0-4_arm64.deb"
+    },
+    "libgl1-mesa-dri": {
+      "version": "26.2.5-1",
+      "sha256": "d7145c0b46907e3c730ff93fba75f4bbdd9d50381b3ca9c18ad50b5d2eb6c0f2",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/libgl1-mesa-dri_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libgl1-mesa-dri_26.2.5-1_arm64.deb"
+    },
+    "libgl1": {
+      "version": "1.7.0-3+b1",
+      "sha256": "92797ee237822c6d05f92f3bb8c4797d18303108a8c2bf00c5e53724c173b1ea",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl1_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libgl1_1.7.0-3+b1_arm64.deb"
+    },
+    "libgles2": {
+      "version": "1.7.0-3+b1",
+      "sha256": "b52e9ae9e7be810cba0d33125ca3e51e87745ce20312afb8e577c16775797a3b",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libgles2_1.7.0-3+b1_arm64.deb"
+    },
+    "libglvnd0": {
+      "version": "1.7.0-3+b1",
+      "sha256": "c403404e7d396367c66bd8ee784312c53ab6d0eaaecb00e76dc9871c6215172c",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd0_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libglvnd0_1.7.0-3+b1_arm64.deb"
+    },
+    "libglx-mesa0": {
+      "version": "26.2.5-1",
+      "sha256": "8e3b8209da1babfc4e41566045809e8fb14b63699a9c6ab8dd7ac8a1139a16d3",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/libglx-mesa0_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libglx-mesa0_26.2.5-1_arm64.deb"
+    },
+    "libglx0": {
+      "version": "1.7.0-3+b1",
+      "sha256": "dda12f6ed6eb7aea17208ac4cd4126ff14c3bb81798cc201c184488bd6b40540",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglx0_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libglx0_1.7.0-3+b1_arm64.deb"
+    },
+    "libmd0": {
+      "version": "1.3.0-1",
+      "sha256": "7237eae7065e13453f7766f5bccb72cf7d062f87c59c783dfca391f5936f347e",
+      "url": "https://deb.debian.org/debian/pool/main/libm/libmd/libmd0_1.3.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libmd0_1.3.0-1_arm64.deb"
+    },
+    "libopengl0": {
+      "version": "1.7.0-3+b1",
+      "sha256": "92a1a79b0f4be8497aff88204cfc3380941b3ad964f65af50ecb6c1c9d219843",
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libopengl0_1.7.0-3+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libopengl0_1.7.0-3+b1_arm64.deb"
+    },
+    "libsensors5": {
+      "version": "1:3.6.2-2+b2",
+      "sha256": "447a17a1e4e793a96a12822f5690e54af514a778ca2b82724496acb5e3774ce6",
+      "url": "https://deb.debian.org/debian/pool/main/l/lm-sensors/libsensors5_3.6.2-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libsensors5_3.6.2-2+b2_arm64.deb"
+    },
+    "libstdc++6": {
+      "version": "16.2.0-4",
+      "sha256": "d7d0387468ffed2bc8aa32e16cd05bd9e4b9ea120863d69ee557d2d6dd663c39",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-16/libstdc++6_16.2.0-4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libstdc++6_16.2.0-4_arm64.deb"
+    },
+    "libvulkan1": {
+      "version": "1.4.363.0-1",
+      "sha256": "f5d0bfaa1979362713ceb802de6a79067161d9cc85a9d708ec0da129b179d4eb",
+      "url": "https://deb.debian.org/debian/pool/main/v/vulkan-loader/libvulkan1_1.4.363.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libvulkan1_1.4.363.0-1_arm64.deb"
+    },
+    "libwayland-client0": {
+      "version": "1.26.0-1",
+      "sha256": "e074f9f761d79b29cf331b0a8bd726651e0760cc61012fc31db22df56a5f009e",
+      "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-client0_1.26.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libwayland-client0_1.26.0-1_arm64.deb"
+    },
+    "libwayland-cursor0": {
+      "version": "1.26.0-1",
+      "sha256": "9c30b03da57786ca5722a7f0fd28e4700a46dab2f3db0b594bf49f55b4153598",
+      "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-cursor0_1.26.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libwayland-cursor0_1.26.0-1_arm64.deb"
+    },
+    "libwayland-egl1": {
+      "version": "1.26.0-1",
+      "sha256": "cc5c696c29f95bd34c56cac2c04555cfc4528b368cc6f12393418c177dd180bc",
+      "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-egl1_1.26.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libwayland-egl1_1.26.0-1_arm64.deb"
+    },
+    "libwayland-server0": {
+      "version": "1.26.0-1",
+      "sha256": "0044e695c781228f17e620abd9821fa255a855a6c77d0031f20005ddb8bac715",
+      "url": "https://deb.debian.org/debian/pool/main/w/wayland/libwayland-server0_1.26.0-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libwayland-server0_1.26.0-1_arm64.deb"
+    },
+    "libx11-6": {
+      "version": "2:1.8.14-1",
+      "sha256": "51c2ad982f79bd5f871f5314ea94b30e232dc3dcb5950eb43028d55e0890886c",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-6_1.8.14-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libx11-6_1.8.14-1_arm64.deb"
+    },
+    "libxcb-dri2-0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "3806fc6565b6ea0bbf860d40bfe613f12face2627c74db87887c2083895f521d",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-dri2-0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-dri2-0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-dri3-0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "adc602585ca5de21770768fe3a49124a56a0a17713e5b92a2fcd18b879177347",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-dri3-0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-dri3-0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-present0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "6bc9e0f84c66b0f92ddbfa8f4ab9d192f326e7364b9506197737b1e27027db55",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-present0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-present0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-randr0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "3f5d7c3db2bb6ee8e038d5af9835c23d52f2a37f797089642d2e3c88d10c4e49",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-randr0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-randr0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-sync1": {
+      "version": "1.17.0-2+b2",
+      "sha256": "daee5093f316a6da8f13687d21d6cd2381858d591df8d5ecd003991f6f4762be",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-sync1_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-sync1_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-xfixes0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "ee26c1c1b2db3834713c47f397274883ddf680765d5980a6afbcabb8810b478e",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-xfixes0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-xfixes0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb1": {
+      "version": "1.17.0-2+b2",
+      "sha256": "65da730d6bb5e167ba2e391990a62b4a52b5f9ebdb837f8578f0962b7bcf37f8",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb1_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb1_1.17.0-2+b2_arm64.deb"
+    },
+    "libxdamage1": {
+      "version": "1:1.1.7-1+b1",
+      "sha256": "f591576f2ff4e75527ba8dff1b496f717b93f5ab2515f7ffbb3011aca27e0c81",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxdamage/libxdamage1_1.1.7-1+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxdamage1_1.1.7-1+b1_arm64.deb"
+    },
+    "libxext6": {
+      "version": "2:1.3.4-1+b4",
+      "sha256": "cf4196f69041c6cee2c3b162e4237108ad7a2f8c11987f5970ae3884c7d30a6c",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxext/libxext6_1.3.4-1+b4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxext6_1.3.4-1+b4_arm64.deb"
+    },
+    "libxfixes3": {
+      "version": "1:6.0.0-2+b5",
+      "sha256": "063888619588a7f277ba99dbff615fe1b27dca349960fcac5b43f85e6e1bc72f",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxfixes/libxfixes3_6.0.0-2+b5_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxfixes3_6.0.0-2+b5_arm64.deb"
+    },
+    "libxshmfence1": {
+      "version": "1.3.3-1+b2",
+      "sha256": "1518768aaea47932532e27e4786b6c8a170b7d76d2a4e5708c3629eef6ba7262",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxshmfence/libxshmfence1_1.3.3-1+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxshmfence1_1.3.3-1+b2_arm64.deb"
+    },
+    "libxxf86vm1": {
+      "version": "1:1.1.4-2+b1",
+      "sha256": "a317f2483180310a11eef155c1b0c963854ef17537bd406919d4fd580ee0d651",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-2+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxxf86vm1_1.1.4-2+b1_arm64.deb"
+    },
+    "libzstd1": {
+      "version": "1.5.7+dfsg-4",
+      "sha256": "e99e6e244d6c80f1c8e96cb68bb04bffc6848b12e3dcc5a35f6a775e4332e936",
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libzstd1_1.5.7+dfsg-4_arm64.deb"
+    },
+    "mesa-libgallium": {
+      "version": "26.2.5-1",
+      "sha256": "8e18d12a7abb8070009e864006ea1681aaf9c916ffd86e75e5fae2d4e7163711",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-libgallium_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/mesa-libgallium_26.2.5-1_arm64.deb"
+    },
+    "mesa-vulkan-drivers": {
+      "version": "26.2.5-1",
+      "sha256": "64d00ac39ef4bc0e3b7cd003e50cf910f51bf8e1f803810ff8ae90dd1359003e",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_26.2.5-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/mesa-vulkan-drivers_26.2.5-1_arm64.deb"
+    },
+    "zlib1g": {
+      "version": "1:1.3.dfsg+really1.3.2-4",
+      "sha256": "aaf9e8cfc7d86771144c660d544806c886a5ae406f97bd50b62588a0718229ab",
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.2-4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/zlib1g_1.3.dfsg+really1.3.2-4_arm64.deb"
+    },
+    "gcc-16-base": {
+      "version": "16.2.0-4",
+      "sha256": "4e4a72005f1fb7eaec947f98890cde9d02247ef33454aa6e90e29a31bcc680a4",
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16-base_16.2.0-4_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/gcc-16-base_16.2.0-4_arm64.deb"
+    },
+    "libc-gconv-modules-extra": {
+      "version": "2.43-7",
+      "sha256": "e6193371b9722624aa46ed45bca12ee219d092cf70b464f037645dfeb92bedd9",
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc-gconv-modules-extra_2.43-7_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libc-gconv-modules-extra_2.43-7_arm64.deb"
+    },
+    "libdisplay-info3": {
+      "version": "0.3.0-1+b1",
+      "sha256": "96ada7f7f0cd50abd3bc506d8626b8ac421efa3d53413eaba1837807fcfafa42",
+      "url": "https://deb.debian.org/debian/pool/main/libd/libdisplay-info/libdisplay-info3_0.3.0-1+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libdisplay-info3_0.3.0-1+b1_arm64.deb"
+    },
+    "libdrm-amdgpu1": {
+      "version": "2.4.134-3",
+      "sha256": "fabe0d8d121f4580416282188e53e8ebf1db72c40cc8d4c6fcbae5066c53ff89",
+      "url": "https://deb.debian.org/debian/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.134-3_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libdrm-amdgpu1_2.4.134-3_arm64.deb"
+    },
+    "libedit2": {
+      "version": "3.1-20260512-1",
+      "sha256": "fa75fe1893a77cc4473945158fc186d96bcb4b32e517e1e3dc633e0b760c2d12",
+      "url": "https://deb.debian.org/debian/pool/main/libe/libedit/libedit2_3.1-20260512-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libedit2_3.1-20260512-1_arm64.deb"
+    },
+    "libllvm22": {
+      "version": "1:22.1.8-3",
+      "sha256": "a7d4e4926acac6dd0f967953a7af9d4b906d56cf6fa3f59aacce3e95fa35935b",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-22/libllvm22_22.1.8-3_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libllvm22_22.1.8-3_arm64.deb"
+    },
+    "libpng16-16t64": {
+      "version": "1.6.59-1",
+      "sha256": "ce774653bdd2fc0b284d7c98f61c2ec84605d660e0f6d528979e961a71b5c241",
+      "url": "https://deb.debian.org/debian/pool/main/libp/libpng1.6/libpng16-16t64_1.6.59-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libpng16-16t64_1.6.59-1_arm64.deb"
+    },
+    "libsensors-config": {
+      "version": "1:3.6.2-2",
+      "sha256": "3056da80c7d963af795dab480ab6f6f4b154ad4ac39f522dc52d17c834fea253",
+      "url": "https://deb.debian.org/debian/pool/main/l/lm-sensors/libsensors-config_3.6.2-2_all.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libsensors-config_3.6.2-2_all.deb"
+    },
+    "libtinfo6": {
+      "version": "6.6+20260608-2",
+      "sha256": "2ba77e68fbadd96dd7aa83399ab681593d5b48e951ae63e69a7a0650dfdfaf76",
+      "url": "https://deb.debian.org/debian/pool/main/n/ncurses/libtinfo6_6.6+20260608-2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libtinfo6_6.6+20260608-2_arm64.deb"
+    },
+    "libx11-data": {
+      "version": "2:1.8.14-1",
+      "sha256": "4e9d56e61e5eca504179adf0fe32aed8bce39dc2d112049a80387f6c1e1cb66b",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-data_1.8.14-1_all.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libx11-data_1.8.14-1_all.deb"
+    },
+    "libx11-xcb1": {
+      "version": "2:1.8.14-1",
+      "sha256": "ad026b765c7cd831d602613b2b0ddcee4088793162e32825b805f9cf1addf13f",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-xcb1_1.8.14-1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libx11-xcb1_1.8.14-1_arm64.deb"
+    },
+    "libxau6": {
+      "version": "1:1.0.11-1+b2",
+      "sha256": "19fedd999557072f06b95493e66be33bed4c460a976e812f031190db3d848827",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxau/libxau6_1.0.11-1+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxau6_1.0.11-1+b2_arm64.deb"
+    },
+    "libxcb-glx0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "c1edc90cd10e7e086de22a031a0b78530a1dd1225f849de1398bcf48e849291f",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-glx0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-glx0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxcb-shm0": {
+      "version": "1.17.0-2+b2",
+      "sha256": "a877402b2aeef44fc4a97a503f9e3775ca3ef7ea499e3a60eaeae4b6c9238fac",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcb/libxcb-shm0_1.17.0-2+b2_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxcb-shm0_1.17.0-2+b2_arm64.deb"
+    },
+    "libxdmcp6": {
+      "version": "1:1.1.5-2+b1",
+      "sha256": "422afbf863c6a592d49582bcad5e96c474372dc9596885204a8390275bdf7ab9",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxdmcp/libxdmcp6_1.1.5-2+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxdmcp6_1.1.5-2+b1_arm64.deb"
+    },
+    "libxml2-16": {
+      "version": "2.15.4+dfsg-1+b1",
+      "sha256": "06acef645b03587c3c848c4c5859d9c29f1e2bbfe76b5e64f12838398c523f22",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2-16_2.15.4+dfsg-1+b1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libxml2-16_2.15.4+dfsg-1+b1_arm64.deb"
+    },
+    "libz3-4": {
+      "version": "4.13.3-1.1",
+      "sha256": "85887321b2ad48a5c94d78a51d68561e5ebe22aae794b94d32316ce839361320",
+      "url": "https://deb.debian.org/debian/pool/main/z/z3/libz3-4_4.13.3-1.1_arm64.deb",
+      "file": "userspace-latest/gpu-mesa26/debs/libz3-4_4.13.3-1.1_arm64.deb"
+    }
+  },
+  "rga": {
+    "include/GrallocOps.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/GrallocOps.h",
+      "sha256": "34bc60849e6703e2044830012bcbd5536ca50f5a79a8e1c64062f6c54a9b0ed7",
+      "bytes": 1689
+    },
+    "include/RgaApi.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/RgaApi.h",
+      "sha256": "b71656a3919c9e327de9b13f818dfda11d47eb781535edbcbc4b839289df3cb8",
+      "bytes": 2272
+    },
+    "include/RgaMutex.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/RgaMutex.h",
+      "sha256": "b40e7b67aaf96d81dc26ff1a9bfdd3bf1b11a7569286303e7c369c8fd74a6d75",
+      "bytes": 6213
+    },
+    "include/RgaSingleton.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/RgaSingleton.h",
+      "sha256": "27f65fcf1472baf08683707bc7a75dbbba85d37cc347b6fd24535f5e194f8325",
+      "bytes": 1882
+    },
+    "include/RgaUtils.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/RgaUtils.h",
+      "sha256": "4537e1e7840e192f75b8678599b6217421f56fea58199af602ab137241f4536d",
+      "bytes": 1230
+    },
+    "include/RockchipRga.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/RockchipRga.h",
+      "sha256": "cc386291fb0585006917094f153923a23963d9c810dc8100bc96d9a91b0436bf",
+      "bytes": 3477
+    },
+    "include/drmrga.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/drmrga.h",
+      "sha256": "6e9ec0653495c365fbb39c6bb5afe79521b59a6cdc475b90935e2f2a8890da88",
+      "bytes": 9540
+    },
+    "include/im2d.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d.h",
+      "sha256": "5ee06891775451c56e6264f5d53db0a4e948e1830287f3a5db4f75c30ac0ff11",
+      "bytes": 945
+    },
+    "include/im2d.hpp": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d.hpp",
+      "sha256": "878d975e8596fa8dbea20dd18b5d1a817b1a258aef3ca924dc42cc174fc6834d",
+      "bytes": 825
+    },
+    "include/im2d_buffer.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_buffer.h",
+      "sha256": "e853a5cc2fbc1c8f51eca94e3f7f02356dad672289cc5685d757c390a18dec34",
+      "bytes": 7620
+    },
+    "include/im2d_common.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_common.h",
+      "sha256": "788a91fc2e67012df8252f6e02c75292a44317131ccd6672f8db1ac851effd19",
+      "bytes": 4735
+    },
+    "include/im2d_expand.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_expand.h",
+      "sha256": "5ff151ccccc35eba17019096bf60ac077dd353ff3c8bda0cb90540d0c98c1dc6",
+      "bytes": 1437
+    },
+    "include/im2d_mpi.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_mpi.h",
+      "sha256": "820484df831f12f9d44f673bee7f6f180470d828e9233527c9d70ef59d2fe3f7",
+      "bytes": 2666
+    },
+    "include/im2d_single.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_single.h",
+      "sha256": "50e252e6bb2e47de3410831d9eef9e4ef0f8e779f751b4b11a289d71010b04f9",
+      "bytes": 36332
+    },
+    "include/im2d_task.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_task.h",
+      "sha256": "fcc4c332928b38c3086ea79e5910888dbd1511d8e2c580b9564c6458fbee1352",
+      "bytes": 14707
+    },
+    "include/im2d_type.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_type.h",
+      "sha256": "c7d042b2c8e6c4bf920c424ae7aad3c8899994fc4564195650a6c02c83445099",
+      "bytes": 18093
+    },
+    "include/im2d_version.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/im2d_version.h",
+      "sha256": "66021285feb75dc1b492345adc074722813b8945dd998357002cf5396872980c",
+      "bytes": 1683
+    },
+    "include/rga.h": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/include/rga.h",
+      "sha256": "cb052d353545f4c4fc6e271ad2678041476927555e365d2eb4e6c733e98e91c7",
+      "bytes": 11623
+    },
+    "libs/Linux/gcc-aarch64/librga.so": {
+      "url": "https://raw.githubusercontent.com/airockchip/librga/2b32edcb97b601b25683e2941d888c8515da6d55/libs/Linux/gcc-aarch64/librga.so",
+      "sha256": "e150bda757fb5e8a649c429ec7cabaf851aa2a3be554ed494d5519e8790d943b",
+      "bytes": 292184
+    }
+  },
+  "source_index": {
+    "path": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/opencl/Packages-arm64.xz",
+    "sha256": "44bae5260f9cce135a0241860e5d3c1291018a23ee45fb6dc7ee589103ba92bf",
+    "url": "https://deb.debian.org/debian/dists/unstable/main/binary-arm64/Packages.xz",
+    "cached_date": "2026-10-28"
+  },
+  "rga_commit": "2b32edcb97b601b25683e2941d888c8515da6d55",
+  "mesa_external_dependency_prefix": null
+}

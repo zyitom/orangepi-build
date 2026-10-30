@@ -1,0 +1,1129 @@
+Linux orangepi5 6.12.114-hw4 #13 SMP PREEMPT_RT Thu Oct 29 00:17:29 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+c3216884-1bb9-4394-af2c-847e6c1dfeaf
+4096
+active
+active
+active
+active
+active
+86976170F7DAEED3C4082D3
+100000000 200000000
+200000000
+suspended
+suspended
+/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq:1008000
+/sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq:1200000
+/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq:1200000
+/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq:1800000
+/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq:1200000
+/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq:1200000
+/sys/class/thermal/thermal_zone0/trip_point_0_type:critical
+/sys/class/thermal/thermal_zone1/trip_point_0_type:passive
+/sys/class/thermal/thermal_zone1/trip_point_1_type:critical
+/sys/class/thermal/thermal_zone2/trip_point_0_type:passive
+/sys/class/thermal/thermal_zone2/trip_point_1_type:critical
+/sys/class/thermal/thermal_zone3/trip_point_0_type:passive
+/sys/class/thermal/thermal_zone3/trip_point_1_type:critical
+/sys/class/thermal/thermal_zone4/trip_point_0_type:critical
+/sys/class/thermal/thermal_zone4/trip_point_1_type:passive
+/sys/class/thermal/thermal_zone5/trip_point_0_type:passive
+/sys/class/thermal/thermal_zone5/trip_point_1_type:critical
+/sys/class/thermal/thermal_zone6/trip_point_0_type:passive
+/sys/class/thermal/thermal_zone6/trip_point_1_type:critical
+/sys/class/thermal/thermal_zone0/trip_point_0_temp:115000
+/sys/class/thermal/thermal_zone1/trip_point_0_temp:85000
+/sys/class/thermal/thermal_zone1/trip_point_1_temp:115000
+/sys/class/thermal/thermal_zone2/trip_point_0_temp:85000
+/sys/class/thermal/thermal_zone2/trip_point_1_temp:115000
+/sys/class/thermal/thermal_zone3/trip_point_0_temp:85000
+/sys/class/thermal/thermal_zone3/trip_point_1_temp:115000
+/sys/class/thermal/thermal_zone4/trip_point_0_temp:115000
+/sys/class/thermal/thermal_zone4/trip_point_1_temp:75000
+/sys/class/thermal/thermal_zone5/trip_point_0_temp:85000
+/sys/class/thermal/thermal_zone5/trip_point_1_temp:115000
+/sys/class/thermal/thermal_zone6/trip_point_0_temp:75000
+/sys/class/thermal/thermal_zone6/trip_point_1_temp:115000
+Module                  Size  Used by
+rga3                  155648  0
+rknpu                  53248  0
+rk_vcodec             184320  0
+sm3_generic            12288  0
+rockchip_canfd_3588    28672  0
+can_dev                40960  1 rockchip_canfd_3588
+rk_crypto2             36864  0
+sm3                    20480  2 sm3_generic,rk_crypto2
+rk3588_rng             12288  0
+rockchip_vdec7        102400  0
+sch_fq_codel           20480  3
+fuse                  147456  1
+ip_tables              28672  0
+dwmac_rk               28672  0
+stmmac_platform        20480  1 dwmac_rk
+stmmac                249856  3 stmmac_platform,dwmac_rk
+pcs_xpcs               28672  1 stmmac
+    PID COMMAND
+      1 /sbin/init
+      2 [kthreadd]
+      3 [pool_workqueue_release]
+      4 [kworker/R-kvfree_rcu_reclaim]
+      5 [kworker/R-rcu_gp]
+      6 [kworker/R-sync_wq]
+      7 [kworker/R-slub_flushwq]
+      8 [kworker/R-netns]
+     10 [kworker/0:1-pm]
+     12 [kworker/u32:0-kvfree_rcu_reclaim]
+     13 [kworker/R-mm_percpu_wq]
+     14 [rcu_tasks_kthread]
+     15 [rcu_tasks_rude_kthread]
+     16 [rcu_tasks_trace_kthread]
+     17 [ksoftirqd/0]
+     18 [pr/legacy]
+     19 [rcu_preempt]
+     20 [rcuog/0]
+     21 [rcuop/0]
+     22 [rcub/0]
+     23 [rcu_exp_par_gp_kthread_worker/0]
+     24 [rcuc/0]
+     25 [rcu_exp_gp_kthread_worker]
+     26 [migration/0]
+     27 [irq_work/0]
+     28 [cpuhp/0]
+     29 [cpuhp/1]
+     30 [irq_work/1]
+     31 [migration/1]
+     32 [rcuc/1]
+     33 [ksoftirqd/1]
+     36 [rcuop/1]
+     37 [cpuhp/2]
+     38 [irq_work/2]
+     39 [migration/2]
+     40 [rcuc/2]
+     41 [ksoftirqd/2]
+     44 [rcuop/2]
+     45 [cpuhp/3]
+     46 [irq_work/3]
+     47 [migration/3]
+     48 [rcuc/3]
+     49 [ksoftirqd/3]
+     52 [rcuop/3]
+     53 [cpuhp/4]
+     54 [irq_work/4]
+     55 [migration/4]
+     56 [rcuc/4]
+     57 [ksoftirqd/4]
+     58 [kworker/4:0-events]
+     59 [kworker/4:0H]
+     60 [rcuog/4]
+     61 [rcuop/4]
+     62 [cpuhp/5]
+     63 [irq_work/5]
+     64 [migration/5]
+     65 [rcuc/5]
+     66 [ksoftirqd/5]
+     67 [kworker/5:0-events]
+     68 [kworker/5:0H]
+     69 [rcuop/5]
+     70 [cpuhp/6]
+     71 [irq_work/6]
+     72 [migration/6]
+     73 [rcuc/6]
+     74 [ksoftirqd/6]
+     75 [kworker/6:0-events]
+     76 [kworker/6:0H]
+     77 [rcuop/6]
+     78 [cpuhp/7]
+     79 [irq_work/7]
+     80 [migration/7]
+     81 [rcuc/7]
+     82 [ksoftirqd/7]
+     83 [kworker/7:0-events]
+     84 [kworker/7:0H]
+     85 [rcuop/7]
+     86 [kdevtmpfs]
+     87 [kworker/R-inet_frag_wq]
+     88 [kauditd]
+     89 [oom_reaper]
+     91 [kworker/R-writeback]
+     92 [kworker/R-kblockd]
+     94 [kworker/R-blkcg_punt_bio]
+     95 [kworker/u32:2-flush-254:1]
+     96 [kworker/u32:3-kvfree_rcu_reclaim]
+     97 [kworker/R-tpm_dev_wq]
+     98 [kworker/R-edac-poller]
+     99 [kworker/R-devfreq_wq]
+    101 [backlog_napi/0]
+    102 [backlog_napi/1]
+    103 [backlog_napi/2]
+    104 [backlog_napi/3]
+    105 [backlog_napi/4]
+    106 [backlog_napi/5]
+    107 [backlog_napi/6]
+    108 [backlog_napi/7]
+    109 [watchdogd]
+    110 [kworker/R-quota_events_unbound]
+    111 [kworker/u32:4-events_power_efficient]
+    112 [kworker/2:1H-kblockd]
+    113 [kworker/R-rpciod]
+    114 [kworker/R-xprtiod]
+    115 [kworker/R-cfg80211]
+    117 [kswapd0]
+    118 [kworker/R-nfsiod]
+    119 [kworker/R-kthrotld]
+    120 [irq/31-rockchip_usb2phy]
+    121 [irq/32-rockchip_usb2phy]
+    122 [irq/33-rockchip_usb2phy]
+    124 [irq/34-fea10000.dma-controller]
+    125 [irq/35-fea10000.dma-controller]
+    126 [irq/36-fea30000.dma-controller]
+    127 [irq/37-fea30000.dma-controller]
+    128 [irq/38-fed10000.dma-controller]
+    129 [irq/39-fed10000.dma-controller]
+    130 [irq/41-fdb50800.iommu]
+    131 [irq/42-fdba0800.iommu]
+    132 [irq/43-fdba4800.iommu]
+    133 [irq/44-fdba8800.iommu]
+    134 [irq/45-fdbac800.iommu]
+    135 [irq/46-fdab9000.iommu]
+    136 [irq/47-fdab9000.iommu]
+    137 [irq/48-fdab9000.iommu]
+    138 [irq/49-fdc38700.iommu]
+    139 [irq/50-fdbdf000.iommu]
+    140 [irq/51-fdbdf000.iommu]
+    141 [irq/52-fdb90480.iommu]
+    142 [irq/53-fdb60f00.iommu]
+    143 [irq/54-fdbb0800.iommu]
+    144 [kworker/R-nvme-wq]
+    145 [kworker/R-nvme-reset-wq]
+    146 [kworker/R-nvme-delete-wq]
+    147 [spi2]
+    148 [irq/56-rk806]
+    149 [irq/73-fe2b0000.spi]
+    150 [kworker/R-libertastf]
+    151 [irq/75-xhci-hcd:usb1]
+    152 [irq/76-ehci_hcd:usb3]
+    153 [irq/79-ohci_hcd:usb6]
+    154 [irq/77-ehci_hcd:usb4]
+    155 [irq/78-ohci_hcd:usb5]
+    156 [kworker/R-uas]
+    157 [irq/80-fd880000.i2c]
+    159 [irq/81-feaa0000.i2c]
+    161 [irq/82-fec80000.i2c]
+    162 [kworker/R-6-0022]
+    163 [6-0022]
+    164 [kworker/3:1-events]
+    165 [irq/84-hym8563]
+    166 [irq/85-fdb80000.rga]
+    167 [irq/86-fdb50000.video-codec]
+    168 [irq/87-fdba0000.video-codec]
+    169 [irq/88-fdc70000.video-codec]
+    170 [irq/89-rockchip_thermal]
+    171 [irq/90-feaf0000.watchdog]
+    172 [kworker/2:2-cgroup_release]
+    173 [irq/91-fec10000.adc]
+    174 [kworker/R-mld]
+    175 [kworker/R-ipv6_addrconf]
+    176 [kworker/R-kstrp]
+    177 [kworker/0:1H-mmc_complete]
+    178 [kworker/4:1-events]
+    179 [irq/94-panthor-gpu]
+    180 [irq/94-s-panthor-gpu]
+    181 [irq/95-panthor-mmu]
+    182 [irq/95-s-panthor-mmu]
+    183 [irq/96-panthor-job]
+    184 [irq/96-s-panthor-job]
+    185 [kworker/R-panthor-csf-sched]
+    190 [irq/97-dw-mci]
+    193 [kworker/u33:0]
+    194 [kworker/1:1H-kblockd]
+    220 [kworker/3:1H-kblockd]
+    240 [kworker/R-stmmac_wq]
+    248 [kworker/R-mmc_complete]
+    289 [jbd2/mmcblk0p1-8]
+    290 [kworker/R-ext4-rsv-conversion]
+    314 [kworker/3:2H]
+    325 [kworker/2:2H]
+    349 [kworker/0:2H-mmc_complete]
+    380 /lib/systemd/systemd-udevd
+    564 [kworker/R-ext4-rsv-conversion]
+    587 [irq/100-fdc38100.video-codec]
+    588 [hwrng]
+    591 [fe370000.crypto-engine]
+    592 [irq/101-rk-crypto]
+    724 /bin/sh -e /usr/bin/usbdevice start
+    726 /usr/bin/adbd
+    775 /lib/systemd/systemd-journald
+    778 /usr/sbin/haveged --Foreground --verbose=1
+    779 /lib/systemd/systemd-resolved
+    782 [kworker/1:3-cgroup_release]
+    804 /usr/libexec/accounts-daemon
+    818 /usr/sbin/cron -f -P
+    821 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    824 /usr/sbin/NetworkManager --no-daemon
+    834 /usr/sbin/rsyslogd -n -iNONE
+    840 /usr/sbin/smartd -n
+    852 /lib/systemd/systemd-logind
+    854 /usr/libexec/udisks2/udisksd
+    855 /sbin/wpa_supplicant -u -s -O /run/wpa_supplicant
+   1022 [irq/74-xhci-hcd:usb7]
+   1080 [kworker/3:4-cgroup_release]
+   1093 [kworker/5:1]
+   1094 [kworker/6:1]
+   1095 [kworker/7:1]
+   1210 /usr/sbin/cupsd -l
+   1244 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   1310 /usr/sbin/chronyd -F 1
+   1331 /usr/sbin/xrdp-sesman
+   1332 /usr/sbin/chronyd -F 1
+   1366 /usr/libexec/polkitd --no-debug
+   1374 /usr/sbin/kerneloops --test
+   1382 /usr/sbin/kerneloops
+   1408 /usr/sbin/xrdp
+   1432 [mpp_worker_0]
+   1433 [mpp_worker_1]
+   1434 [mpp_worker_2]
+   1435 [mpp_worker_3]
+   1436 [mpp_worker_4]
+   1437 [mpp_worker_5]
+   1438 [mpp_worker_6]
+   1439 [mpp_worker_7]
+   1440 [irq/54-fdbb0000.iep]
+   1441 [irq/104-fdb90000.jpegd]
+   1469 [irq/98-eth0]
+   1470 [irq/99-eth0]
+   1496 [irq/46-fdab0000.npu]
+   1497 [irq/47-fdab0000.npu]
+   1498 [irq/48-fdab0000.npu]
+   1499 [kworker/R-rknpu_power_off_wq]
+   1579 [irq/53-rga3]
+   1580 [irq/53-s-rga3]
+   1724 /bin/login -f
+   1725 /bin/login -f
+   1730 /lib/systemd/systemd --user
+   1731 (sd-pam)
+   1738 /usr/bin/pulseaudio --daemonize=no --log-target=journal
+   2036 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2208 [irq/40-ttyS2]
+   2485 -bash
+   2487 -bash
+   2540 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   2720 /usr/bin/rknn_server
+  15058 [kworker/3:0-cgroup_free]
+  15061 [kworker/0:2-cgroup_release]
+  15606 [kworker/1:0-events]
+  17253 [kworker/2:1-cgroup_free]
+  18743 [kworker/1:0H]
+  19402 [kworker/2:0H]
+  19455 [kworker/3:2-cgroup_free]
+  19469 [kworker/0:0-cgroup_release]
+  19471 [kworker/1:1-cgroup_free]
+  19479 [kworker/2:0-pm]
+  19500 sshd: orangepi [priv]
+  19641 sshd: orangepi@notty
+  19642 sudo -S -p  bash -c uname -a; cat /proc/sys/kernel/random/boot_id; cat /proc/sys/kernel/tainted; systemctl is-active rk3588-rknn-hw4 rk3588-extra-hw4 rk3588-mpp-hw4 rk3588-rga3-hw4 rk3588-tested-cpu-hw4; cat /sys/module/rknpu/srcversion; cat /sys/class/devfreq/fdab0000.npu/available_frequencies; cat /sys/class/devfreq/fdab0000.npu/cur_freq; cat /sys/devices/platform/fdab0000.npu/power/runtime_status; cat /sys/devices/platform/fdab9000.iommu/power/runtime_status; grep . /sys/devices/system/cpu/cpufreq/policy*/scaling_{min,max}_freq; grep . /sys/class/thermal/thermal_zone*/trip_point_*_{type,temp}; lsmod; ps -eo pid,args; ethtool eth0; dmesg
+  19643 bash -c uname -a; cat /proc/sys/kernel/random/boot_id; cat /proc/sys/kernel/tainted; systemctl is-active rk3588-rknn-hw4 rk3588-extra-hw4 rk3588-mpp-hw4 rk3588-rga3-hw4 rk3588-tested-cpu-hw4; cat /sys/module/rknpu/srcversion; cat /sys/class/devfreq/fdab0000.npu/available_frequencies; cat /sys/class/devfreq/fdab0000.npu/cur_freq; cat /sys/devices/platform/fdab0000.npu/power/runtime_status; cat /sys/devices/platform/fdab9000.iommu/power/runtime_status; grep . /sys/devices/system/cpu/cpufreq/policy*/scaling_{min,max}_freq; grep . /sys/class/thermal/thermal_zone*/trip_point_*_{type,temp}; lsmod; ps -eo pid,args; ethtool eth0; dmesg
+  19656 ps -eo pid,args
+Settings for eth0:
+	Supported ports: [ TP	 MII ]
+	Supported link modes:   10baseT/Full
+	                        100baseT/Full
+	                        1000baseT/Full
+	Supported pause frame use: Symmetric Receive-only
+	Supports auto-negotiation: Yes
+	Supported FEC modes: Not reported
+	Advertised link modes:  10baseT/Full
+	                        100baseT/Full
+	                        1000baseT/Full
+	Advertised pause frame use: Symmetric Receive-only
+	Advertised auto-negotiation: Yes
+	Advertised FEC modes: Not reported
+	Link partner advertised link modes:  10baseT/Half 10baseT/Full
+	                                     100baseT/Half 100baseT/Full
+	                                     1000baseT/Full
+	Link partner advertised pause frame use: Symmetric Receive-only
+	Link partner advertised auto-negotiation: Yes
+	Link partner advertised FEC modes: Not reported
+	Speed: 1000Mb/s
+	Duplex: Full
+	Auto-negotiation: on
+	master-slave cfg: preferred slave
+	master-slave status: master
+	Port: Twisted Pair
+	PHYAD: 1
+	Transceiver: external
+	MDI-X: Unknown
+	Supports Wake-on: ug
+	Wake-on: d
+        Current message level: 0x0000003f (63)
+                               drv probe link timer ifdown ifup
+	Link detected: yes
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 6.12.114-hw4 (zyi@UT101) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the Arm Architecture 11.2-2022.02 (arm-11.14)) 11.2.1 20220111, GNU ld (GNU Toolchain for the Arm Architecture 11.2-2022.02 (arm-11.14)) 2.37.20220122) #13 SMP PREEMPT_RT Thu Oct 29 00:17:29 CST 2026
+[    0.000000] Machine model: Xunlong Orange Pi 5
+[    0.000000] earlycon: uart0 at MMIO32 0x00000000feb50000 (options '1500000n8')
+[    0.000000] printk: legacy bootconsole [uart0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x000000000010f000..0x000000000010f0ff (0 KiB) nomap non-reusable shmem@10f000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000000200000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000001ffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000200000-0x00000000efffffff]
+[    0.000000]   node   0: [mem 0x00000001f0000000-0x00000001ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000200000-0x00000001ffffffff]
+[    0.000000] On node 0, zone DMA: 512 pages in unavailable ranges
+[    0.000000] cma: Reserved 128 MiB at 0x00000000e8000000 on node -1
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 34 pages/cpu s100976 r8192 d30096 u139264
+[    0.000000] pcpu-alloc: s100976 r8192 d30096 u139264 alloc=34*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: detected: Broken broadcast TLBI completion
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=UUID=dfc3fd05-53e0-4724-acd2-4dfebce826f3 rootwait rootfstype=ext4 splash=verbose earlycon console=ttyS2,1500000  consoleblank=0 loglevel=7 ubootpart=0b76f283-01 usb-storage.quirks= cma=128M isolcpus=domain,managed_irq,4-7 rcu_nocbs=4-7 rcu_nocb_poll irqaffinity=0-3 sysrq_always_enabled fw_devlink=off  cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1
+[    0.000000] sysrq: sysrq always enabled.
+[    0.000000] Unknown kernel command line parameters "splash=verbose ubootpart=0b76f283-01 cgroup_enable=memory cgroup_memory=1", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1048064
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000e4000000-0x00000000e8000000] (64MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 60449 entries in 238 pages
+[    0.000000] ftrace: allocated 238 pages with 6 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000] rcu: 	RCU_SOFTIRQ processing moved to rcuc kthreads.
+[    0.000000] 	No expedited grace period (rcu_normal_after_boot).
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 480 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: MBI range [424:479]
+[    0.000000] GICv3: Using MBI frame 0x00000000fe610000
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x00000000fe680000
+[    0.000000] ITS [mem 0xfe640000-0xfe65ffff]
+[    0.000000] GIC: enabling workaround for ITS: Rockchip erratum RK3588001
+[    0.000000] ITS@0x00000000fe640000: allocated 8192 Devices @1f0230000 (indirect, esz 8, psz 64K, shr 0)
+[    0.000000] ITS@0x00000000fe640000: allocated 32768 Interrupt Collections @1f0240000 (flat, esz 2, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] ITS [mem 0xfe660000-0xfe67ffff]
+[    0.000000] GIC: enabling workaround for ITS: Rockchip erratum RK3588001
+[    0.000000] ITS@0x00000000fe660000: allocated 8192 Devices @1f0260000 (indirect, esz 8, psz 64K, shr 0)
+[    0.000000] ITS@0x00000000fe660000: allocated 32768 Interrupt Collections @1f0270000 (flat, esz 2, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] GICv3: using LPI property table @0x00000001f0280000
+[    0.000000] GIC: using cache flushing for LPI property table
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000001f0290000
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-0[0] { /cpus/cpu@0[0] /cpus/cpu@100[1] /cpus/cpu@200[2] /cpus/cpu@300[3] }
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-1[1] { /cpus/cpu@400[4] /cpus/cpu@500[5] /cpus/cpu@600[6] /cpus/cpu@700[7] }
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: 4-7.
+[    0.000000] rcu: 	Poll for callbacks from no-CBs CPUs.
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.000000] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000000] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000680] Console: colour dummy device 80x25
+[    0.000726] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=24000)
+[    0.000734] pid_max: default: 32768 minimum: 301
+[    0.000804] LSM: initializing lsm=capability
+[    0.000939] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.000958] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.003938] rcu: Hierarchical SRCU implementation.
+[    0.003942] rcu: 	Max phase no-delay instances is 400.
+[    0.061356] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.061930] EFI services will not be available.
+[    0.063503] smp: Bringing up secondary CPUs ...
+[    0.064211] Detected VIPT I-cache on CPU1
+[    0.064263] GICv3: CPU1: found redistributor 100 region 0:0x00000000fe6a0000
+[    0.064274] GICv3: CPU1: using allocated LPI pending table @0x00000001f02a0000
+[    0.064310] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.067714] Detected VIPT I-cache on CPU2
+[    0.067760] GICv3: CPU2: found redistributor 200 region 0:0x00000000fe6c0000
+[    0.067770] GICv3: CPU2: using allocated LPI pending table @0x00000001f02b0000
+[    0.067804] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.070847] Detected VIPT I-cache on CPU3
+[    0.070892] GICv3: CPU3: found redistributor 300 region 0:0x00000000fe6e0000
+[    0.070902] GICv3: CPU3: using allocated LPI pending table @0x00000001f02c0000
+[    0.070934] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.074095] CPU features: detected: Spectre-v4
+[    0.074099] CPU features: detected: Spectre-BHB
+[    0.074101] CPU features: detected: SSBS not fully self-synchronizing
+[    0.074103] Detected PIPT I-cache on CPU4
+[    0.074130] GICv3: CPU4: found redistributor 400 region 0:0x00000000fe700000
+[    0.074137] GICv3: CPU4: using allocated LPI pending table @0x00000001f02d0000
+[    0.074157] CPU4: Booted secondary processor 0x0000000400 [0x414fd0b0]
+[    0.078667] Detected PIPT I-cache on CPU5
+[    0.078699] GICv3: CPU5: found redistributor 500 region 0:0x00000000fe720000
+[    0.078706] GICv3: CPU5: using allocated LPI pending table @0x00000001f02e0000
+[    0.078727] CPU5: Booted secondary processor 0x0000000500 [0x414fd0b0]
+[    0.081791] Detected PIPT I-cache on CPU6
+[    0.081821] GICv3: CPU6: found redistributor 600 region 0:0x00000000fe740000
+[    0.081827] GICv3: CPU6: using allocated LPI pending table @0x00000001f02f0000
+[    0.081847] CPU6: Booted secondary processor 0x0000000600 [0x414fd0b0]
+[    0.084934] Detected PIPT I-cache on CPU7
+[    0.084965] GICv3: CPU7: found redistributor 700 region 0:0x00000000fe760000
+[    0.084971] GICv3: CPU7: using allocated LPI pending table @0x00000001f0300000
+[    0.084992] CPU7: Booted secondary processor 0x0000000700 [0x414fd0b0]
+[    0.085054] smp: Brought up 1 node, 8 CPUs
+[    0.086754] SMP: Total of 8 processors activated.
+[    0.086758] CPU: All CPU(s) started at EL2
+[    0.086762] CPU features: detected: 32-bit EL0 Support
+[    0.086765] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.086768] CPU features: detected: Common not Private translations
+[    0.086771] CPU features: detected: CRC32 instructions
+[    0.086777] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.086780] CPU features: detected: LSE atomic instructions
+[    0.086783] CPU features: detected: Privileged Access Never
+[    0.086785] CPU features: detected: RAS Extension Support
+[    0.086790] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.091409] alternatives: applying system-wide alternatives
+[    0.095208] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.095432] Memory: 3844624K/4192256K available (19328K kernel code, 3318K rwdata, 6468K rodata, 7680K init, 698K bss, 208620K reserved, 131072K cma-reserved)
+[    0.100125] devtmpfs: initialized
+[    0.119926] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.122018] 23344 pages in range for non-PLT usage
+[    0.122023] 514864 pages in range for PLT usage
+[    0.122158] pinctrl core: initialized pinctrl subsystem
+[    0.122866] DMI not present or invalid.
+[    0.124633] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.125925] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.126037] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.126275] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.126319] audit: initializing netlink subsys (disabled)
+[    0.126528] audit: type=2000 audit(0.124:1): state=initialized audit_enabled=0 res=1
+[    0.128528] thermal_sys: Registered thermal governor 'fair_share'
+[    0.128533] thermal_sys: Registered thermal governor 'step_wise'
+[    0.128536] thermal_sys: Registered thermal governor 'user_space'
+[    0.128539] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.128589] cpuidle: using governor menu
+[    0.128852] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.131425] ASID allocator initialised with 65536 entries
+[    0.151501] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.151823] rockchip-gpio fd8a0000.gpio: probed /pinctrl/gpio@fd8a0000
+[    0.152088] gpio gpiochip1: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.152320] rockchip-gpio fec20000.gpio: probed /pinctrl/gpio@fec20000
+[    0.152651] gpio gpiochip2: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.152882] rockchip-gpio fec30000.gpio: probed /pinctrl/gpio@fec30000
+[    0.153243] gpio gpiochip3: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.153522] rockchip-gpio fec40000.gpio: probed /pinctrl/gpio@fec40000
+[    0.153804] gpio gpiochip4: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.154034] rockchip-gpio fec50000.gpio: probed /pinctrl/gpio@fec50000
+[    0.157360] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.157365] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.157370] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.157373] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.157377] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.157380] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.157384] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.157387] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.174601] raid6: neonx8   gen()  2151 MB/s
+[    0.191658] raid6: neonx4   gen()  2201 MB/s
+[    0.208732] raid6: neonx2   gen()  2135 MB/s
+[    0.225816] raid6: neonx1   gen()  1844 MB/s
+[    0.242905] raid6: int64x8  gen()  1354 MB/s
+[    0.259969] raid6: int64x4  gen()  1604 MB/s
+[    0.277048] raid6: int64x2  gen()  1472 MB/s
+[    0.294125] raid6: int64x1  gen()  1129 MB/s
+[    0.294130] raid6: using algorithm neonx4 gen() 2201 MB/s
+[    0.311203] raid6: .... xor() 1614 MB/s, rmw enabled
+[    0.311208] raid6: using neon recovery algorithm
+[    0.312849] iommu: Default domain type: Translated
+[    0.312854] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.313536] SCSI subsystem initialized
+[    0.313573] libata version 3.00 loaded.
+[    0.313756] usbcore: registered new interface driver usbfs
+[    0.313798] usbcore: registered new interface driver hub
+[    0.313874] usbcore: registered new device driver usb
+[    0.314013] mc: Linux media interface: v0.10
+[    0.314058] videodev: Linux video capture interface: v2.00
+[    0.314136] pps_core: LinuxPPS API ver. 1 registered
+[    0.314140] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.314154] PTP clock support registered
+[    0.314189] EDAC MC: Ver: 3.0.0
+[    0.314526] scmi_core: SCMI protocol bus registered
+[    0.314964] Advanced Linux Sound Architecture Driver Initialized.
+[    0.318213] NetLabel: Initializing
+[    0.318217] NetLabel:  domain hash size = 128
+[    0.318220] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.318303] NetLabel:  unlabeled traffic allowed by default
+[    0.318820] clocksource: Switched to clocksource arch_sys_counter
+[    0.319239] VFS: Disk quotas dquot_6.6.0
+[    0.319260] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.328533] NET: Registered PF_INET protocol family
+[    0.328685] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.331634] tcp_listen_portaddr_hash hash table entries: 2048 (order: 5, 81920 bytes, linear)
+[    0.331678] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.331691] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.332100] TCP bind hash table entries: 32768 (order: 10, 2621440 bytes, linear)
+[    0.333359] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.333451] UDP hash table entries: 2048 (order: 6, 196608 bytes, linear)
+[    0.333565] UDP-Lite hash table entries: 2048 (order: 6, 196608 bytes, linear)
+[    0.333833] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.334227] RPC: Registered named UNIX socket transport module.
+[    0.334233] RPC: Registered udp transport module.
+[    0.334235] RPC: Registered tcp transport module.
+[    0.334238] RPC: Registered tcp-with-tls transport module.
+[    0.334241] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.335187] PCI: CLS 0 bytes, default 64
+[    0.335344] Trying to unpack rootfs image as initramfs...
+[    0.340309] kvm [1]: nv: 554 coarse grained trap handlers
+[    0.340792] kvm [1]: nv: 669 fine grained trap handlers
+[    0.341267] kvm [1]: IPA Size Limit: 40 bits
+[    0.341289] kvm [1]: GICv3: no GICV resource entry
+[    0.341294] kvm [1]: disabling GICv2 emulation
+[    0.341322] kvm [1]: GIC system register CPU interface enabled
+[    0.341339] kvm [1]: vgic interrupt IRQ18
+[    0.341371] kvm [1]: VHE mode initialized successfully
+[    0.767976] Initialise system trusted keyrings
+[    0.768164] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    0.768629] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.768954] NFS: Registering the id_resolver key type
+[    0.768978] Key type id_resolver registered
+[    0.768982] Key type id_legacy registered
+[    0.769023] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    0.821039] NET: Registered PF_ALG protocol family
+[    0.821059] xor: measuring software checksum speed
+[    0.822449]    8regs           :  2461 MB/sec
+[    0.823958]    32regs          :  2256 MB/sec
+[    0.825257]    arm64_neon      :  2567 MB/sec
+[    0.825262] xor: using function: arm64_neon (2567 MB/sec)
+[    0.825272] Key type asymmetric registered
+[    0.825277] Asymmetric key parser 'x509' registered
+[    0.825360] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    0.825529] io scheduler mq-deadline registered
+[    0.825535] io scheduler kyber registered
+[    1.175987] Freeing initrd memory: 22996K
+[    1.182152] dma-pl330 fea10000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    1.182161] dma-pl330 fea10000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    1.185069] dma-pl330 fea30000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    1.185077] dma-pl330 fea30000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    1.187906] dma-pl330 fed10000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    1.187913] dma-pl330 fed10000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    1.189427] Serial: 8250/16550 driver, 10 ports, IRQ sharing disabled
+[    1.193684] printk: legacy console [ttyS2] disabled
+[    1.194305] feb50000.serial: ttyS2 at MMIO 0xfeb50000 (irq = 40, base_baud = 1500000) is a 16550A
+[    1.195389] printk: legacy console [ttyS2] enabled
+[    1.195396] printk: legacy bootconsole [uart0] disabled
+[    1.209549] rockchip-drm display-subsystem: [drm:rockchip_drm_platform_probe] *ERROR* No available vop found for display-subsystem.
+[    1.216277] brd: module loaded
+[    1.223288] loop: module loaded
+[    1.223804] zram: Added device: zram0
+[    1.223908] lkdtm: No crash points registered, enable through debugfs
+[    1.233463] vdd2_ddr_s3: Bringing 500000uV into 1100000-1100000uV
+[    1.249291] usbcore: registered new interface driver asix
+[    1.249342] usbcore: registered new interface driver cdc_ether
+[    1.249393] usbcore: registered new interface driver rndis_host
+[    1.249441] usbcore: registered new interface driver cdc_ncm
+[    1.269841] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[    1.270018] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+[    1.270121] xhci-hcd xhci-hcd.3.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[    1.270264] xhci-hcd xhci-hcd.3.auto: irq 75, io mem 0xfcd00000
+[    1.270410] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[    1.270572] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+[    1.270583] xhci-hcd xhci-hcd.3.auto: Host supports USB 3.0 SuperSpeed
+[    1.270729] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    1.270737] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.270744] usb usb1: Product: xHCI Host Controller
+[    1.270748] usb usb1: Manufacturer: Linux 6.12.114-hw4 xhci-hcd
+[    1.270753] usb usb1: SerialNumber: xhci-hcd.3.auto
+[    1.271324] hub 1-0:1.0: USB hub found
+[    1.271355] hub 1-0:1.0: 1 port detected
+[    1.271395] ehci-platform fc800000.usb: EHCI Host Controller
+[    1.271397] ehci-platform fc880000.usb: EHCI Host Controller
+[    1.271505] ohci-platform fc840000.usb: Generic Platform OHCI controller
+[    1.271529] ohci-platform fc8c0000.usb: Generic Platform OHCI controller
+[    1.271973] ehci-platform fc800000.usb: new USB bus registered, assigned bus number 3
+[    1.272154] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.272179] ehci-platform fc880000.usb: new USB bus registered, assigned bus number 4
+[    1.272205] ohci-platform fc8c0000.usb: new USB bus registered, assigned bus number 6
+[    1.272272] ehci-platform fc800000.usb: irq 76, io mem 0xfc800000
+[    1.272401] ohci-platform fc8c0000.usb: irq 79, io mem 0xfc8c0000
+[    1.272445] ehci-platform fc880000.usb: irq 77, io mem 0xfc880000
+[    1.272605] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    1.272614] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.272620] usb usb2: Product: xHCI Host Controller
+[    1.272625] usb usb2: Manufacturer: Linux 6.12.114-hw4 xhci-hcd
+[    1.272630] usb usb2: SerialNumber: xhci-hcd.3.auto
+[    1.272850] ohci-platform fc840000.usb: new USB bus registered, assigned bus number 5
+[    1.273069] ohci-platform fc840000.usb: irq 78, io mem 0xfc840000
+[    1.273314] hub 2-0:1.0: USB hub found
+[    1.273343] hub 2-0:1.0: 1 port detected
+[    1.273793] usbcore: registered new interface driver cdc_acm
+[    1.273798] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    1.273997] usbcore: registered new interface driver uas
+[    1.274066] usbcore: registered new interface driver usb-storage
+[    1.274160] usbcore: registered new interface driver usbserial_generic
+[    1.274184] usbserial: USB Serial support registered for generic
+[    1.274914] usbcore: registered new interface driver usbtouchscreen
+[    1.275174] i2c_dev: i2c /dev entries driver
+[    1.277628] fan53555-regulator 0-0042: FAN53555 Option[10] Rev[1] Detected!
+[    1.277887] ehci-platform fc800000.usb: USB 2.0 started, EHCI 1.00
+[    1.278061] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    1.278070] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.278076] usb usb3: Product: EHCI Host Controller
+[    1.278080] usb usb3: Manufacturer: Linux 6.12.114-hw4 ehci_hcd
+[    1.278085] usb usb3: SerialNumber: fc800000.usb
+[    1.278123] fan53555-regulator 0-0043: FAN53555 Option[10] Rev[1] Detected!
+[    1.278284] fan53555-regulator 2-0042: FAN53555 Option[10] Rev[1] Detected!
+[    1.278873] hub 3-0:1.0: USB hub found
+[    1.278905] hub 3-0:1.0: 1 port detected
+[    1.283849] ehci-platform fc880000.usb: USB 2.0 started, EHCI 1.00
+[    1.284044] usb usb4: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    1.284053] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.284059] usb usb4: Product: EHCI Host Controller
+[    1.284064] usb usb4: Manufacturer: Linux 6.12.114-hw4 ehci_hcd
+[    1.284069] usb usb4: SerialNumber: fc880000.usb
+[    1.284611] hub 4-0:1.0: USB hub found
+[    1.284640] hub 4-0:1.0: 1 port detected
+[    1.305978] rtc-hym8563 6-0051: registered as rtc0
+[    1.307007] rtc-hym8563 6-0051: setting system clock to 2026-10-28T17:19:15 UTC (1793207955)
+[    1.307859] rockchip-rga fdb80000.rga: HW Version: 0x03.02
+[    1.308118] rockchip-rga fdb80000.rga: Registered rockchip-rga as /dev/video0
+[    1.308599] hantro-vpu fdb50000.video-codec: Adding to iommu group 0
+[    1.308915] hantro-vpu fdb50000.video-codec: hantro-dbg probe regs[0]=ffffffc082bd5000 enc_base=ffffffc082bd5000 dec_base=ffffffc082bd5400 enc_offset=0x0 dec_offset=0x400 clocks=2 irqs=1
+[    1.309375] hantro-vpu fdb50000.video-codec: registered rockchip,rk3568-vpu-dec as /dev/video1
+[    1.309728] hantro-vpu fdba0000.video-codec: Adding to iommu group 1
+[    1.309946] hantro-vpu fdba0000.video-codec: hantro-dbg probe regs[0]=ffffffc082bdd000 enc_base=ffffffc082bdd000 dec_base=ffffffc082bdd000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[    1.310325] hantro-vpu fdba0000.video-codec: registered rockchip,rk3588-vepu121-enc as /dev/video2
+[    1.310671] hantro-vpu fdba4000.video-codec: Adding to iommu group 2
+[    1.310853] hantro-vpu fdba4000.video-codec: missing multi-core support, ignoring this instance
+[    1.311038] hantro-vpu fdba8000.video-codec: Adding to iommu group 3
+[    1.311186] hantro-vpu fdba8000.video-codec: missing multi-core support, ignoring this instance
+[    1.311372] hantro-vpu fdbac000.video-codec: Adding to iommu group 4
+[    1.311525] hantro-vpu fdbac000.video-codec: missing multi-core support, ignoring this instance
+[    1.312003] hantro-vpu fdc70000.video-codec: hantro-dbg probe regs[0]=ffffffc082be5000 enc_base=ffffffc082be5000 dec_base=ffffffc082be5000 enc_offset=0x0 dec_offset=0x0 clocks=2 irqs=1
+[    1.312399] hantro-vpu fdc70000.video-codec: registered rockchip,rk3588-av1-vpu-dec as /dev/video3
+[    1.313052] usbcore: registered new interface driver uvcvideo
+[    1.314476] rockchip-thermal fec00000.tsadc: Missing rockchip,grf property
+[    1.314704] thermal thermal_zone0: power_allocator: sustainable_power will be estimated
+[    1.314943] thermal thermal_zone1: power_allocator: sustainable_power will be estimated
+[    1.315144] thermal thermal_zone2: power_allocator: sustainable_power will be estimated
+[    1.315343] thermal thermal_zone3: power_allocator: sustainable_power will be estimated
+[    1.315540] thermal thermal_zone4: power_allocator: sustainable_power will be estimated
+[    1.315743] thermal thermal_zone5: power_allocator: sustainable_power will be estimated
+[    1.315979] thermal thermal_zone6: power_allocator: sustainable_power will be estimated
+[    1.317723] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    1.320055] sdhci: Secure Digital Host Controller Interface driver
+[    1.320059] sdhci: Copyright(c) Pierre Ossman
+[    1.320062] Synopsys Designware Multimedia Card Interface Driver
+[    1.320607] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.320795] dwmmc_rockchip fe2c0000.mmc: failed to get clock 0: -517
+[    1.322232] arm-scmi arm-scmi.5.auto: Using scmi_smc_transport
+[    1.322240] arm-scmi arm-scmi.5.auto: SCMI max-rx-timeout: 30ms
+[    1.322358] scmi_protocol scmi_dev.1: Enabled polling mode TX channel - prot_id:16
+[    1.322649] arm-scmi arm-scmi.5.auto: SCMI Notifications - Core Enabled.
+[    1.322695] arm-scmi arm-scmi.5.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    1.332008] usb usb6: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    1.332018] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.332024] usb usb6: Product: Generic Platform OHCI controller
+[    1.332029] usb usb6: Manufacturer: Linux 6.12.114-hw4 ohci_hcd
+[    1.332033] usb usb6: SerialNumber: fc8c0000.usb
+[    1.332596] hub 6-0:1.0: USB hub found
+[    1.332645] hub 6-0:1.0: 1 port detected
+[    1.333160] usb usb5: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.12
+[    1.333170] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.333176] usb usb5: Product: Generic Platform OHCI controller
+[    1.333181] usb usb5: Manufacturer: Linux 6.12.114-hw4 ohci_hcd
+[    1.333186] usb usb5: SerialNumber: fc840000.usb
+[    1.333683] hub 5-0:1.0: USB hub found
+[    1.333713] hub 5-0:1.0: 1 port detected
+[    1.337380] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    1.337694] hid: raw HID events driver (C) Jiri Kosina
+[    1.338077] usbcore: registered new interface driver usbhid
+[    1.338082] usbhid: USB HID core driver
+[    1.342158] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    1.343213] hw perfevents: enabled with armv8_cortex_a76 PMU driver, 7 (0,8000003f) counters available
+[    1.345308] optee: probing for conduit method.
+[    1.345314] optee: api uid mismatch
+[    1.345317] optee firmware:optee: probe with driver optee failed with error -22
+[    1.346014] usbcore: registered new interface driver snd-usb-audio
+[    1.350192] Initializing XFRM netlink socket
+[    1.350263] NET: Registered PF_INET6 protocol family
+[    1.351045] Segment Routing with IPv6
+[    1.351086] In-situ OAM (IOAM) with IPv6
+[    1.351141] NET: Registered PF_PACKET protocol family
+[    1.351151] NET: Registered PF_KEY protocol family
+[    1.351340] Key type dns_resolver registered
+[    1.367676] Loading compiled-in X.509 certificates
+[    1.384204] Btrfs loaded, zoned=no, fsverity=no
+[    1.433577] panthor fb000000.gpu: [drm] clock rate = 198000000
+[    1.435997] panthor fb000000.gpu: EM: created perf domain
+[    1.437010] panthor fb000000.gpu: [drm] mali-g610 id 0xa867 major 0x0 minor 0x0 status 0x5
+[    1.437020] panthor fb000000.gpu: [drm] Features: L2:0x7120306 Tiler:0x809 Mem:0x301 MMU:0x2830 AS:0xff
+[    1.437028] panthor fb000000.gpu: [drm] shader_present=0x50005 l2_present=0x1 tiler_present=0x1
+[    1.440740] panthor fb000000.gpu: [drm] Firmware protected mode entry not be supported, ignoring
+[    1.441089] panthor fb000000.gpu: [drm] CSF FW v1.1.0, Features 0x0 Instrumentation features 0x71
+[    1.441702] [drm] Initialized panthor 1.0.0 for fb000000.gpu on minor 0
+[    1.442170] input: adc-keys as /devices/platform/adc-keys/input/input0
+[    1.446542] cpu cpu0: EM: created perf domain
+[    1.450951] cpufreq: cpufreq_online: CPU4: Running at unlisted initial frequency: 1008000 KHz, changing to: 1200000 KHz
+[    1.451144] cpu cpu4: EM: created perf domain
+[    1.455033] cpufreq: cpufreq_online: CPU6: Running at unlisted initial frequency: 1008000 KHz, changing to: 1200000 KHz
+[    1.455215] cpu cpu6: EM: created perf domain
+[    1.455219] energy_model: updating cpu0 cpu_cap=397 old capacity=530
+[    1.456770] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    1.457059] dwmmc_rockchip fe2c0000.mmc: IDMAC supports 32-bit address mode.
+[    1.457077] dwmmc_rockchip fe2c0000.mmc: Using internal DMA controller.
+[    1.457084] dwmmc_rockchip fe2c0000.mmc: Version ID is 270a
+[    1.457317] dwmmc_rockchip fe2c0000.mmc: DW MMC controller at irq 97,32 bit host data width,256 deep fifo
+[    1.464123] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    1.464602] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    1.466371] clk: Disabling unused clocks
+[    1.467670] PM: genpd: Disabling unused power domains
+[    1.467696] ALSA device list:
+[    1.467700]   No soundcards found.
+[    1.468971] dw-apb-uart feb50000.serial: forbid DMA for kernel console
+[    1.470372] mmc_host mmc0: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    1.486461] Freeing unused kernel memory: 7680K
+[    1.486586] Run /init as init process
+[    1.486589]   with arguments:
+[    1.486592]     /init
+[    1.486594]   with environment:
+[    1.486596]     HOME=/
+[    1.486598]     TERM=linux
+[    1.486600]     splash=verbose
+[    1.486602]     ubootpart=0b76f283-01
+[    1.486604]     cgroup_enable=memory
+[    1.486606]     cgroup_memory=1
+[    1.653964] mmc_host mmc0: Bus speed (slot 0) = 148500000Hz (slot req 150000000Hz, actual 148500000HZ div = 0)
+[    1.781727] rk_gmac-dwmac fe1c0000.ethernet: IRQ sfty not found
+[    1.781900] rk_gmac-dwmac fe1c0000.ethernet: supply phy not found, using dummy regulator
+[    1.782060] rk_gmac-dwmac fe1c0000.ethernet: clock input or output? (output).
+[    1.782065] rk_gmac-dwmac fe1c0000.ethernet: TX delay(0x42).
+[    1.782069] rk_gmac-dwmac fe1c0000.ethernet: Can not read property: rx_delay.
+[    1.782072] rk_gmac-dwmac fe1c0000.ethernet: set rx_delay to 0x10
+[    1.782081] rk_gmac-dwmac fe1c0000.ethernet: integrated PHY? (no).
+[    1.787102] rk_gmac-dwmac fe1c0000.ethernet: init for RGMII_RXID
+[    1.787897] rk_gmac-dwmac fe1c0000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    1.787905] rk_gmac-dwmac fe1c0000.ethernet: 	DWMAC4/5
+[    1.787910] rk_gmac-dwmac fe1c0000.ethernet: DMA HW capability register supported
+[    1.787913] rk_gmac-dwmac fe1c0000.ethernet: RX Checksum Offload Engine supported
+[    1.787916] rk_gmac-dwmac fe1c0000.ethernet: TX Checksum insertion supported
+[    1.787918] rk_gmac-dwmac fe1c0000.ethernet: Wake-Up On Lan supported
+[    1.787997] rk_gmac-dwmac fe1c0000.ethernet: TSO supported
+[    1.788001] rk_gmac-dwmac fe1c0000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.788005] rk_gmac-dwmac fe1c0000.ethernet: Enabled L3L4 Flow TC (entries=2)
+[    1.788009] rk_gmac-dwmac fe1c0000.ethernet: Enabled RFS Flow TC (entries=10)
+[    1.788012] rk_gmac-dwmac fe1c0000.ethernet: TSO feature enabled
+[    1.788015] rk_gmac-dwmac fe1c0000.ethernet: SPH feature enabled
+[    1.788018] rk_gmac-dwmac fe1c0000.ethernet: Using 32/32 bits DMA host/device width
+[    1.924608] dwmmc_rockchip fe2c0000.mmc: Successfully tuned phase to 142
+[    1.924629] mmc0: new ultra high speed SDR104 SDXC card at address aaaa
+[    1.925214] mmcblk0: mmc0:aaaa SD64G 59.5 GiB
+[    1.926905]  mmcblk0: p1
+[    3.433330] EXT4-fs (mmcblk0p1): mounted filesystem dfc3fd05-53e0-4724-acd2-4dfebce826f3 ro with writeback data mode. Quota mode: none.
+[    3.902756] systemd[1]: systemd 249.11-0ubuntu3.23 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    3.903753] systemd[1]: Detected architecture arm64.
+[    3.906606] systemd[1]: Hostname set to <orangepi5>.
+[    4.252965] systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+[    4.449505] systemd[1]: Configuration file /lib/systemd/system/rkaiq_3A.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[    4.449520] systemd[1]: Configuration file /lib/systemd/system/rkaiq_3A.service is marked world-writable. Please remove world writability permission bits. Proceeding anyway.
+[    4.481892] random: crng init done
+[    4.484623] systemd[1]: Queued start job for default target Graphical Interface.
+[    4.496308] systemd[1]: Created slice Slice /system/modprobe.
+[    4.497404] systemd[1]: Created slice Slice /system/serial-getty.
+[    4.498900] systemd[1]: Created slice User and Session Slice.
+[    4.499148] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    4.499404] systemd[1]: Condition check resulted in Arbitrary Executable File Formats File System Automount Point being skipped.
+[    4.499603] systemd[1]: Reached target User and Group Name Lookups.
+[    4.499687] systemd[1]: Reached target Remote File Systems.
+[    4.499764] systemd[1]: Reached target Slice Units.
+[    4.499894] systemd[1]: Reached target Swaps.
+[    4.506027] systemd[1]: Reached target System Time Set.
+[    4.506213] systemd[1]: Reached target Local Verity Protected Volumes.
+[    4.506646] systemd[1]: Listening on Syslog Socket.
+[    4.506980] systemd[1]: Listening on fsck to fsckd communication Socket.
+[    4.510216] systemd[1]: Listening on initctl Compatibility Named Pipe.
+[    4.510775] systemd[1]: Listening on Journal Audit Socket.
+[    4.511161] systemd[1]: Listening on Journal Socket (/dev/log).
+[    4.513534] systemd[1]: Listening on Journal Socket.
+[    4.516837] systemd[1]: Listening on udev Control Socket.
+[    4.517126] systemd[1]: Listening on udev Kernel Socket.
+[    4.532054] systemd[1]: Mounting Huge Pages File System...
+[    4.534848] systemd[1]: Mounting POSIX Message Queue File System...
+[    4.537444] systemd[1]: Mounting Kernel Debug File System...
+[    4.539872] systemd[1]: Mounting Kernel Trace File System...
+[    4.543664] systemd[1]: Starting Restore / save the current clock...
+[    4.546919] systemd[1]: Starting Set the console keyboard layout...
+[    4.549492] systemd[1]: Starting Create List of Static Device Nodes...
+[    4.552060] systemd[1]: Starting Load Kernel Module configfs...
+[    4.554607] systemd[1]: Starting Load Kernel Module drm...
+[    4.557705] systemd[1]: Starting Load Kernel Module efi_pstore...
+[    4.560608] systemd[1]: Starting Load Kernel Module fuse...
+[    4.564111] systemd[1]: Started Nameserver information manager.
+[    4.564608] systemd[1]: Reached target Preparation for Network.
+[    4.567613] systemd[1]: Starting Enable Rockchip camera engine rkaiq...
+[    4.569041] systemd[1]: Condition check resulted in File System Check on Root Device being skipped.
+[    4.574627] systemd[1]: Starting Load Kernel Modules...
+[    4.578242] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    4.581005] systemd[1]: Starting Coldplug All udev Devices...
+[    4.585109] systemd[1]: Mounted Huge Pages File System.
+[    4.585520] systemd[1]: Mounted POSIX Message Queue File System.
+[    4.585931] systemd[1]: Mounted Kernel Debug File System.
+[    4.588010] systemd[1]: Mounted Kernel Trace File System.
+[    4.589021] systemd[1]: Finished Restore / save the current clock.
+[    4.591121] systemd[1]: Finished Create List of Static Device Nodes.
+[    4.591889] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    4.592558] systemd[1]: Finished Load Kernel Module configfs.
+[    4.594578] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    4.595513] systemd[1]: Finished Load Kernel Module drm.
+[    4.596786] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    4.597459] systemd[1]: Finished Load Kernel Module efi_pstore.
+[    4.603383] fuse: init (API version 7.41)
+[    4.608135] systemd[1]: Mounting Kernel Configuration File System...
+[    4.610380] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    4.611236] systemd[1]: Finished Load Kernel Module fuse.
+[    4.614570] systemd[1]: Mounted Kernel Configuration File System.
+[    4.617367] systemd[1]: Mounting FUSE Control File System...
+[    4.622971] systemd[1]: Mounted FUSE Control File System.
+[    4.630311] systemd[1]: Finished Load Kernel Modules.
+[    4.633260] systemd[1]: Starting Apply Kernel Variables...
+[    4.636884] EXT4-fs (mmcblk0p1): re-mounted dfc3fd05-53e0-4724-acd2-4dfebce826f3 r/w.
+[    4.640694] systemd[1]: Finished Remount Root and Kernel File Systems.
+[    4.641175] systemd[1]: Condition check resulted in Platform Persistent Storage Archival being skipped.
+[    4.652286] systemd[1]: Starting Load/Save Random Seed...
+[    4.655676] systemd[1]: Starting Create System Users...
+[    4.657433] systemd[1]: Started Enable Rockchip camera engine rkaiq.
+[    4.715515] systemd[1]: Finished Create System Users.
+[    4.728297] systemd[1]: Starting Create Static Device Nodes in /dev...
+[    4.731691] systemd[1]: Finished Apply Kernel Variables.
+[    4.733206] systemd[1]: Finished Load/Save Random Seed.
+[    4.733645] systemd[1]: Condition check resulted in First Boot Complete being skipped.
+[    4.753478] systemd[1]: Finished Set the console keyboard layout.
+[    4.778126] systemd[1]: Finished Create Static Device Nodes in /dev.
+[    4.778505] systemd[1]: Reached target Preparation for Local File Systems.
+[    4.781620] systemd[1]: Mounting /tmp...
+[    4.786111] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[    4.787961] systemd[1]: Mounted /tmp.
+[    4.788345] systemd[1]: Reached target Local File Systems.
+[    4.791248] systemd[1]: Starting Set console font and keymap...
+[    4.793985] systemd[1]: Starting Orange Pi ZRAM config...
+[    4.796514] systemd[1]: Starting Tell Plymouth To Write Out Runtime Data...
+[    4.800752] systemd[1]: Condition check resulted in Set Up Additional Binary Formats being skipped.
+[    4.800880] systemd[1]: Condition check resulted in Store a System Token in an EFI Variable being skipped.
+[    4.800994] systemd[1]: Condition check resulted in Commit a transient machine-id on disk being skipped.
+[    4.803650] systemd[1]: Starting Manage USB device functions...
+[    4.807871] systemd[1]: rkaiq_3A.service: Deactivated successfully.
+[    4.810103] systemd[1]: Finished Set console font and keymap.
+[    4.817527] systemd[1]: Received SIGRTMIN+20 from PID 268 (plymouthd).
+[    4.827354] systemd[1]: Finished Tell Plymouth To Write Out Runtime Data.
+[    4.898130] systemd[1]: Finished Coldplug All udev Devices.
+[    4.912248] systemd[1]: Starting Helper to synchronize boot up for ifupdown...
+[    4.924510] systemd[1]: Finished Helper to synchronize boot up for ifupdown.
+[    4.928024] systemd[1]: Starting Raise network interfaces...
+[    4.986328] systemd[1]: Started Rule-based Manager for Device Events and Files.
+[    5.001417] systemd[1]: Starting Show Plymouth Boot Screen...
+[    5.065365] zram0: detected capacity change from 0 to 4014312
+[    5.074875] systemd[1]: Started Show Plymouth Boot Screen.
+[    5.075301] systemd[1]: Condition check resulted in Dispatch Password Requests to Console Directory Watch when bootsplash is active being skipped.
+[    5.075725] systemd[1]: Started Forward Password Requests to Plymouth Directory Watch.
+[    5.076429] systemd[1]: Reached target Local Encrypted Volumes.
+[    5.088765] Adding 2007152k swap on /dev/zram0.  Priority:5 extents:1 across:2007152k SS
+[    5.125909] zram: Added device: zram1
+[    5.156265] zram1: detected capacity change from 0 to 409600
+[    5.234738] systemd[1]: Finished Orange Pi ZRAM config.
+[    5.273694] systemd[1]: Starting Orange Pi memory supported logging...
+[    5.279842] systemd[1]: Finished Raise network interfaces.
+[    5.298019] systemd[1]: Reached target Hardware activated USB gadget.
+[    5.334242] EXT4-fs (zram1): mounted filesystem 68582128-b778-4d25-86af-f826f6242c06 r/w without journal. Quota mode: none.
+[    5.429515] rockchip_vdec7: loading out-of-tree module taints kernel.
+[    5.435999] rkvdec7 fdc38100.video-codec: Adding to iommu group 5
+[    5.498062] rkvdec7 fdc38100.video-codec: No sram node, RCB will be stored in RAM
+[    5.512851] rk2-crypto fe370000.crypto: will run requests pump with realtime priority
+[    5.552933] CAN device driver interface
+[    5.573836] rockchip_canfd fea60000.can: can_rx_offload_init_queue: skb_queue_len_max=512
+[    5.577079] rockchip_canfd fea60000.can can0: Rockchip-CANFD rk3588 rev2.2 (errata 0x0030) found
+[    5.577090] rockchip_canfd fea60000.can can0: Erratum 5: CAN clock frequency (198MHz) lower than known good (300MHz), expect degraded performance
+[    5.577656] rockchip_canfd fea70000.can: can_rx_offload_init_queue: skb_queue_len_max=512
+[    5.578148] rockchip_canfd fea70000.can can1: Rockchip-CANFD rk3588 rev2.2 (errata 0x0030) found
+[    5.578156] rockchip_canfd fea70000.can can1: Erratum 5: CAN clock frequency (198MHz) lower than known good (300MHz), expect degraded performance
+[    5.598652] systemd[1]: Found device /dev/ttyS2.
+[    5.762946] systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[    7.193060] file system registered
+[    7.309956] read descriptors
+[    7.309973] read strings
+[    7.394571] systemd[1]: Started Manage USB device functions.
+[    9.725420] systemd[1]: Finished Orange Pi memory supported logging.
+[    9.740217] systemd[1]: Starting Journal Service...
+[    9.854476] systemd[1]: Started Journal Service.
+[    9.885526] systemd-journald[775]: Received client request to flush runtime journal.
+[   10.399985] dwc3 fc000000.usb: request ffffff800b0fd180 was not queued to ep0out
+[   10.508323] xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[   10.508507] xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 7
+[   10.508617] xhci-hcd xhci-hcd.6.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0000808002000010
+[   10.508724] xhci-hcd xhci-hcd.6.auto: irq 74, io mem 0xfc000000
+[   10.509313] xhci-hcd xhci-hcd.6.auto: xHCI Host Controller
+[   10.509878] xhci-hcd xhci-hcd.6.auto: new USB bus registered, assigned bus number 8
+[   10.509889] xhci-hcd xhci-hcd.6.auto: Host supports USB 3.0 SuperSpeed
+[   10.510010] usb usb7: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[   10.510016] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   10.510019] usb usb7: Product: xHCI Host Controller
+[   10.510023] usb usb7: Manufacturer: Linux 6.12.114-hw4 xhci-hcd
+[   10.510026] usb usb7: SerialNumber: xhci-hcd.6.auto
+[   10.511094] hub 7-0:1.0: USB hub found
+[   10.511637] hub 7-0:1.0: 1 port detected
+[   10.512117] usb usb8: We don't know the algorithms for LPM for this host, disabling LPM.
+[   10.512194] usb usb8: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[   10.512200] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   10.512204] usb usb8: Product: xHCI Host Controller
+[   10.512207] usb usb8: Manufacturer: Linux 6.12.114-hw4 xhci-hcd
+[   10.512210] usb usb8: SerialNumber: xhci-hcd.6.auto
+[   10.512639] hub 8-0:1.0: USB hub found
+[   10.512660] hub 8-0:1.0: 1 port detected
+[   12.150465] mpp_service mpp-srv: 
+[   12.150475] mpp_service mpp-srv: probe start
+[   12.154535] mpp-iep2 fdbb0000.iep: Adding to iommu group 6
+[   12.158759] mpp-iep2 fdbb0000.iep: probe device
+[   12.160472] mpp-iep2 fdbb0000.iep: probing finish
+[   12.162729] mpp_jpgdec fdb90000.jpegd: Adding to iommu group 7
+[   12.163211] mpp_jpgdec fdb90000.jpegd: probe device
+[   12.165718] mpp_jpgdec fdb90000.jpegd: probing finish
+[   12.166194] mpp_rkvenc2 rkvenc-ccu: probing start
+[   12.166200] mpp_rkvenc2 rkvenc-ccu: probing finish
+[   12.166440] mpp_rkvenc2 fdbd0000.rkvenc-core: Adding to iommu group 8
+[   12.168973] mpp_rkvenc2 fdbd0000.rkvenc-core: probing start
+[   12.170757] mpp_rkvenc2 fdbd0000.rkvenc-core: native OPP/thermal enabled: 100/200MHz, 750mV, checked RM=3
+[   12.171248] mpp_rkvenc2 fdbd0000.rkvenc-core: attach ccu as core 0
+[   12.171298] mpp_rkvenc2 fdbd0000.rkvenc-core: probing finish
+[   12.171424] mpp_service mpp-srv: probe success
+[   12.240139] rk_gmac-dwmac fe1c0000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   12.241989] rk_gmac-dwmac fe1c0000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-1
+[   12.248957] rk_gmac-dwmac fe1c0000.ethernet eth0: PHY [stmmac-0:01] driver [YT8531 Gigabit Ethernet] (irq=POLL)
+[   12.248974] dwmac4: Master AXI performs any burst length
+[   12.248989] rk_gmac-dwmac fe1c0000.ethernet eth0: No Safety Features support found
+[   12.249006] rk_gmac-dwmac fe1c0000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+[   12.249934] rk_gmac-dwmac fe1c0000.ethernet eth0: registered PTP clock
+[   12.268016] rk_gmac-dwmac fe1c0000.ethernet eth0: configuring for phy/rgmii-rxid link mode
+[   12.511967] RKNPU fdab0000.npu: Adding to iommu group 9
+[   12.512090] RKNPU fdab0000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+[   12.513208] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdab0000-0xfdabffff]
+[   12.513232] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdac0000-0xfdacffff]
+[   12.513245] RKNPU fdab0000.npu: error -EBUSY: can't request region for resource [mem 0xfdad0000-0xfdadffff]
+[   12.514420] [drm] Initialized rknpu 0.9.8 for fdab0000.npu on minor 1
+[   13.073933] rga3 fdb60000.rga: Adding to iommu group 10
+[   13.075158] rga3 fdb60000.rga: probe successfully, irq = 53, hw_version:3.0.76831
+[   13.075538] rga: IOMMU binding successfully, default mapping core[0x1]
+[   13.076096] rga: Module initialized. v1.3.13
+[   15.335320] rk_gmac-dwmac fe1c0000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[   31.715868] vcc3v3_pcie20: disabling
+[  108.827424] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000fff80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000020660000 mapped=1
+[  108.827737] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000fff00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000001dd99000 mapped=1
+[  108.830035] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000ffec0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000372cd000 mapped=1
+[  108.830236] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000ffe80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003730d000 mapped=1
+[  108.830350] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe78000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003734d000 mapped=1
+[  108.830417] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#6 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe70000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037353000 mapped=1
+[  108.830479] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#7 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe68000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037359000 mapped=1
+[  108.830541] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#8 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe60000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003735f000 mapped=1
+[  108.830608] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#9 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe58000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037365000 mapped=1
+[  108.830668] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#10 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe50000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003736b000 mapped=1
+[  108.830731] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#11 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe48000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037371000 mapped=1
+[  108.830797] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#12 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe40000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037377000 mapped=1
+[  108.842095] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#13 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ffd00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000382f8000 mapped=1
+[  108.846706] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#14 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ffc00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000038382000 mapped=1
+[  108.847916] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#15 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ffb00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000038ffb000 mapped=1
+[  108.850756] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#16 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ffa00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000039485000 mapped=1
+[  108.857295] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#17 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003950f000 mapped=1
+[  108.860094] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#18 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff800000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000039598000 mapped=1
+[  108.860604] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#19 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff700000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003a201000 mapped=1
+[  108.869921] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#20 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff600000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003a28b000 mapped=1
+[  109.549283] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#21 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fffc0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003a340000 mapped=1
+[  109.550735] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#22 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fff80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000020687000 mapped=1
+[  109.551402] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#23 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff5e8000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037209000 mapped=1
+[  109.551476] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#24 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff78000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037203000 mapped=1
+[  109.551538] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#25 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff70000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371fd000 mapped=1
+[  109.551599] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#26 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff68000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371f7000 mapped=1
+[  109.551659] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#27 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff60000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371f1000 mapped=1
+[  109.551719] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#28 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff58000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371eb000 mapped=1
+[  109.551780] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#29 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff50000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371e5000 mapped=1
+[  109.555745] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#30 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff48000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000371df000 mapped=1
+[  109.773726] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#31 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffe80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003739b000 mapped=1
+[  109.777199] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#32 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffd80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000039d4b000 mapped=1
+[  113.252746] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#128 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff800000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003ab64000 mapped=1
+[  118.131596] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#256 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000038f92000 mapped=1
+[  125.252044] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#384 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fff30000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000043211000 mapped=1
+[  130.680057] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#512 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffd80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000049079000 mapped=1
+[  136.622886] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#640 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff300000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004fb71000 mapped=1
+[  142.050374] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#768 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe98000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000372d5000 mapped=1
+[  148.885483] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#896 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003af5b000 mapped=1
+[  154.004123] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1024 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffec0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004e752000 mapped=1
+[  160.619164] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1152 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fff80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003a15d000 mapped=1
+[  166.957744] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1280 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff000000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004c479000 mapped=1
+[  173.562392] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1408 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffdb8000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000042d7b000 mapped=1
+[  179.562635] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1536 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff700000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000491f9000 mapped=1
+[  185.796932] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1664 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000049a90000 mapped=1
+[  191.917553] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1792 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffc00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000370af000 mapped=1
+[  197.233227] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#1920 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff000000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000490f2000 mapped=1
+[  203.523001] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2048 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000047cbf000 mapped=1
+[  208.867421] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2176 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffee0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004242e000 mapped=1
+[  215.070230] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2304 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff500000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000039d05000 mapped=1
+[  220.875993] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2432 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffb00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000052d3b000 mapped=1
+[  225.870806] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2560 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff4b0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000481e5000 mapped=1
+[  231.495995] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2688 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff160000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004fdef000 mapped=1
+[  238.120494] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2816 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff700000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000372d8000 mapped=1
+[  244.206292] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#2944 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000025c3e000 mapped=1
+[  250.686134] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3072 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffa80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004f6f6000 mapped=1
+[  255.848361] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3200 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000feb00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000026131000 mapped=1
+[  262.339461] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3328 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fee70000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000480d2000 mapped=1
+[  269.464248] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3456 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff1c0000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004fff8000 mapped=1
+[  275.751657] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3584 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff800000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004f502000 mapped=1
+[  281.325797] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3712 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ffa00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000397b4000 mapped=1
+[  288.033468] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3840 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fe938000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003ac90000 mapped=1
+[  293.575431] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#3968 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fea70000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000025e1a000 mapped=1
+[  300.197308] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4096 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff300000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003739b000 mapped=1
+[  306.135058] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4224 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ff500000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004c4ef000 mapped=1
+[  313.106862] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4352 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000ffc00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003af37000 mapped=1
+[  317.437696] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4480 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000feb00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000049ac9000 mapped=1
+[  323.123686] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4608 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000fed00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000037239000 mapped=1
+[  329.337418] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4736 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffe80000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000002605a000 mapped=1
+[  336.384993] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4864 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000fe910000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000004fa5a000 mapped=1
+[  342.688840] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#4992 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fe740000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003957a000 mapped=1
+[  348.848761] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5120 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000fe800000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000047cdf000 mapped=1
+[  354.912390] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5248 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000fed00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000047cdf000 mapped=1
+[  361.444300] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5376 dev=fdc38100.video-codec q_type=9 size=24576 dma_addr=0x00000000ffbe8000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003a917000 mapped=1
+[  367.391233] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5504 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff700000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000038200000 mapped=1
+[  374.108673] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5632 dev=fdc38100.video-codec q_type=10 size=442368 dma_addr=0x00000000ff900000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000427ef000 mapped=1
+[  381.781258] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5760 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000fe800000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000042b7d000 mapped=1
+[  387.653148] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#5888 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000fed00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000043884000 mapped=1
+[  394.154416] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#6016 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff300000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x000000003977b000 mapped=1
+[  399.464773] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#6144 dev=fdc38100.video-codec q_type=9 size=561152 dma_addr=0x00000000ff700000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x00000000207fb000 mapped=1
+[  405.724641] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#6272 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000ffc00000 attrs=0x90 non_coh=0 domain=ffffff81f587a660 dom_type=3 iova_to_phys=0x0000000042d7b000 mapped=1
+[  547.836970] RKNPU: failed to allocate rknpu job!
+[  547.836982] RKNPU: failed to allocate rknpu job!
+[  547.836987] RKNPU: invalid fence in fd, fd: -1
+[  547.836994] RKNPU: invalid fence in fd, fd: -1
+[  547.837000] RKNPU: invalid fence in fd, fd: -1
+[  547.837005] RKNPU: invalid fence in fd, fd: -1
+[  547.837010] RKNPU: invalid fence in fd, fd: -1
+[  547.837015] RKNPU: invalid fence in fd, fd: -1
+[  547.837021] RKNPU: invalid fence in fd, fd: -1
+[  547.837026] RKNPU: invalid fence in fd, fd: -1
+[  547.837031] RKNPU: invalid fence in fd, fd: -1
+[  547.837036] RKNPU: invalid fence in fd, fd: -1
+[  547.837041] RKNPU: invalid fence in fd, fd: -1
+[  547.837046] RKNPU: invalid fence in fd, fd: -1
+[  547.837051] RKNPU: invalid fence in fd, fd: -1
+[  547.837056] RKNPU: invalid fence in fd, fd: -1
+[  547.837061] RKNPU: invalid fence in fd, fd: -1
+[  547.837066] RKNPU: invalid fence in fd, fd: -1

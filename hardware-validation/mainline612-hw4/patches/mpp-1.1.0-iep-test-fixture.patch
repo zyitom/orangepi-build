@@ -1,0 +1,136 @@
+--- a/mpp/vproc/iep2/test/iep2_test.c
++++ b/mpp/vproc/iep2/test/iep2_test.c
+@@ -17,6 +17,7 @@
+ #define MODULE_TAG "iep2_test"
+ 
+ #include <string.h>
++#include <stdlib.h>
+ 
+ #include "mpp_mem.h"
+ #include "mpp_time.h"
+@@ -193,7 +194,7 @@
+         mpp_log_f("control %08x failed %d\n", cmd, ret);
+ }
+ 
+-void iep2_test(iep2_test_cfg *cfg)
++int iep2_test(iep2_test_cfg *cfg)
+ {
+     iep_com_ctx* iep2 = rockchip_iep2_api_alloc_ctx();
+     size_t srcfrmsize = get_frm_size(cfg->src_fmt, cfg->w, cfg->h);
+@@ -248,18 +249,28 @@
+     fddst[0] = mpp_buffer_get_fd(dstbuf[0]);
+     fddst[1] = mpp_buffer_get_fd(dstbuf[1]);
+ 
+-    iep2->ops->init(&iep2->priv);
+-
++    ret = iep2->ops->init(&iep2->priv);
++    if (ret) {
++        mpp_err("IEP context init failed %d\n", ret);
++        goto ret;
++    }
++
++    mpp_buffer_sync_begin(srcbuf[0]);
+     if (srcfrmsize > fread(psrc[0], 1, srcfrmsize, cfg->fp_src)) {
++        mpp_buffer_sync_end(srcbuf[0]);
+         mpp_log("source exhaused\n");
+         goto ret;
+     }
+ 
++    mpp_buffer_sync_begin(srcbuf[1]);
+     if (srcfrmsize > fread(psrc[1], 1, srcfrmsize, cfg->fp_src)) {
++        mpp_buffer_sync_end(srcbuf[1]);
+         mpp_log("source exhaused\n");
+         goto ret;
+     }
+ 
++    mpp_buffer_sync_end(srcbuf[0]);
++    mpp_buffer_sync_end(srcbuf[1]);
+     curr = 1;
+ 
+     // set running mode.
+@@ -272,7 +283,7 @@
+        so don't try to set field order during the playback.
+     */
+     params.ptype = IEP2_PARAM_TYPE_MODE;
+-    params.param.mode.dil_mode = IEP2_DIL_MODE_I5O2;
++    params.param.mode.dil_mode = getenv("IEP_TEST_I1O1T") ? IEP2_DIL_MODE_I1O1T : IEP2_DIL_MODE_I5O2;
+     params.param.mode.out_mode = IEP2_OUT_MODE_LINE;
+     params.param.mode.dil_order = cfg->field_order;
+ 
+@@ -300,10 +311,14 @@
+         curr = curr % 3;
+         next = (curr + 1) % 3;
+ 
++        mpp_buffer_sync_begin(srcbuf[next]);
+         if (srcfrmsize > fread(psrc[next], 1, srcfrmsize, cfg->fp_src)) {
++        mpp_buffer_sync_end(srcbuf[next]);
+             mpp_log("source exhaused\n");
+             break;
+         }
++
++        mpp_buffer_sync_end(srcbuf[next]);
+ 
+         // notice the order of the input frames.
+         iep2_test_set_img(iep2, cfg->w, cfg->h,
+@@ -317,9 +332,19 @@
+         iep2_test_set_img(iep2, cfg->w, cfg->h,
+                           &imgdst[1], fddst[1], IEP_CMD_SET_DEI_DST1);
+ 
+-        memset(pdst[0], 0, dstfrmsize);
+-        memset(pdst[1], 0, dstfrmsize);
+-        iep2->ops->control(iep2->priv, IEP_CMD_RUN_SYNC, &dei_info);
++        mpp_buffer_sync_begin(dstbuf[0]);
++        mpp_buffer_sync_begin(dstbuf[1]);
++        memset(pdst[0], 0xa5, dstfrmsize);
++        memset(pdst[1], 0x5a, dstfrmsize);
++        mpp_buffer_sync_end(dstbuf[0]);
++        mpp_buffer_sync_end(dstbuf[1]);
++        ret = iep2->ops->control(iep2->priv, IEP_CMD_RUN_SYNC, &dei_info);
++        if (ret) {
++            mpp_err("IEP hardware RUN_SYNC failed %d\n", ret);
++            goto ret;
++        }
++        mpp_buffer_sync_begin(dstbuf[0]);
++        mpp_buffer_sync_begin(dstbuf[1]);
+ 
+         if (cfg->fp_slt) {
+             crc_data_calc(checkcrc, pdst[out_order], dstfrmsize);
+@@ -342,6 +367,8 @@
+             }
+         }
+ 
++        mpp_buffer_sync_end(dstbuf[0]);
++        mpp_buffer_sync_end(dstbuf[1]);
+         curr++;
+     }
+ 
+@@ -360,9 +387,11 @@
+         memGroup = NULL;
+     }
+ 
+-    iep2->ops->deinit(iep2->priv);
++    if (iep2->priv)
++        iep2->ops->deinit(iep2->priv);
+ 
+     rockchip_iep2_api_release_ctx(iep2);
++    return ret;
+ }
+ 
+ int main(int argc, char **argv)
+@@ -431,7 +460,7 @@
+         return -1;
+     }
+ 
+-    iep2_test(&cfg);
++    int test_ret = iep2_test(&cfg);
+ 
+     if (cfg.fp_src) {
+         fclose(cfg.fp_src);
+@@ -448,5 +477,5 @@
+         cfg.fp_slt = NULL;
+     }
+ 
+-    return 0;
+-}
++    return test_ret;
++}

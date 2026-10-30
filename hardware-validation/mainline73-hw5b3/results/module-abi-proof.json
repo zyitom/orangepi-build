@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "exported_kernel_symbol_crcs_identical_to_hw5b2": 15139,
+  "reason": "only builtin RTC implementation and UTS version changed; no exported signatures/config change",
+  "external_five_components_have_real_modpost_link_proofs": true
+}

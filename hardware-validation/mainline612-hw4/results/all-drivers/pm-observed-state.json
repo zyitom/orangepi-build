@@ -1,0 +1,18 @@
+{
+  "status": "INCOMPLETE_LOST_CONNECTIVITY_DURING_DEVICES",
+  "boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+  "freezer": {
+    "result": "PASS",
+    "elapsed_seconds": 5.0063402109999515
+  },
+  "devices": {
+    "result": "NO_COMPLETION_RECEIVED",
+    "started_at_host": "2026-10-29T04:02:28+08:00",
+    "ssh_and_icmp_lost": true,
+    "specific_driver_or_resume_failure_unknown": true
+  },
+  "console_suspend_default": true,
+  "pm_test_restore_confirmation": "PENDING; script finally cannot be confirmed until recovery. Fresh ordinary boot resets pm_test to none.",
+  "first_attempt_failure": "Harness regex BUG matched debug; original log retained, corrected word-boundary test freezer passed",
+  "next_diagnostic": "tests/pm-test-debug.py keeps console active and logs callback start/end; optional separate serial-PM experiment, not yet run"
+}

@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "result": "PASS",
+      "case": "vdpu381-main10-640-b12",
+      "decoder": "v4l2slh265dec",
+      "device": "fdc48100.video-codec",
+      "width": 640,
+      "height": 360,
+      "frames": 12,
+      "format": "I420_10LE",
+      "all_sample_bits_byte_exact": true,
+      "hardware_irq_delta": 12,
+      "normal_user": true,
+      "output_sha256": "42e96f165f3080829ce7ef4a14788da47135b2e604cadc87b0733733df3f5eff"
+    }
+  ]
+}

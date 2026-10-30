@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "shell_syntax_files": 71,
+  "python_AST_files": 28,
+  "panthor_four_fix_patch_zero_fuzz_source_match": true,
+  "rga_bicubic_optional_patch_zero_fuzz_source_match": true,
+  "production_rga_source_unchanged": true,
+  "kernel_config_and_export_CRC_unchanged": true,
+  "module_built": true,
+  "Image12_built": true,
+  "native_probe_compiled": true,
+  "bicubic_new_kernel_faults": false,
+  "scope": "New GPU four-fix Image, optional bicubic diagnostics, native C++ probe and scripts; historical RGA/VDEC full vendor patch verification retained"
+}

@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-27T22:27:42.704204+08:00",
+  "result": "PASS",
+  "kernel": "6.12.114-hw4",
+  "image_sha256": "52bcd077e195b5a5e180c67b126ba28e2a755ac08bae7b4ffc8270617c7cb326",
+  "boot_id": "850086d9-b83c-448a-aa6e-8fa95fa4278e",
+  "irq_delta": {
+    "fdab0000.npu": 429,
+    "fdac0000.npu": 416,
+    "fdad0000.npu": 415
+  },
+  "workers": [
+    {
+      "worker": 0,
+      "pid": 3094,
+      "iterations": 10,
+      "tolerance": 6,
+      "tolerance_source": "Mesa26.2 test_teflon.cpp TOLERANCE=6",
+      "result": "PASS",
+      "delegate_nodes": 2,
+      "max_difference": 4,
+      "invoke_ms": [
+        14.647500000009472,
+        14.392000000000849,
+        14.434291000000599,
+        13.983667000005084,
+        14.060083000003942,
+        14.184916999994357,
+        14.393458000000692,
+        14.373332999994659,
+        14.068541000000323,
+        14.143500000002973
+      ]
+    },
+    {
+      "worker": 1,
+      "pid": 3095,
+      "iterations": 10,
+      "tolerance": 6,
+      "tolerance_source": "Mesa26.2 test_teflon.cpp TOLERANCE=6",
+      "result": "PASS",
+      "delegate_nodes": 2,
+      "max_difference": 4,
+      "invoke_ms": [
+        14.851375000006328,
+        14.472208000000819,
+        14.409209000007195,
+        14.290791999997055,
+        14.363708000004749,
+        14.20154099999138,
+        14.686292000007484,
+        14.456167000005848,
+        14.137959000009914,
+        14.219332999999779
+      ]
+    },
+    {
+      "worker": 2,
+      "pid": 3096,
+      "iterations": 10,
+      "tolerance": 6,
+      "tolerance_source": "Mesa26.2 test_teflon.cpp TOLERANCE=6",
+      "result": "PASS",
+      "delegate_nodes": 2,
+      "max_difference": 4,
+      "invoke_ms": [
+        14.477458000001775,
+        14.216125000004354,
+        14.206500000000233,
+        14.230417000007378,
+        14.379750000003355,
+        14.14845800000819,
+        14.382959000002415,
+        14.244125000004715,
+        14.263959000004434,
+        14.020707999989668
+      ]
+    }
+  ],
+  "dmesg_new_faults": false,
+  "scope": "TFLite MobileNet via Rocket+Teflon. Mixed accelerated graph; CPU-only operators allowed and separately identified. RKNN proprietary API not implemented."
+}

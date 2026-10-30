@@ -1,0 +1,37 @@
+{
+  "1": {
+    "result": "PASS_static_only",
+    "changed_existing_properties": [],
+    "added_properties": [
+      "/video-codec@fdba0000/status",
+      "/video-codec@fdba4000/assigned-clock-rates",
+      "/video-codec@fdba4000/assigned-clocks",
+      "/video-codec@fdba4000/status",
+      "/video-codec@fdba8000/status",
+      "/video-codec@fdbac000/status"
+    ],
+    "selected_clock_request_hz": 200000000
+  },
+  "2": {
+    "result": "PASS_static_only",
+    "changed_existing_properties": [],
+    "added_properties": [
+      "/video-codec@fdba0000/status",
+      "/video-codec@fdba4000/status",
+      "/video-codec@fdba8000/status",
+      "/video-codec@fdbac000/status"
+    ],
+    "clock_policy": "preserved native shared396MHz tree"
+  },
+  "3": {
+    "result": "PASS_static_only",
+    "changed_existing_properties": [],
+    "added_properties": [
+      "/video-codec@fdba0000/status",
+      "/video-codec@fdba4000/status",
+      "/video-codec@fdba8000/status",
+      "/video-codec@fdbac000/status"
+    ],
+    "clock_policy": "preserved native shared396MHz tree"
+  }
+}

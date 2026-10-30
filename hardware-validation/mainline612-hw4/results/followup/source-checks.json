@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "rga26files_exact": true,
+  "vdec23files_exact": true,
+  "patch_fuzz": 0,
+  "builds": "PASS: independent clean source builds from zero-fuzz replay for RGA and VDEC",
+  "binary_identity": "Rebuild paths may change bits; deployed identities recorded separately",
+  "shell_syntax_files": 52,
+  "python_syntax_files": 23,
+  "syntax_result": "PASS"
+}

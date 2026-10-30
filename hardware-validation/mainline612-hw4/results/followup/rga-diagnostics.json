@@ -1,0 +1,517 @@
+{
+  "result": "KNOWN_CORRUPTION_REPRODUCED_NOT_ACCEPTED",
+  "hardware_jobs": 3200,
+  "pixel_failures": 46,
+  "all_irqs_frame_done": true,
+  "all_guards_intact": true,
+  "variants": [
+    {
+      "variant": "baseline",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.399,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 195
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false
+      }
+    },
+    {
+      "variant": "frame-only",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.396,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 3,
+          "worst_abs_difference": 197
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": true,
+        "readback": false
+      }
+    },
+    {
+      "variant": "readback",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.397,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 195
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": true
+      }
+    },
+    {
+      "variant": "delay1000us",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.509,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 218
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_DELAY_US": "1000"
+      }
+    },
+    {
+      "variant": "root-cached",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 3.117,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 255
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_RUN_AS_ROOT": "1"
+      }
+    },
+    {
+      "variant": "root-uncached",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 13.57,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 4,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_RUN_AS_ROOT": "1",
+        "RGA_HEAP": "/dev/dma_heap/cma-uncached"
+      }
+    },
+    {
+      "variant": "prefill-reference",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.396,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 3,
+          "worst_abs_difference": 218
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_PREFILL_REFERENCE": "1"
+      }
+    },
+    {
+      "variant": "reimport-after-write",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.62,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 218
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_REIMPORT_AFTER_WRITE": "1"
+      }
+    },
+    {
+      "variant": "observe-root-cached",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 3.159,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_RUN_AS_ROOT": "1",
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "observe-root-uncached",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 60.346,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 197
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 4,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_RUN_AS_ROOT": "1",
+        "RGA_OBSERVE_INPUT": "1",
+        "RGA_HEAP": "/dev/dma_heap/cma-uncached"
+      }
+    },
+    {
+      "variant": "observe-x-only",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.361,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 178
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "RGA_X_ONLY": "1"
+      }
+    },
+    {
+      "variant": "observe-y-only",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.367,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "RGA_Y_ONLY": "1"
+      }
+    },
+    {
+      "variant": "baseline2",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.412,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 197
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1"
+      }
+    },
+    {
+      "variant": "ram-clock",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.432,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 4,
+          "worst_abs_difference": 255
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "KERNEL_RAM_CLOCK": "1"
+      }
+    },
+    {
+      "variant": "no-auto-reset",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.427,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 0,
+          "worst_abs_difference": 0
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 1,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "KERNEL_NO_AUTO_RESET": "1"
+      }
+    },
+    {
+      "variant": "ram-no-auto-reset",
+      "workers": 2,
+      "iterations_each_case": 50,
+      "hardware_jobs": 200,
+      "irq_delta": 200,
+      "elapsed_seconds": 4.441,
+      "irq_status_counts": {
+        "diagnostic_irq_cmd_only": 0,
+        "diagnostic_irq_frame": 200,
+        "diagnostic_irq_other": 0
+      },
+      "cases": {
+        "padded-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 255
+        },
+        "padded-nv12-roi-upscale": {
+          "jobs": 100,
+          "pixel_failures": 2,
+          "worst_abs_difference": 183
+        }
+      },
+      "all_destination_guards_untouched": true,
+      "parameters": {
+        "frame_only": false,
+        "readback": false,
+        "RGA_OBSERVE_INPUT": "1",
+        "KERNEL_RAM_CLOCK": "1",
+        "KERNEL_NO_AUTO_RESET": "1"
+      }
+    }
+  ],
+  "scope": "core0 diagnostic builds only; no enlargement qualified; no diagnostic switches in production",
+  "initial_harness_limit": "CMA heap is root-only. First run stopped before uncached hardware use; retained. Matched root-cached/root-uncached controls then completed without changing device permissions.",
+  "source_input_observer": "Padded RGBA/NV12 input checked before/after, including uncached heap; remained exact despite wrong output",
+  "axis_result": "Horizontal enlargement reproduced. Vertical-only 200 jobs had no failure; insufficient for qualification, all enlargement stays rejected.",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/rga-followup-20261028-2009"
+}

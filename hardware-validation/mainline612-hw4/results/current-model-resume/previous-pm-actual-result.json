@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+  "pm_test_restored": "none",
+  "tests": [
+    {
+      "level": "freezer",
+      "result": "PASS",
+      "elapsed_seconds": 5.0063402109999515
+    },
+    {
+      "level": "devices",
+      "result": "PASS",
+      "elapsed_seconds": 5.2676120030000675
+    }
+  ],
+  "scope": "kernel freezer/device callback test with automatic test delay; not real firmware/deep retention or battery wake test"
+}

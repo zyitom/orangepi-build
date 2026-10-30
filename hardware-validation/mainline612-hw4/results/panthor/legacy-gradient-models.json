@@ -1,0 +1,261 @@
+{
+  "scope": "Model comparison only; this ramp cannot distinguish bicubic kernels and fitted phase is not normative proof",
+  "rows": [
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "driver_minus_one",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 0.30865478515625
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "driver_minus_one",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 0.3236626519097222
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "driver_minus_one",
+      "rounding": "nearest_final",
+      "whole_max_abs": 1,
+      "interior_max_abs": 1,
+      "mae": 0.3768988715277778
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "driver_minus_one",
+      "rounding": "nearest_final",
+      "whole_max_abs": 1,
+      "interior_max_abs": 1,
+      "mae": 0.3771497938368056
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "driver_minus_one",
+      "rounding": "nearest_final",
+      "whole_max_abs": 1,
+      "interior_max_abs": 1,
+      "mae": 0.3774685329861111
+    },
+    {
+      "kernel": "Spline",
+      "phase": "driver_minus_one",
+      "rounding": "nearest_final",
+      "whole_max_abs": 1,
+      "interior_max_abs": 1,
+      "mae": 0.3781399197048611
+    },
+    {
+      "kernel": "Spline",
+      "phase": "driver_minus_one",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 0.4441935221354167
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "driver_minus_one",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 0.9133097330729166
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "half_pixel",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.0436876085069444
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "driver_zero",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.0792032877604167
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "align_corners",
+      "rounding": "floor_each",
+      "whole_max_abs": 3,
+      "interior_max_abs": 2,
+      "mae": 1.2500271267361112
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "align_corners",
+      "rounding": "floor_each",
+      "whole_max_abs": 3,
+      "interior_max_abs": 2,
+      "mae": 1.4046902126736112
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "align_corners",
+      "rounding": "floor_each",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 1.40576171875
+    },
+    {
+      "kernel": "Spline",
+      "phase": "align_corners",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.4618394639756944
+    },
+    {
+      "kernel": "Spline",
+      "phase": "driver_zero",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.5439656575520833
+    },
+    {
+      "kernel": "Spline",
+      "phase": "half_pixel",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.5784640842013888
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "driver_zero",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.6617160373263888
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "driver_zero",
+      "rounding": "floor_each",
+      "whole_max_abs": 3,
+      "interior_max_abs": 2,
+      "mae": 1.6771511501736112
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "half_pixel",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.7003716362847223
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "half_pixel",
+      "rounding": "floor_each",
+      "whole_max_abs": 2,
+      "interior_max_abs": 2,
+      "mae": 1.7003716362847223
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "half_pixel",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 1.9573092990451388
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "half_pixel",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3590630425347223
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "driver_zero",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3598700629340277
+    },
+    {
+      "kernel": "Spline",
+      "phase": "driver_zero",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3599175347222223
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "driver_zero",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3599175347222223
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "driver_zero",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.35992431640625
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "align_corners",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3603651258680554
+    },
+    {
+      "kernel": "Spline",
+      "phase": "align_corners",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3603651258680554
+    },
+    {
+      "kernel": "Mitchell",
+      "phase": "align_corners",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3603651258680554
+    },
+    {
+      "kernel": "Keys_A_minus075_hypothesis",
+      "phase": "align_corners",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.3603651258680554
+    },
+    {
+      "kernel": "Spline",
+      "phase": "half_pixel",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.5944688585069446
+    },
+    {
+      "kernel": "Catrom",
+      "phase": "half_pixel",
+      "rounding": "nearest_final",
+      "whole_max_abs": 3,
+      "interior_max_abs": 3,
+      "mae": 2.7608167860243054
+    }
+  ]
+}

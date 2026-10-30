@@ -1,0 +1,30 @@
+{
+  "result": "RECONCILED_WITH_INDEPENDENT_RERUNS",
+  "original_failures_preserved": true,
+  "cases": [
+    {
+      "original": "collected73/resume-current-model-20261029-121920-hw5b3-internal/result.json",
+      "finding": "Old6.12 CAN-FD module-name guard failed before HW; all remaining tests completed",
+      "rerun": "canfd73-summary.json and collected73/resume-current-model-20261029-121920-hw5b3-internal/can-fd-native",
+      "rerun_result": "PASS"
+    },
+    {
+      "original": "collected73/resume-current-model-20261029-121920-media73/iep-positive.log",
+      "finding": "MPP test filename truncation; actual output file hardwa existed36864bytes, not an empty HW output",
+      "rerun": "collected73/t73iep/p/result.json",
+      "rerun_result": "PASS byte exact + HW IRQ"
+    },
+    {
+      "original": "crypto73-boundaries.log",
+      "finding": "Multi-SG descriptor completion can yield multiple IRQs per request; all data matched before original IRQ assumption assertion",
+      "rerun": "collected73/resume-current-model-20261029-121920-crypto73-boundaries-v2/result.json",
+      "rerun_result": "PASS18groups; exact14HW/14fallback"
+    },
+    {
+      "original": "final73-validation.log",
+      "finding": "srcversion optional when CONFIG_MODULE_SRCVERSION_ALL unset; RGA/Crypto omit it. Failure occurred before numerical jobs",
+      "rerun": "collected73/resume-current-model-20261029-121920-final73-v2/result.json",
+      "rerun_result": "PASS all5loadedELF GNU build ID notes match file; optional srcversion also matched where present"
+    }
+  ]
+}

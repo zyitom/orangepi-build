@@ -1,0 +1,40 @@
+{
+  "status": "NUMERIC_LIMIT",
+  "hardware_execution_all_cores": true,
+  "three_core_outputs_bitwise_equal": true,
+  "cpu_top1": 446,
+  "npu_top1": 446,
+  "max_abs_error": 0.019023984670639038,
+  "strict_failed_elements": 2,
+  "original_atol": 0.01,
+  "original_rtol": 0.02,
+  "comparison_with_fp32": "FAIL; contract retained, not relaxed",
+  "cores": [
+    {
+      "core": 1,
+      "hardware_execution": true,
+      "strict_fp32_contract_pass": false,
+      "irq_delta": [
+        0,
+        3,
+        0
+      ],
+      "max_abs_error": 0.019023984670639038,
+      "top1": 446,
+      "strict_failed_elements": 2
+    },
+    {
+      "core": 2,
+      "hardware_execution": true,
+      "strict_fp32_contract_pass": false,
+      "irq_delta": [
+        0,
+        0,
+        3
+      ],
+      "max_abs_error": 0.019023984670639038,
+      "top1": 446,
+      "strict_failed_elements": 2
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+matmul_create OK ctx=477971648 C.size=2048
+dma_heap alloc OK: A fd=7 len=4096, B fd=8 len=4096, C fd=9 len=4096
+import A: rknn_tensor_mem{fd=7 size=2048 offset=0 flags=0x2 virt=0x7fb1a93000 phys=0xffffffffffffffff} src dma-buf fd=7 map_len=4096
+import B: rknn_tensor_mem{fd=8 size=4096 offset=0 flags=0x2 virt=0x7fb1a67000 phys=0xffffffffffffffff} src dma-buf fd=8 map_len=4096
+import C: rknn_tensor_mem{fd=9 size=2048 offset=0 flags=0x2 virt=0x7fb1a66000 phys=0xffffffffffffffff} src dma-buf fd=9 map_len=4096
+matmul_set_core_mask core2 OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter0/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.99593e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter1/core2] non_nan=512/512 max_abs_err=1.43051e-06 max_rel_err=2.16025e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter2/core2] non_nan=512/512 max_abs_err=2.14577e-06 max_rel_err=0.000200682 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter3/core2] non_nan=512/512 max_abs_err=1.66893e-06 max_rel_err=8.90432e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter4/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=0.00124567 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter5/core2] non_nan=512/512 max_abs_err=1.43051e-06 max_rel_err=1.04561e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter6/core2] non_nan=512/512 max_abs_err=2.86102e-06 max_rel_err=1.29109e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter7/core2] non_nan=512/512 max_abs_err=1.66893e-06 max_rel_err=2.91693e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter8/core2] non_nan=512/512 max_abs_err=2.38419e-06 max_rel_err=3.56045e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v0/iter9/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.76969e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter0/core2] non_nan=512/512 max_abs_err=1.66893e-06 max_rel_err=1.17027e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter1/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.26842e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter2/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.23034e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter3/core2] non_nan=512/512 max_abs_err=2.38419e-06 max_rel_err=3.2554e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter4/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=1.02123e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter5/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=0.000302445 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter6/core2] non_nan=512/512 max_abs_err=1.90735e-06 max_rel_err=2.30089e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter7/core2] non_nan=512/512 max_abs_err=2.86102e-06 max_rel_err=9.61474e-06 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter8/core2] non_nan=512/512 max_abs_err=1.43051e-06 max_rel_err=7.42446e-05 (atol=0.02 rtol=0.02) OK
+set_io_mem A/B/C OK (external dma-heap memory, no internal buffers)
+[v1/iter9/core2] non_nan=512/512 max_abs_err=2.38419e-06 max_rel_err=4.22753e-05 (atol=0.02 rtol=0.02) OK
+matmul_destroy OK
+RESULT: PASS (core=core2 repeat=10 variants=2)

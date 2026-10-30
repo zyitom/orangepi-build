@@ -1,0 +1,12 @@
+Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+6f33c2cf-ba98-4f85-907b-911eca30e240
+active
+active
+active
+active
+19b0c598a4ffea6efd1af5db5a105c6f0ce6b9b1f85f23575f8ca5426667af84  /boot/Image
+ca877c61c62db2b5304ed0fc248de3d32dec0bffc9735f57f0e6bd04191d359d  /usr/local/lib/rk3588-rga3-hw4/rga3.ko
+1800000
+1200000
+1200000
+4096

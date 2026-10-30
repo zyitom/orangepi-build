@@ -1,0 +1,21 @@
+{
+  "boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925",
+  "kernel_version": "#3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026",
+  "clock_set_during_test": false,
+  "forced_reset_used": false,
+  "console_kept_active": true,
+  "target_epoch": 1793253840,
+  "target_utc": "2026-10-29T06:04:00+00:00",
+  "irq_before": 1,
+  "rtc_before": 1793253813,
+  "returned": true,
+  "monotonic_elapsed": 0.39460749999989275,
+  "boottime_elapsed": 27.171999970999877,
+  "wall_elapsed": 27.172000646591187,
+  "rtc_after": 1793253840,
+  "irq_after": 2,
+  "rtc_event": 416,
+  "suspended_seconds": 26.777392470999985,
+  "result": "PASS",
+  "scope": "actual PSCI deep suspend and RTC-minute wake; console retained, no power consumption qualification"
+}

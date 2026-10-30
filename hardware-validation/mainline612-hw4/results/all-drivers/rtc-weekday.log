@@ -1,0 +1,1 @@
+{"rtc_iso_utc": "2026-10-28T19:54:15+00:00", "hardware_weekday": 3, "calendar_expected_weekday": 3, "weekday_matches": true, "rtc_minus_system_seconds": 0.010790824890136719, "result": "PASS", "clock_written": false, "alarm_tested": false}

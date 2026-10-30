@@ -1,0 +1,617 @@
+{
+  "status": "DIAGNOSTIC_QUALITY_PROBE",
+  "iterations": [
+    {
+      "iteration": 0,
+      "returncode": 1,
+      "rows": [
+        {
+          "case": "flip-h",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "flip-v",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate180",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate270",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rgba-to-bgra",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-output",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-input",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "async-fence",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "gradient-linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 3,
+          "different_bytes": 146813,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "FAIL"
+        },
+        {
+          "case": "gradient-linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 6527,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "unpadded-process-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-nv12-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "partial-fill",
+          "physical_core": 0,
+          "irq_delta": 0,
+          "api_status": -1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "UNSUPPORTED_CONFIRMED"
+        },
+        {
+          "case": "nv12-copy",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "premultiplied-src-over",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 36864,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "returncode": 1,
+      "rows": [
+        {
+          "case": "flip-h",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "flip-v",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate180",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate270",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rgba-to-bgra",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-output",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-input",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "async-fence",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "gradient-linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 3,
+          "different_bytes": 146813,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "FAIL"
+        },
+        {
+          "case": "gradient-linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 6527,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "unpadded-process-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-nv12-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "partial-fill",
+          "physical_core": 0,
+          "irq_delta": 0,
+          "api_status": -1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "UNSUPPORTED_CONFIRMED"
+        },
+        {
+          "case": "nv12-copy",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "premultiplied-src-over",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 36864,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "returncode": 1,
+      "rows": [
+        {
+          "case": "flip-h",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "flip-v",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate180",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rotate270",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "rgba-to-bgra",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-output",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "virtual-gup-input",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "async-fence",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "gradient-linear-scale-256x192",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 3,
+          "different_bytes": 146813,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "FAIL"
+        },
+        {
+          "case": "gradient-linear-scale-96x80",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 6527,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "unpadded-process-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "padded-nv12-roi-upscale",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "partial-fill",
+          "physical_core": 0,
+          "irq_delta": 0,
+          "api_status": -1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "UNSUPPORTED_CONFIRMED"
+        },
+        {
+          "case": "nv12-copy",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 0,
+          "different_bytes": 0,
+          "declared_tolerance": 0,
+          "guard_untouched": true,
+          "result": "PASS"
+        },
+        {
+          "case": "premultiplied-src-over",
+          "physical_core": 0,
+          "irq_delta": 1,
+          "api_status": 1,
+          "max_abs_difference": 1,
+          "different_bytes": 36864,
+          "declared_tolerance": 1,
+          "guard_untouched": true,
+          "result": "PASS"
+        }
+      ]
+    }
+  ]
+}

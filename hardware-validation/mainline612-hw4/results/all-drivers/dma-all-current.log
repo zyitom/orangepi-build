@@ -1,0 +1,83 @@
+Y
+N
+Y
+N
+Y
+N
+--- dmesg-before.txt	2026-10-29 03:05:10.482090954 +0800
++++ dmesg-after.txt	2026-10-29 03:05:23.203090960 +0800
+@@ -915,3 +915,72 @@
+ [ 1462.406426] dmatest612: dma2chan1-copy0: summary 1000 tests, 0 failures 219.19 iops 3587 KB/s (0)
+ [ 1462.415014] dmatest612: dma2chan7-copy0: summary 1000 tests, 0 failures 219.03 iops 3568 KB/s (0)
+ [ 1462.423324] dmatest612: dma2chan3-copy0: summary 1000 tests, 0 failures 218.58 iops 3649 KB/s (0)
++[ 1915.351811] dmatest612: No channels configured, continue with any
++[ 1915.351902] dmatest612: Added 1 threads using dma0chan0
++[ 1915.351961] dmatest612: Added 1 threads using dma0chan1
++[ 1915.352017] dmatest612: Added 1 threads using dma0chan2
++[ 1915.352164] dmatest612: Added 1 threads using dma0chan3
++[ 1915.352237] dmatest612: Added 1 threads using dma0chan4
++[ 1915.352433] dmatest612: Added 1 threads using dma0chan5
++[ 1915.352488] dmatest612: Added 1 threads using dma0chan6
++[ 1915.352543] dmatest612: Added 1 threads using dma0chan7
++[ 1915.352782] dmatest612: Started 1 threads using dma0chan0
++[ 1915.352789] dmatest612: Started 1 threads using dma0chan1
++[ 1915.352793] dmatest612: Started 1 threads using dma0chan2
++[ 1915.352798] dmatest612: Started 1 threads using dma0chan3
++[ 1915.352802] dmatest612: Started 1 threads using dma0chan4
++[ 1915.352807] dmatest612: Started 1 threads using dma0chan5
++[ 1915.352811] dmatest612: Started 1 threads using dma0chan6
++[ 1915.352815] dmatest612: Started 1 threads using dma0chan7
++[ 1920.325508] dmatest612: dma0chan5-copy0: summary 1000 tests, 0 failures 223.14 iops 3501 KB/s (0)
++[ 1920.386998] dmatest612: dma0chan1-copy0: summary 1000 tests, 0 failures 220.16 iops 3475 KB/s (0)
++[ 1920.399384] dmatest612: dma0chan2-copy0: summary 1000 tests, 0 failures 219.42 iops 3507 KB/s (0)
++[ 1920.411234] dmatest612: dma0chan6-copy0: summary 1000 tests, 0 failures 218.96 iops 3486 KB/s (0)
++[ 1920.417284] dmatest612: dma0chan7-copy0: summary 1000 tests, 0 failures 218.79 iops 3513 KB/s (0)
++[ 1920.424895] dmatest612: dma0chan3-copy0: summary 1000 tests, 0 failures 218.37 iops 3540 KB/s (0)
++[ 1920.434837] dmatest612: dma0chan4-copy0: summary 1000 tests, 0 failures 218.12 iops 3540 KB/s (0)
++[ 1920.435296] dmatest612: dma0chan0-copy0: summary 1000 tests, 0 failures 217.82 iops 3578 KB/s (0)
++[ 1920.466058] dmatest612: No channels configured, continue with any
++[ 1920.466247] dmatest612: Added 1 threads using dma1chan0
++[ 1920.466323] dmatest612: Added 1 threads using dma1chan1
++[ 1920.466378] dmatest612: Added 1 threads using dma1chan2
++[ 1920.466434] dmatest612: Added 1 threads using dma1chan3
++[ 1920.466489] dmatest612: Added 1 threads using dma1chan4
++[ 1920.466541] dmatest612: Added 1 threads using dma1chan5
++[ 1920.466779] dmatest612: Started 1 threads using dma1chan0
++[ 1920.466786] dmatest612: Started 1 threads using dma1chan1
++[ 1920.466791] dmatest612: Started 1 threads using dma1chan2
++[ 1920.466796] dmatest612: Started 1 threads using dma1chan3
++[ 1920.466801] dmatest612: Started 1 threads using dma1chan4
++[ 1920.466805] dmatest612: Started 1 threads using dma1chan5
++[ 1922.932511] dmatest612: dma1chan0-copy0: summary 1000 tests, 0 failures 510.20 iops 8004 KB/s (0)
++[ 1922.953958] dmatest612: dma1chan2-copy0: summary 1000 tests, 0 failures 503.37 iops 8079 KB/s (0)
++[ 1922.963426] dmatest612: dma1chan5-copy0: summary 1000 tests, 0 failures 502.68 iops 7952 KB/s (0)
++[ 1922.973401] dmatest612: dma1chan1-copy0: summary 1000 tests, 0 failures 498.69 iops 8252 KB/s (0)
++[ 1922.982382] dmatest612: dma1chan4-copy0: summary 1000 tests, 0 failures 498.99 iops 8168 KB/s (0)
++[ 1922.984536] dmatest612: dma1chan3-copy0: summary 1000 tests, 0 failures 495.15 iops 8169 KB/s (0)
++[ 1923.014705] dmatest612: No channels configured, continue with any
++[ 1923.014793] dmatest612: Added 1 threads using dma2chan0
++[ 1923.014855] dmatest612: Added 1 threads using dma2chan1
++[ 1923.014910] dmatest612: Added 1 threads using dma2chan2
++[ 1923.014963] dmatest612: Added 1 threads using dma2chan3
++[ 1923.015019] dmatest612: Added 1 threads using dma2chan4
++[ 1923.015082] dmatest612: Added 1 threads using dma2chan5
++[ 1923.015467] dmatest612: Added 1 threads using dma2chan6
++[ 1923.015535] dmatest612: Added 1 threads using dma2chan7
++[ 1923.015762] dmatest612: Started 1 threads using dma2chan0
++[ 1923.015767] dmatest612: Started 1 threads using dma2chan1
++[ 1923.015773] dmatest612: Started 1 threads using dma2chan2
++[ 1923.015778] dmatest612: Started 1 threads using dma2chan3
++[ 1923.015783] dmatest612: Started 1 threads using dma2chan4
++[ 1923.015787] dmatest612: Started 1 threads using dma2chan5
++[ 1923.015792] dmatest612: Started 1 threads using dma2chan6
++[ 1923.015796] dmatest612: Started 1 threads using dma2chan7
++[ 1927.908967] dmatest612: dma2chan5-copy0: summary 1000 tests, 0 failures 227.37 iops 3446 KB/s (0)
++[ 1927.934147] dmatest612: dma2chan2-copy0: summary 1000 tests, 0 failures 226.17 iops 3464 KB/s (0)
++[ 1927.956071] dmatest612: dma2chan1-copy0: summary 1000 tests, 0 failures 225.12 iops 3518 KB/s (0)
++[ 1927.964951] dmatest612: dma2chan6-copy0: summary 1000 tests, 0 failures 224.50 iops 3507 KB/s (0)
++[ 1927.987086] dmatest612: dma2chan7-copy0: summary 1000 tests, 0 failures 223.50 iops 3585 KB/s (0)
++[ 1928.003865] dmatest612: dma2chan0-copy0: summary 1000 tests, 0 failures 222.87 iops 3593 KB/s (0)
++[ 1928.016995] dmatest612: dma2chan4-copy0: summary 1000 tests, 0 failures 222.25 iops 3638 KB/s (0)
++[ 1928.017765] dmatest612: dma2chan3-copy0: summary 1000 tests, 0 failures 222.11 iops 3663 KB/s (0)
+{"result": "PASS", "test": "Linux6.12 dmatest memory copy with random offsets and full data verification", "controllers": 3, "all_available_channels_requested": true, "channels_tested": 22, "channels": [{"name": "dma0chan5", "tests": 1000, "failures": 0}, {"name": "dma0chan1", "tests": 1000, "failures": 0}, {"name": "dma0chan2", "tests": 1000, "failures": 0}, {"name": "dma0chan6", "tests": 1000, "failures": 0}, {"name": "dma0chan7", "tests": 1000, "failures": 0}, {"name": "dma0chan3", "tests": 1000, "failures": 0}, {"name": "dma0chan4", "tests": 1000, "failures": 0}, {"name": "dma0chan0", "tests": 1000, "failures": 0}, {"name": "dma1chan0", "tests": 1000, "failures": 0}, {"name": "dma1chan2", "tests": 1000, "failures": 0}, {"name": "dma1chan5", "tests": 1000, "failures": 0}, {"name": "dma1chan1", "tests": 1000, "failures": 0}, {"name": "dma1chan4", "tests": 1000, "failures": 0}, {"name": "dma1chan3", "tests": 1000, "failures": 0}, {"name": "dma2chan5", "tests": 1000, "failures": 0}, {"name": "dma2chan2", "tests": 1000, "failures": 0}, {"name": "dma2chan1", "tests": 1000, "failures": 0}, {"name": "dma2chan6", "tests": 1000, "failures": 0}, {"name": "dma2chan7", "tests": 1000, "failures": 0}, {"name": "dma2chan0", "tests": 1000, "failures": 0}, {"name": "dma2chan4", "tests": 1000, "failures": 0}, {"name": "dma2chan3", "tests": 1000, "failures": 0}], "test_buf_size": 32768, "noverify": false, "polled": false}
+THREE_DMA_CONTROLLERS_VERIFIED

@@ -1,0 +1,124 @@
+{
+  "result": "PASS_all_four_physical_cores_independently",
+  "at": "2026-10-28T02:03:11.064839+08:00",
+  "kernel": "6.12.114-hw4 #10",
+  "cores": {
+    "1": {
+      "luma_mse": 0.5078125,
+      "max_luma_error": 1,
+      "chroma_quadrants": "all four Cb/Cr values exact",
+      "result": "PASS",
+      "physical_core": 1,
+      "address": "fdba4000",
+      "irq_delta": {
+        "fdba0000": 0,
+        "fdba4000": 1,
+        "fdba8000": 0,
+        "fdbac000": 0
+      },
+      "jpeg_bytes": 1310,
+      "width": 128,
+      "height": 96,
+      "scope": "one physical core enabled, mainline multi-core guard retained, no simultaneous scheduling claim",
+      "criterion": "predeclared lumaMSE<=1/maxabs<=2 and exact interior Cb/Cr quadrants",
+      "new_kernel_faults": false,
+      "boot_id": "9236ccba-7324-4955-bf9f-5888a84aae09",
+      "actual_aclk_hz": 396000000
+    },
+    "2": {
+      "luma_mse": 0.5078125,
+      "max_luma_error": 1,
+      "chroma_quadrants": "all four Cb/Cr values exact",
+      "result": "PASS",
+      "physical_core": 2,
+      "address": "fdba8000",
+      "irq_delta": {
+        "fdba0000": 0,
+        "fdba4000": 0,
+        "fdba8000": 1,
+        "fdbac000": 0
+      },
+      "jpeg_bytes": 1310,
+      "width": 128,
+      "height": 96,
+      "scope": "one physical core enabled, mainline multi-core guard retained, no simultaneous scheduling claim",
+      "criterion": "predeclared lumaMSE<=1/maxabs<=2 and exact interior Cb/Cr quadrants",
+      "new_kernel_faults": false,
+      "boot_id": "d34afa98-c721-4e4d-b75a-7d364189961c",
+      "actual_aclk_hz": 396000000
+    },
+    "3": {
+      "luma_mse": 0.5078125,
+      "max_luma_error": 1,
+      "chroma_quadrants": "all four Cb/Cr values exact",
+      "result": "PASS",
+      "physical_core": 3,
+      "address": "fdbac000",
+      "irq_delta": {
+        "fdba0000": 0,
+        "fdba4000": 0,
+        "fdba8000": 0,
+        "fdbac000": 1
+      },
+      "jpeg_bytes": 1310,
+      "width": 128,
+      "height": 96,
+      "scope": "one physical core enabled, mainline multi-core guard retained, no simultaneous scheduling claim",
+      "criterion": "predeclared lumaMSE<=1/maxabs<=2 and exact interior Cb/Cr quadrants",
+      "new_kernel_faults": false,
+      "boot_id": "5fcef53c-a60b-4ab6-aa9a-974bd10d2ad1",
+      "actual_aclk_hz": 396000000
+    },
+    "0": {
+      "luma_mse": 0.5078125,
+      "max_luma_error": 1,
+      "chroma_quadrants": "all four Cb/Cr values exact",
+      "result": "PASS",
+      "physical_core": 0,
+      "address": "fdba0000",
+      "irq_delta": {
+        "fdba0000": 1,
+        "fdba4000": 0,
+        "fdba8000": 0,
+        "fdbac000": 0
+      },
+      "jpeg_bytes": 1310,
+      "width": 128,
+      "height": 96,
+      "scope": "Native mainline guard binds core0 while other three nodes remain enumerated but unbound",
+      "criterion": "predeclared lumaMSE<=1/maxabs<=2 and exact interior Cb/Cr quadrants",
+      "new_kernel_faults": false,
+      "boot_id": "569d4427-f6fe-4b72-9172-a695e5559dbe",
+      "actual_aclk_hz": 396000000
+    }
+  },
+  "core0": "strict recheck on final #10mainboot PASS",
+  "scope": "Each additional core enabled individually through DT availability, native driver multi-core guard unchanged; no simultaneous4core schedulerclaim",
+  "artifacts": {
+    "1": {
+      "address": "fdba4000",
+      "clock_id": 415,
+      "dtb_sha256": "94daa009e78f2498476bb48f5bf2adf10d1ed805a0b3bfdab9e63d004474fc2d",
+      "unchanged_kernel_image": "6654e62a... #10",
+      "mpp_module_unchanged": "ed0eea1a... combined profile",
+      "measured_aclk_hz": 396000000,
+      "clock_note": "Per-gate200MHz request is rounded to native396MHz. No lower-clock claim. Gate has noCLK_SET_RATE_PARENT, sharedaclk_vdpu_low_root remainsstock."
+    },
+    "2": {
+      "address": "fdba8000",
+      "clock_id": 417,
+      "dtb_sha256": "b80fe65b1133a4c43e93ca73e866ac5677b15c5710061ea854c894b111673304",
+      "unchanged_kernel_image": "6654e62a... #10",
+      "mpp_module_unchanged": "ed0eea1a... combined profile",
+      "clock_policy": "unchanged native shared clock, no ineffective per-gate rate request"
+    },
+    "3": {
+      "address": "fdbac000",
+      "clock_id": 419,
+      "dtb_sha256": "32bcf3d6c209aa27cc208da0c9fbcbeb8b0f330d6761fb05e53136432aa0daf9",
+      "unchanged_kernel_image": "6654e62a... #10",
+      "mpp_module_unchanged": "ed0eea1a... combined profile",
+      "clock_policy": "unchanged native shared clock, no ineffective per-gate rate request"
+    }
+  }
+}

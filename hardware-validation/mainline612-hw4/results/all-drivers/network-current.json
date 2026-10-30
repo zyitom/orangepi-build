@@ -1,0 +1,22 @@
+{
+  "host": {
+    "result": "PASS",
+    "role": "host",
+    "host_to_board_bytes": 67108864,
+    "board_to_host_bytes": 67108864,
+    "host_to_board_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+    "board_to_host_sha256": "ffb99928e0963a7c3f31a4826346da4f69bd99485e2d04149398e1495ffb4e56",
+    "elapsed_seconds": 1.8984120740060462
+  },
+  "board": {
+    "result": "PASS",
+    "role": "board",
+    "host_to_board_bytes": 67108864,
+    "board_to_host_bytes": 67108864,
+    "host_to_board_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+    "board_to_host_sha256": "ffb99928e0963a7c3f31a4826346da4f69bd99485e2d04149398e1495ffb4e56",
+    "elapsed_seconds": 1.3009295840001869
+  },
+  "before": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\n    link/ether e2:9d:be:f1:8d:ab brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n        366611     842      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n        267542     700      0       0       0       0 \n3: can0: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n4: can1: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n",
+  "after": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\n    link/ether e2:9d:be:f1:8d:ab brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n      71463501   61148      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n      67779766    6658      0       0       0       0 \n3: can0: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n4: can1: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \nNo data available\n"
+}

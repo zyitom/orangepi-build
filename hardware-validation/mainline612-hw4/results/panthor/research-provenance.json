@@ -1,0 +1,49 @@
+[
+  {
+    "type": "upstream Linux fix",
+    "commit": "345c5b7cc0f85cc20e166f97ac2ff219add55707",
+    "url": "https://github.com/torvalds/linux/commit/345c5b7cc0f85cc20e166f97ac2ff219add55707",
+    "patch_sha256": "c99e52c7686f598bfe34cb229540ee702e67e14d10c451b3899202994afa15fb"
+  },
+  {
+    "type": "upstream Linux fix",
+    "commit": "ac5b392a8c355001c4c3f230a0e4b1f904e359ca",
+    "url": "https://github.com/torvalds/linux/commit/ac5b392a8c355001c4c3f230a0e4b1f904e359ca",
+    "patch_sha256": "0ac1055a913dfa2df1b4b595dc358f8a5cdc603629b618927fe63d232a89bf18"
+  },
+  {
+    "type": "upstream Linux fix",
+    "commit": "6f53bcb4fe66967fd4a82547062e2ae98058eea6",
+    "url": "https://github.com/torvalds/linux/commit/6f53bcb4fe66967fd4a82547062e2ae98058eea6",
+    "patch_sha256": "ffd68e0db571102d34889bfae9d1f928dec51b3f93ba7f0375c35869b1bef15b"
+  },
+  {
+    "type": "Rockchip official API guide",
+    "url": "https://github.com/airockchip/librga/blob/main/docs/Rockchip_Developer_Guide_RGA_EN.md",
+    "section": "Design Index RGA3 + imresize interpolation",
+    "finding": "RGA3 scale-up bicubic; down average; algorithm support varies per hardware"
+  },
+  {
+    "type": "Upstream driver author report",
+    "url": "https://lists.infradead.org/pipermail/linux-arm-kernel/2026-May/1129968.html",
+    "finding": "Observed roughly2px down/right shift for128x128->256x256 also on vendor+librga, not proof of this board phase contract"
+  },
+  {
+    "type": "Rockchip-authored TRM",
+    "local_provenance": "trm-github-provenance.json",
+    "pages": [
+      702,
+      711,
+      713,
+      719
+    ],
+    "finding": "Bicubic upscale, default Precise, documented four bicubic modes and scaling factor erratum noticed by upstream"
+  },
+  {
+    "type": "Upstream follow-up to avoid false WARN on asynchronous timer reenable",
+    "commit": "657803cbcafde8caf11d207b042384577a3d5f17",
+    "url": "https://github.com/torvalds/linux/commit/657803cbcafde8caf11d207b042384577a3d5f17",
+    "patch_sha256": "2e44f814ccc696960933cf8933d8435e0f25161df206deefda1f95b4ff724ab7",
+    "safety": "unconditional disable_delayed_work_sync retained before scheduler/queue free"
+  }
+]

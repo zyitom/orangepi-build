@@ -1,0 +1,42 @@
+{
+  "kernel_release": "6.12.114-hw4",
+  "uts_version": "#14 SMP PREEMPT_RT Thu Oct 29 12:21:35 CST 2026",
+  "restore_files": [
+    {
+      "path": "/usr/local/lib/rk3588-rknn-hw4/matches-rknn-profile.sh",
+      "sha256": "09da0eaba0fa3b8b2c3f18a12b5eaf7f3c66e1bee5f25325011169696e445263"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-rga3-hw4/matches-rga3-hw4.sh",
+      "sha256": "2a492ba2e337d4a7e8a7dd08bdaa2fc697c81a029c619570ed858840c9a267f7"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-hw4/matches-tested-cpu-profile.sh",
+      "sha256": "a81166e8672e04a734f2ce7b0cbf2144f26e314767da3cd545169089a896fce9"
+    },
+    {
+      "path": "/usr/local/lib/rk3588-mpp-hw4/load-mpp-hw4.sh",
+      "sha256": "14b29d786a7909c0b67412496d16ee1e59fcc937013b7de32d9f6ce61b7074ab"
+    },
+    {
+      "path": "/etc/systemd/system/rk3588-mpp-hw4.service",
+      "sha256": "5d16112ce7dfa86a0b63443801ce1849ad4726ae70e69565422f0c8bcd03ae18"
+    }
+  ],
+  "validate_in_place": [
+    {
+      "path": "/boot/vmlinuz-6.12.114-hw4-rtc14",
+      "sha256": "e0024b75f181a68ddea6a0be239608b504907b048634639dd7d873c4bfb687ea"
+    },
+    {
+      "path": "/boot/dtb-6.12.114-hw4-rknn13/rockchip/rk3588s-orangepi-5.dtb",
+      "sha256": "18c2805fec1fd3d73f2a057ac87b1e5d09227d516ea603015bfb1d6072d76d5d"
+    },
+    {
+      "path": "/boot/uInitrd-6.12.114-hw4-gpufw-current",
+      "sha256": "c06180453fe6673e758d6ac80efb4578f1ce5f0102423a2daef0e1dfa7c5071f"
+    }
+  ],
+  "base_recovery": "/usr/local/lib/rk3588-all-drivers-hw4/restore-current-all.py",
+  "rtc_verified_boot_id": "ddde966e-66cc-46c9-96a6-e9fd19b72701"
+}

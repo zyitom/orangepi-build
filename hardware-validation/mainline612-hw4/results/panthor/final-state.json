@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "boot_id": "6f33c2cf-ba98-4f85-907b-911eca30e240",
+  "kernel": "Linux orangepi5 6.12.114-hw4 #12 SMP PREEMPT_RT Wed Oct 28 23:13:03 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+  "boot_links": {
+    "Image": "vmlinuz-6.12.114-hw4-panthor12",
+    "dtb": "dtb-6.12.114-hw4-iep2-rga3-mpp",
+    "uInitrd": "uInitrd-6.12.114-hw4"
+  },
+  "verified_installed_files": 1374,
+  "identity_failures": {},
+  "policies": {
+    "policy6": {
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "1200000",
+      "scaling_governor": "ondemand"
+    },
+    "policy4": {
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "1200000",
+      "scaling_governor": "ondemand"
+    },
+    "policy0": {
+      "scaling_min_freq": "1008000",
+      "scaling_max_freq": "1800000",
+      "scaling_governor": "ondemand"
+    }
+  },
+  "services": [
+    "active",
+    "active",
+    "active",
+    "active"
+  ],
+  "kernel_taint": 4096,
+  "new_kernel_faults": false,
+  "diagnostic_parameters": [],
+  "workers": [],
+  "own_trace_instance_present": false,
+  "ethercat_modules": [],
+  "ethernet_driver": "rk_gmac-dwmac",
+  "temperatures_mC": {
+    "bigcore2-thermal": 45307,
+    "package-thermal": 46230,
+    "gpu-thermal": 44384,
+    "littlecore-thermal": 46230,
+    "bigcore0-thermal": 45307,
+    "npu-thermal": 45307,
+    "center-thermal": 45307
+  }
+}

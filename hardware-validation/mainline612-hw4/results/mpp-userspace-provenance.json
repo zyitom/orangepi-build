@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/rockchip-linux/mpp",
+  "tag": "1.1.0",
+  "commit": "c08762ebfadeb4e986d2fed993bc7a54862d3ebe",
+  "source_modified": "Test utilities only: set prep:range and range_out to MPEG limited to match fixture; codec/allocator library source unmodified",
+  "allocator": "Upstream osal/mpp_allocator.c prioritizes DMA_HEAP for ION/DRM requests and updates real buffer type",
+  "prefix": "/home/orangepi/mpp-native-iso",
+  "system_library_replaced": false,
+  "archive_sha256": "008f09ea85f6df6f2cdb5a9fe5e3f2d3939dc6d4adb3a7384beb59dc790f1d34",
+  "first_quality_trial": "Full-to-limited conversion identified from source defaultJPEG input range and CPU pixel regression: luma~219/255*x+16, chroma~224/255*x+16; original MSE25 criterion retained"
+}

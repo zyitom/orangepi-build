@@ -1,0 +1,38 @@
+rknn_init OK (ctx=883810976, model 36452 bytes)
+sdk_version: api=2.5.0 (74ea630ce8@2026-09-30T09:41:17) driver=0.9.8
+io_num: in=1 out=1
+input[0]: name=x n_dims=4 dims=[1,16,16,4] n_elems=1024 size=2048 type=FP16 qnt=AFFINE_ASYM
+output[0]: name=y n_dims=2 n_elems=16 size=32 type=FP16
+set_core_mask core2 OK
+[iter0/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter1/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter2/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter3/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter4/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter5/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter6/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter7/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter8/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter9/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter10/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter11/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter12/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter13/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter14/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter15/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter16/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter17/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter18/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter19/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter20/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter21/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter22/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter23/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter24/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter25/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter26/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter27/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter28/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+[iter29/core2] max_abs_err=0.000459075 max_rel_err=0.00152301  (tolerance atol=0.02 rtol=0.02)
+rknn_destroy OK
+RESULT: PASS (core=core2 repeat=30)

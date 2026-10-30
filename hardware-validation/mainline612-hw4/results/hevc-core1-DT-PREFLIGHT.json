@@ -1,0 +1,9 @@
+{
+  "result": "PASS_static_only",
+  "changed_existing_properties": [
+    "/iommu@fdc38700/status",
+    "/video-codec@fdc38000/status"
+  ],
+  "added_properties": 22,
+  "unique_phandles": true
+}

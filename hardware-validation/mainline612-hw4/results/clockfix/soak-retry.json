@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 302.269,
+  "counts": {
+    "rga3": 482,
+    "opencl": 114,
+    "vulkan": 610,
+    "npu": 26,
+    "crypto": 123,
+    "hevc": 364,
+    "main10": 305,
+    "h264-encode": 155,
+    "hevc-encode": 155
+  },
+  "failures": {},
+  "cyclictest_cpu": 4,
+  "cyclictest_priority": 95,
+  "cyclictest_interval_us": 1000,
+  "cyclictest_max_us": 5,
+  "maximum_temperature_mC": 49923,
+  "frequency_caps_and_thermal_trips_unchanged": true,
+  "scope": "bounded mixed load; data checked each task; no24h or EtherCATT1 qualification"
+}

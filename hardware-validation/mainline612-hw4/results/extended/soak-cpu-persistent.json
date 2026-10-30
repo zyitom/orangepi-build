@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 302.689,
+  "counts": {
+    "rga3": 745,
+    "opencl": 204,
+    "vulkan": 777,
+    "npu": 48,
+    "crypto": 225,
+    "hevc": 580,
+    "main10": 488,
+    "h264-encode": 273,
+    "hevc-encode": 276
+  },
+  "failures": {},
+  "cyclictest_cpu": 4,
+  "cyclictest_priority": 95,
+  "cyclictest_interval_us": 1000,
+  "cyclictest_max_us": 6,
+  "maximum_temperature_mC": 49000,
+  "frequency_caps_and_thermal_trips_unchanged": true,
+  "scope": "bounded mixed load; data checked each task; no24h or EtherCATT1 qualification",
+  "boot_id": "28ce3a0a-c093-41a0-861e-bc31d419111b",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/cpu-persistence/soak-raw/result.json",
+  "controls_before_and_after": {
+    "cpu_effective_max_khz": {
+      "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq": "1200000\n",
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq": "1800000\n"
+    },
+    "thermal_trip_mC": {
+      "/sys/class/thermal/thermal_zone2/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone2/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone0/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone5/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone3/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_1_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone1/trip_point_0_temp": "85000\n",
+      "/sys/class/thermal/thermal_zone6/trip_point_0_temp": "115000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_1_temp": "75000\n",
+      "/sys/class/thermal/thermal_zone4/trip_point_0_temp": "115000\n"
+    }
+  },
+  "runtime": {
+    "result": "PASS",
+    "base": "GStreamer1.28.8",
+    "fuzz": 0,
+    "plugin_sha256": "f58d5db7d3cbc648e8005459115ede72961679ebbce6aa8f8f6ab105722b6e8c",
+    "prefix": "/home/orangepi/v4l2-crop-v3-iso",
+    "fixes": [
+      "non-DMA_DRM visible/coded size distinction preserving codedDPB",
+      "H264 nonzeroSPS x/y via existing GStreamer crop conversion",
+      "NV15 packed10bit x/y ROI copy retaining allbits and rowstride",
+      "propagate output-copy errors; correct map/unmap/buffer references; free cached converter on allocation reset",
+      "H264 base class drains oldpictures/notifies subclass whenSPS crop changes withsamecoded dimensions",
+      "nativeVDPU381 SPS controlflags appliedafter6.12 standard-IDfill; queryflags0x300; same-contextH2646/Main1024frame test exactownIRQs"
+    ],
+    "limits": "CPU-readable surfaces; DMADRM offsetcrop explicitly rejected; no universalformat/CTS/throughputclaim",
+    "base_codecs_library_sha256": "dc60c8df5655933551754c32309e9cbaf305cf899e9722ee1d753cc2e06d6085",
+    "all3_source_files_exact": true
+  }
+}

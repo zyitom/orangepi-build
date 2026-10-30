@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0
+# External-module port: selection is done via make command line
+# (CONFIG_ROCKCHIP_RKNPU=m CONFIG_ROCKCHIP_RKNPU_DRM_GEM=y
+#  CONFIG_ROCKCHIP_RKNPU_FENCE=y CONFIG_ROCKCHIP_RKNPU_DEBUG_FS=y).
+# The macros are actually defined in the Makefile via ccflags-y.
+menu "RKNPU (mainline port)"
+
+config ROCKCHIP_RKNPU
+	tristate "ROCKCHIP_RKNPU"
+
+config ROCKCHIP_RKNPU_DRM_GEM
+	bool
+
+config ROCKCHIP_RKNPU_FENCE
+	bool
+
+config ROCKCHIP_RKNPU_DEBUG_FS
+	bool
+
+config ROCKCHIP_RKNPU_DMA_HEAP
+	bool
+
+config ROCKCHIP_RKNPU_SRAM
+	bool
+
+endmenu

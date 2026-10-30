@@ -1,0 +1,4 @@
+active
+active
+{"result": "PASS", "core": 1, "physical_device": "fdc48100.video-codec", "codec": "HEVC/H265 8bit", "frames": 30, "frame_types": "I/P/B fixture", "width": 128, "height": 96, "output_bytes": 552960, "comparison": "byte-exact CPU reference", "sha256": "5a33c812ae0e73183f8d156ad5e2b88f428b98f4cc0f1cd274029b94053346a6", "decoder_irq_delta": 30, "core0_irq_delta": 0, "normal_user": true, "kernel": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux", "boot_id": "d0ec9f22-2e69-4896-a919-546c294e996e", "scope": "core1 independently, native multi-core guard retained; not simultaneous dualcore qualification", "new_kernel_faults": false}
+HEVC_CORE1_30_FRAMES_BYTE_EXACT_PASS

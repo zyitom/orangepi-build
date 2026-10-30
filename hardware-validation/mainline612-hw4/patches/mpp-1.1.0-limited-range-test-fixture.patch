@@ -1,0 +1,13 @@
+--- a/utils/mpi_enc_utils.c
++++ b/utils/mpi_enc_utils.c
+@@ -2114,7 +2114,9 @@
+         mpp_enc_cfg_set_s32(cfg, "prep:hor_stride", p->hor_stride);
+         mpp_enc_cfg_set_s32(cfg, "prep:ver_stride", p->ver_stride);
+         mpp_enc_cfg_set_s32(cfg, "prep:format", p->fmt);
+-        mpp_enc_cfg_set_s32(cfg, "prep:range", MPP_FRAME_RANGE_JPEG);
++        /* Test input/reference uses limited-range I420/NV12. */
++        mpp_enc_cfg_set_s32(cfg, "prep:range", MPP_FRAME_RANGE_MPEG);
++        mpp_enc_cfg_set_s32(cfg, "prep:range_out", MPP_FRAME_RANGE_MPEG);
+ 
+         /* setup rate control parameters */
+         mpp_enc_cfg_set_s32(cfg, "rc:mode", cmd->rc_mode);

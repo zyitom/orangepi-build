@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "core": 1,
+  "physical_device": "fdc48100.video-codec",
+  "codec": "HEVC/H265 8bit",
+  "frames": 30,
+  "frame_types": "I/P/B fixture",
+  "width": 128,
+  "height": 96,
+  "output_bytes": 552960,
+  "comparison": "byte-exact CPU reference",
+  "sha256": "5a33c812ae0e73183f8d156ad5e2b88f428b98f4cc0f1cd274029b94053346a6",
+  "decoder_irq_delta": 30,
+  "core0_irq_delta": 0,
+  "normal_user": true,
+  "kernel": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+  "boot_id": "d0ec9f22-2e69-4896-a919-546c294e996e",
+  "scope": "core1 independently, native multi-core guard retained; not simultaneous dualcore qualification",
+  "new_kernel_faults": false,
+  "artifacts": {
+    "dtb_sha256": "5167bed7e41b64048a1deeb86652890c4a2bfbb8d534ceb48f6fd5d6ffdc1dc5",
+    "native_module": "unchanged rockchip_vdec7 a728b355...",
+    "kernel": "unchanged #10Image6654e62a",
+    "mode": "core1 independently; core0 master/MMU disabled; multi-core guard retained",
+    "resources": {
+      "master": "fdc48100/function,fdc48000/link,fdc48600/cache",
+      "mmu": "fdc48700/fdc48740",
+      "gic_spi_irqs": [
+        97,
+        98
+      ],
+      "clocks": [
+        390,
+        389,
+        391,
+        393,
+        392
+      ],
+      "resets": [
+        330,
+        329,
+        333,
+        335,
+        334
+      ],
+      "power_domain": 15,
+      "source": "vendor rk3588s.dtsi:5097 + currentLinux612bindings, nativev7driveruses3regions"
+    }
+  }
+}

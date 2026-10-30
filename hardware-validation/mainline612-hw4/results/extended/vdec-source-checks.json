@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "base": "recorded original Linuxv7.0 rkvdec plus supplied unchanged official hw_bitfield.h",
+  "all_source_files_exact": true,
+  "fuzz": 0,
+  "build": "PASS",
+  "new_module_sha256": "c6c305f8fe7287cf5380ebc5aed3dff6a0afe799c500d7725db638a2880fa2c4",
+  "change": "6.12 resets cfg.flags for standard IDs; apply SPS EXECUTE_ON_WRITE on constructed controls before publishing handler; repeated identicalSPS restores image_fmt afterS_FMT"
+}

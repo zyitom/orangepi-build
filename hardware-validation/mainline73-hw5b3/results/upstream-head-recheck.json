@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-29T13:59:53.136396+08:00",
+  "sources": {
+    "mpp_develop": {
+      "url": "https://api.github.com/repos/rockchip-linux/mpp/commits/develop",
+      "sha": "7916c3cc000fefc0bdf96636b7d54fe174724f44",
+      "date": "2026-10-28T02:10:57Z",
+      "message": "fix[utils]: Fix AVC cu_map allocation stride\n\nChange-Id: I46843e9837355d8272f47a37461a550bccab3907\nSigned-off-by: Xiaoxu Chen <xiaoxu.chen@rock-chips.com>",
+      "html_url": "https://github.com/rockchip-linux/mpp/commit/7916c3cc000fefc0bdf96636b7d54fe174724f44"
+    },
+    "rknn_master": {
+      "url": "https://api.github.com/repos/airockchip/rknn-toolkit2/commits/master",
+      "sha": "2c723177a94fac65cbc036d722907ddbc91980cf",
+      "date": "2026-10-13T06:41:16Z",
+      "message": "Update RKNN SDK to V2.5.0\n\nSigned-off-by: Randall Zhuo <randall.zhuo@rock-chips.com>",
+      "html_url": "https://github.com/airockchip/rknn-toolkit2/commit/2c723177a94fac65cbc036d722907ddbc91980cf"
+    },
+    "librga_main": {
+      "url": "https://api.github.com/repos/airockchip/librga/commits/main",
+      "sha": "2b32edcb97b601b25683e2941d888c8515da6d55",
+      "date": "2026-06-10T09:03:20Z",
+      "message": "Update librga version to 1.10.6_[3]\n\nmulti_rga driver minimum requirement is 1.2.4, preferably higher than 1.3.13\n\nSigned-off-by: Yu Qiaowei <cerf.yu@rock-chips.com>\nChange-Id: I3ba57f0adc6a3b519d0510239dcd14b09556b5fe",
+      "html_url": "https://github.com/airockchip/librga/commit/2b32edcb97b601b25683e2941d888c8515da6d55"
+    }
+  }
+}

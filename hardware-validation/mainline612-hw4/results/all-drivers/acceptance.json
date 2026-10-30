@@ -1,0 +1,355 @@
+{
+  "status": "HARDWARE_UNREACHABLE_DURING_PM_DEVICES_TEST",
+  "at": "2026-10-29T03:44:21.818121+08:00",
+  "last_passed_boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60",
+  "next_boot": "6.12.114-hw4 #13, newCSF1.5 initrd, fullVDEC7.3 backport, guardedRGA, MPP7916",
+  "rollback_selection_completed": true,
+  "rollback_boot_confirmation": "Confirmed boot408b, five services and numeric smoke PASS before PM loss",
+  "gpu_only600": {
+    "result": "PASS",
+    "boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60",
+    "requested_seconds": 600,
+    "elapsed_seconds": 601.724,
+    "counts": {
+      "vulkan0": 4189,
+      "vulkan1": 4181,
+      "opencl0": 1012,
+      "opencl1": 1029
+    },
+    "errors": {},
+    "rga_irq_delta": 0,
+    "cpu_caps_and_thermal_trips_unchanged": true,
+    "max_temperature_mC": 50846,
+    "cyclictest_max_us": 7,
+    "scope": "GPU-only2Vulkan+2OpenCL workers plus CPU/VM/RT; no RGA ioctl; explicit timeout/fault failure"
+  },
+  "mixed_final300": {
+    "result": "PASS",
+    "requested_seconds": 300,
+    "elapsed_seconds": 303.091,
+    "counts": {
+      "rga3": 419,
+      "opencl": 126,
+      "vulkan": 475,
+      "npu": 592,
+      "crypto": 120,
+      "hevc": 341,
+      "main10": 273,
+      "h264-encode": 145,
+      "hevc-encode": 145
+    },
+    "failures": {},
+    "cyclictest_cpu": 4,
+    "cyclictest_priority": 95,
+    "cyclictest_interval_us": 1000,
+    "cyclictest_max_us": 6,
+    "maximum_temperature_mC": 49923,
+    "frequency_caps_and_thermal_trips_unchanged": true,
+    "scope": "RKNN2.5 three concurrent contexts + librga1.10.6 + Mesa26.2.5 + codec/crypto/CPU/VM/RT; data checked each task; bounded test"
+  },
+  "early_mixed600": {
+    "result": "PASS",
+    "requested_seconds": 600,
+    "elapsed_seconds": 601.508,
+    "counts": {
+      "rga3": 856,
+      "opencl": 269,
+      "vulkan": 980,
+      "npu": 1227,
+      "crypto": 252,
+      "hevc": 691,
+      "main10": 559,
+      "h264-encode": 317,
+      "hevc-encode": 306
+    },
+    "failures": {},
+    "cyclictest_cpu": 4,
+    "cyclictest_priority": 95,
+    "cyclictest_interval_us": 1000,
+    "cyclictest_max_us": 7,
+    "maximum_temperature_mC": 49923,
+    "frequency_caps_and_thermal_trips_unchanged": true,
+    "scope": "RKNN2.5 three concurrent contexts + librga1.10.6 + Mesa26.2.5 + codec/crypto/CPU/VM/RT; data checked each task; bounded test"
+  },
+  "dma_corrected_independent": {
+    "result": "PASS",
+    "test": "Linux6.12 dmatest memory copy with random offsets and full data verification",
+    "controllers": 3,
+    "all_available_channels_requested": true,
+    "channels_tested": 22,
+    "channels": [
+      {
+        "name": "dma0chan5",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan1",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan2",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan6",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan7",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan3",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan4",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma0chan0",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan0",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan2",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan5",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan1",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan4",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma1chan3",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan5",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan2",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan1",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan6",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan7",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan0",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan4",
+        "tests": 1000,
+        "failures": 0
+      },
+      {
+        "name": "dma2chan3",
+        "tests": 1000,
+        "failures": 0
+      }
+    ],
+    "test_buf_size": 32768,
+    "noverify": false,
+    "polled": false
+  },
+  "original_internal_batch": {
+    "result": "FAIL",
+    "boot_id": "19d7f3a1-25d7-4229-90a0-54ff17c7cf60",
+    "tests": [
+      {
+        "test": "inventory",
+        "returncode": 0,
+        "elapsed_seconds": 0.416,
+        "result": "PASS"
+      },
+      {
+        "test": "internal-smoke",
+        "returncode": 0,
+        "elapsed_seconds": 0.266,
+        "result": "PASS"
+      },
+      {
+        "test": "power",
+        "returncode": 0,
+        "elapsed_seconds": 8.34,
+        "result": "PASS"
+      },
+      {
+        "test": "pmu",
+        "returncode": 0,
+        "elapsed_seconds": 1.82,
+        "result": "PASS"
+      },
+      {
+        "test": "can-classic",
+        "returncode": 0,
+        "elapsed_seconds": 0.818,
+        "result": "PASS"
+      },
+      {
+        "test": "can-fd",
+        "returncode": 0,
+        "elapsed_seconds": 0.868,
+        "result": "PASS"
+      },
+      {
+        "test": "dma",
+        "returncode": 1,
+        "elapsed_seconds": 4.63,
+        "result": "FAIL"
+      },
+      {
+        "test": "storage",
+        "returncode": 0,
+        "elapsed_seconds": 14.411,
+        "result": "PASS"
+      },
+      {
+        "test": "memory",
+        "returncode": 0,
+        "elapsed_seconds": 450.146,
+        "result": "PASS"
+      }
+    ],
+    "controls_unchanged": true,
+    "changed_controls": {},
+    "kernel_taint": "4096"
+  },
+  "network": {
+    "host": {
+      "result": "PASS",
+      "role": "host",
+      "host_to_board_bytes": 67108864,
+      "board_to_host_bytes": 67108864,
+      "host_to_board_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "board_to_host_sha256": "ffb99928e0963a7c3f31a4826346da4f69bd99485e2d04149398e1495ffb4e56",
+      "elapsed_seconds": 1.8984120740060462
+    },
+    "board": {
+      "result": "PASS",
+      "role": "board",
+      "host_to_board_bytes": 67108864,
+      "board_to_host_bytes": 67108864,
+      "host_to_board_sha256": "281e519df3077b557c6b03f5da83c4e8d397219259615dd7c3308f89cae8f2a6",
+      "board_to_host_sha256": "ffb99928e0963a7c3f31a4826346da4f69bd99485e2d04149398e1495ffb4e56",
+      "elapsed_seconds": 1.3009295840001869
+    },
+    "before": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\n    link/ether e2:9d:be:f1:8d:ab brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n        366611     842      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n        267542     700      0       0       0       0 \n3: can0: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n4: can1: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n",
+    "after": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\n    link/ether e2:9d:be:f1:8d:ab brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n      71463501   61148      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n      67779766    6658      0       0       0       0 \n3: can0: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \n4: can1: <NOARP,ECHO> mtu 16 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 10\n    link/can \n    RX:  bytes packets errors dropped  missed   mcast           \n          2304      64      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n          1152      32      0       0       0       0 \nNo data available\n"
+  },
+  "rtc_alarm": {
+    "result": "FAIL",
+    "scope": "awake next-minute alarm; no /dev/rtc event in90s, IRQ did not increase; alarm cleared in finally",
+    "walk_clock_reads": "PASS",
+    "root_cause": "UNKNOWN; raw weekday/IRQ check pending"
+  },
+  "kernel73_first_boot": {
+    "result": "FAIL",
+    "boot_id": "869e2e3a-77f3-43eb-9093-4c6fe6fb7239",
+    "taint": 4752,
+    "failure": "NPU pre-probe IOMMU runtime resume MMIO external abort; MPP/RGA WARNs",
+    "fix_candidate": "7.3.0-hw5b build+link only, NOT hardware accepted"
+  },
+  "pending": [
+    "recover PM lost connectivity",
+    "PM callback rootcause",
+    "liveRTCfix and3alarms",
+    "onboardaudio DT/DMA",
+    "7.3-hw5b fullboot/functional/PM/reboot",
+    "original precision and absent external endpoints"
+  ],
+  "updated_at": "2026-10-29T04:21:52.325748+08:00",
+  "recovery_confirmed": {
+    "image_dt_initrd_exact": true,
+    "five_services_active": true,
+    "taint": 4096,
+    "numeric_smoke": "GLES/Vulkan/CL/3NPUcores/HEVC/RGAmatrices PASS"
+  },
+  "recovered_boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+  "pm_callback_test": {
+    "status": "INCOMPLETE_LOST_CONNECTIVITY_DURING_DEVICES",
+    "boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+    "freezer": {
+      "result": "PASS",
+      "elapsed_seconds": 5.0063402109999515
+    },
+    "devices": {
+      "result": "NO_COMPLETION_RECEIVED",
+      "started_at_host": "2026-10-29T04:02:28+08:00",
+      "ssh_and_icmp_lost": true,
+      "specific_driver_or_resume_failure_unknown": true
+    },
+    "console_suspend_default": true,
+    "pm_test_restore_confirmation": "PENDING; script finally cannot be confirmed until recovery. Fresh ordinary boot resets pm_test to none.",
+    "first_attempt_failure": "Harness regex BUG matched debug; original log retained, corrected word-boundary test freezer passed",
+    "next_diagnostic": "tests/pm-test-debug.py keeps console active and logs callback start/end; optional separate serial-PM experiment, not yet run"
+  },
+  "rtc_hardware_diagnostic": {
+    "irq_delta": 1,
+    "rtc_event": null,
+    "result": "NO_ALARM_IRQ",
+    "driver_source_missing_rtc_update_irq": true,
+    "fix_status": "BUILD_ONLY_NOT_DEPLOYED"
+  },
+  "network_throughput": {
+    "result": "PASS",
+    "boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+    "runs": [
+      {
+        "direction": "board_to_host",
+        "received_bits_per_second": 941069261.739548,
+        "bytes_received": 588644352,
+        "sender_retransmits": 0
+      },
+      {
+        "direction": "host_to_board",
+        "received_bits_per_second": 940442326.6935203,
+        "bytes_received": 587857920,
+        "sender_retransmits": 0
+      }
+    ],
+    "error_drop_counters_unchanged": true,
+    "counters": "0\n0\n0\n0\n"
+  }
+}

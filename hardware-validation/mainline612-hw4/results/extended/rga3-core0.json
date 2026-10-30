@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "workers": 2,
+  "iterations_each": 50,
+  "positive_data_cases_verified": 1200,
+  "explicit_upscale_rejections": 500,
+  "explicit_fill_rejections": 100,
+  "real_hw_jobs": 1200,
+  "irq_delta": 1200,
+  "scope": "two concurrent users of the same physical core0; no dualcore domain sharing; all enlargement explicitly rejected before hardware after repeated pixel-integrity failures",
+  "new_kernel_faults": false
+}

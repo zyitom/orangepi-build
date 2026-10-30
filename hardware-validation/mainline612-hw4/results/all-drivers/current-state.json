@@ -1,0 +1,99 @@
+{
+  "status": "CONNECTED_TESTABLE_SCOPE_COMPLETED_WITH_DOCUMENTED_LIMITATIONS",
+  "updated_at": "2026-10-29T14:15:20.938284+08:00",
+  "agent_policy": "current model only; no old CLI/native subagents",
+  "current_kernel": "7.3.0-hw5b #3",
+  "uts_version": "#3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026",
+  "current_boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175",
+  "taint": 4096,
+  "work_dir": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/resume-current-model-20261029-121920",
+  "source_bundle": "/home/zyi/Desktop/orangepi5-build/hardware-validation/mainline73-hw5b3",
+  "fallback": "6.12.114-hw4 #14 RTC-fixed; restore-current14.py actually exercised and ordinary reboot numerical smoke PASS",
+  "recovery73": "3781-file/1127093722-byte snapshot independently hash-verified; full check and next-boot selector actually executed twice, ordinary reboot and numerical smoke PASS",
+  "passed": [
+    "302.927-second mixed:49680 NPU inferences,5796 hardware crypto jobs,GPU+RGA+encode/decode,no new WARN",
+    "GLES/Vulkan graphics+compute/OpenCL",
+    "3NPU core C/Python/FP16+INT8/external DMA+24 negative guards+auto cooling",
+    "RGA80format/8reject/80YUV10+12existing;native RGA2 copy/rotate",
+    "H264/HEVC/Main10/AV1/VP8/MPEG2 decode;H264/HEVC/JPEG encode;crop offsets/context switch/native controls/negative profiles;IEP exact stationary fields+I1O1T rejected",
+    "hardware crypto23KAT+18boundary groups;policy1unchanged",
+    "1GB memtester full1pass;20DMAchannels20000copies;8CPUactualKVMguest;CANclassic/FDinternal;PMU/storage256MiB/SARADC/RNG/OTP+SPIread-only",
+    "RTC real minute events6.12x3,7.3x4;ES8388zero-playback DMA+clock",
+    "five PM callback levels returned;post-PM numerical smoke PASS",
+    "TCP64MiB each direction hash exact;iperf941.190/941.015Mbps zero retransmits;PHC advances",
+    "two actual RTC-triggered PSCI deep suspend/wake cycles and final ordinary reboot, all supported compute/audio/RTC smoke again PASS"
+  ],
+  "unresolved": [
+    "MobileNet strictFP32 reference2/1000 exceeds original threshold on all3cores;simulator prior reproduces",
+    "RGA enlargement guarded;default compact10bit stride not qualified;fixedIOVA SRAM unsupported",
+    "multi-physical-core scheduling/movingIEP/SM4-RSAbackend/maximumperformance/longburnin not qualified",
+    "unconnected peripherals and RTC battery retention untestable;watchdog not armed"
+  ],
+  "historical_false_failures": [
+    "prior6.12PMdevices returned5.268s;hostautoconnect=no caused reachabilityloss;fixed",
+    "oldCANFDguard module name rejected beforehardware;native rerunPASS",
+    "IEP tool outputname truncated atlongpath;shortpath exact+IRQPASS",
+    "firstcrypto boundarytest wrongly assumed1IRQ/request;multipleSGIRQexact14HW/14SWgroupsPASS"
+  ],
+  "serial_reader": {
+    "pid": 1964976,
+    "device": "/dev/ttyUSB0",
+    "baud": 1500000,
+    "previous_pid_47302_no_longer_exists": true,
+    "only_reader_at_creation": true
+  },
+  "next": [
+    "No pending automatic hardware work on current connected configuration",
+    "RGA enlargement/default10bit contract and MobileNet strictFP32 accuracy remain unqualified",
+    "External equipment, RTC battery retention, multi-physical-core scheduling and maximum performance need separate conditions/work"
+  ],
+  "actual_sleep": {
+    "result": "PASS",
+    "suspended_seconds": [
+      26.777392470999985,
+      54.084668233999764
+    ],
+    "event": 416,
+    "irq_delta_per_cycle": 1,
+    "boot_id_unchanged": true,
+    "post_wake_numerical_audio_crypto": "PASS"
+  },
+  "ordinary_reboot": {
+    "result": "PASS",
+    "old_boot_id": "4638c0d3-9905-4e8f-8002-ab2050aee925",
+    "new_boot_id": "6ec5bcfe-dbf2-47c4-be10-58533abf3175",
+    "post_reboot": [
+      "GLES",
+      "Vulkan",
+      "OpenCL",
+      "three NPU cores",
+      "HEVC",
+      "RGA format/10bit/existing",
+      "crypto23KAT",
+      "audio zero playback",
+      "real RTC minute alarm"
+    ],
+    "all_five_loaded_gnu_build_id_notes_match": true
+  },
+  "artifact_proofs": {
+    "kernel_module_payload": {
+      "result": "PASS",
+      "files": 758,
+      "bytes": 67103354,
+      "sha256": "0c96547e21ece41a425d6e968c2c5cbb6198bcd86d655383707adb7c7055891e",
+      "source": "tested snapshot files exactly match board gate manifest",
+      "manifest": "final-install73b3-manifest.json",
+      "archive_member_hashes_verified": 758
+    },
+    "complete_stack_snapshot": {
+      "result": "PASS",
+      "file": "accepted73-complete-stack.tgz",
+      "sha256": "2d2bfdb0894fe7476be0c2c3bbe2315862d613bba34ff2059ed12bbf192c6abe",
+      "bytes": 393826412,
+      "uncompressed_stream_bytes": 1131304960,
+      "member_content_hashes_verified": 3781,
+      "file_content_bytes": 1127093722,
+      "manifest_sha256": "95f8d85324dffc3d4ca725131a57f25d4d34e2ca294bc4c52d1a602ae9ac9288"
+    }
+  }
+}

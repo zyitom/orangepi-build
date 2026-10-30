@@ -1,0 +1,10 @@
+{
+  "plaintext": "00112233445566778899aabbccddeeff repeated64, 1024bytes",
+  "keys": "bytes0..keylen-1, public test-only constants",
+  "iv": "bytes0..15",
+  "aes_reference": "host Python cryptography41.0.7 / OpenSSL",
+  "hash_reference": "host hashlib/OpenSSL includingSM3",
+  "vectors_sha256": "80f197923ca98277c45de9c9a80540bd7b7a41cd16f5fad4262867c2a37ee183",
+  "hardware_jobs": 23,
+  "not_a_general_user_crypto_interface": true
+}

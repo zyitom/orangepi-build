@@ -1,0 +1,7 @@
+{
+  "result": "No confirmed new defect in patch review",
+  "open_zero_size_hypothesis": "Refuted: rkvdec_reset_coded_fmt explicitly assigns frmsize.min_width/min_height; actual variant minima positive",
+  "u16_truncation": "Current frmsize max65472; explicit U16_MAX guard added before colmv_size for future callers",
+  "NV12_rounding": "New formula matches existing6.12 helper, not a claim that old helper truncated odd chroma",
+  "RPS_findings": "Not promoted as proven bugs; retained control state is part of V4L2 semantics; missing-set warning remains documented backend limitation"
+}

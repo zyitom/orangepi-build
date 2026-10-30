@@ -1,0 +1,30 @@
+0:00:00.123520250 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:157:gst_v4l2_codec_allocator_release:<v4l2codecallocator1>[00m Placing back buffer 6 into pool
+0:00:00.123534542 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:157:gst_v4l2_codec_allocator_release:<v4l2codecallocator1>[00m Placing back buffer 3 into pool
+0:00:00.123548833 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:157:gst_v4l2_codec_allocator_release:<v4l2codecallocator1>[00m Placing back buffer 5 into pool
+0:00:00.123571292 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 2
+0:00:00.123630208 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 0
+0:00:00.123683875 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 4
+0:00:00.123741042 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 1
+0:00:00.123796167 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 7
+0:00:00.123851583 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 6
+0:00:00.123906708 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 3
+0:00:00.123968833 [31m      3774[00m       3774 [37mDEBUG  [00m [00mv4l2codecs-allocator gstv4l2codecallocator.c:120:gst_v4l2_codec_buffer_free:<v4l2codecallocator1>[00m Freeing buffer 5
+Freeing pipeline ...
+--- /home/orangepi/hw-verify-20261027/hevc-main10/test-no-dither/dmesg-before.txt	2026-10-28 03:38:23.582563486 +0800
++++ /home/orangepi/hw-verify-20261027/hevc-main10/test-no-dither/dmesg-after.txt	2026-10-28 03:38:23.747563486 +0800
+@@ -681,3 +681,13 @@
+ [   15.274617] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#9 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff48000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000105ef000 mapped=1
+ [   15.274763] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#10 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff40000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000105f8000 mapped=1
+ [   31.715724] vcc3v3_pcie20: disabling
++[   60.517635] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#11 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fffc0000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x0000000011200000 mapped=1
++[   60.518482] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#12 dev=fdc38100.video-codec q_type=10 size=262144 dma_addr=0x00000000fff80000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x0000000011391000 mapped=1
++[   60.518628] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#13 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff50000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x000000000f2df000 mapped=1
++[   60.518821] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#14 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff60000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000111e5000 mapped=1
++[   60.518927] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#15 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff48000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000106f0000 mapped=1
++[   60.519025] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#16 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff40000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x0000000010f2a000 mapped=1
++[   60.519126] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#17 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff70000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x000000001120c000 mapped=1
++[   60.519224] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#18 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff58000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x0000000010597000 mapped=1
++[   60.519320] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#19 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff78000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000112ff000 mapped=1
++[   60.519417] rkvdec7 fdc38100.video-codec: vb2-dc-dbg alloc#20 dev=fdc38100.video-codec q_type=9 size=32768 dma_addr=0x00000000fff68000 attrs=0x90 non_coh=0 domain=ffffff81f5ed1360 dom_type=3 iova_to_phys=0x00000000126e4000 mapped=1
+{"result": "PASS", "codec": "HEVC Main10", "physical_core": 0, "frames": 12, "width": 128, "height": 96, "format": "I420_10LE", "bytes": 442368, "samples": 221184, "contains_I_P_B": true, "comparison": "all 16-bit stored samples byte-exact CPU decode; low two sample bits exercised", "irq_delta": 12, "sha256": "dce89268a109b1b7daf7d189cdada7e6a75baa4d1ba20733b6a326072fb1f28a", "normal_user": true, "boot_id": "a859d6c4-9f03-4362-9a21-fc454429b29e", "new_kernel_faults": false, "scope": "core0, small 4:2:0 10-bit fixture; no 4:2:2, high-resolution, throughput or core1 Main10 qualification"}
+HEVC_MAIN10_12_IPB_FRAMES_ALL_BITS_EXACT_PASS

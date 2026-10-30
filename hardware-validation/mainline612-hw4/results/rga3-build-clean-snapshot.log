@@ -1,0 +1,17 @@
+make: Entering directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_drv.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_common.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga3_reg_info.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_iommu.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_dma_buf.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_job.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_hw_config.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga2_reg_info.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_policy.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga_mm.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga3.o
+  MODPOST /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/Module.symvers
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga3.mod.o
+  CC [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/.module-common.o
+  LD [M]  /home/zyi/Desktop/orangepi5-build/hardware-validation/mainline612-hw4/extra/rga3/rga3.ko
+make: Leaving directory '/home/zyi/Desktop/orangepi5-build/output/mainline612/linux-6.12.114'

@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "test": "Unmodified Linux6.12 dmatest memcpy, random offsets, full verification",
+  "controllers": 3,
+  "channels": [
+    {
+      "name": "dma0chan0",
+      "tests": 100,
+      "failures": 0
+    },
+    {
+      "name": "dma0chan1",
+      "tests": 100,
+      "failures": 0
+    },
+    {
+      "name": "dma1chan1",
+      "tests": 100,
+      "failures": 0
+    },
+    {
+      "name": "dma1chan0",
+      "tests": 100,
+      "failures": 0
+    },
+    {
+      "name": "dma2chan0",
+      "tests": 100,
+      "failures": 0
+    },
+    {
+      "name": "dma2chan1",
+      "tests": 100,
+      "failures": 0
+    }
+  ],
+  "total_tests": 600,
+  "irq_delta": {
+    "fea10000.dma-controller": 194,
+    "fea30000.dma-controller": 191,
+    "fed10000.dma-controller": 195
+  },
+  "test_buf_size": 32768,
+  "noverify": false,
+  "polled": false,
+  "harness_note": "Initial parser expected three summaries; upstream request_channels evaluates DMA_MEMCPY and DMA_MEMSET capabilities and obtained two channels per controller. All six copy threads passed; parser now requires all three controllers and every reported thread passing. No hardware rerun needed for this parser correction."
+}

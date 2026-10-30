@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "requested_seconds": 600,
+  "elapsed_seconds": 604.434,
+  "rounds": 102,
+  "data_verified_pipeline_runs": 510,
+  "all5cases_exact": true,
+  "normal_user_hardware_pipelines": true,
+  "temporary_outputs": "tmpfs; original streams and CPU references regenerated/checked each round",
+  "scope": "newGStreamer crop-v2 patch under simultaneous CPU8+VM256M+9accelworkers+cyclictest; complete10bits, sourceROI x2/x8, packed-chroma alignment and width622 included"
+}

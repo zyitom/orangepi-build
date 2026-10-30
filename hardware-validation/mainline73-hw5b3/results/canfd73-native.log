@@ -1,0 +1,48 @@
+Linux orangepi5 7.3.0-hw5b #3 SMP PREEMPT_RT Thu Oct 29 12:27:57 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+4638c0d3-9905-4e8f-8002-ab2050aee925
+{"interface": "can0", "result": "PASS", "hardware_received": 16, "local_tx_echoes_excluded": 16, "arbitration_bitrate": 500000, "data_bitrate": 3000000, "payload_bytes": 64, "standard_frames": 8, "extended_frames": 8}
+{"ctrlmode": ["LOOPBACK", "BERR-REPORTING", "FD"], "state": "ERROR-ACTIVE", "berr_counter": {"tx": 0, "rx": 0}, "restart_ms": 0, "bittiming": {"bitrate": 500000, "sample_point": 0.873, "tq": 10, "prop_seg": 86, "phase_seg1": 86, "phase_seg2": 25, "sjw": 12}, "bittiming_const": {"name": "rockchip_canfd", "tseg1": {"min": 1, "max": 256}, "tseg2": {"min": 1, "max": 128}, "sjw": {"min": 1, "max": 128}, "brp": {"min": 2, "max": 512}, "brp_inc": 2}, "data_bittiming": {"bitrate": 3000000, "sample_point": 0.727, "tq": 10, "prop_seg": 11, "phase_seg1": 12, "phase_seg2": 9, "sjw": 4}, "data_bittiming_const": {"name": "rockchip_canfd", "tseg1": {"min": 1, "max": 32}, "tseg2": {"min": 1, "max": 16}, "sjw": {"min": 1, "max": 16}, "brp": {"min": 2, "max": 512}, "brp_inc": 2}, "clock": 198000000}
+can0 CANFD_BRS_64BYTE_INTERNAL_LOOPBACK_PASS
+{"interface": "can1", "result": "PASS", "hardware_received": 16, "local_tx_echoes_excluded": 16, "arbitration_bitrate": 500000, "data_bitrate": 3000000, "payload_bytes": 64, "standard_frames": 8, "extended_frames": 8}
+{"ctrlmode": ["LOOPBACK", "BERR-REPORTING", "FD"], "state": "ERROR-ACTIVE", "berr_counter": {"tx": 0, "rx": 0}, "restart_ms": 0, "bittiming": {"bitrate": 500000, "sample_point": 0.873, "tq": 10, "prop_seg": 86, "phase_seg1": 86, "phase_seg2": 25, "sjw": 12}, "bittiming_const": {"name": "rockchip_canfd", "tseg1": {"min": 1, "max": 256}, "tseg2": {"min": 1, "max": 128}, "sjw": {"min": 1, "max": 128}, "brp": {"min": 2, "max": 512}, "brp_inc": 2}, "data_bittiming": {"bitrate": 3000000, "sample_point": 0.727, "tq": 10, "prop_seg": 11, "phase_seg1": 12, "phase_seg2": 9, "sjw": 4}, "data_bittiming_const": {"name": "rockchip_canfd", "tseg1": {"min": 1, "max": 32}, "tseg2": {"min": 1, "max": 16}, "sjw": {"min": 1, "max": 16}, "brp": {"min": 2, "max": 512}, "brp_inc": 2}, "clock": 198000000}
+can1 CANFD_BRS_64BYTE_INTERNAL_LOOPBACK_PASS
+1179a1180,1217
+> [ 1596.262608] rockchip_canfd fea60000.can can0: clock=198.00MHz bitrate=3.00MBit/s div=32 rate=6.18MHz mult=2711469253 shift=24 delay=231s
+> [ 1596.262631] rockchip_canfd fea60000.can can0: rkcanfd_chip_start: reg_mode=0x0000853d
+> [ 1596.262859] rockchip_canfd fea60000.can can0: rkcanfd_chip_interrupts_enable: reg_int_mask=0x0000082a
+> [ 1596.358916] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00091724, new=0x00091724, diff=         0, queue_len=1
+> [ 1596.359689] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00092a13, new=0x00092a13, diff=         0, queue_len=1
+> [ 1596.360592] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00093e58, new=0x00093e58, diff=         0, queue_len=1
+> [ 1596.361016] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00094a4b, new=0x00094a4b, diff=         0, queue_len=1
+> [ 1596.361553] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00095606, new=0x00095606, diff=         0, queue_len=1
+> [ 1596.361958] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00096120, new=0x00096120, diff=         0, queue_len=1
+> [ 1596.362392] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00096b81, new=0x00096b81, diff=         0, queue_len=1
+> [ 1596.362813] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x000975c9, new=0x000975c9, diff=         0, queue_len=1
+> [ 1596.363302] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00098054, new=0x00098054, diff=         0, queue_len=1
+> [ 1596.363762] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x00098cbb, new=0x00098cbb, diff=         0, queue_len=1
+> [ 1596.364206] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009975b, new=0x0009975b, diff=         0, queue_len=1
+> [ 1596.364671] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009a29e, new=0x0009a29e, diff=         0, queue_len=1
+> [ 1596.365132] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009adc7, new=0x0009adc7, diff=         0, queue_len=1
+> [ 1596.365602] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009b929, new=0x0009b929, diff=         0, queue_len=1
+> [ 1596.366065] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009c426, new=0x0009c426, diff=         0, queue_len=1
+> [ 1596.366514] rockchip_canfd fea60000.can can0: __skb_queue_add_sort: pos=0x0009cf2c, new=0x0009cf2c, diff=         0, queue_len=1
+> [ 1596.660531] rockchip_canfd fea70000.can can1: clock=198.00MHz bitrate=3.00MBit/s div=32 rate=6.18MHz mult=2711469253 shift=24 delay=231s
+> [ 1596.660554] rockchip_canfd fea70000.can can1: rkcanfd_chip_start: reg_mode=0x0000853d
+> [ 1596.660686] rockchip_canfd fea70000.can can1: rkcanfd_chip_interrupts_enable: reg_int_mask=0x0000082a
+> [ 1596.750451] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x00087b85, new=0x00087b85, diff=         0, queue_len=1
+> [ 1596.751065] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x00088bbf, new=0x00088bbf, diff=         0, queue_len=1
+> [ 1596.751581] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x00089738, new=0x00089738, diff=         0, queue_len=1
+> [ 1596.752061] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008a3f1, new=0x0008a3f1, diff=         0, queue_len=1
+> [ 1596.752593] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008afc4, new=0x0008afc4, diff=         0, queue_len=1
+> [ 1596.753071] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008bc5e, new=0x0008bc5e, diff=         0, queue_len=1
+> [ 1596.753545] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008c7e8, new=0x0008c7e8, diff=         0, queue_len=1
+> [ 1596.753960] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008d20a, new=0x0008d20a, diff=         0, queue_len=1
+> [ 1596.754415] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008dcf9, new=0x0008dcf9, diff=         0, queue_len=1
+> [ 1596.754873] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008e81e, new=0x0008e81e, diff=         0, queue_len=1
+> [ 1596.755317] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008f2ca, new=0x0008f2ca, diff=         0, queue_len=1
+> [ 1596.755777] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0008fdf5, new=0x0008fdf5, diff=         0, queue_len=1
+> [ 1596.756233] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x000908ec, new=0x000908ec, diff=         0, queue_len=1
+> [ 1596.756711] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x0009148c, new=0x0009148c, diff=         0, queue_len=1
+> [ 1596.757228] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x000920fd, new=0x000920fd, diff=         0, queue_len=1
+> [ 1596.757742] rockchip_canfd fea70000.can can1: __skb_queue_add_sort: pos=0x00092d75, new=0x00092d75, diff=         0, queue_len=1
+CANFD_RK3588_INTERNAL_PASS

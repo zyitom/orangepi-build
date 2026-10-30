@@ -1,0 +1,12 @@
+{
+  "result": "PASS_static_only",
+  "changed_existing_properties": [
+    "/thermal-zones/center-thermal/cooling-maps/venc-map/cooling-device",
+    "/rkvenc-core@fdbd0000/status",
+    "/iommu@fdbdf000/status"
+  ],
+  "added_properties_count": 37,
+  "unique_phandles": true,
+  "critical_trip_preserved_celsius": 115,
+  "mode": "core1 alone; concurrent dualcore not tested"
+}

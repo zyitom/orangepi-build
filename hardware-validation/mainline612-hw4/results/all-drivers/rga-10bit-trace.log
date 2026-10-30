@@ -1,0 +1,3 @@
+rga_api version 1.10.6_[3]
+{"format":"NV12_10B","pattern":0,"status":1,"bytes":23040,"irq":1,"max_abs_difference":165,"different_bytes":4559,"declared_tolerance":0,"guard_untouched":true,"result":"FAIL"}
+{"result":"FAIL","jobs":1,"failed_formats":1,"rejected_formats":0,"scope":"same-format copy only, five byte patterns; no CSC or enlargement; guards checked"}

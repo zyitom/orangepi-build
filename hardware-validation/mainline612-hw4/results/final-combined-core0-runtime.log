@@ -1,0 +1,32 @@
+Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+7d6db524-acb2-41e8-a827-ce8d528fce72
+active
+active
+rockchip_vdec7 102400 0 - Live 0xffffffc07a576000 (O)
+root=UUID=dfc3fd05-53e0-4724-acd2-4dfebce826f3 rootwait rootfstype=ext4 splash=verbose earlycon console=ttyS2,1500000  consoleblank=0 loglevel=7 ubootpart=0b76f283-01 usb-storage.quirks= cma=128M isolcpus=domain,managed_irq,4-7 rcu_nocbs=4-7 rcu_nocb_poll irqaffinity=0-3 sysrq_always_enabled fw_devlink=off  cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1
+vmlinuz-6.12.114-hw4-mpp-bridge10
+dtb-6.12.114-hw4-mpp-encoder0-thermal2
+uInitrd-6.12.114-hw4
+MPP_ENCODER_HARDWARE_ACCEPTANCE_PASS
+MPP_ENCODER_HARDWARE_ACCEPTANCE_PASS
+stress-ng: info:  [3055] setting to a 15 second run per stressor
+stress-ng: info:  [3055] dispatching hogs: 8 cpu
+stress-ng: info:  [3055] successful run completed in 15.26s
+stress-ng: info:  [3055] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: info:  [3055]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: info:  [3055] cpu                4451     15.12     51.38      0.01       294.28          86.61
+# /dev/cpu_dma_latency set to 0us
+T: 0 ( 3059) P:95 I:1000 C:  20000 Min:      2 Act:    4 Avg:    3 Max:       5
+PROBE_RESULT=GPU_RENDER_VERIFIED (hw path: gbm display on panthor node /dev/dri/renderD128, mode=fbo-surfaceless; renderer=mali-g610 (panfrost))
+PROBE_EXIT=0
+THREE_CONCURRENT_NPU_WORKERS_PASS
+CRYPTO_V2_HARDWARE_RESULTS_PASS
+NORMAL_USER_AV1_EXACT_PIXELS_PASS
+NORMAL_USER_HEVC_30_FRAMES_EXACT_PIXELS_PASS
+{"result":"PASS","api":"Vulkan compute","words":1024,"device":"Mali-G610","vendor":5045}
+{"rng_bytes": 65536, "rng_provider": "rk3588-rng", "thermal_millicelsius": {"bigcore2-thermal": 41615, "package-thermal": 41615, "gpu-thermal": 40692, "littlecore-thermal": 42538, "bigcore0-thermal": 41615, "npu-thermal": 40692, "center-thermal": 41615}}
+2818f6cc1a72cc9a9258073a05db1752a4b44a40c10ea870c4a693b668ee724e  /boot/vmlinuz-6.12.114
+86b40bd7307214125024077093c6a47378cc35f05fdfaa169b1bb34af27ada40  /boot/uInitrd-6.12.114
+4e3fbeeaee3e0c2e27a45c930332afe55446623376e74dcf20df507431b1491e  /boot/dtb-6.12.114/rockchip/rk3588s-orangepi-5.dtb
+5bdb24a502a1cafefbb0dd1e29a84f47f0a28f55680cb7c1a558bebed0560fe8  /boot/orangepiEnv.txt
+FINAL_BOOT_AND_MPP_COMBINED_ACCEPTANCE_PASS

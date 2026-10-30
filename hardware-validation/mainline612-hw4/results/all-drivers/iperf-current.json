@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "boot_id": "408b2fd4-c2c9-4a15-a48e-c6afef4679b3",
+  "runs": [
+    {
+      "direction": "board_to_host",
+      "received_bits_per_second": 941069261.739548,
+      "bytes_received": 588644352,
+      "sender_retransmits": 0
+    },
+    {
+      "direction": "host_to_board",
+      "received_bits_per_second": 940442326.6935203,
+      "bytes_received": 587857920,
+      "sender_retransmits": 0
+    }
+  ],
+  "error_drop_counters_unchanged": true,
+  "counters": "0\n0\n0\n0\n"
+}

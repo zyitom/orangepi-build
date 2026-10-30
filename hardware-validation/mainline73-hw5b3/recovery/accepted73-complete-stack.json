@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "file": "accepted73-complete-stack.tgz",
+  "sha256": "2d2bfdb0894fe7476be0c2c3bbe2315862d613bba34ff2059ed12bbf192c6abe",
+  "bytes": 393826412,
+  "uncompressed_stream_bytes": 1131304960,
+  "member_content_hashes_verified": 3781,
+  "file_content_bytes": 1127093722,
+  "manifest_sha256": "95f8d85324dffc3d4ca725131a57f25d4d34e2ca294bc4c52d1a602ae9ac9288"
+}

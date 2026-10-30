@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "boot_id": "28ce3a0a-c093-41a0-861e-bc31d419111b",
+  "after_normal_reboot": {
+    "boot_id": "28ce3a0a-c093-41a0-861e-bc31d419111b",
+    "kernel": "Linux orangepi5 6.12.114-hw4 #10 SMP PREEMPT_RT Wed Oct 28 00:33:16 CST 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "policies": {
+      "policy6": {
+        "scaling_min_freq": "1200000",
+        "scaling_max_freq": "1200000",
+        "scaling_governor": "ondemand"
+      },
+      "policy4": {
+        "scaling_min_freq": "1200000",
+        "scaling_max_freq": "1200000",
+        "scaling_governor": "ondemand"
+      },
+      "policy0": {
+        "scaling_min_freq": "1008000",
+        "scaling_max_freq": "1800000",
+        "scaling_governor": "ondemand"
+      }
+    },
+    "services": [
+      "active",
+      "active",
+      "active",
+      "active"
+    ],
+    "taint": 4096
+  },
+  "scope": "Manual CPU caps were not persistent: a normal reboot restored the big-cluster default 2.4GHz limits; distribution cpufrequtils configuration also specifies 2.4GHz. A main-slot/#10-only service now reapplies tested caps after the distribution setup. Governors, minimums, cooling and voltage are untouched.",
+  "service": "rk3588-tested-cpu-hw4",
+  "requested_max_khz": {
+    "policy0": 1800000,
+    "policy4": 1200000,
+    "policy6": 1200000
+  },
+  "limits": "Thermal cooling can further lower effective limits; matching guard skips other boot slots.",
+  "raw_evidence": "/home/zyi/Desktop/orangepi5-build/output/completion-20261027-205839/remaining-20261028/cpu-persistence"
+}

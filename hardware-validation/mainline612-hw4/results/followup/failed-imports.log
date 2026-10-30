@@ -1,0 +1,6 @@
+{"case":"ratio-544-to68","returncode":0,"errno":0,"irq_delta":1,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-545-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-551-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"ratio-552-to68","returncode":-1,"errno":22,"irq_delta":0,"data_or_untouched_exact":true,"result":"PASS"}
+{"case":"failed-fd-import-unwind","count":128,"all_exporter_objects_destroyed_while_rga_fd_open":true,"result":"PASS"}
+{"case":"failed-gup-import-unwind","count":1000,"expected_errno":12,"result":"PASS","scope":"Expected failure and reuse; memory trend is supplementary, no kmemleak claim"}

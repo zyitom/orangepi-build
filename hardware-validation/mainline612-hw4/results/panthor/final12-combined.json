@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "result": "PASS",
+  "boot_id": "6f33c2cf-ba98-4f85-907b-911eca30e240",
+  "kernel": "#12",
+  "all_checks_retained": true,
+  "guards": "exact #12 plus verified main CPU-profile root UUID/Image/DT guard; #10 fixture scripts preserved"
+}

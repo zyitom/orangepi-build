@@ -1,0 +1,18 @@
+{
+  "seed": 20261028,
+  "input_shape": [
+    1,
+    4,
+    16,
+    16
+  ],
+  "output_shape": [
+    1,
+    16
+  ],
+  "input_bin": "input_f32.bin",
+  "ref_output_bin": "ref_out_f32.bin",
+  "atol": 0.02,
+  "rtol": 0.02,
+  "sha_model": "42a5a8fcd0a6abda8fd01dbecccf039a779ed0278b077649259ef203267e76da"
+}

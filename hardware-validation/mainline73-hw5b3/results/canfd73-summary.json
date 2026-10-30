@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "source": "independent native7.3 script, preserving earlier aggregate FAIL from old module guard",
+  "packets": [
+    {
+      "interface": "can0",
+      "result": "PASS",
+      "hardware_received": 16,
+      "local_tx_echoes_excluded": 16,
+      "arbitration_bitrate": 500000,
+      "data_bitrate": 3000000,
+      "payload_bytes": 64,
+      "standard_frames": 8,
+      "extended_frames": 8
+    },
+    {
+      "interface": "can1",
+      "result": "PASS",
+      "hardware_received": 16,
+      "local_tx_echoes_excluded": 16,
+      "arbitration_bitrate": 500000,
+      "data_bitrate": 3000000,
+      "payload_bytes": 64,
+      "standard_frames": 8,
+      "extended_frames": 8
+    }
+  ],
+  "evidence_dir": "collected73/resume-current-model-20261029-121920-hw5b3-internal/can-fd-native",
+  "script_log": "canfd73-native.log"
+}

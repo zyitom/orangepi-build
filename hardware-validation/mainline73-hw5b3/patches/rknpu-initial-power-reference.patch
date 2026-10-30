@@ -1,0 +1,39 @@
+--- a/rknpu_drv.c
++++ b/rknpu_drv.c
+@@ -1463,14 +1463,33 @@
+ 	ret = rknpu_iommu_init_domain(rknpu_dev);
+  if (ret) goto err_remove_wq;
+ 
+-	ret = rknpu_power_off(rknpu_dev);
+- if (ret) goto err_remove_wq;
+-	atomic_set(&rknpu_dev->power_refcount, 0);
++ /* The driver core may hold a probe-time PM reference on the IOMMU
++  * supplier until this function returns. A synchronous power-off here
++  * waits for that supplier and can never complete. Keep the real initial
++  * power reference and release it through the existing delayed worker.
++  * The worker still requires the IOMMU to be fully stopped before it
++  * drops any NPU clock/domain/regulator reference.
++  */
++ atomic_set(&rknpu_dev->power_refcount, 1);
+ 	atomic_set(&rknpu_dev->cmdline_power_refcount, 0);
+ 	atomic_set(&rknpu_dev->iommu_domain_refcount, 0);
+ 
+ 	rknpu_debugger_init(rknpu_dev);
+ 	rknpu_init_timer(rknpu_dev);
++ {
++  struct device_node *np = of_parse_phandle(dev->of_node, "iommus", 0);
++  struct platform_device *provider = np ? of_find_device_by_node(np) : NULL;
++  if (provider) {
++   dev_info(dev, "probe IOMMU supplier %s: runtime_usage=%d active=%u\n",
++            dev_name(&provider->dev),
++            atomic_read(&provider->dev.power.usage_count),
++            pm_runtime_active(&provider->dev));
++   put_device(&provider->dev);
++  }
++  of_node_put(np);
++ }
++ dev_info(dev, "defer initial power release until after probe supplier references\n");
++ rknpu_power_put_delay(rknpu_dev);
+ 
+ 	return 0;
+ 
