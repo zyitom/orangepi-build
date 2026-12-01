@@ -1,0 +1,357 @@
+From: zyi
+Subject: [PATCH] drdy: timestamp PL-pin DRDY edges into an SRAM ring
+
+The E902 watches one PL pin (PL4 = 40-pin pin 28, BMI088 DRDY target)
+and records the shared 24 MHz counter (0x08010000, the one
+sunxi_timestamp_suspend already reads) at every rising edge, so Linux
+can measure IMU sampling latency and jitter without a GPIO IRQ of its
+own. The Linux side is the userspace reader e902/tests/board/drdy-ring.c.
+
+The ring lives INSIDE the image as a static .bss object, not at a fixed
+external address: a read-only dump of 0x40030000..0x40033FFF on this
+board shows all 4096 words non-zero (unknown owner), and
+0x40000000..0x40003FFF carries an unexplained pattern, so neither is
+safe to claim. .bss is zeroed at boot and SRAM A2 keeps it across super
+standby. Only ~4.3 KiB sit between __bss_end and the fixed stack at
+0x4002ec00 (build.sh fails under 2 KiB of stack room), so the ring is
+deliberately small: 32-byte header + 256 u64 entries = 2080 bytes,
+entry slot implied by widx % 256, aligned to 64.
+
+Header (u32 LE): magic 'DRYS' 0x53595244, version 1, self_addr (E902
+address of the header, so an ARM reader scanning SRAM A2 -- ARM phys =
+0x00040000 + (E902 - 0x40000000) -- can validate it), n_entries 256,
+widx (total edges recorded), overflow (always 0; a reader detects loss
+by widx jumps), status (bit0 initialised, bit1 counter seen running,
+bit2 suspended, bit3 armed before standby), resume_cnt. Status bit1 matters because the counter is
+only enabled once the Linux amp_timestamp driver has probed.
+
+drdy_init() runs in startup_entry() after watchdog_init(). It muxes the
+pin to eint (0xe), selects rising edge, and installs ONE ISR on BOTH
+CLIC 25 (INTC_R_GPIOL_S_IRQ) and 26 (NS): which of the two a PL eint
+asserts is still unmeasured, and the line is shared bank-wide anyway,
+so the ISR checks PL_EINT_STAT for its own bit and write-1-clears only
+that bit. Other PL pins (fusb302 PL9) still reach Linux via the GIC
+untouched; if they share the CLIC line, the E902 takes their interrupts
+too (ISR returns at once) until Linux clears them -- to be measured.
+The pin starts with pull-down and the eint disarmed (see boot-safe
+arming below); the selftest drives the pin through the pull register.
+No logging in the ISR; LOG/printk remain the only ms-scale jitter sources.
+
+Super standby: drdy_standby_prepare() (device_suspend, next to
+sunxi_timestamp_suspend) gates the pin's CTL bit and clears pending so
+an edge can neither wake the SoC nor wedge the standby loop, setting
+status bit2; drdy_standby_finish() (device_resume, after
+sunxi_timestamp_resume so the counter is running again) re-installs the
+ISR (SET_WAKEUP_SRC may have put default_wakeup_handler on 25/26),
+re-arms the pin only if Linux had armed it (status bit3), clears bit2
+and bumps resume_cnt.
+
+Known gap, accepted for now: if a PL gpio is ever enabled as a Linux
+wakeup source, clear_wakeup_src masks the CLIC line it maps to, and one
+of our two lines would stay masked afterwards. No PL pin is a wakeup
+source in this tree (fusb302 PL9 has wakeup-source commented out).
+
+Boot-safe arming: drdy_init() runs before the startup notify that bl31
+waits for without a timeout, so it neither reads the CPUX-side counter nor
+enables the eint; it only muxes PL4 (pull-down), installs the ISR and
+publishes the ring. Linux arms the pin (sets its PL_EINT_CTL bit) once the
+counter runs; standby restores whatever armed state Linux had set.
+---
+diff --git a/ar100s/driver/Kconfig b/ar100s/driver/Kconfig
+index 7620d81..e3ba565 100644
+--- a/ar100s/driver/Kconfig
++++ b/ar100s/driver/Kconfig
+@@ -25,4 +25,6 @@ source "driver/ndma/Kconfig"
+ source "driver/gpio_powerkey/Kconfig"
+ 
+ source "driver/gpadc/Kconfig"
++
++source "driver/drdy/Kconfig"
+ endmenu
+diff --git a/ar100s/driver/Makefile b/ar100s/driver/Makefile
+index ef4be2c..9b757dd 100644
+--- a/ar100s/driver/Makefile
++++ b/ar100s/driver/Makefile
+@@ -15,3 +15,4 @@ obj-y += smc/
+ obj-$(CFG_NDMA_USED) += ndma/
+ obj-$(CFG_GPIO_POWERKEY_USED) += gpio_powerkey/
+ obj-$(CFG_GPADC_USED) += gpadc/
++obj-$(CFG_DRDY_USED) += drdy/
+diff --git a/ar100s/driver/drdy/Kconfig b/ar100s/driver/drdy/Kconfig
+new file mode 100644
+index 0000000..67ff048
+--- /dev/null
++++ b/ar100s/driver/drdy/Kconfig
+@@ -0,0 +1,3 @@
++menuconfig DRDY_USED
++	def_bool y
++	prompt "drdy timestamp ring used"
+diff --git a/ar100s/driver/drdy/Makefile b/ar100s/driver/drdy/Makefile
+new file mode 100644
+index 0000000..a073b79
+--- /dev/null
++++ b/ar100s/driver/drdy/Makefile
+@@ -0,0 +1 @@
++obj-y += drdy.o
+diff --git a/ar100s/driver/drdy/drdy.c b/ar100s/driver/drdy/drdy.c
+new file mode 100644
+index 0000000..b42ac66
+--- /dev/null
++++ b/ar100s/driver/drdy/drdy.c
+@@ -0,0 +1,190 @@
++/*
++*********************************************************************************************************
++*                                                AR100 SYSTEM
++*                                     AR100 Software System Develop Kits
++*                                             drdy timestamp module
++*
++*                                    (c) Copyright 2012-2016, Sunny China
++*                                             All Rights Reserved
++*
++* File    : drdy.c
++* By      : zyi
++* Version : v1.0
++* Date    : 2026-10-11
++* Descript: timestamp DRDY edges of one PL pin into an SRAM ring.
++* Update  : date                auther      ver     notes
++*           2026-10-11          zyi          1.0     Create this file.
++*********************************************************************************************************
++*/
++#include <include.h>
++#include <platform_regs.h>
++#include <driver/drdy.h>
++
++/* which pin of bank L carries the signal: PL4 = 40-pin header pin 28
++ * (PL5 would be pin 27). no dts parse in this first version. */
++#define DRDY_PIN_NUM		4
++
++/* ring header magic 'DRYS' and layout shared with the Linux reader
++ * (e902/tests/board/drdy-ring.c) */
++#define DRDY_RING_MAGIC		0x53595244
++#define DRDY_RING_VERSION	1
++#define DRDY_RING_ENTRIES	256
++
++/* drdy_ring.status bits */
++#define DRDY_STATUS_INITED	(0x1 << 0)	/* service up, edges recorded */
++#define DRDY_STATUS_CNT_RUN	(0x1 << 1)	/* 24M counter seen running */
++#define DRDY_STATUS_SUSPENDED	(0x1 << 2)	/* between standby prepare/finish */
++#define DRDY_STATUS_ARMED	(0x1 << 3)	/* eint was armed by Linux before standby */
++
++/*
++ * one u64 per DRDY edge, slot = widx % DRDY_RING_ENTRIES. the ring lives
++ * in .bss: zeroed at boot and kept alive by SRAM A2 across super standby.
++ * it must stay small -- only ~4 KiB sit between __bss_end and the fixed
++ * stack at 0x4002ec00 (build.sh wants >= 2 KiB of stack room left).
++ */
++struct drdy_ring {
++	u32 magic;		/* DRDY_RING_MAGIC */
++	u32 version;		/* DRDY_RING_VERSION */
++	u32 self_addr;		/* E902 address of this header, for the reader */
++	u32 n_entries;		/* DRDY_RING_ENTRIES */
++	u32 widx;		/* total edges recorded, grows without wrap */
++	u32 overflow;		/* always 0, the reader detects loss via widx */
++	u32 status;		/* DRDY_STATUS_xxx bits */
++	u32 resume_cnt;		/* super standby cycles survived */
++	u64 entries[DRDY_RING_ENTRIES];	/* counter value at each edge */
++};
++
++static struct drdy_ring drdy_ring __attribute__((aligned(64)));
++
++/* set/clear only our pin's PL_EINT_CTL bit, irqs off around the rmw:
++ * the register word is shared with every other PL pin */
++static void drdy_int_ctl_enable(u32 enable)
++{
++	s32 cpsr;
++	u32 val;
++
++	cpsr = cpu_disable_int();
++	val = readl(PIN_REG_INT_CTL(PIN_GRP_PL));
++	if (enable)
++		val |= (0x1 << DRDY_PIN_NUM);
++	else
++		val &= ~(0x1 << DRDY_PIN_NUM);
++	writel(val, PIN_REG_INT_CTL(PIN_GRP_PL));
++	cpu_enable_int(cpsr);
++}
++
++/* installed on both CLIC GPIOL lines: which of them a PL eint asserts
++ * is unknown, and the line is shared with every PL pin anyway */
++static s32 drdy_isr(void *parg)
++{
++	u32 lo, hi, lo2;
++	u32 i;
++	u64 cnt;
++
++	/* only our pin's pending bit is an edge for us */
++	if (!(readl(PIN_REG_INT_STAT(PIN_GRP_PL)) & (0x1 << DRDY_PIN_NUM)))
++		return OK;
++
++	/* tear-free 64-bit read: lo, hi, re-read lo, retry if lo wrapped */
++	lo = readl(SUNXI_TIMESTAMP_STA_CNT_LOW_REG);
++	for (i = 0; i < 4; i++) {
++		hi = readl(SUNXI_TIMESTAMP_STA_CNT_HI_REG);
++		lo2 = readl(SUNXI_TIMESTAMP_STA_CNT_LOW_REG);
++		if (lo2 >= lo)
++			break;
++		lo = lo2;
++	}
++	cnt = ((u64)hi << 32) | lo;
++	if (cnt)
++		drdy_ring.status |= DRDY_STATUS_CNT_RUN;
++
++	/* the entry first, release fence, then publish its index */
++	drdy_ring.entries[drdy_ring.widx & (DRDY_RING_ENTRIES - 1)] = cnt;
++	__asm__ __volatile__("fence rw, rw" ::: "memory");
++	drdy_ring.widx++;
++
++	/* write-1-clear, our pin only */
++	writel(0x1 << DRDY_PIN_NUM, PIN_REG_INT_STAT(PIN_GRP_PL));
++
++	return OK;
++}
++
++s32 drdy_init(void)
++{
++	u32 val;
++
++	/* .bss starts zeroed on every cold boot */
++	drdy_ring.magic = DRDY_RING_MAGIC;
++	drdy_ring.version = DRDY_RING_VERSION;
++	drdy_ring.self_addr = (u32)&drdy_ring;
++	drdy_ring.n_entries = DRDY_RING_ENTRIES;
++
++	/*
++	 * Boot-safe: this runs before the startup notify that bl31 waits for
++	 * without a timeout, so nothing here may touch the CPUX-side timestamp
++	 * block (0x08010000, enabled later by Linux amp_timestamp) and the eint
++	 * stays disarmed. Linux arms it by setting this pin's PL_EINT_CTL bit
++	 * once the counter runs (e902/tests/board/drdy-ring.c).
++	 */
++	pin_set_multi_sel(PIN_GRP_PL, DRDY_PIN_NUM, 0xe);
++	/* pull-down: no stray edges from a floating pin; BMI088 INT is push-pull */
++	pin_set_pull(PIN_GRP_PL, DRDY_PIN_NUM, PIN_PULL_DOWN);
++
++	/* rising edge is 0x0 (PIN_INT_POSITIVE_EDGE) */
++	val = readl(PIN_REG_INT_CFG(PIN_GRP_PL, DRDY_PIN_NUM));
++	val &= ~(0xf << PIN_NUM_INT_CFG_OFFSET(DRDY_PIN_NUM));
++	writel(val, PIN_REG_INT_CFG(PIN_GRP_PL, DRDY_PIN_NUM));
++
++	/* drop anything pending from before */
++	writel(0x1 << DRDY_PIN_NUM, PIN_REG_INT_STAT(PIN_GRP_PL));
++
++	install_isr(INTC_R_GPIOL_S_IRQ, drdy_isr, NULL);
++	install_isr(INTC_R_GPIOL_NS_IRQ, drdy_isr, NULL);
++	interrupt_enable(INTC_R_GPIOL_S_IRQ);
++	interrupt_enable(INTC_R_GPIOL_NS_IRQ);
++
++	drdy_ring.status |= DRDY_STATUS_INITED;
++
++	LOG("drdy: ring %x, arm view %x, pin PL%d\n",
++	    drdy_ring.self_addr,
++	    drdy_ring.self_addr - 0x40000000 + 0x00040000,
++	    DRDY_PIN_NUM);
++
++	return OK;
++}
++
++void drdy_standby_prepare(void)
++{
++	if (!(drdy_ring.status & DRDY_STATUS_INITED))
++		return;
++
++	/* our pin must neither wake the SoC nor wedge the standby loop:
++	 * gate its eint and drop anything pending; remember whether Linux had
++	 * armed it so resume restores exactly that */
++	if (readl(PIN_REG_INT_CTL(PIN_GRP_PL)) & (0x1 << DRDY_PIN_NUM))
++		drdy_ring.status |= DRDY_STATUS_ARMED;
++	else
++		drdy_ring.status &= ~DRDY_STATUS_ARMED;
++	drdy_int_ctl_enable(0);
++	writel(0x1 << DRDY_PIN_NUM, PIN_REG_INT_STAT(PIN_GRP_PL));
++	drdy_ring.status |= DRDY_STATUS_SUSPENDED;
++}
++
++void drdy_standby_finish(void)
++{
++	if (!(drdy_ring.status & DRDY_STATUS_INITED))
++		return;
++
++	/* standby may have put default_wakeup_handler on the lines: take
++	 * them back, clear what pended while gated, let edges flow again */
++	install_isr(INTC_R_GPIOL_S_IRQ, drdy_isr, NULL);
++	install_isr(INTC_R_GPIOL_NS_IRQ, drdy_isr, NULL);
++	writel(0x1 << DRDY_PIN_NUM, PIN_REG_INT_STAT(PIN_GRP_PL));
++	if (drdy_ring.status & DRDY_STATUS_ARMED)
++		drdy_int_ctl_enable(1);
++	interrupt_enable(INTC_R_GPIOL_S_IRQ);
++	interrupt_enable(INTC_R_GPIOL_NS_IRQ);
++
++	drdy_ring.status &= ~DRDY_STATUS_SUSPENDED;
++	drdy_ring.resume_cnt++;
++}
+diff --git a/ar100s/include/driver/drdy.h b/ar100s/include/driver/drdy.h
+new file mode 100644
+index 0000000..b86aa23
+--- /dev/null
++++ b/ar100s/include/driver/drdy.h
+@@ -0,0 +1,14 @@
++#ifndef __DRDY_H__
++#define __DRDY_H__
++
++#ifdef CFG_DRDY_USED
++s32 drdy_init(void);
++void drdy_standby_prepare(void);
++void drdy_standby_finish(void);
++#else
++static inline s32 drdy_init(void) { return 0; }
++static inline void drdy_standby_prepare(void) {}
++static inline void drdy_standby_finish(void) {}
++#endif
++
++#endif /*__DRDY_H__*/
+diff --git a/ar100s/include/include.h b/ar100s/include/include.h
+index 56ee607..51e4082 100644
+--- a/ar100s/include/include.h
++++ b/ar100s/include/include.h
+@@ -60,6 +60,7 @@
+ #include "./driver/ndma.h"
+ #include "./driver/gpio_powerkey.h"
+ #include "./driver/gpadc.h"
++#include "./driver/drdy.h"
+ 
+ /* sevices */
+ #include "./service/standby.h"
+diff --git a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+index f7629aa..a0d206f 100644
+--- a/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
++++ b/ar100s/service/standby/standby-sun60iw2p1/plat_standby.c
+@@ -796,6 +796,7 @@ static void device_suspend(void)
+ {
+ 	usb_standby_init();
+ 	sunxi_timestamp_suspend();
++	drdy_standby_prepare();
+ 	smc_standby_init();
+ 	pmu_standby_init();
+ 	twi_standby_init();
+@@ -811,6 +812,7 @@ static void device_resume(void)
+ 	pmu_standby_exit();
+ 	smc_standby_exit();
+ 	sunxi_timestamp_resume();
++	drdy_standby_finish();
+ 	usb_standby_exit();
+ }
+ 
+diff --git a/ar100s/system/daemon/daemon.c b/ar100s/system/daemon/daemon.c
+index e857053..4d013a5 100644
+--- a/ar100s/system/daemon/daemon.c
++++ b/ar100s/system/daemon/daemon.c
+@@ -203,6 +203,9 @@ void startup_entry(void)
+ 	save_state_flag(REC_HOTPULG | 0xc);
+ 	LOG("watchdog ok\n");
+ 
++	drdy_init();
++	LOG("drdy driver ok\n");
++
+ 	/* feedback the startup state to ac327 */
+ 	startup_state_notify(OK);
+ 	platform_dts_parse_late();
