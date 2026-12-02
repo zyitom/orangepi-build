@@ -1,0 +1,55 @@
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 748dd313ec41c986854f9b43799c2bc1df01c14a..711d0d6da610e7925eb1a2fe255544a2e7eee56a 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -431,6 +431,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v22.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v23.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v23-linux.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-s66-v10.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-orangepi-5.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb1-lp4x-v10.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb1-lp4x-v10-linux.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb2-lp5-v10.dtb
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+index 553ec372742780172b9514c698ff809a42d3e25f..4c18c1eab6429c9b1fc0f1026e087ab4e3fe43f9 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+@@ -299,7 +299,8 @@ &pcie2x1l2 {
+ &pinctrl {
+ 	gpio-func {
+ 		leds_gpio: leds-gpio {
+-			rockchip,pins = <0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
++			/* vendor dts uses bank 1 (GPIO1_A2) matching led-1 gpios; bank 0 collides with pmic_sleep1 (GPIO0_A2) and breaks the rk806 probe */
++			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
+ 		};
+ 	};
+ 
+@@ -740,7 +741,7 @@ &usb_host0_ohci {
+ 	status = "okay";
+ };
+ 
+-&usb_host0_xhci {
++&usbdrd_dwc3_0 {
+ 	dr_mode = "otg";
+ 	usb-role-switch;
+ 	status = "okay";
+@@ -760,6 +761,6 @@ &usb_host1_ohci {
+ 	status = "okay";
+ };
+ 
+-&usb_host2_xhci {
++&usbhost_dwc3_0 {
+ 	status = "okay";
+ };
+diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+index 0f0caf59023c792c3c6b0c4ff091c5347312238c..830a27d7a3eb64266c7ab4d7276c1eb628d20aad 100644
+--- a/drivers/iommu/dma-iommu.c
++++ b/drivers/iommu/dma-iommu.c
+@@ -401,6 +401,7 @@ int iommu_get_dma_cookie(struct iommu_domain *domain)
+ 	return 0;
+ }
+ 
++EXPORT_SYMBOL_GPL(iommu_get_dma_cookie);
+ /**
+  * iommu_get_msi_cookie - Acquire just MSI remapping resources
+  * @domain: IOMMU domain to prepare

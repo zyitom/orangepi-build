@@ -1,0 +1,1077 @@
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 748dd313ec41c986854f9b43799c2bc1df01c14a..711d0d6da610e7925eb1a2fe255544a2e7eee56a 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -431,6 +431,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v22.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v23.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-evb-v23-linux.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588-vehicle-s66-v10.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-orangepi-5.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb1-lp4x-v10.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb1-lp4x-v10-linux.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3588s-evb2-lp5-v10.dtb
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-bsp612.dtsi b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-bsp612.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..17d1d110b356c29b4bd9e9e2bd113085a45d884f
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-bsp612.dtsi
+@@ -0,0 +1,594 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/* Orange Pi 5 board integration; official SoC clocks/resets/IOMMUs retained. */
++&cpu_l0 { mem-supply = <&vdd_cpu_lit_s0>; };
++&cpu_l1 { mem-supply = <&vdd_cpu_lit_s0>; };
++&cpu_l2 { mem-supply = <&vdd_cpu_lit_s0>; };
++&cpu_l3 { mem-supply = <&vdd_cpu_lit_s0>; };
++&cpu_b0 { mem-supply = <&vdd_cpu_big0_s0>; };
++&cpu_b1 { mem-supply = <&vdd_cpu_big0_s0>; };
++&cpu_b2 { mem-supply = <&vdd_cpu_big1_s0>; };
++&cpu_b3 { mem-supply = <&vdd_cpu_big1_s0>; };
++&gpu { mem-supply = <&vdd_gpu_s0>; };
++&venc_opp_table {
++ /delete-node/ opp-800000000;
++		opp-200000000 {
++			opp-hz = /bits/ 64 <200000000>;
++			opp-microvolt = <750000 750000 850000>,
++					<750000 750000 850000>;
++			opp-microvolt-L0 = <800000 800000 850000>,
++					   <800000 800000 850000>;
++			opp-microvolt-L1 = <775000 775000 850000>,
++					   <775000 775000 850000>;
++			opp-microvolt-L2 = <750000 750000 850000>,
++					   <750000 750000 850000>;
++		};
++};
++
++&cluster0_opp_table {
++	opp-408000000 {
++		status = "disabled";
++	};
++	opp-600000000 {
++		status = "disabled";
++	};
++	opp-816000000 {
++		status = "disabled";
++	};
++	opp-1008000000 {
++		opp-microvolt = <675000 675000 950000>, <675000 675000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1200000000 {
++		opp-microvolt = <712500 712500 950000>, <712500 712500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1416000000 {
++		opp-microvolt = <762500 762500 950000>, <762500 762500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1608000000 {
++		opp-microvolt = <850000 850000 950000>, <850000 850000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1800000000 {
++		opp-microvolt = <950000 950000 950000>, <950000 950000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-408000000 {
++		status = "disabled";
++	};
++	opp-b-600000000 {
++		status = "disabled";
++	};
++	opp-b-816000000 {
++		status = "disabled";
++	};
++	opp-b-1008000000 {
++		opp-microvolt = <675000 675000 950000>, <675000 675000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-1200000000 {
++		opp-microvolt = <712500 712500 950000>, <712500 712500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-1416000000 {
++		opp-microvolt = <762500 762500 950000>, <762500 762500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-1608000000 {
++		opp-microvolt = <850000 850000 950000>, <850000 850000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-408000000 {
++		status = "disabled";
++	};
++	opp-j-m-600000000 {
++		status = "disabled";
++	};
++	opp-j-m-816000000 {
++		status = "disabled";
++	};
++	opp-j-m-1008000000 {
++		opp-microvolt = <675000 675000 950000>, <675000 675000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-1200000000 {
++		opp-microvolt = <712500 712500 950000>, <712500 712500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-1296000000 {
++		status = "disabled";
++	};
++	opp-j-m-1416000000 {
++		opp-microvolt = <762500 762500 950000>, <762500 762500 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-1608000000 {
++		opp-microvolt = <850000 850000 950000>, <850000 850000 950000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-1704000000 {
++		status = "disabled";
++	};
++};
++
++&cluster1_opp_table {
++	opp-408000000 {
++		status = "disabled";
++	};
++	opp-600000000 {
++		status = "disabled";
++	};
++	opp-816000000 {
++		status = "disabled";
++	};
++	opp-1008000000 {
++		status = "disabled";
++	};
++	opp-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1416000000 {
++		status = "disabled";
++	};
++	opp-1608000000 {
++		status = "disabled";
++	};
++	opp-1800000000 {
++		status = "disabled";
++	};
++	opp-2016000000 {
++		status = "disabled";
++	};
++	opp-2208000000 {
++		status = "disabled";
++	};
++	opp-2256000000 {
++		status = "disabled";
++	};
++	opp-2304000000 {
++		status = "disabled";
++	};
++	opp-2352000000 {
++		status = "disabled";
++	};
++	opp-2400000000 {
++		status = "disabled";
++	};
++	opp-b-408000000 {
++		status = "disabled";
++	};
++	opp-b-600000000 {
++		status = "disabled";
++	};
++	opp-b-816000000 {
++		status = "disabled";
++	};
++	opp-b-1008000000 {
++		status = "disabled";
++	};
++	opp-b-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-1416000000 {
++		status = "disabled";
++	};
++	opp-b-1608000000 {
++		status = "disabled";
++	};
++	opp-b-1800000000 {
++		status = "disabled";
++	};
++	opp-b-2016000000 {
++		status = "disabled";
++	};
++	opp-j-m-408000000 {
++		status = "disabled";
++	};
++	opp-j-m-600000000 {
++		status = "disabled";
++	};
++	opp-j-m-816000000 {
++		status = "disabled";
++	};
++	opp-j-m-1008000000 {
++		status = "disabled";
++	};
++	opp-j-m-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-1416000000 {
++		status = "disabled";
++	};
++	opp-j-m-1608000000 {
++		status = "disabled";
++	};
++	opp-j-m-1800000000 {
++		status = "disabled";
++	};
++	opp-j-m-2016000000 {
++		status = "disabled";
++	};
++};
++
++&cluster2_opp_table {
++	opp-408000000 {
++		status = "disabled";
++	};
++	opp-600000000 {
++		status = "disabled";
++	};
++	opp-816000000 {
++		status = "disabled";
++	};
++	opp-1008000000 {
++		status = "disabled";
++	};
++	opp-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-1416000000 {
++		status = "disabled";
++	};
++	opp-1608000000 {
++		status = "disabled";
++	};
++	opp-1800000000 {
++		status = "disabled";
++	};
++	opp-2016000000 {
++		status = "disabled";
++	};
++	opp-2208000000 {
++		status = "disabled";
++	};
++	opp-2256000000 {
++		status = "disabled";
++	};
++	opp-2304000000 {
++		status = "disabled";
++	};
++	opp-2352000000 {
++		status = "disabled";
++	};
++	opp-2400000000 {
++		status = "disabled";
++	};
++	opp-b-408000000 {
++		status = "disabled";
++	};
++	opp-b-600000000 {
++		status = "disabled";
++	};
++	opp-b-816000000 {
++		status = "disabled";
++	};
++	opp-b-1008000000 {
++		status = "disabled";
++	};
++	opp-b-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-b-1416000000 {
++		status = "disabled";
++	};
++	opp-b-1608000000 {
++		status = "disabled";
++	};
++	opp-b-1800000000 {
++		status = "disabled";
++	};
++	opp-b-2016000000 {
++		status = "disabled";
++	};
++	opp-j-m-408000000 {
++		status = "disabled";
++	};
++	opp-j-m-600000000 {
++		status = "disabled";
++	};
++	opp-j-m-816000000 {
++		status = "disabled";
++	};
++	opp-j-m-1008000000 {
++		status = "disabled";
++	};
++	opp-j-m-1200000000 {
++		opp-microvolt = <675000 675000 1000000>, <675000 675000 1000000>;
++		/delete-property/ opp-microvolt-L1;
++		/delete-property/ opp-microvolt-L2;
++		/delete-property/ opp-microvolt-L3;
++		/delete-property/ opp-microvolt-L4;
++		/delete-property/ opp-microvolt-L5;
++		/delete-property/ opp-microvolt-L6;
++		/delete-property/ opp-microvolt-L7;
++	};
++	opp-j-m-1416000000 {
++		status = "disabled";
++	};
++	opp-j-m-1608000000 {
++		status = "disabled";
++	};
++	opp-j-m-1800000000 {
++		status = "disabled";
++	};
++	opp-j-m-2016000000 {
++		status = "disabled";
++	};
++};
++
++&npu_opp_table {
++	rockchip,init-freq = <200000>;
++	rockchip,high-temp-max-freq = <200000>;
++	/delete-node/ opp-table;
++	/delete-node/ opp-300000000;
++	/delete-node/ opp-400000000;
++	/delete-node/ opp-500000000;
++	/delete-node/ opp-600000000;
++	/delete-node/ opp-700000000;
++	/delete-node/ opp-800000000;
++	/delete-node/ opp-900000000;
++	/delete-node/ opp-1000000000;
++	/delete-node/ opp-b-300000000;
++	/delete-node/ opp-b-400000000;
++	/delete-node/ opp-b-500000000;
++	/delete-node/ opp-b-600000000;
++	/delete-node/ opp-b-700000000;
++	/delete-node/ opp-b-800000000;
++	/delete-node/ opp-b-950000000;
++	/delete-node/ opp-j-m-300000000;
++	/delete-node/ opp-j-m-400000000;
++	/delete-node/ opp-j-m-500000000;
++	/delete-node/ opp-j-m-600000000;
++	/delete-node/ opp-j-m-700000000;
++	/delete-node/ opp-j-m-800000000;
++	/delete-node/ opp-j-m-950000000;
++	opp-100000000 { opp-supported-hw = <0xff 0xffff>; opp-hz = /bits/ 64 <100000000>; opp-microvolt = <750000 750000 850000>, <750000 750000 850000>; };
++	opp-200000000 { opp-supported-hw = <0xff 0xffff>; opp-hz = /bits/ 64 <200000000>; opp-microvolt = <750000 750000 850000>, <750000 750000 850000>; };
++};
++&rknpu { rknpu-supply = <&vdd_npu_s0>; mem-supply = <&vdd_npu_s0>; #cooling-cells = <2>; status = "okay"; };
++&rknpu_mmu { status = "okay"; };
++&av1d { status = "okay"; };
++&av1d_mmu { status = "okay"; };
++&iep { status = "okay"; };
++&iep_mmu { status = "okay"; };
++&jpegd { status = "okay"; };
++&jpegd_mmu { status = "okay"; };
++&jpege_ccu { status = "okay"; };
++&jpege0 { status = "okay"; };
++&jpege0_mmu { status = "okay"; };
++&jpege1 { status = "okay"; };
++&jpege1_mmu { status = "okay"; };
++&jpege2 { status = "okay"; };
++&jpege2_mmu { status = "okay"; };
++&jpege3 { status = "okay"; };
++&jpege3_mmu { status = "okay"; };
++&mpp_srv { status = "okay"; };
++&rga3_core0 { status = "okay"; };
++&rga3_0_mmu { status = "okay"; };
++&rga3_core1 { status = "okay"; };
++&rga3_1_mmu { status = "okay"; };
++&rga2 { status = "okay"; };
++&rkvdec_ccu { status = "okay"; };
++&rkvdec0 { status = "okay"; };
++&rkvdec0_mmu { status = "okay"; };
++&rkvdec1 { status = "okay"; };
++&rkvdec1_mmu { status = "okay"; };
++&rkvenc_ccu { status = "okay"; };
++&rkvenc0_mmu { status = "okay"; };
++&rkvenc1_mmu { status = "okay"; };
++&vdpu { status = "okay"; };
++&vdpu_mmu { status = "okay"; };
++&vepu { status = "okay"; };
++&crypto { status = "okay"; };
++&rng { status = "okay"; };
++&can0 { status = "okay"; };
++&can1 { status = "okay"; };
++&can0 { /delete-property/ pinctrl-names; /delete-property/ pinctrl-0; };
++&can1 { /delete-property/ pinctrl-names; /delete-property/ pinctrl-0; };
++&rkvenc0 { venc-supply = <&vdd_vdenc_s0>; mem-supply = <&vdd_vdenc_s0>; status = "okay"; };
++&rkvenc1 { venc-supply = <&vdd_vdenc_s0>; mem-supply = <&vdd_vdenc_s0>; status = "okay"; };
++&rga3_core0 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rga3_core1 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rga2 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&jpegd { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&jpege0 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&jpege1 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&jpege2 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&jpege3 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rkvdec0 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rkvdec1 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rkvenc0 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&rkvenc1 { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&vdpu { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&vepu { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&iep { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&av1d { assigned-clock-rates = <200000000>; rockchip,normal-rates = <200000000>, <0>; };
++&center_thermal { trips { op5_center_thermal_warm: board-warm { temperature = <75000>; hysteresis = <5000>; type = "passive"; }; }; cooling-maps { board-map { trip = <&op5_center_thermal_warm>; cooling-device = <&cpu_l0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>; }; }; };
++&npu_thermal { trips { op5_npu_thermal_warm: board-warm { temperature = <75000>; hysteresis = <5000>; type = "passive"; }; }; cooling-maps { board-map { trip = <&op5_npu_thermal_warm>; cooling-device = <&rknpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>; }; }; };
++&gpu_thermal { trips { op5_gpu_warm: board-warm { temperature = <75000>; hysteresis = <5000>; type = "passive"; }; }; cooling-maps { board-map { trip = <&op5_gpu_warm>; cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>; }; }; };
++
++/ {
++ reserved-memory { #address-cells = <2>; #size-cells = <2>; ranges;
++  op5_cma: dma-pool { compatible = "shared-dma-pool"; reusable; size = <0 0x10000000>; alloc-ranges = <0 0 1 0>; linux,cma-default; };
++ };
++ analog-sound {
++  compatible = "simple-audio-card";
++  simple-audio-card,name = "rockchip,es8388";
++  simple-audio-card,format = "i2s";
++  simple-audio-card,mclk-fs = <256>;
++  simple-audio-card,bitclock-master = <&op5_cpu_dai>;
++  simple-audio-card,frame-master = <&op5_cpu_dai>;
++  simple-audio-card,routing = "Headphones", "LOUT1", "Headphones", "ROUT1";
++  simple-audio-card,widgets = "Headphone", "Headphones";
++  op5_cpu_dai: simple-audio-card,cpu { sound-dai = <&i2s1_8ch>; };
++  op5_codec_dai: simple-audio-card,codec { sound-dai = <&es8388>; system-clock-frequency = <12288000>; };
++ };
++};
++&i2c6 {
++ es8388: audio-codec@10 {
++  compatible = "everest,es8388", "everest,es8328"; reg = <0x10>;
++  clocks = <&cru I2S1_8CH_MCLKOUT>;
++  assigned-clocks = <&cru I2S1_8CH_MCLKOUT>; assigned-clock-rates = <12288000>;
++  AVDD-supply = <&vcc_3v3_s0>; HPVDD-supply = <&vcc_3v3_s0>; PVDD-supply = <&vcc_3v3_s0>;
++  DVDD-supply = <&vcc_1v8_s0>; #sound-dai-cells = <0>;
++ };
++};
++&i2s1_8ch { status = "okay"; rockchip,playback-channels = <2>; rockchip,capture-channels = <2>;
++ rockchip,i2s-tx-route = <3 2 1 0>;
++ rockchip,i2s-rx-route = <1 3 2 0>;
++ pinctrl-names = "default"; pinctrl-0 = <&i2s1m0_lrck &i2s1m0_sclk &i2s1m0_sdi1 &i2s1m0_sdo3 &i2s1m0_mclk>;
++};
++
++&rockchip_suspend { status = "okay"; };
++
++#include <dt-bindings/display/rockchip_vop.h>
++/ {
++ aliases { /delete-property/ ethernet1; };
++ hdmi0-sound {
++  compatible = "rockchip,hdmi";
++  rockchip,mclk-fs = <128>;
++  rockchip,card-name = "rockchip-hdmi0";
++  rockchip,cpu = <&i2s5_8ch>;
++  rockchip,codec = <&hdmi0>;
++  rockchip,jack-det;
++  status = "okay";
++ };
++};
++&vop_opp_table {
++ rockchip,init-freq = <200000>;
++ /delete-node/ opp-5000000000;
++ /delete-node/ opp-7500000000;
++ /delete-node/ opp-8500000000;
++ opp-200000000 { opp-hz = /bits/ 64 <200000000>; opp-microvolt = <750000 750000 750000>; };
++};
++&vop {
++ status = "okay"; vop-supply = <&vdd_log_s0>;
++ assigned-clock-rates = <200000000>;
++ rockchip,aclk-normal-mode-rates = <200000000>;
++ rockchip,aclk-advanced-mode-rates = <200000000>;
++};
++&vop_mmu { status = "okay"; };
++&vp0 {
++ rockchip,plane-mask = <(1 << ROCKCHIP_VOP2_CLUSTER0 | 1 << ROCKCHIP_VOP2_ESMART0)>;
++ rockchip,primary-plane = <ROCKCHIP_VOP2_ESMART0>;
++};
++&hdmi0 { status = "okay"; };
++&hdmi0_in_vp0 { status = "okay"; };
++&hdptxphy0 { status = "okay"; };
++&route_hdmi0 { status = "okay"; };
++&i2s5_8ch { status = "okay"; };
++&rockchip_suspend { rockchip,sleep-debug-en = <1>; };
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+index 553ec372742780172b9514c698ff809a42d3e25f..c784e0f310f15cefb2b24d6131ef9dd8c04ab6f9 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts
+@@ -159,7 +159,7 @@ &i2c0 {
+ 	vdd_cpu_big0_s0: regulator@42 {
+ 		compatible = "rockchip,rk8602";
+ 		reg = <0x42>;
+-		fcs,suspend-voltage-selector = <1>;
++		rockchip,suspend-voltage-selector = <1>;
+ 		regulator-name = "vdd_cpu_big0_s0";
+ 		regulator-always-on;
+ 		regulator-boot-on;
+@@ -176,7 +176,7 @@ regulator-state-mem {
+ 	vdd_cpu_big1_s0: regulator@43 {
+ 		compatible = "rockchip,rk8603", "rockchip,rk8602";
+ 		reg = <0x43>;
+-		fcs,suspend-voltage-selector = <1>;
++		rockchip,suspend-voltage-selector = <1>;
+ 		regulator-name = "vdd_cpu_big1_s0";
+ 		regulator-always-on;
+ 		regulator-boot-on;
+@@ -197,7 +197,7 @@ &i2c2 {
+ 	vdd_npu_s0: regulator@42 {
+ 		compatible = "rockchip,rk8602";
+ 		reg = <0x42>;
+-		fcs,suspend-voltage-selector = <1>;
++		rockchip,suspend-voltage-selector = <1>;
+ 		regulator-name = "vdd_npu_s0";
+ 		regulator-always-on;
+ 		regulator-boot-on;
+@@ -299,7 +299,7 @@ &pcie2x1l2 {
+ &pinctrl {
+ 	gpio-func {
+ 		leds_gpio: leds-gpio {
+-			rockchip,pins = <0 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
++			rockchip,pins = <1 RK_PA2 RK_FUNC_GPIO &pcfg_pull_none>;
+ 		};
+ 	};
+ 
+@@ -406,7 +406,7 @@ rk806_dvs3_null: dvs3-null-pins {
+ 		};
+ 
+ 		regulators {
+-			vdd_gpu_s0: dcdc-reg1 {
++			vdd_gpu_s0: DCDC_REG1 {
+ 				regulator-name = "vdd_gpu_s0";
+ 				regulator-boot-on;
+ 				regulator-min-microvolt = <550000>;
+@@ -419,7 +419,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_cpu_lit_s0: dcdc-reg2 {
++			vdd_cpu_lit_s0: DCDC_REG2 {
+ 				regulator-name = "vdd_cpu_lit_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -432,7 +432,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_log_s0: dcdc-reg3 {
++			vdd_log_s0: DCDC_REG3 {
+ 				regulator-name = "vdd_log_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -446,7 +446,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_vdenc_s0: dcdc-reg4 {
++			vdd_vdenc_s0: DCDC_REG4 {
+ 				regulator-name = "vdd_vdenc_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -459,7 +459,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_ddr_s0: dcdc-reg5 {
++			vdd_ddr_s0: DCDC_REG5 {
+ 				regulator-name = "vdd_ddr_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -473,7 +473,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_1v1_nldo_s3: vdd2_ddr_s3: dcdc-reg6 {
++			vcc_1v1_nldo_s3: vdd2_ddr_s3: DCDC_REG6 {
+ 				regulator-name = "vdd2_ddr_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -485,7 +485,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_2v0_pldo_s3: dcdc-reg7 {
++			vcc_2v0_pldo_s3: DCDC_REG7 {
+ 				regulator-name = "vdd_2v0_pldo_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -499,7 +499,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_3v3_s3: dcdc-reg8 {
++			vcc_3v3_s3: DCDC_REG8 {
+ 				regulator-name = "vcc_3v3_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -512,7 +512,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vddq_ddr_s0: dcdc-reg9 {
++			vddq_ddr_s0: DCDC_REG9 {
+ 				regulator-name = "vddq_ddr_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -522,7 +522,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_1v8_s3: dcdc-reg10 {
++			vcc_1v8_s3: DCDC_REG10 {
+ 				regulator-name = "vcc_1v8_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -535,7 +535,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			avcc_1v8_s0: pldo-reg1 {
++			avcc_1v8_s0: PLDO_REG1 {
+ 				regulator-name = "avcc_1v8_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -547,7 +547,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_1v8_s0: pldo-reg2 {
++			vcc_1v8_s0: PLDO_REG2 {
+ 				regulator-name = "vcc_1v8_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -560,7 +560,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			avdd_1v2_s0: pldo-reg3 {
++			avdd_1v2_s0: PLDO_REG3 {
+ 				regulator-name = "avdd_1v2_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -572,7 +572,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vcc_3v3_s0: pldo-reg4 {
++			vcc_3v3_s0: PLDO_REG4 {
+ 				regulator-name = "vcc_3v3_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -585,7 +585,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vccio_sd_s0: pldo-reg5 {
++			vccio_sd_s0: PLDO_REG5 {
+ 				regulator-name = "vccio_sd_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -598,7 +598,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			pldo6_s3: pldo-reg6 {
++			pldo6_s3: PLDO_REG6 {
+ 				regulator-name = "pldo6_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -611,7 +611,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_0v75_s3: nldo-reg1 {
++			vdd_0v75_s3: NLDO_REG1 {
+ 				regulator-name = "vdd_0v75_s3";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -624,7 +624,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_ddr_pll_s0: nldo-reg2 {
++			vdd_ddr_pll_s0: NLDO_REG2 {
+ 				regulator-name = "vdd_ddr_pll_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -637,7 +637,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			avdd_0v75_s0: nldo-reg3 {
++			avdd_0v75_s0: NLDO_REG3 {
+ 				regulator-name = "avdd_0v75_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -649,7 +649,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_0v85_s0: nldo-reg4 {
++			vdd_0v85_s0: NLDO_REG4 {
+ 				regulator-name = "vdd_0v85_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -661,7 +661,7 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
+-			vdd_0v75_s0: nldo-reg5 {
++			vdd_0v75_s0: NLDO_REG5 {
+ 				regulator-name = "vdd_0v75_s0";
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -740,7 +740,7 @@ &usb_host0_ohci {
+ 	status = "okay";
+ };
+ 
+-&usb_host0_xhci {
++&usbdrd_dwc3_0 {
+ 	dr_mode = "otg";
+ 	usb-role-switch;
+ 	status = "okay";
+@@ -760,6 +760,8 @@ &usb_host1_ohci {
+ 	status = "okay";
+ };
+ 
+-&usb_host2_xhci {
++&usbhost_dwc3_0 {
+ 	status = "okay";
+ };
++
++#include "rk3588s-orangepi-5-bsp612.dtsi"
+diff --git a/drivers/char/hw_random/rockchip-rng.c b/drivers/char/hw_random/rockchip-rng.c
+index f7a3a7f52cca0aa0e0558de310d03e5b156590ff..7aeadaa91b9152926babc89101786fa9fdf5b61b 100644
+--- a/drivers/char/hw_random/rockchip-rng.c
++++ b/drivers/char/hw_random/rockchip-rng.c
+@@ -499,10 +499,9 @@ static int rk_rng_probe(struct platform_device *pdev)
+ 		rk_rng->mem += rk_rng->soc_data->default_offset;
+ 
+ 	rk_rng->clk_num = devm_clk_bulk_get_all(&pdev->dev, &rk_rng->clk_bulks);
+-	if (rk_rng->clk_num < 0) {
+-		dev_err(&pdev->dev, "failed to get clks property\n");
+-		return -ENODEV;
+-	}
++	if (rk_rng->clk_num < 0)
++		return dev_err_probe(&pdev->dev, rk_rng->clk_num,
++				     "failed to get clks property\n");
+ 
+ 	platform_set_drvdata(pdev, rk_rng);
+ 
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.c b/drivers/net/can/rockchip/rockchip_canfd.c
+index bba0a33a0d3f9c1166c08893ed4801c0d86bd805..a2c879114b90ffdb2b430e6b3cbea4bb2b15699e 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.c
++++ b/drivers/net/can/rockchip/rockchip_canfd.c
+@@ -434,7 +434,7 @@ static int rockchip_canfd_start(struct net_device *ndev)
+ 
+ 	/* Loopback Mode */
+ 	if (rcan->can.ctrlmode & CAN_CTRLMODE_LOOPBACK)
+-		val |= MODE_SELF_TEST | MODE_LBACK;
++		val |= MODE_SELF_TEST | MODE_LBACK | MODE_SILENT | MODE_RXSTX;
+ 
+ 	/* Listen-only mode */
+ 	if (rcan->can.ctrlmode & CAN_CTRLMODE_LISTENONLY)
+@@ -571,7 +571,9 @@ static netdev_tx_t rockchip_canfd_start_xmit(struct sk_buff *skb,
+ 			dlc |= TX_FD_BRS_ENABLE;
+ 	}
+ 
+-	if (rcan->txtorx && rcan->mode <= ROCKCHIP_RK3568_CAN_MODE && cf->can_id & CAN_EFF_FLAG)
++	if ((rcan->can.ctrlmode & CAN_CTRLMODE_LOOPBACK) ||
++	    (rcan->txtorx && rcan->mode <= ROCKCHIP_RK3568_CAN_MODE &&
++	     (cf->can_id & CAN_EFF_FLAG)))
+ 		rockchip_canfd_write(rcan, CAN_MODE,
+ 				     rockchip_canfd_read(rcan, CAN_MODE) | MODE_RXSTX);
+ 	else
+@@ -640,7 +642,7 @@ static int rockchip_canfd_rx(struct net_device *ndev)
+ 		if (!dlc && !id_rockchip_canfd)
+ 			return 1;
+ 
+-		if (rcan->txtorx) {
++		if (rcan->txtorx && !(rcan->can.ctrlmode & CAN_CTRLMODE_LOOPBACK)) {
+ 			if (rockchip_canfd_read(rcan, CAN_TX_CHECK_FIC) & FORMAT_MASK) {
+ 				ret = rockchip_canfd_read(rcan, CAN_TXID) & CAN_SFF_MASK;
+ 				if ((id_rockchip_canfd == ret) && !(dlc & FORMAT_MASK))
+@@ -821,7 +823,8 @@ static irqreturn_t rockchip_canfd_interrupt(int irq, void *dev_id)
+ 	if (isr & TX_FINISH_INT) {
+ 		cancel_delayed_work(&rcan->tx_err_work);
+ 		dlc = rockchip_canfd_read(rcan, CAN_TXFIC);
+-		if (rcan->txtorx && rcan->mode <= ROCKCHIP_RK3568_CAN_MODE && dlc & FORMAT_MASK) {
++		if (rcan->txtorx && !(rcan->can.ctrlmode & CAN_CTRLMODE_LOOPBACK) &&
++		    rcan->mode <= ROCKCHIP_RK3568_CAN_MODE && (dlc & FORMAT_MASK)) {
+ 			rockchip_canfd_write(rcan, CAN_TX_CHECK_FIC, FORMAT_MASK);
+ 			quota = rockchip_canfd_get_rx_fifo_cnt(ndev);
+ 			if (quota) {
+@@ -1186,6 +1189,8 @@ static void rockchip_canfd_remove(struct platform_device *pdev)
+ 	struct rockchip_canfd *rcan = netdev_priv(ndev);
+ 
+ 	unregister_netdev(ndev);
++	irq_set_affinity_hint(ndev->irq, NULL);
++	devm_free_irq(&pdev->dev, ndev->irq, ndev);
+ 	pm_runtime_disable(&pdev->dev);
+ 	if (rcan->mode == ROCKCHIP_RK3568_CAN_MODE_V2)
+ 		netif_napi_del(&rcan->napi);
+diff --git a/drivers/rknpu/rknpu_devfreq.c b/drivers/rknpu/rknpu_devfreq.c
+index 109bbcf6ce0bb189d732caeb3edf1a4e56bdcb55..07900007b14b80544364be3baab9b9b2582e8b3f 100644
+--- a/drivers/rknpu/rknpu_devfreq.c
++++ b/drivers/rknpu/rknpu_devfreq.c
+@@ -392,7 +392,6 @@ int rknpu_devfreq_init(struct rknpu_device *rknpu_dev)
+ 	struct device *dev = rknpu_dev->dev;
+ 	struct devfreq_dev_profile *dp;
+ 	struct dev_pm_opp *opp;
+-	unsigned int dyn_power_coeff = 0;
+ 	int ret = 0;
+ 
+ 	info->data = &rockchip_npu_opp_data;
+@@ -413,10 +412,8 @@ int rknpu_devfreq_init(struct rknpu_device *rknpu_dev)
+ 
+ 	dp = &npu_devfreq_profile;
+ 	dp->initial_freq = rknpu_dev->current_freq;
+-	of_property_read_u32(dev->of_node, "dynamic-power-coefficient",
+-			     &dyn_power_coeff);
+-	if (dyn_power_coeff)
+-		dp->is_cooling_device = true;
++	/* devfreq core falls back to frequency cooling without an EM. */
++	dp->is_cooling_device = true;
+ 
+ 	ret = devfreq_add_governor(&devfreq_rknpu_ondemand);
+ 	if (ret) {
+diff --git a/drivers/rknpu/rknpu_iommu.c b/drivers/rknpu/rknpu_iommu.c
+index 5b5755fc91185b907f1a3dd19303609a843f7979..54d0ec1056a738f8c1bc03856586f186654ff3c0 100644
+--- a/drivers/rknpu/rknpu_iommu.c
++++ b/drivers/rknpu/rknpu_iommu.c
+@@ -13,6 +13,10 @@
+ 
+ #define RKNPU_SWITCH_DOMAIN_WAIT_TIME_MS 6000
+ 
++#if KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE
++void iommu_setup_dma_ops(struct device *dev);
++#endif
++
+ #if KERNEL_VERSION(6, 5, 0) <= LINUX_VERSION_CODE
+ #define sg_is_dma_bus_address(sg) sg_dma_is_bus_address(sg)
+ #endif
+@@ -375,6 +379,7 @@ void rknpu_iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg,
+ 
+ #if defined(CONFIG_IOMMU_API) && defined(CONFIG_NO_GKI) && !defined(CONFIG_ARM)
+ 
++#if KERNEL_VERSION(6, 12, 0) > LINUX_VERSION_CODE
+ #if KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE
+ struct iommu_group {
+ 	struct kobject kobj;
+@@ -412,6 +417,8 @@ struct iommu_group {
+ };
+ #endif
+ 
++#endif /* private iommu_group layout is unnecessary on 6.12 */
++
+ int rknpu_iommu_init_domain(struct rknpu_device *rknpu_dev)
+ {
+ 	// init domain 0
+@@ -486,7 +493,11 @@ int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id)
+ 			return -EIO;
+ 		}
+ 		// init domain iova_cookie
+-		iommu_get_dma_cookie(dst_domain);
++		ret = iommu_get_dma_cookie(dst_domain);
++		if (ret) {
++			iommu_domain_free(dst_domain);
++			return ret;
++		}
+ 
+ 		iommu_detach_device(src_domain, rknpu_dev->dev);
+ 		ret = iommu_attach_device(dst_domain, rknpu_dev->dev);
+@@ -504,6 +515,17 @@ int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id)
+ 		// iommu dma init domain
+ #if KERNEL_VERSION(6, 10, 0) > LINUX_VERSION_CODE
+ 		iommu_setup_dma_ops(rknpu_dev->dev, 0, 1ULL << 32);
++#else
++		iommu_setup_dma_ops(rknpu_dev->dev);
++		if (!rknpu_dev->dev->dma_iommu) {
++			iommu_detach_device(dst_domain, rknpu_dev->dev);
++			if (iommu_attach_device(src_domain, rknpu_dev->dev))
++				LOG_DEV_ERROR(rknpu_dev->dev,
++					      "failed to restore source domain\n");
++			iommu_setup_dma_ops(rknpu_dev->dev);
++			iommu_domain_free(dst_domain);
++			return -EIO;
++		}
+ #endif
+ 
+ 		rknpu_dev->iommu_domain_id = domain_id;
+@@ -512,7 +534,9 @@ int rknpu_iommu_switch_domain(struct rknpu_device *rknpu_dev, int domain_id)
+ 	}
+ 
+ 	// reset default iommu domain
++#if KERNEL_VERSION(6, 12, 0) > LINUX_VERSION_CODE
+ 	rknpu_dev->iommu_group->default_domain = dst_domain;
++#endif
+ 
+ 	LOG_INFO("switch iommu domain from %d to %d\n", src_domain_id,
+ 		 domain_id);
+diff --git a/drivers/rtc/rtc-hym8563.c b/drivers/rtc/rtc-hym8563.c
+index 22edb9be3f470f011e8a181350d2822f75268b69..4bc30512e30d4881bfbe1dfcc6d755c9c1f19d15 100644
+--- a/drivers/rtc/rtc-hym8563.c
++++ b/drivers/rtc/rtc-hym8563.c
+@@ -435,6 +435,7 @@ static irqreturn_t hym8563_irq(int irq, void *dev_id)
+ 	struct hym8563 *hym8563 = (struct hym8563 *)dev_id;
+ 	struct i2c_client *client = hym8563->client;
+ 	int data, ret;
++	bool alarm_pending;
+ 
+ 	rtc_lock(hym8563->rtc);
+ 
+@@ -448,16 +449,22 @@ static irqreturn_t hym8563_irq(int irq, void *dev_id)
+ 	}
+ 
+ 	dev_info(&client->dev, "%s: irq stat 0x%x\n", __func__, data);
++	alarm_pending = data & (HYM8563_CTL2_AF | HYM8563_CTL2_TF);
+ 	data &= ~HYM8563_CTL2_AF;
+ 	/*clean timer irq and reset timer count down*/
+ 	data &= ~HYM8563_CTL2_TF;
+-	i2c_smbus_write_byte_data(client, HYM8563_TMR_CNT, 0);
++	ret = i2c_smbus_write_byte_data(client, HYM8563_TMR_CNT, 0);
++	if (ret < 0)
++		goto out;
+ 
+ 	ret = i2c_smbus_write_byte_data(client, HYM8563_CTL2, data);
+ 	if (ret < 0) {
+ 		dev_err(&client->dev, "%s: error writing i2c data %d\n",
+ 			__func__, ret);
++		goto out;
+ 	}
++	if (alarm_pending)
++		rtc_update_irq(hym8563->rtc, 1, RTC_IRQF | RTC_AF);
+ 
+ out:
+ 	rtc_unlock(hym8563->rtc);
+diff --git a/drivers/video/rockchip/rga3/rga3_reg_info.c b/drivers/video/rockchip/rga3/rga3_reg_info.c
+index 901ace3ad68fb6efb01341136a2b3be46a480279..604e05737cea0b90cf4df070971d01c2614d3eca 100644
+--- a/drivers/video/rockchip/rga3/rga3_reg_info.c
++++ b/drivers/video/rockchip/rga3/rga3_reg_info.c
+@@ -2157,7 +2157,7 @@ static int rga3_set_reg(struct rga_job *job, struct rga_scheduler_t *scheduler)
+ 		rga3_dump_read_back_iommu_reg(job, scheduler);
+ 	}
+ 
+-	sys_ctrl = m_RGA3_SYS_CTRL_RGA_LGC_CLK_ON | m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
++	sys_ctrl = m_RGA3_SYS_CTRL_FRMEND_AUTO_RSTN_EN;
+ 
+ 	/* All CMD finish int */
+ 	if (master_mode_en)
